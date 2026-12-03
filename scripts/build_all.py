@@ -607,6 +607,7 @@ def main(argv: list[str] | None = None) -> None:
             normalize_cmd.extend(["--kipsutian-csv", str(kipsutian_csv)])
         if identity_freq.exists():
             normalize_cmd.extend(["--identity-freq", str(identity_freq)])
+        normalize_cmd.extend(["--pairs-out", str(data / "orthography_pairs.tsv")])
         steps_ok &= run_step("Normalize orthography (教典 recommended spellings)", normalize_cmd)
 
     # Step 9: Enforce long-word-first weight invariant (PLAN section 9-1A)

@@ -505,6 +505,20 @@ class TestOrthographyNormalization:
         assert apply[("合房", "kap4 pang5")] == "敆房"
         assert ("敆紃", "kap4 sun5") in deny
 
+    def test_normalize_writes_applied_pairs(self, tmp_path):
+        # 網頁轉換工具 (docs/thak) 靠這份配對知影推薦寫法: 舊→新 逐條列出。
+        from scripts.convert_chhoetaigi import normalize_dict_file
+
+        dict_file = tmp_path / "out.dict.yaml"
+        dict_file.write_text(
+            "---\nname: phah_taibun\n...\n合房\tkap4 pang5\t6430\n熄火\tsit4 hue2\t500\n", encoding="utf-8"
+        )
+        overrides = tmp_path / "o.tsv"
+        overrides.write_text("合房\tkap4 pang5\t敆房\tapply\tx\n", encoding="utf-8")
+        pairs = tmp_path / "pairs.tsv"
+        normalize_dict_file(dict_file, [], overrides_path=overrides, pairs_out=pairs)
+        assert pairs.read_text(encoding="utf-8").splitlines() == ["合房\tkap4 pang5\t敆房"]
+
 
 class TestConvertWithCorpusFreq:
     """Corpus frequency data should boost weights for matching entries."""

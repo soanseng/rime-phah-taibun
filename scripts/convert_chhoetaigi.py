@@ -603,6 +603,7 @@ def apply_orthography(
     overrides: dict[tuple[str, str], str] | None = None,
     deny: set[tuple[str, str]] | None = None,
     attested: set[tuple[str, str]] | None = None,
+    applied: list[tuple[str, str, str]] | None = None,
 ) -> tuple[list[dict], int, int, int]:
     """推薦寫法排頭前 (詞身份不變: 舊寫法留做後選).
 
@@ -619,7 +620,9 @@ def apply_orthography(
       corpus already shows the accepted spelling of that word.
 
     Returns:
-        (entries, added, reranked, guarded)
+        (entries, added, reranked, guarded). When `applied` is given, every
+        (old, rime_key, recommended) pair now ranked recommended-first is
+        appended to it (consumed by the web tools' converter build).
     """
     overrides = overrides or {}
     deny = deny or set()
@@ -631,7 +634,7 @@ def apply_orthography(
 
     by_id = {(e["hanlo"], e["rime_key"]): e for e in entries}
     reranked = guarded = 0
-    for key, headword, variant in exact_pairs:
+    for key, headword, variant in sorted(exact_pairs):
         if len(key.split()) < 2 or (variant, key) in deny:
             continue
         head_entry = by_id.get((headword, key))
@@ -644,6 +647,8 @@ def apply_orthography(
         if head_entry["weight"] <= variant_entry["weight"]:
             head_entry["weight"] = variant_entry["weight"] + 1
             reranked += 1
+        if applied is not None:
+            applied.append((variant, key, headword))
     added = 0
     additions = []
     for entry in entries:
@@ -664,6 +669,8 @@ def apply_orthography(
             if existing["weight"] <= entry["weight"]:
                 existing["weight"] = entry["weight"] + 1
                 reranked += 1
+            if applied is not None:
+                applied.append((hanlo, key, recommended))
             continue
         sibling = entry.copy()
         sibling["hanlo"] = recommended
@@ -671,6 +678,8 @@ def apply_orthography(
         by_id[(recommended, key)] = sibling
         additions.append(sibling)
         added += 1
+        if applied is not None:
+            applied.append((hanlo, key, recommended))
     entries.extend(additions)
     return entries, added, reranked, guarded
 
@@ -796,6 +805,7 @@ def normalize_dict_file(
     kipsutian_paths: list[Path] | None,
     identity_freq_paths: list[Path] | None = None,
     overrides_path: Path | None = OVERRIDES_PATH,
+    pairs_out: Path | None = None,
 ) -> tuple[int, int, int]:
     """Apply orthography normalization to an assembled dict.yaml in place.
 
@@ -809,6 +819,8 @@ def normalize_dict_file(
     Returns:
         (added, reranked, guarded) — guarded counts rewrites skipped
         because the 教典-orthography corpus attests only the old spelling.
+        `pairs_out` receives the sorted, de-duplicated `old<TAB>key<TAB>new`
+        pairs now ranked recommended-first (docs/thak converter build input).
     """
     header: list[str] = []
     rows: list[tuple[str, str, str]] = []
@@ -827,11 +839,18 @@ def normalize_dict_file(
     char_maps, exact_pairs = learn_variant_char_maps(kipsutian_paths)
     overrides, deny = load_orthography_overrides(overrides_path)
     attested = load_attested_identities(identity_freq_paths)
-    entries, added, reranked, guarded = apply_orthography(entries, char_maps, exact_pairs, overrides, deny, attested)
+    applied: list[tuple[str, str, str]] = []
+    entries, added, reranked, guarded = apply_orthography(
+        entries, char_maps, exact_pairs, overrides, deny, attested, applied
+    )
     with open(dict_path, "w", encoding="utf-8") as f:
         f.write("\n".join(header) + "\n")
         for e in entries:
             f.write(f"{e['hanlo']}\t{e['rime_key']}\t{e['weight']}\n")
+    if pairs_out is not None:
+        with open(pairs_out, "w", encoding="utf-8") as f:
+            for old, key, new in sorted(set(applied)):
+                f.write(f"{old}\t{key}\t{new}\n")
     return added, reranked, guarded
 
 
@@ -850,6 +869,12 @@ def main(argv: list[str] | None = None) -> None:
         type=Path,
         default=None,
         help="Skip conversion; normalize an assembled dict.yaml in place (uses --kipsutian-csv, --identity-freq)",
+    )
+    parser.add_argument(
+        "--pairs-out",
+        type=Path,
+        default=None,
+        help="With --normalize-dict: write old<TAB>key<TAB>new recommended-spelling pairs (docs/thak build input)",
     )
     parser.add_argument(
         "--corpus-freq",
@@ -875,7 +900,9 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.normalize_dict is not None:
-        added, reranked, guarded = normalize_dict_file(args.normalize_dict, args.kipsutian_csv, args.identity_freq)
+        added, reranked, guarded = normalize_dict_file(
+            args.normalize_dict, args.kipsutian_csv, args.identity_freq, pairs_out=args.pairs_out
+        )
         print(f"Orthography: {added} recommended spellings added, {reranked} re-ranked, {guarded} corpus-guarded")
         return
     if args.input is None or args.output is None:

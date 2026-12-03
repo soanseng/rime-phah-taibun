@@ -1,7 +1,7 @@
 // 轉換頁「🔊 唸予我聽」：預設關；使用者開了、撳唸才下載模型（預設約 30 MB，存入瀏覽器快取）。
 // 兩種唸法：「▶ 唸全篇」逐句串流；轉換輸出（TL／POJ）逐句右上角的細 ▶ 干焦唸彼句
 // （文章長的時建議用這个，袂規篇一直佔電腦）。
-import { speechSentences, splitPhrases } from "../tts-core.js?v=4";
+import { speechSentences, splitPhrases } from "../tts-core.js?v=5";
 
 const PREF_KEY = "phah-tts-enabled";
 const MODEL_KEY = "phah-tts-model"; // "small"（預設 約 30 MB）｜"full"（約 58 MB）
@@ -21,7 +21,7 @@ export function initTTS(conv) {
 
   const ensureEngine = async () => {
     if (tts) return tts;
-    const { loadEngine, speak } = await import("../tts.js?v=5");
+    const { loadEngine, speak } = await import("../tts.js?v=6");
     const engine = await loadEngine($model.val(), ({ phase, loaded, total, cached }) => {
       if (phase === "model") {
         $status.text(cached

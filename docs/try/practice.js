@@ -1,13 +1,13 @@
 // 網頁試拍「練習／聽寫／考試／記錄」畫面。引擎頁（index.html）送出的文字逐擺交予 update()，
 // 遮負責出題、逐格標對錯、記錄。外部文字（維基、自訂）一律用 textContent，無 innerHTML。
 // 拍毋著的字（練習中途紅過、聽寫無拍著、考試錯的）會加入檢定練習的弱點複習卡。
-import { grade, readingOf } from "./practice-core.js?v=2";
+import { grade, readingOf } from "./practice-core.js?v=3";
 import { createRecords } from "./practice-records.js?v=2";
 import {
   loadBank, loadWords, loadDictBundle, refHanFor, fromCustom, CUSTOM_KEY, randomWikipediaFeatured, wikiArticle,
   wikisourceBooks, wikisourceChildren, wikisourcePage, wikisourceChapter, loadListen,
   loadArticleData, articleSource, articleVocabSource,
-} from "./practice-sources.js?v=4";
+} from "./practice-sources.js?v=5";
 import { createStudy } from "../study/study-store.js?v=1";
 import { pojToTl, addImplicitTones } from "../thak/js/roman.js?v=26";
 

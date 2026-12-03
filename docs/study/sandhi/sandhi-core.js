@@ -4,7 +4,7 @@
 import {
   pojToTl, sandhiSyllable, formatRomanization, tlToPoj, pojFixDiacritics, addImplicitTone,
 } from "../../thak/js/roman.js?v=26";
-import { isHan } from "../../thak/js/dict.js?v=26";
+import { isHan } from "../../thak/js/dict.js?v=27";
 
 // 調組收尾的標點（全形＋半形）；測驗選項的調（6 併入 7，無 9）
 export const PUNCT = "，。！？、；：,.!?;:";

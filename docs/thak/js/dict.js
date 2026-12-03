@@ -204,14 +204,14 @@ export function buildReverseIndex(dict) {
       const sane = mixed || syl.length === nHan;
       const cand = { word: w, sane, gloss: e.h ? 1 : 0,
                      toned: syl.map((s) => s.match(/[1-9]$/)?.[0] ?? "0").join(""),
-                     rime: e.src ? 1 : 0 };
+                     rime: e.src ? 1 : 0, pref: e.p?.includes(r) ? 1 : 0 };
       const list = rev.get(key);
       if (list) list.push(cand);
       else rev.set(key, [cand]);
     }
   }
   for (const list of rev.values())
-    list.sort((a, b) => b.sane - a.sane || b.gloss - a.gloss || a.rime - b.rime);
+    list.sort((a, b) => b.sane - a.sane || b.pref - a.pref || b.gloss - a.gloss || a.rime - b.rime);
   return rev;
 }
 
@@ -320,7 +320,7 @@ export function decodeTlToHan(tlText, rev, lm, opts = {}) {
   const words = [];   // 解碼詞序（詞對照卡用）
   const {
     beamWidth = 8, interp = 0.65, unknownCost = 10,
-    insaneCost = 3.0, glossBonus = 1.0, pFloor = 1e-5,
+    insaneCost = 3.0, glossBonus = 1.0, pFloor = 1e-5, prefBonus = 0.05,
     toneBonus = 2.0, tonePenalty = 3.0,
   } = opts;
   const Z = lm.total || 1;
@@ -366,7 +366,10 @@ export function decodeTlToHan(tlText, rev, lm, opts = {}) {
     // 紅利＝主詞典域詞（有釋義抑非 rime 延伸）。注：!src 毋是「教典收錄」
     // 的證明（build.py 干焦共 rime 延伸詞標 src）——是「非延伸詞」訊號；
     // gloss 是教典釋義覆蓋率的偏誤代理（𪜶/抑 無 h），合用實測 +0.4～0.7。
-    return Math.log(p + 1e-12) + (c.gloss || !c.rime ? glossBonus : 0)
+    // 教典推薦寫法（build.py 由 rime 正規化配對標 p）：享主詞典紅利，閣加
+    // 小 prefBonus 定平分（合房／敆房 語料攏無 → 敆房）；語料有明確差距照語料。
+    return Math.log(p + 1e-12) + (c.gloss || !c.rime || c.pref ? glossBonus : 0)
+      + (c.pref ? prefBonus : 0)
       - (c.sane ? 0 : insaneCost) + toneScore(c, tones, i, L, key, hasExact);
   };
   const parts = [];

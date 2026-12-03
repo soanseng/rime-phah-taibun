@@ -2,9 +2,9 @@
 
 import {
   segment, wordVariants, buildReverseIndex, tlToHan, decodeTlToHan, buildLM, sutianUrl,
-} from "../dict.js?v=26";
+} from "../dict.js?v=27";
 import { formatRomanization, stripTones } from "../roman.js?v=26";
-import { sentenceGroups, renderGroups, splitAtSentenceEnds, displayTokens } from "../tts-core.js?v=4";
+import { sentenceGroups, renderGroups, splitAtSentenceEnds, displayTokens } from "../tts-core.js?v=5";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

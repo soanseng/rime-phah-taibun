@@ -74,7 +74,8 @@ rime-phah-taibun/
 │   └── rime-emoji-LICENSE.txt
 ├── scripts/                      # Python 資料處理（開發用，不隨輸入法部署）
 │   ├── build_all.py               # ★ 一鍵管線：語料詞頻 → 字典 → 規則 → 驗證
-│   ├── convert_chhoetaigi.py      # ChhoeTaigi CSV → dict.yaml
+│   ├── convert_chhoetaigi.py      # ChhoeTaigi CSV → dict.yaml；--normalize-dict＝build_all Step 8b 教典推薦用字正規化（舊寫法留做後選）
+│   ├── orthography_overrides.tsv  # ★ 用字審核決定檔（舊寫法/讀音/新寫法/apply|deny/依據）：合房→敆房 等；改了重跑 build_all
 │   ├── convert_kautian_ods.py     # 教育部 KipSutian ODS → kautian.csv
 │   ├── build_frequency.py         # 分層詞頻統計與合併
 │   ├── extract_ungian_freq.py     # 楊允言詞頻
@@ -96,7 +97,7 @@ rime-phah-taibun/
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
 │   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex
 │   ├── build_extension.py        # ★ 瀏覽器擴充功能打包：讀 docs/try/ 產出 → dist/extension/{chrome,firefox}/＋商店 zip（Chrome MV3 offscreen／Firefox MV2 background page）
-│   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public、regress-r2h.mjs 回歸
+│   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public（public 輸出自動接 build-lexfix＋build-runi；讀 data/orthography_pairs.tsv 標推薦寫法 p）、regress-r2h.mjs 回歸
 │   ├── build_study_data.py        # 檢定練習：教育部推薦用字700 異用字 → docs/study/data/iongji.json（用字選擇、寫作檢查）
 │   ├── build_listen_data.py       # 聽寫：教典例句文字＋原音（Range 讀 MOE zip，轉 32 kbps）→ docs/study/data/listen.json、docs/study/audio/
 │   ├── build_grammar_page.py      # 文法筆記：grammar-notes.json → docs/grammar/index.html 靜態 HTML（SEO／LCP；改 JSON 後重跑，--check 測仝步）
@@ -225,8 +226,9 @@ uv run pytest --cov=scripts --cov-report=term-missing
 uv run ruff check scripts/ tests/      # lint
 uv run ruff format scripts/ tests/     # format
 
-# === 網頁試拍（docs/try/；改 schema/lua/字典後重跑再 commit）===
-uv run python scripts/build_web_playground.py   # 需 docs/thak/data-public/dict.json 與 data/*_freq.tsv
+# === 網頁工具（改字典後照順序重跑再 commit）===
+uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
+uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json 與 data/*_freq.tsv
 #   第一次加 --my-rime-dist <@libreservice/my-rime 0.10.9 的 dist/>（引擎檔 vendor 進 docs/try/）
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
 

@@ -36,3 +36,17 @@ def test_article_official_reading_r2h_regression_passes():
     )
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     assert "exact-match" in r.stdout
+
+
+def test_public_bundle_has_post_build_steps_applied():
+    """build.py 了後的兩个後處理愛攏有套: build-lexfix (教典讀音修正) 佮 build-runi
+    (讀音條件化 unigram)。漏掉的話 lim→lim (毋是 啉)、一 變 it8, 回歸測試掠袂著。"""
+    import json
+
+    bundle = REPO_ROOT / "docs" / "thak" / "data-public"
+    lm = json.loads((bundle / "bigrams.json").read_text(encoding="utf-8"))
+    assert lm.get("runi"), "bigrams.json 欠 runi: 愛跑 bun scripts/thak/build-runi.mjs"
+    assert "啉\tlim" in lm["runi"]
+    d = json.loads((bundle / "dict.json").read_text(encoding="utf-8"))
+    assert "it4" in d["一"]["r"] and "it8" not in d["一"]["r"], "欠 build-lexfix"
+    assert "siong1" in d["相"]["r"], "欠 build-lexfix"

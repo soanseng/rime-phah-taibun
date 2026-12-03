@@ -1,6 +1,6 @@
 // 詞彙頁：台語詞／華語釋義查詢＋教典例句（CC BY-ND 3.0 TW，標示來源）。
 
-import { lookup, sutianUrl } from "../dict.js?v=26";
+import { lookup, sutianUrl } from "../dict.js?v=27";
 import { formatRomanization, tlToPoj, pojFixDiacritics } from "../roman.js?v=26";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>

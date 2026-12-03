@@ -36,6 +36,9 @@ ok("fix 冪等", nfc(pojFixDiacritics(tlToPoj("gua\u0304"))) === nfc(tlToPoj("gu
 ok("免調顯示無 0", wc.words.every(x => !/[0-9]/.test(formatRomanization(x.reading))));
 const r2 = decodeTlToHan("Guá ê lāu-pē sī lâng.", rev, lm);
 ok("的 選中", r2.han.includes("的"));
+// 教典推薦用字（rime 正規化配對 → dict.json p）：kap 接合寫「敆」，語料無差距時推薦寫法排頭前
+ok("kap-pâng → 敆房", decodeTlToHan("kap-pâng", rev, lm).han === "敆房");
+ok("kap-io̍h-á → 敆藥仔", decodeTlToHan("kap-io̍h-á", rev, lm).han === "敆藥仔");
 // 標點/換行/未命中原樣保留
 const keep = decodeTlToHan("Guá kin-á-ji̍t beh khì Tâi-pak.\nLí kám ē? xyz!", rev, lm);
 ok("換行保留", keep.han.includes("\n"));

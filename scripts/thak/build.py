@@ -251,10 +251,27 @@ def build(mode: str, rime: Path, out_dir: Path) -> None:
             cs = [r for r, _ in sorted(d.items(), key=lambda kv: -kv[1])]
             table[w] = [r for r in cs if sane(w, r)] + [r for r in cs if not sane(w, r)]
 
+    # 教典推薦用字 (rime 正規化步驟寫出 data/orthography_pairs.tsv:
+    # 舊寫法→推薦寫法, 仝讀音): 兩个寫法攏佇轉換詞典的讀音, 推薦寫法就標
+    # p（讀音清單）, 羅→漢解碼平分時排頭前; 語料若有明確證據猶原照語料。
+    preferred: dict[str, list[str]] = {}
+    pairs_tsv = data / "orthography_pairs.tsv"
+    if pairs_tsv.exists():
+        for line in open(pairs_tsv, encoding="utf-8"):
+            p = line.rstrip("\n").split("\t")
+            if len(p) != 3:
+                continue
+            old, key, new = p
+            key = " ".join(key.split())
+            if key in table.get(old, ()) and key in table.get(new, ()):
+                if key not in preferred.setdefault(new, []):
+                    preferred[new].append(key)
+
     payload = {w: {"r": rs,
                    **({"h": gloss[w]} if w in gloss else {}),
                    **({"src": "rime-moe" if w in tw_titles else "rime"}
-                      if w in rime_added else {})}
+                      if w in rime_added else {}),
+                   **({"p": preferred[w]} if w in preferred else {})}
                for w, rs in table.items()}
     out_dir.mkdir(parents=True, exist_ok=True)
     js = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -521,6 +538,11 @@ def main() -> None:
                     default=RIME_DEFAULT / "docs" / "thak" / "data")
     a = ap.parse_args()
     build(a.mode, a.rime_dir, a.out)
+    # 後處理（干焦寫 data-public）：讀音修正佮讀音條件化 unigram。順序愛
+    # lexfix → runi（runi 讀 dict.json）。較早愛手動跑，2026-12 漏過一擺。
+    if a.out.resolve() == (RIME_DEFAULT / "docs" / "thak" / "data-public").resolve():
+        for step in ("build-lexfix.mjs", "build-runi.mjs"):
+            subprocess.run(["bun", str(RIME_DEFAULT / "scripts" / "thak" / step)], check=True)
 
 
 if __name__ == "__main__":
