@@ -547,14 +547,18 @@ def learn_variant_char_maps(
     return char_maps, exact_pairs
 
 
-def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], str]]:
-    """Read reviewed decisions → (apply, deny), both (old, key) → new.
+def load_orthography_overrides(
+    path: Path | None,
+) -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], set[str]]]:
+    """Read reviewed decisions → (apply: (old, key) → new, deny: (old, key) → {new}).
 
-    A deny row blocks only the rewrite to its own `new` spelling; another
-    rewrite of the same word (e.g. a valid 教典 char map) still applies.
+    A deny row blocks only the rewrite to its own `new` spelling; a word may
+    carry several denied targets, and any other rewrite (e.g. a valid 教典
+    char map) still applies. Rejected as duplicates: a second `apply` for the
+    same word (one recommended spelling), a repeated old→new decision.
     """
     apply: dict[tuple[str, str], str] = {}
-    deny: dict[tuple[str, str], str] = {}
+    deny: dict[tuple[str, str], set[str]] = {}
     if path is None or not path.exists():
         return apply, deny
     with open(path, encoding="utf-8") as f:
@@ -562,12 +566,14 @@ def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str],
             if not line.strip() or line.startswith("#"):
                 continue
             old, key, new, decision = line.rstrip("\n").split("\t")[:4]
-            if (old, key) in apply or (old, key) in deny:
-                raise ValueError(f"{path}: duplicate decision for {old} [{key}]")
+            if apply.get((old, key)) == new or new in deny.get((old, key), ()):
+                raise ValueError(f"{path}: duplicate decision for {old}→{new} [{key}]")
             if decision == "apply":
+                if (old, key) in apply:
+                    raise ValueError(f"{path}: duplicate apply for {old} [{key}]")
                 apply[(old, key)] = new
             elif decision == "deny":
-                deny[(old, key)] = new
+                deny.setdefault((old, key), set()).add(new)
             else:
                 raise ValueError(f"{path}: unknown decision {decision!r} in {line!r}")
     return apply, deny
@@ -605,7 +611,7 @@ def apply_orthography(
     char_maps: dict[tuple[str, str], str],
     exact_pairs: set[tuple[str, str, str]],
     overrides: dict[tuple[str, str], str] | None = None,
-    deny: dict[tuple[str, str], str] | None = None,
+    deny: dict[tuple[str, str], set[str]] | None = None,
     attested: set[tuple[str, str]] | None = None,
     applied: list[tuple[str, str, str]] | None = None,
 ) -> tuple[list[dict], int, int, int]:
@@ -639,7 +645,7 @@ def apply_orthography(
     by_id = {(e["hanlo"], e["rime_key"]): e for e in entries}
     reranked = guarded = 0
     for key, headword, variant in sorted(exact_pairs):
-        if len(key.split()) < 2 or deny.get((variant, key)) == headword:
+        if len(key.split()) < 2 or headword in deny.get((variant, key), ()):
             continue
         head_entry = by_id.get((headword, key))
         variant_entry = by_id.get((variant, key))
@@ -665,7 +671,7 @@ def apply_orthography(
             continue
         else:
             recommended = _recommended_spelling(hanlo, key, char_maps)
-        if recommended is None or recommended == hanlo or deny.get((hanlo, key)) == recommended:
+        if recommended is None or recommended == hanlo or recommended in deny.get((hanlo, key), ()):
             continue
         if (hanlo, recommended) in listed_variants:
             continue

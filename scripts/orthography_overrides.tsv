@@ -1676,6 +1676,7 @@
 仕商行旅	su7 siong1 hing5 lu2	事商行旅	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 仕豐路	su7 hong1 loo7	事豐路	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 仲冬	tiong7 tong1	仲當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲冬	tiong7 tong1	重冬	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 仲夏	tiong7 ha7	重夏	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 仲孫	tiong7 sun1	重孫	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
 仲尼	tiong7 ni5	重尼	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
@@ -1784,6 +1785,7 @@
 兩敗俱傷	liong2 pai7 ku7 siong1	兩敗具傷	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 八房科	pueh4 pang5 khe1	八房稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 公合	kong1 kap4	公佮	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+公合	kong1 kap4	公敆	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 六賊	liok8 tsik8	六籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 冬令救濟	tong1 ling7 kiu3 tse3	當令救濟	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 冬季	tong1 kui3	當季	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -1860,9 +1862,11 @@
 叮鼕叮鼕	thin1 thong1 thin1 thong1	叮通叮鼕	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 各樣	tak8 iunn7	逐樣	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 合倚	kap4 ua2	佮倚	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+合倚	kap4 ua2	敆倚	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 合嘴	hah8 tshui3	合翠	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 合法掩胡	hap8 huat4 am1 oo5	合法掩湖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 合約	kap4 iok4	佮約	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+合約	kap4 iok4	敆約	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 吊襪帶	tiau3 beh8 tua3	吊麥帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 吞佔	thun1 tsiam3	吞僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 含酥	ham5 sau1	含梢	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
@@ -1873,6 +1877,9 @@
 唆使	so1 su2	嗦使	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 唆弄	so1 long7	嗦弄	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 啞合合	e2 kap4 kap4	啞佮合	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+啞合合	e2 kap4 kap4	啞合佮	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+啞合合	e2 kap4 kap4	啞合敆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+啞合合	e2 kap4 kap4	啞敆合	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 喙注注	tshui3 tu7 tu7	喙駐注	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 喜捐	hi2 ian5	喜緣	deny	AI 標「換義」+ 人工審
 喝玲瑯	huah4 ling5 long1	喝菱瑯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -1907,6 +1914,7 @@
 外併內仲	gua7 ping3 lai7 tiong7	外併內重	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 外垵漁港	gua7 uann1 hi5 kang2	外鞍漁港	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 外垵餌砲	gua7 uann1 ni2 phau3	外垵餌炮	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+外垵餌砲	gua7 uann1 ni2 phau3	外鞍餌砲	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 外科	gua7 khe1	外稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 大巧若拙	tai7 khau2 jiok8 tsuat4	大口若拙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 大幅聯	tua7 pak4 lian5	大腹聯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -2006,6 +2014,7 @@
 巴戟天	pa1 kik4 thian1	巴激天	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 布幅	poo3 pak4	布腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 帥仕相	kun1 su7 tshiunn7	帥事相	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+帥仕相	kun1 su7 tshiunn7	筋仕相	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 帽罩	bo7 tau3	帽晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 干仔孫	kan1 na2 sun1	干欖孫	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 庄中科派	tsng1 tiong1 khe1 phai3	庄中稽派	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -2025,6 +2034,7 @@
 廢廟	hue3 bio7	貨廟	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 廢廢	hue3 hue3	貨廢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 廢戶屆	hue3 hoo7 kai3	廢戶界	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+廢戶屆	hue3 hoo7 kai3	貨戶屆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 廢掉	hue3 tiau7	貨掉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 廢料	hue3 liau7	貨料	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 廢朝	hue3 tiau5	貨朝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -2293,6 +2303,7 @@
 沃熄	ak4 sit4	沃失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
 沈仔	thiam7 a2	填仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 沈仔酒	thiam7 a2 tsiu2	填仔酒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+沈溺	tim5 lik8	沈綠	deny	同詞另一候選已核准，此候選拒絕
 沈酒	thiam7 tsiu2	填酒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 沈錢	thiam7 tsinn5	填錢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 沒尾	buat8 be2	末尾	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
@@ -2539,6 +2550,7 @@
 穿扇葉	tshng1 sinn3 hioh8	瘡扇葉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 穿插	tshng1 tshah4	瘡插	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 穿梭	tshng1 so1	瘡梭	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿梭	tshng1 so1	穿鮻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 穿穿	tshng1 tshng1	瘡穿	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 穿線器	tshng1 suann3 khi3	瘡線器	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 穿縫	tshng1 phang7	瘡縫	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -2659,6 +2671,7 @@
 與會	i2 hue7	椅會	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 與民爭利	i2 bin5 tsing1 li7	椅民爭利	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 與生俱來	i2 sing1 ku7 lai5	椅生俱來	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+與生俱來	i2 sing1 ku7 lai5	與生具來	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 與眾不同	i2 tsiong3 put4 tong5	椅眾不同	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 興倒	hing3 tau2	興篤	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 興廢	hing1 hue3	興貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
@@ -2741,6 +2754,7 @@
 警方破獲	king2 hong1 pho3 hik8	警方破核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 議事錄	gi7 su7 liok8	議事陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 象對	siong3 tui3	相對	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+豫科	u7 khe1	豫稽	deny	同詞另一候選已核准，此候選拒絕
 貓貓級級	niau1 niau1 khiat4 khiat4	貓貓碣級	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 貨腳	he2 kha1	火腳	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 貨辨	he3 pan7	貨範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
@@ -2750,6 +2764,7 @@
 賢昆仲	hian5 khun1 tiong7	賢昆重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 賦與	hu3 i2	賦椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 贈與	tsan7 i2	贈椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+贈與	tsan7 i2	贊與	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
 贈與	tsing7 i2	贈椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 贈錢	tsan7 tsinn5	贊錢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 起級	khi2 khiat4	起碣	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
@@ -2770,6 +2785,7 @@
 退留屆	the3 liu5 kai3	退留界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 通徹	thong1 thiat4	通澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 連家合口	lian5 ke1 kap4 khau2	連家佮口	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+連家合口	lian5 ke1 kap4 khau2	連家敆口	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 連署	lian5 su7	連事	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 連署人	lian5 su7 jin5	連事人	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 逮獲	tai7 hik8	逮核	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
@@ -2778,6 +2794,7 @@
 進士錄	tsin3 su7 liok8	進士陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 過怠金	ko3 tai7 kim1	過代金	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 適適即	tu2 tu2 tsiah4	拄適即	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+適適即	tu2 tu2 tsiah4	適適才	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 遺失屆	ui5 sit4 kai3	遺失界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 那	na2	哪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 郵政劃撥	iu5 tsing3 ue7 puah4	郵政畫撥	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）

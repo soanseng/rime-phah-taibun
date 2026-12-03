@@ -520,6 +520,29 @@ class TestOrthographyNormalization:
         with pytest.raises(ValueError, match="duplicate"):
             load_orthography_overrides(path)
 
+    def test_distinct_deny_targets_for_one_word_coexist(self, tmp_path):
+        # deny 是逐「舊→新」改寫: 合倚→敆倚、合倚→佮倚 兩筆拒絕會使並存,
+        # 仝一筆改寫重複才報錯。兩筆攏擋, 別个改寫 (教典映射) 照常。
+        from scripts.convert_chhoetaigi import load_orthography_overrides
+
+        path = tmp_path / "overrides.tsv"
+        path.write_text("合倚\tkap4 ua2\t敆倚\tdeny\tx\n合倚\tkap4 ua2\t佮倚\tdeny\tx\n", encoding="utf-8")
+        _, deny = load_orthography_overrides(path)
+        assert deny[("合倚", "kap4 ua2")] == {"敆倚", "佮倚"}
+        path.write_text("合倚\tkap4 ua2\t敆倚\tdeny\tx\n合倚\tkap4 ua2\t敆倚\tdeny\ty\n", encoding="utf-8")
+        with pytest.raises(ValueError, match="duplicate"):
+            load_orthography_overrides(path)
+
+    def test_two_denied_targets_block_only_those(self, tmp_path):
+        content = self._normalize(
+            tmp_path,
+            ["合嘴\thah8 tshui3\t5000"],
+            kautian_text="漢字,羅馬字,異用字\n使喙,sài-tshuì,使嘴\n",
+            overrides_text="合嘴\thah8 tshui3\t合翠\tdeny\tx\n合嘴\thah8 tshui3\t敆嘴\tdeny\tx\n",
+        )
+        weights = _weights(content, "hah8 tshui3")
+        assert weights["合喙"] > weights["合嘴"]
+
     def test_shipped_overrides_load(self):
         from scripts.convert_chhoetaigi import OVERRIDES_PATH, load_orthography_overrides
 
