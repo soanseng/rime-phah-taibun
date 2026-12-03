@@ -1,0 +1,1761 @@
+# 寫台文 orthography overrides — reviewed per-word spelling decisions.
+# Read by scripts/convert_chhoetaigi.py (normalize_dict_file, build_all Step 8b).
+# Columns: old<TAB>rime_key<TAB>new<TAB>decision<TAB>basis
+#   apply: add `new` as the recommended spelling one weight above `old` (old stays a candidate)
+#   deny : keep `old` on top; block the automatic 教典 異用字 char-map rewrite for this word
+# A corpus guard still applies to `apply`: if the 教典-orthography corpus (identity_freq)
+# attests `old` but never `new`, the row is skipped.
+一個一個	tsit8 e5 tsit8 e5	一个一個	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個一斤	tsit8 e5 tsit8 kun1	一个一斤	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個人	tsit8 e5 lang5	一个人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個半斤曲	tsit8 e5 puann3 kin1 khiau3	一个半斤曲	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個錢	tsit8 e5 tsinn5	一个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個面	tsit8 e5 bin7	一个面	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一好佮一懛	tsit8 ho2 kah4 tsit8 tai1	一好佮一呆	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+一庀庀仔	tsit8 phi2 phi2 a2	一疕庀仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+一捧箭	tsit8 phang5 tsinn3	一捀箭	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+一撈一臭	tsit8 la7 tsit8 tshau3	一抐一臭	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+一旋	tsit8 seh8	一踅	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+一行船	tsit8 tsua7 tsun5	一逝船	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+一輒久	tsit8 tiap4 ku2	一霎久	apply	教典仝音詞證據 一輒仔久/一霎仔久; AI 判仝詞 + 人工審字對
+一輦	tsit8 lian3	一輾	apply	教典仝音詞證據 反輦轉/反輾轉; AI 判仝詞 + 人工審字對
+七推五耙	tshit4 tshia1 goo7 pe5	七捙五耙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+三個半人	sann1 e5 puann3 lang5	三个半人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+三個錢	sann1 e5 tsinn5	三个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+三遇四毋着	sann1 tu2 si3 m7 tioh8	三遇四毋著	apply	教典仝音詞證據 着急/著急; AI 判仝詞 + 人工審字對
+上梏	tsiunn7 khau3	上銬	apply	教典仝音詞證據 手梏/手銬; AI 判仝詞 + 人工審字對
+上蓋儕	siang7 kai3 tse7	上蓋濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+上蓋儕	siong7 kai3 tse7	上蓋濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+上行	tsiunn7 tsua7	上逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+上銑	tsiunn7 sian1	上鉎	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
+上頭撈屎	tsiunn7 thau5 la7 sai2	上頭抐屎	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+下錠	he7 tiann7	下碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
+且藏	tshiann2 khng3	且囥	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+丘萍	khiu1 phio5	丘薸	apply	教典仝音詞證據 水萍/水薸; AI 判仝詞 + 人工審字對
+串芛	tshuan3 inn2	串穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+之龜溜	tsi1 ku1 liu3	之龜遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+九籠糖十一個頭家	kau1 lang2 thng5 tsap8 it4 e5 thau5 ke1	九籠糖十一个頭家	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+乞妻	khit4 boo2	乞某	apply	教典仝音詞證據 大妻/大某; AI 判仝詞 + 人工審字對
+乳藤	ling1 tin5	奶藤	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+乾可	kan1 thang1	乾通	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
+乾腐	ta1 au3	乾漚	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+亂茹	luan7 ju5	亂挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+了傢伙	liau2 ke1 he2	了家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+了傢伙	liau2 ke1 hue2	了家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+了儕咯	liau2 tse7 loo3	了濟咯	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+二門槍	ji7 mng5 tshing3	二門銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+五個五個	goo7 e5 goo7 e5	五个五個	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+五個錢	goo7 e5 tsinn5	五个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+五穀籽	ngoo2 kok4 tsi2	五穀子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+五筋鮭	goo7 kun1 ke5	五筋膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+五錢仔	goo7 sian2 a2	五仙仔	apply	教典仝音詞證據 銅錢/銅仙; AI 判仝詞 + 人工審字對
+亦一個	a7 tsit8 e5	亦一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+亦拘敢	ma7 ku2 kann2	嘛拘敢	apply	教典仝音詞證據 亦是/嘛是; AI 判仝詞 + 人工審字對
+亦有一個	a7 u7 tsit8 e5	亦有一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+亦有一個	ia7 u7 tsit8 e5	亦有一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+今撒精	tann1 suah4 siau5	今撒潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+住厝	tiau5 tshu3	牢厝	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住壯	tiau5 tsong3	牢壯	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住官府	tua3 kuann1 hu2	蹛官府	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+住局	tiau5 kiok8	牢局	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住得	tua3 teh4	蹛得	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+住心	tiau5 sim1	牢心	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住心住肝	tiau5 sim1 tiau5 kuann1	牢心住肝	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住戲	tua3 hi3	蹛戲	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+住落性	tua3 loh8 sing3	蹛落性	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+住賊	tua3 tshat8	蹛賊	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+何一	to2 tsit8	佗一	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+何一位	to2 tsit8 ui7	佗一位	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+何一個	ti7 tsit8 e5	何一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+何一日	ti7 tsit8 jit8	底一日	apply	教典仝音詞證據 何時/底時; AI 判仝詞 + 人工審字對
+何一角	to2 tsit8 kak4	佗一角	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+何仔	to2 nga2	佗仔	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+作暗號	tso3 am3 ho7	做暗號	apply	教典仝音詞證據 作對/做對; AI 判仝詞 + 人工審字對
+佮人個	kah4 lang5 e5	佮人个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+促心	tsak4 sim1	齪心	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+促死人	tsak4 si2 lang5	齪死人	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+促糟	tsak4 tso1	齪糟	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+促耳	tsak4 hi7	齪耳	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+俾彼	hoo7  he1	予彼	apply	教典仝音詞證據 俾伊/予伊; AI 判仝詞 + 人工審字對
+倒坦蓋	to2 than2 khap4	倒坦匼	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+倒頭掙	to3 thau5 tsinn1	倒頭櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+倕糬	thui7 tsi5	倕糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+值大代	ti7 tua7 tai7	底大代	apply	教典仝音詞證據 值代/底代; AI 判仝詞 + 人工審字對
+值條代	ti7 tiau5 tai7	底條代	apply	教典仝音詞證據 值代/底代; AI 判仝詞 + 人工審字對
+假得過富沒退	ke2 tit4 ke3 pu3 bue7 the3	假得過富袂退	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+假牌個	ke2 pai5 e5	假牌个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+偓促火	ak4 tsak4 he2	偓齪火	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+偓促火	ak4 tsak4 hue2	偓齪火	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+做件個	tso3 kiann7 e5	做件个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+做件個	tsue3 kiann7 e5	做件个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+做傢夥	tsue3 ke1 hue2	做家夥	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+做合作	tsue3 kap4 tsoh4	做敆作	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+做孕	tsue3 kui7	做膭	apply	教典仝音詞證據 帶孕/帶膭; AI 判仝詞 + 人工審字對
+做息	tsue3 suah4	做煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+做木個	tso3 bak8 e5	做木个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+做木個	tsue3 bak8 e5	做木个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+做沒了	tsue3 bue7 liau2	做袂了	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+做沒來	tsue3 bue7 lai5	做袂來	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+做沒到	tsue3 bue7 kau3	做袂到	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+做沒去	tsue3 bue7 khi3	做袂去	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+做沒起	tsue3 bue7 khi2	做袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+做涌	tso3 ing2	做湧	apply	教典仝音詞證據 風涌/風湧; AI 判仝詞 + 人工審字對
+做涌	tsue3 ing2	做湧	apply	教典仝音詞證據 風涌/風湧; AI 判仝詞 + 人工審字對
+做硌硞	tso3 lok8 khok8	做碌硞	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
+做硌硞	tsue3 lok8 khok8	做碌硞	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
+偷束	thau1 tsah4	偷紮	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
+傖傖	song5 song5	倯傖	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+傖壁壁	song5 piah4 piah4	倯壁壁	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+傖筒	song5 tang5	倯筒	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+傖筒氣	song5 tang5 khi3	倯筒氣	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+傢伙頭	ke1 hue2 thau5	家伙頭	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+僎便	tshuan5 pian7	攢便	apply	教典仝音詞證據 僎辦/攢辦; AI 判仝詞 + 人工審字對
+僎料	tshuan5 liau7	攢料	apply	教典仝音詞證據 僎辦/攢辦; AI 判仝詞 + 人工審字對
+僕耳腔	phak4 hi7 khang1	僕耳空	apply	教典仝音詞證據 喙腔/喙空; AI 判仝詞 + 人工審字對
+僥心	giau5 sim1	憢心	apply	教典仝音詞證據 僥疑/憢疑; AI 判仝詞 + 人工審字對
+儕彌滿	tse7 mi2 mua2	濟彌滿	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+儕彌滿	tsue7 mi2 mua2	濟彌滿	apply	教典仝音詞證據 儕話/濟話; AI 判仝詞 + 人工審字對
+允頓	un2 tam3	允頕	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+入頑出頑	jip8 ban5 tshut4 ban5	入蠻出頑	apply	教典仝音詞證據 頑皮/蠻皮; AI 判仝詞 + 人工審字對
+內山傖	lai7 suann1 song5	內山倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+內行個	lai7 hang5 e5	內行个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+兩個仔	nng7 e5 a2	兩个仔	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+兩個手	nng7 e5 tshiu2	兩个手	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+兩層	nng7 ting5	兩重	apply	教典仝音詞證據 雙層/雙重; AI 判仝詞 + 人工審字對
+公孫橘	kong1 sun1 kiat4	公孫桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+公抵	kong1 tu1	公㧣	apply	教典仝音詞證據 抵風/㧣風; AI 判仝詞 + 人工審字對
+公背婆	kong1 iang7 po5	公偝婆	apply	教典仝音詞證據 背巾/偝巾; AI 判仝詞 + 人工審字對
+再生橘	tsai3 sing1 kiat4	再生桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+冢仔地	thiong2 a2 te7	塚仔地	apply	教典仝音詞證據 冢仔埔/塚仔埔; AI 判仝詞 + 人工審字對
+冢仔地	thiong2 a2 tue7	塚仔地	apply	教典仝音詞證據 冢仔埔/塚仔埔; AI 判仝詞 + 人工審字對
+冢地	thiong2 te7	塚地	apply	教典仝音詞證據 冢仔埔/塚仔埔; AI 判仝詞 + 人工審字對
+冷行	ling2 tsua7	冷逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+出傖	tshut4 song5	出倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+出平儕	tshut4 penn5 tse7	出平濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+出平儕	tshut4 pinn5 tse7	出平濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+分釐仔	hun1 li5 a2	分厘仔	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+分釐毫忽	hun1 li5 ho5 hut4	分厘毫忽	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+分釐絲仔	hun1 li5 si1 a2	分厘絲仔	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+初合房	tshoo1 kap4 pang5	初敆房	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+到彼個時	kau3 hit4 e5 si5	到彼个時	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+剔擱	thik4 kak8	剔捔	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+剝殼	peh4 khak4	擘殼	apply	教典仝音詞證據 剝開/擘開; AI 判仝詞 + 人工審字對
+剩下得	tshun1 he7 teh4	賰下得	apply	教典仝音詞證據 剩錢/賰錢; AI 判仝詞 + 人工審字對
+剩長	tshun1 tiong5	賰長	apply	教典仝音詞證據 剩錢/賰錢; AI 判仝詞 + 人工審字對
+創耍個	tshong3 sng2 e5	創耍个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+加冬鮭	ka1 tang1 kue5	加冬膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+加圇個	ka1 nng7 e5	加圇个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+加遷	ke1 tshian5	加延	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
+加長個	ke1 tiong5 e5	加長个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+勁來勁去	king7 lai5 king7 khi3	楗來勁去	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勁勁	king7 king7	楗勁	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勁灶	king7 tsau3	楗灶	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勁轎腳	king7 kio7 kha1	楗轎腳	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勼之溜	kiu1 tsi1 liu3	勼之遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+勼腳站	kiu1 kha1 tiam3	勼腳踮	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+包紋	pau1 sun5	包巡	apply	教典仝音詞證據 重紋/重巡; AI 判仝詞 + 人工審字對
+包綑	pau1 khun2	包捆	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+十個十	tsap8 e5 tsap8	十个十	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+千層皮	tshian1 ting5 phe5	千重皮	apply	教典仝音詞證據 雙層/雙重; AI 判仝詞 + 人工審字對
+千層皮	tshian1 ting5 phue5	千重皮	apply	教典仝音詞證據 雙層/雙重; AI 判仝詞 + 人工審字對
+午時砲	goo7 si5 phau3	午時炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+半個	puann3 e5	半个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+半遮門	puann3 tsah8 mng5	半閘門	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
+即個	tsiah4 e5	即个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+即纔光	tsiah4 tshim2 kng1	即寢光	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+卷壓	kng3 teh4	卷硩	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+卸槍	sia3 tshing3	卸銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+卸錠	sia3 tiann7	卸碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
+厚唇	kau7 tun5	厚脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+厚心思	kau7 sim1 su7	厚心事	apply	教典仝音詞證據 心思/心事; AI 判仝詞 + 人工審字對
+參仝	sann1 kang5	相仝	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參仝	sann1 kang7	相仝	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參依倚	sann1 i1 ua2	相依倚	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參倚位	sann1 ua2 ui7	相倚位	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參倚近	sann1 ua2 kin7	相倚近	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參倚近	sann1 ua2 kun7	相倚近	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參合	sann1 hah8	相合	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參唬	sann1 hoo2	相唬	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參報參號	sann1 po3 sann1 ho7	相報參號	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參夾	sann1 kah4	相夾	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參幫贊	sann1 pang1 tsan7	相幫贊	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參拚	sann1 piann3	相拚	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參拱	sann1 kiong2	相拱	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參捌	sann1 pat4	相捌	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參桀	sann1 keh8	相桀	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參混	sann1 hun7	相混	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參瀉	sann1 sia3	相瀉	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參瀉號命	sann1 sia3 ho7 mia7	相瀉號命	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參睨	sann1 gio2	相睨	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參衒	sann1 hing7	相衒	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參諍	sann1 tsenn3	相諍	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參輸贏	sann1 su1 iann5	相輸贏	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參離	sann1 li5	相離	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參食黏	sann1 tsiah8 liam5	相食黏	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+又甘鱠魚	iu7 kam1 kue3 hi5	又甘鱖魚	apply	教典仝音詞證據 鱠魚/鱖魚; AI 判仝詞 + 人工審字對
+反圬	huan2 kau2	反垢	apply	教典仝音詞證據 水圬/水垢; AI 判仝詞 + 人工審字對
+反坦蓋	ping2 than2 khap4	反坦匼	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+反蓋	ping2 khap4	反匼	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+受恿	siu7 sing7	受倖	apply	教典仝音詞證據 寵恿/寵倖; AI 判仝詞 + 人工審字對
+受恿囝	siu7 sing7 kiann2	受倖囝	apply	教典仝音詞證據 寵恿/寵倖; AI 判仝詞 + 人工審字對
+叨一個	toh4 tsit8 e5	叨一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+叫耍個	kio3 sng2 e5	叫耍个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+可精惡	kho2 siau5 oo3	可潲惡	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+司公袂	sai1 kong1 ng2	司公䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+各件	tak8 kiann7	逐件	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+各個	kok4 e5	各个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+各字	tak8 ji7	逐字	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+各時	tak8 si5	逐時	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+各暝	tak8 mi5	逐暝	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+各號	tak8 ho7	逐號	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+各角	tak8 kak4	逐角	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
+合作店	kap4 tsoh4 tiam3	敆作店	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合做	kap4 tsue3	佮做	apply	kap: 佮=做伙 (台日解說「合作伙」「tàu陣lim食」), 敆=接合 (交叉路口); 人工審
+合做夥	kap4 tso3 hue2	敆做夥	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合做夥	kap4 tsue3 hue2	敆做夥	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合冊	kap4 tsheh4	敆冊	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合冊紙	kap4 tsheh4 tsua2	敆冊紙	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合參	kap4 tsham1	敆參	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合味	kap4 bi7	敆味	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合嘴	kap4 tshui3	敆嘴	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合房	kap4 pang5	敆房	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合房圓	kap4 pang5 inn5	敆房圓	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合摻	kap4 tsham1	敆摻	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合框	kap4 khing1	敆框	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合榫	kap4 sun2	敆榫	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合水	kap4 tsui2	敆水	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合流	kap4 lau5	敆流	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合港	kap4 kang2	敆港	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合界	kap4 kai3	敆界	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合相飲	kap4 sio1 im2	佮相飲	apply	kap: 佮=做伙 (台日解說「合作伙」「tàu陣lim食」), 敆=接合 (交叉路口); 人工審
+合線	kap4 suann3	敆線	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合縒	kap4 tsuah8	敆縒	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合藥	kap4 ioh8	敆藥	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合藥	kap4 iok8	敆藥	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合虎藥	kap4 hoo2 ioh8	敆虎藥	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合裡	kap4 li2	敆裡	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
+合路	kap4 loo7	敆路	apply	kap: 佮=做伙 (台日解說「合作伙」「tàu陣lim食」), 敆=接合 (交叉路口); 人工審
+合飲	kap4 im2	佮飲	apply	kap: 佮=做伙 (台日解說「合作伙」「tàu陣lim食」), 敆=接合 (交叉路口); 人工審
+吉貝蕾	ka1 pua3 m5	吉貝莓	apply	教典仝音詞證據 拍蕾/拍莓; AI 判仝詞 + 人工審字對
+吊賭	tiau3 kiau2	吊筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+名聲敁	mia5 siann1 thau2	名聲敨	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+吐芛	thoo3 inn2	吐穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+吐蘡	thoo2 inn2	吐穎	apply	教典仝音詞證據 發蘡/發穎; AI 判仝詞 + 人工審字對
+含住	kann5 tiau5	含牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+含唇	kam5 tun5	含脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+含緩	ham5 ban7	含慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+含脆瓷	ham5 sau1 hui5	含梢瓷	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
+含脆聲	ham5 sau1 siann1	含梢聲	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
+吵吵撈撈	tsha2 tsha2 la7 la7	吵吵抐撈	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+吵家撈宅	tsha1 ke1 la7 theh8	吵家抐宅	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+吵家撈枷	tsha1 ke1 la7 kue5	吵家抐枷	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+呆憨戇	gai5 gam7 gong7	呆儑戇	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+咒死捋詛	tsiu3 si2 lak8 tsua7	咒死搦詛	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+咬住	ka7 tiau5	咬牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+咳浞	ka1 tsak8	咳嗾	apply	教典仝音詞證據 浞著/嗾著; AI 判仝詞 + 人工審字對
+咽喉奶仔	na5 au5 ling1 a2	嚨喉奶仔	apply	教典仝音詞證據 咽喉/嚨喉; AI 判仝詞 + 人工審字對
+咽喉底	na5 au5 tue2	嚨喉底	apply	教典仝音詞證據 咽喉/嚨喉; AI 判仝詞 + 人工審字對
+唇紅	tun5 hong5	脣紅	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+唚喙唇	tsim1 tshui3 tun5	唚喙脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+唸茹	liam7 ju5	唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+唾唾	phui3 phui3	呸唾	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
+唾頭唾面	phui3 thau5 phui3 bin7	呸頭唾面	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
+喙下頷	tshui3 e7 ham1	喙下𦜆	apply	教典仝音詞證據 下頷/下𦜆; AI 判仝詞 + 人工審字對
+喙唇珠	tshui3 tun5 tsu1	喙脣珠	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+喙弄喙	tshui3 tsian7 tshui3	喙賤喙	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
+喝精	hat4 siau5	喝潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+單個	tuann1 e5	單个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+單夫隻妻	tuann1 ang1 tsiah4 boo2	單翁隻妻	apply	教典仝音詞證據 夫仔某/翁仔某; AI 判仝詞 + 人工審字對
+單子槍	tan1 tsi2 tshing3	單子銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+嘈促	tso1 tsak4	嘈齪	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+四季橘	su3 kui3 kiat4	四季桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+四枝頓	si3 ki1 tam3	四枝頕	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+四腳虎爬	si3 kha1 hoo2 pe5	四腳虎扒	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
+圍住	ui5 tiau5	圍牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+土芛	thoo5 inn2	土穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+土蕾	thoo5 m5	土莓	apply	教典仝音詞證據 拍蕾/拍莓; AI 判仝詞 + 人工審字對
+土魴	thoo5 hang1	土魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+土鰍	thoo5 liu1	土鰡	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+在人個	tsai7 lang5 e5	在人个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+地曠	tue7 khang3	地空	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+地雷火砲	tue7 lui5 he2 phau3	地雷火炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+坦平行	than2 pinn5 tsua7	坦平逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+塊可	te3 thang1	塊通	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
+塌塌	nah4 nah4	凹塌	apply	教典仝音詞證據 塌窩/凹窩; AI 判仝詞 + 人工審字對
+塌落	nah4 loh8	凹落	apply	教典仝音詞證據 塌窩/凹窩; AI 判仝詞 + 人工審字對
+塌頭推	thap4 thau5 tshia1	塌頭捙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+塞喙齒空	sueh4 tshui3 khi2 khang1	楔喙齒空	apply	教典仝音詞證據 狹塞/狹楔; AI 判仝詞 + 人工審字對
+塞後錢	seh4 au7 tsinn5	楔後錢	apply	教典仝音詞證據 塞後手/楔後手; AI 判仝詞 + 人工審字對
+塞暗烏	sueh4 am3 oo1	楔暗烏	apply	教典仝音詞證據 狹塞/狹楔; AI 判仝詞 + 人工審字對
+塞齒	sueh4 khi2	楔齒	apply	教典仝音詞證據 狹塞/狹楔; AI 判仝詞 + 人工審字對
+墊花籽	tiam7 hue1 tsi2	墊花子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+壓佃	teh4 tian7	硩佃	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓佃銀	teh4 tian7 gun5	硩佃銀	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓卜	teh4 poh4	硩卜	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓單	teh4 tuann1	硩單	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓地	teh4 tue7	硩地	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓地銀	teh4 tue7 gun5	硩地銀	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓墓	teh4 bong7	硩墓	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓婚仔	teh4 hun1 a2	硩婚仔	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓子仔	teh4 ji2 a2	硩子仔	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓字	teh4 ji7	硩字	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓底	teh4 tue2	硩底	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓底貨	teh4 tue2 he3	硩底貨	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓房糕	teh4 pang5 ko1	硩房糕	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓拖壓駝	teh4 thua1 teh4 to5	硩拖壓駝	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓拜	teh4 pai3	硩拜	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓案	teh4 an3	硩案	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓桌	teh4 toh4	硩桌	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓棺位	teh4 kuan1 ui7	硩棺位	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓槧	teh4 tshiam2	硩槧	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓櫃	teh4 kui7	硩櫃	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓死	teh4  si2	硩死	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓死錢	teh4 si2 tsinn5	硩死錢	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓沈	jih8 tim5	壓沉	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+壓火災	teh4 he2 tsai1	硩火災	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓爐	teh4 loo5	硩爐	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓爐香	teh4 loo5 hiunn1	硩爐香	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓牌	teh4 pai5	硩牌	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓生	teh4 sinn1	硩生	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓生月	teh4 sinn1 geh8	硩生月	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓盤	teh4 puann5	硩盤	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓直	teh4 tit8	硩直	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓箱	teh4 siunn1	硩箱	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓籃	teh4 na5	硩籃	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓紅	teh4 ang5	硩紅	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓肉	teh4 bah4	硩肉	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓肚	teh4 too2	硩肚	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓肚重	teh4 too2 tang7	硩肚重	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓胡	teh4 oo5	硩胡	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓腹	teh4 pak4	硩腹	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓花	teh4 hue1	硩花	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓花會	teh4 hue1 he7	硩花會	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓茶鐘	teh4 te5 tsing1	硩茶鐘	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓落	teh4  loh8	硩落	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓蓋笑	teh4 khap4 tshio3	硩蓋笑	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓薰盤	teh4 hun1 puann5	硩薰盤	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓蛀	teh4 tsiu3	硩蛀	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓貓岫	teh4 niau1 siu7	硩貓岫	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓載	teh4 tsai3	硩載	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓鐘禮	teh4 tsing1 le2	硩鐘禮	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓雙字	teh4 siang1 ji7	硩雙字	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓靈	teh4 ling5	硩靈	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓青	teh4 tshinn1	硩青	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓香爐	teh4 hiunn1 loo5	硩香爐	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓鳥仔卦	teh4 tsiau2 a2 kua3	硩鳥仔卦	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓鳥卦	teh4 tsiau2 kua3	硩鳥卦	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓𣛮	teh4 siann7	硩𣛮	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+大個	tua7 e5	大个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+大傢伙	tua7 ke1 hue2	大家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+大孕	tua7 kui7	大膭	apply	教典仝音詞證據 帶孕/帶膭; AI 判仝詞 + 人工審字對
+大心思	tua7 sim1 su7	大心事	apply	教典仝音詞證據 心思/心事; AI 判仝詞 + 人工審字對
+大氣注	tua7 khui3 tu7	大氣駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+大注賭	tua7 tu3 kiau2	大注筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+大滕	tua7 thin5	大斟	apply	教典仝音詞證據 滕酒/斟酒; AI 判仝詞 + 人工審字對
+大砲子	tua7 phau3 tsi2	大炮子	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+大箍個	tua7 khoo1 e5	大箍个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+大細頰	tua7 sue3 phue2	大細䫌	apply	教典仝音詞證據 喙頰/喙䫌; AI 判仝詞 + 人工審字對
+大舞撓	tua7 bu2 la7	大舞抐	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+大行	tua7 tsua7	大逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+大行花	tua7 tsua7 hue1	大逝花	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+大頷頸管	tua7 am7 kun2 kui1	大頷頸胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+太祖個	thai3 tsoo2 e5	太祖个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+夯壓	gia5 teh4	夯硩	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+夯夫枷	gia5 ang1 ke5	夯翁枷	apply	教典仝音詞證據 夫仔某/翁仔某; AI 判仝詞 + 人工審字對
+夯妻枷	gia5 boo2 ke5	夯某枷	apply	教典仝音詞證據 大妻/大某; AI 判仝詞 + 人工審字對
+夾夾	khueh4 khueh4	𤲍夾	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾夾截截	khueh4 khueh4 tsueh8 tsueh8	𤲍夾截截	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾密密	khueh4 bat4 bat4	𤲍密密	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾截	khueh4 tsueh8	𤲍截	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾擒	kiap4 khinn5	夾拑	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+夾油	khueh4 iu5	𤲍油	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾狹	khueh4 ueh8	𤲍狹	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾粉	khueh4 hun2	𤲍粉	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾蔗	khueh4 tsia3	𤲍蔗	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+奓奓出來	tha3 la3  tshut4 lai5	挓奓出來	apply	教典仝音詞證據 奓火/挓火; AI 判仝詞 + 人工審字對
+奓菜花	tha3 tshai3 hue1	挓菜花	apply	教典仝音詞證據 奓火/挓火; AI 判仝詞 + 人工審字對
+好鼻找	ho2 phinn7 tshue7	好鼻揣	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
+妄傖客	bong7 song5 kheh4	妄倯客	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+妻仔	boo2 a2	某仔	apply	教典仝音詞證據 大妻/大某; AI 判仝詞 + 人工審字對
+媌片	ba5 phiann2	媌鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+媒人姊	hm5 lang5 tsia2	媒人姐	apply	教典仝音詞證據 姊母/姐母; AI 判仝詞 + 人工審字對
+嬈狂	hiau5 siau2	嬈痟	apply	教典仝音詞證據 假狂/假痟; AI 判仝詞 + 人工審字對
+存私傢	tshun5 sai1 khia1	存私奇	apply	教典仝音詞證據 私傢/私奇; AI 判仝詞 + 人工審字對
+孤一個	koo1 tsit8 e5	孤一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+孤個	koo1 e5	孤个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+孤對個	koo1 tui3 e5	孤對个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+守更柝	tsiu2 kinn1 khok4	守更觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+安更槍	an1 kinn1 tshing3	安更銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+寐寐火	bai2 bai2 he2	䆀寐火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+寐寐火	bai2 bai2 hue2	䆀寐火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+實掙掙	tsat8 tsinn1 tsinn1	實櫼掙	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+將此候	tsiong1 tsit4 tsun7	將此陣	apply	教典仝音詞證據 彼候/彼陣; AI 判仝詞 + 人工審字對
+尋尋	tshe7 tshe7	揣尋	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+尋日	tshe7 jit8	揣日	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+尋縫	tshe7 phang7	揣縫	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+尋見	tshe7 kinn3	揣見	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+對何仔	tui3 to2 nga2	對佗仔	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+對喙參瀉	tui3 tshui3 sann1 sia3	對喙相瀉	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+對攙	tui3 tsham1	對摻	apply	教典仝音詞證據 攙濫/摻濫; AI 判仝詞 + 人工審字對
+對沒過	tui3 bue7 ke3	對袂過	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+小槍	sio2 tshing3	小銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+小滕	sio2 thin5	小斟	apply	教典仝音詞證據 滕酒/斟酒; AI 判仝詞 + 人工審字對
+少年個	siau3 lian5 e5	少年个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+尖喙個	tsiam1 tshui3 e5	尖喙个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+尖梭	tsiam1 so1	尖鮻	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+尖梭魚	tsiam1 so1 hi5	尖鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+尖梭魚	tsiam1 so1 hu5	尖鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+尚閣較	iau2 koh4 khah4	猶閣較	apply	教典仝音詞證據 尚閣/猶閣; AI 判仝詞 + 人工審字對
+尾行	be2 tsua7	尾逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+屎憨	sai2 gam7	屎儑	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+展奓	tian2 tha3	展挓	apply	教典仝音詞證據 奓火/挓火; AI 判仝詞 + 人工審字對
+山查鋟	sian1 tsa1 tshiam2	山查攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
+峭橈	tshio1 gio5	𪁎橈	apply	教典仝音詞證據 喙峭/喙𪁎; AI 判仝詞 + 人工審字對
+峭脊	tshio1 tsit4	𪁎脊	apply	教典仝音詞證據 喙峭/喙𪁎; AI 判仝詞 + 人工審字對
+峭角	tshio1 kak4	𪁎角	apply	教典仝音詞證據 喙峭/喙𪁎; AI 判仝詞 + 人工審字對
+崁藏	kham3 khng3	崁囥	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+巧精	kha2 siau5	巧潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+差釐絲	tsha1 li5 si1	差厘絲	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+帶孕的	tua3 kui7  e5	帶膭的	apply	教典仝音詞證據 帶孕/帶膭; AI 判仝詞 + 人工審字對
+帽仔唇	bo7 a2 tun5	帽仔脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+帽唇	bo7 tun5	帽脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+幾何個	kui2 a7 e5	幾何个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+幾若個	kui2 na7 e5	幾若个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+庀庀仔	phi2 phi2 a2	疕庀仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+庄腳傖	tsng1 kha1 song5	庄腳倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+庄裡傖	tsng1 li2 song5	庄裡倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+庄裡傖	tsng1 nih8 song5	庄裡倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+底柢厚	te2 ti3 kau7	底蒂厚	apply	教典仝音詞證據 底柢/底蒂; AI 判仝詞 + 人工審字對
+底柢厚	tue2 ti3 kau7	底蒂厚	apply	教典仝音詞證據 底柢/底蒂; AI 判仝詞 + 人工審字對
+弄傢俬	lang7 ke1 si1	弄家俬	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+弄恨	lang7 gin7	弄猌	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
+弄手	tsian7 tshiu2	賤手	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
+弄腳弄手	tsian7 kha1 tsian7 tshiu2	賤腳弄手	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
+彼個	hiong2 e5	彼个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+彼個人	hit4 e5 lang5	彼个人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+彼庀仔	hit4 phi2 a2	彼疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+彼輒仔	hit4 tiap4 a2	彼霎仔	apply	教典仝音詞證據 一輒仔久/一霎仔久; AI 判仝詞 + 人工審字對
+後筒槍	au7 tang5 tshing3	後筒銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+後行街	au7 tsua7 kue1	後逝街	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+後靪	au7 tinn1	後蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+徛壁個	khia7 piah4 e5	徛壁个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+心肝芛	sim1 kuann1 inn2	心肝穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+心芛	sim1 inn2	心穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+必唇	pit4 tun5	必脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+快機砲	khuai3 ki1 phau3	快機炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+怙武個	koo7 bu2 e5	怙武个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+恨恨	gin7 gin7	猌恨	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
+恨𡳞	gin7 lan7	猌𡳞	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
+息尾位	suah4 be2 ui7	煞尾位	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息尾字	suah4 be2 ji7	煞尾字	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息後	suah4 au7	煞後	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息晚	suah4 mui2	煞晚	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息書	suah4 tsu1	煞書	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息桌	suah4 toh4	煞桌	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息靜	suah4 tsinn7	煞靜	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+息飯	suah4 png7	煞飯	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+悶焦焦	bun7 tsau1 tsau1	悶㷮焦	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+悿身	thiam2 sin1	忝身	apply	教典仝音詞證據 悿頭/忝頭; AI 判仝詞 + 人工審字對
+想貪趡雞掩	siunn7 tham1 nng3 kue1 am1	想貪軁雞掩	apply	教典仝音詞證據 趡鑽/軁鑽; AI 判仝詞 + 人工審字對
+惹虱頭上爬	jia2 sat4 thau5 tsiunn7 pe5	惹虱頭上扒	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
+愛值	ai3 tih8	愛挃	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+愛撈	ai3 la7	愛抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+憋心憋肝	peh4 sim1 peh4 kuann1	擘心憋肝	apply	教典仝音詞證據 憋腹/擘腹; AI 判仝詞 + 人工審字對
+憨憨	gam7 gam7	儑憨	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+憨拗魚	gam7 au2 hi5	儑拗魚	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+憨皮鹹餡	gam7 phe5 kiam5 ann7	儑皮鹹餡	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+憨緩	ham1 ban7	憨慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+憨緩腳數	ham1 ban7 kha1 siau3	憨慢腳數	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+懛子	tai1 tsu2	呆子	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懛懛	tai1 tai1	呆懛	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懛戇	tai1 gong7	呆戇	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懛猴	tai1 kau5	呆猴	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懛神	tai1 sin5	呆神	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懷懷束束	kui5 kui5 tsah4 tsah4	懷懷紮束	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
+戇賭	gong7 kiau2	戇筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+成個銀	tsiann5 e5 gun5	成个銀	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+成適好	tsiann5 tu2 ho2	成拄好	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
+戴一個天	ti3 tsit8 e5 thinn1	戴一个天	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+扭在刷	khiu2 teh4 tshue3	扭咧刷	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+扶腳摤手	phoo5 kha1 sang2 tshiu2	扶腳聳手	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+找死路	tshue7 si2 loo7	揣死路	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
+找錢	tshue7 tsinn5	揣錢	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
+找麻煩	tshue7 ma5 huan5	揣麻煩	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
+抄人鮭	tshiau1 lang5 ke5	搜人鮭	apply	教典仝音詞證據 抄揣/搜揣; AI 判仝詞 + 人工審字對
+折揚	tsih8 iang7	折煬	apply	教典仝音詞證據 臭揚/臭煬; AI 判仝詞 + 人工審字對
+抵俾伊	tu1 hoo7 i1	抵予伊	apply	教典仝音詞證據 俾伊/予伊; AI 判仝詞 + 人工審字對
+抵凶手	tu1 hiong1 siu2	㧣凶手	apply	教典仝音詞證據 抵風/㧣風; AI 判仝詞 + 人工審字對
+抵得	tu1  teh4	㧣得	apply	教典仝音詞證據 抵風/㧣風; AI 判仝詞 + 人工審字對
+抵手尾	tu1 tshiu2 be2	㧣手尾	apply	教典仝音詞證據 抵風/㧣風; AI 判仝詞 + 人工審字對
+抾藏	khioh4 khng3	抾囥	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+抾襉縫	khioh4 king2 thinn7	抾襇縫	apply	教典仝音詞證據 抾襉/抾襇; AI 判仝詞 + 人工審字對
+抾襉面	khioh4 king2 bin7	抾襇面	apply	教典仝音詞證據 抾襉/抾襇; AI 判仝詞 + 人工審字對
+拄住	tu2 tiau5	拄牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+拌鹵	puan7 loo2	拌滷	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+拍一支俾伊到	phah4 tsit8 ki1 hoo7 i1 kau3	拍一支予伊到	apply	教典仝音詞證據 俾伊/予伊; AI 判仝詞 + 人工審字對
+拍俾伊到	phah4 hoo7 i1 kau3	拍予伊到	apply	教典仝音詞證據 俾伊/予伊; AI 判仝詞 + 人工審字對
+拍息	phah4 suah4	拍煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+拍毋着算	phah4 m7 tioh8 sng3	拍毋著算	apply	教典仝音詞證據 着急/著急; AI 判仝詞 + 人工審字對
+拍毋適好	phah4 m7 tu2 ho2	拍毋拄好	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
+拍沒直	phah4 bue7 tit8	拍袂直	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+拍沒開	phah4 bue7 khui1	拍袂開	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+拍磕	phah4 khok8	拍硞	apply	教典仝音詞證據 磕著/硞著; AI 判仝詞 + 人工審字對
+拍袪	phah4 khiap4	拍㾀	apply	教典仝音詞證據 袪勢命/㾀勢命; AI 判仝詞 + 人工審字對
+拍鍾	phah4 tsing1	拍鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
+拎住	ling5 tiau5	拎牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+拕出來	tioh4  tshut4 lai5	擢出來	apply	教典仝音詞證據 拕舌根/擢舌根; AI 判仝詞 + 人工審字對
+拕耳	tioh4 hi7	擢耳	apply	教典仝音詞證據 拕舌根/擢舌根; AI 判仝詞 + 人工審字對
+拕舌尾	tioh4 tsih8 be2	擢舌尾	apply	教典仝音詞證據 拕舌根/擢舌根; AI 判仝詞 + 人工審字對
+拕船	tioh4 tsun5	擢船	apply	教典仝音詞證據 拕舌根/擢舌根; AI 判仝詞 + 人工審字對
+拕賭仔	tiuh4 kiau2 a2	拕筊仔	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+拖靪	thua1 tinn1	拖蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+拗鞋靪	au2 ue5 tinn1	拗鞋蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+拴拴	tshuan5 tshuan5	攢拴	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
+拴腳手	tshuan5 kha1 tshiu2	攢腳手	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
+拴齊	tshuan5 tsue5	攢齊	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
+拵頭	tsun7 thau5	捘頭	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
+拽火	iat8 he2	擛火	apply	教典仝音詞證據 拽手/擛手; AI 判仝詞 + 人工審字對
+拽火	iat8 hue2	擛火	apply	教典仝音詞證據 拽手/擛手; AI 判仝詞 + 人工審字對
+按息	huann5 suah4	按煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+挹仔	iap4 a2	揜仔	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹尾	iap4 be2	揜尾	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹尾	iap4 bue2	揜尾	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹後	iap4 au7	揜後	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹懾	iap4 liap4	揜懾	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹挹	iap4 iap4	揜挹	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹此挹遐	iap4 tsia1 iap4 hia1	揜此挹遐	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹翼	iap4 sit8	揜翼	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+捧寶	phang5 po2	捀寶	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧捧	phang5 phang5	捀捧	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧甜	phang5 tinn1	捀甜	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧碗	phang5 uann2	捀碗	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧簷	phang5 tsinn5	捀簷	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧茶旦	phang5 te5 tuann3	捀茶旦	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧菜	phang5 tshai3	捀菜	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧飯	phang5 png7	捀飯	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捷見官沒畏	tsiap8 kinn3 kuann1 bue7 ui3	捷見官袂畏	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+捻沒斷	liam3 bue7 tng7	捻袂斷	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+捻糬比喙	liam3 tsi5 pi2 tshui3	捻糍比喙	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+捽柝戛	sut4 khok4 khiak8	捽觳戛	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+排行	pai5 tsua7	排逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+掙出去	tsinn1  tshut4 khi3	櫼出去	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙實	tsinn1 tsat8	櫼實	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙掙	tsinn1 tsinn1	櫼掙	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙死	tsinn1  si2	櫼死	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙油	tsinn1 iu5	櫼油	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙藥	tsinn1 ioh8	櫼藥	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙開	tsinn1  khui1	櫼開	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掛住	kua3 tiau5	掛牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+掛得	kui3  teh4	挂得	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛掛	kui3 kui3	挂掛	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛燈	kui3 ting1	挂燈	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛破	kui3 phua3	挂破	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛衫	kui3 sann1	挂衫	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛鎖鏈	kua3 so2 lian7	掛鎖鍊	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+接個手	tsiap4 e5 tshiu2	接个手	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+接個腳	tsiap4 e5 kha1	接个腳	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+接腳個	tsiap4 kha1 e5	接腳个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+接行	tsiap4 tsua7	接逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+接袂	tsiap4 ng2	接䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+推去	tshia1  khi3	捙去	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推夯	tshia1 kia5	捙夯	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推屎蟲	tshia1 sai2 thang5	捙屎蟲	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推浮起	tshia1 phu5  khi2	捙浮起	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推落	tshia1 loh8	捙落	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推輦斗	tshia1 lian2 tau2	捙輦斗	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+推龜弄甕	tshia1 ku1 lang7 ang3	捙龜弄甕	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+掰哈	peh4 hah8	擘哈	apply	教典仝音詞證據 掰破面/擘破面; AI 判仝詞 + 人工審字對
+掰尋	pe2 tshe7	掰揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+掰找	pue2 tshue7	掰揣	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
+掰箬仔	peh4 hah8 a2	擘箬仔	apply	教典仝音詞證據 掰破面/擘破面; AI 判仝詞 + 人工審字對
+插袂	tshah4 ng2	插䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+換乳齒	uann7 ling1 khi2	換奶齒	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+換帖個	uann7 thiap4 e5	換帖个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+揪斷	khiu2 tng7	搝斷	apply	教典仝音詞證據 揪大索/搝大索; AI 判仝詞 + 人工審字對
+揪直	khiu2 tit8	搝直	apply	教典仝音詞證據 揪大索/搝大索; AI 判仝詞 + 人工審字對
+揪門	khiu2 mng5	搝門	apply	教典仝音詞證據 揪大索/搝大索; AI 判仝詞 + 人工審字對
+揪鬥陣	khiu2 tau3 tin7	搝鬥陣	apply	教典仝音詞證據 揪大索/搝大索; AI 判仝詞 + 人工審字對
+搏人鮭	tshiau1 lang5 kue5	搏人膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+搢管	tsinn3 kui1	搢胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+搤撈	iah4 la7	搤抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+搥布	tui5 poo3	捶布	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥扁	tui5 pinn2	捶扁	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥拳掠龍	tui5 kun5 liah8 ling5	捶拳掠龍	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥搥	tui5 tui5	捶搥	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥死	tui5 si2	捶死	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥牛	tui5 gu5	捶牛	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥胸	tui5 hing1	捶胸	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥腰脊骨	tui5 io1 tsiah4 kut4	捶腰脊骨	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥衫	tui5 sann1	捶衫	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搧人	iat8 lang5	擛人	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧失	iat8 sit4	擛失	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧尾	iat8 be2	擛尾	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧帆	iat8 phang5	擛帆	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧弟仔	iat8 ti7 a2	擛弟仔	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧搧	iat8 iat8	擛搧	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搬推	puann1 tshia1	搬捙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+摃柝	kong3 khok4	摃觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+摒摒	phenn1 phenn1	伻摒	apply	教典仝音詞證據 分摒/分伻; AI 判仝詞 + 人工審字對
+摘鋏	tiah4 ngeh4	摘夾	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
+摤摤	sang2 sang2	聳摤	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+摤柴	sang2 tsha5	聳柴	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+摤腳摤手	sang2 kha1 sang2 tshiu2	聳腳摤手	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+撈倒	la7 tau2	抐倒	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+撑住	thinn3 tiau5	牚住	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
+撑起來	thinn3 khi2 lai5	牚起來	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
+撑頭蕃薯	thinn3 thau5 han1 tsu5	牚頭蕃薯	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
+撑高	thinn3 kuainn5	牚高	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
+撒精	suah4 siau5	撒潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+撓事	la7 su7	抐事	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓尋	hiau1 tshe7	撓揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+撓根絡	la7 kin1 le1	抐根絡	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓根絡	la7 kun1 le1	抐根絡	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓物件	la7 mih8 kiann7	抐物件	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓空	la7 khang1	抐空	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓空頭	la7 khang1 thau5	抐空頭	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓絞	la7 ka2	抐絞	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓肥	la7 pui5	抐肥	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓菜	la7 tshai3	抐菜	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓蚶	la7 ham1	抐蚶	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓門路	la7 mng5 loo7	抐門路	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撓頭	la7 thau5	抐頭	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+撠唇	ngiauh4 tun5	撠脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+擒住	khi5 tiau5	擒牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+擒儉	khinn5 khiam7	拑儉	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒壁籐	khinn5 piah4 tin5	拑壁籐	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒壁龍	khinn5 piah4 ling5	拑壁龍	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒擒	khinn5 khinn5	拑擒	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒棺	khinn5 kuan1	拑棺	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒烏烏	khinn5 oo1 oo1	拑烏烏	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒糊	khinn5 koo5	拑糊	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒索	khinn5 soh4	拑索	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒苦	khinn5 khoo2	拑苦	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒轎	khinn5 kio7	拑轎	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擱入	kak8 jip8	捔入	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+擱出去	kak8  tshut4 khi3	捔出去	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+擱去	kak8 khi3	捔去	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+擱擱	kak8 kak8	捔擱	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+攄喙齒	lu3 tshui3 khi2	鑢喙齒	apply	教典仝音詞證據 攄仔/鑢仔; AI 判仝詞 + 人工審字對
+攝私傢	liap4 sai1 khia1	攝私奇	apply	教典仝音詞證據 私傢/私奇; AI 判仝詞 + 人工審字對
+攪撈	kiau2 la7	攪抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+攬住	lam2 tiau5	攬牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+支支釐釐	tsi1 tsi1 li5 li5	支支厘釐	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+敁挩	thau2 thuah4	敨挩	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+敁氣	thau2 khi3	敨氣	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+敁縛	thau2 pak8	敨縛	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+敢何	kan2 to2	敢佗	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+敢曾	kam2 bat4	敢捌	apply	教典仝音詞證據 毋曾/毋捌; AI 判仝詞 + 人工審字對
+敢毋曾	kam2 m7 bat4	敢毋捌	apply	教典仝音詞證據 毋曾/毋捌; AI 判仝詞 + 人工審字對
+敢沒	kam2 bue7	敢袂	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+敢沒	kiam2 bue7	敢袂	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+敢頑	kann2 ban5	敢蠻	apply	教典仝音詞證據 頑皮/蠻皮; AI 判仝詞 + 人工審字對
+散撈	suann2 la7	散抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+散撈	suann3 la7	散抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+散散	sam3 sam3	鬖散	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+散毛狗	sam3 moo5 kau2	鬖毛狗	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+散淡	sam3 tam7	鬖淡	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+散袍衫	sam3 poo5 sann1	鬖袍衫	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+數個仔	siau3 e5 a2	數个仔	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+斧頭掙	poo2 thau5 tsinn1	斧頭櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+斷錠	tng7 tiann7	斷碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
+旋尾螺	seh8 be2 le5	踅尾螺	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋燈	seh8 ting1	踅燈	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋獅尾螺	seh8 sai1 be2 le5	踅獅尾螺	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋精	seh8 siau5	旋潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+旋糖仔	seh8 thng5 a2	踅糖仔	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋線	seh8 suann3	踅線	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋豬母顛	seh8 ti1 bu2 tian1	踅豬母顛	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋輪轉	seh8 lin2 tng2	踅輪轉	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+旋鰍	suan5 liu1	旋鰡	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+旋鰍古	suan5 liu1 koo2	旋鰡古	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+旗桿尾	ki5 kuann1 be2	旗杆尾	apply	教典仝音詞證據 旗桿/旗杆; AI 判仝詞 + 人工審字對
+旦才	tann1 tsiah4	今才	apply	教典仝音詞證據 到旦/到今; AI 判仝詞 + 人工審字對
+旺艷	ong7 iam7	旺豔	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+昲仔光	phu2 a2 kng1	殕仔光	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲光	phu2 kng1	殕光	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲光	phu2 kong1	殕光	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲公菜	phu2 kong1 tshai3	殕公菜	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲杙	phu2 khit8	殕杙	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲目	phu2 bak8	殕目	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲綠	phu2 lik8	殕綠	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲綠光	phu2 lik8 kong1	殕綠光	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+昲蔥	phu2 tshang1	殕蔥	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+曉可	hiau2 thang1	曉通	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
+曠地仔	khang3 tue7 a2	空地仔	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+曠工	khang3 kang1	空工	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+曠曠間	long3 khong3 king1	閬曠間	apply	教典仝音詞證據 曠曠/閬曠; AI 判仝詞 + 人工審字對
+曠縫	khang3 phang7	空縫	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+曠臼	khang3 khu7	空臼	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+曠隙	khang3 khiah4	空隙	apply	教典仝音詞證據 曠地/空地; AI 判仝詞 + 人工審字對
+曾看見	bat4 khuann3 kinn3	捌看見	apply	教典仝音詞證據 毋曾/毋捌; AI 判仝詞 + 人工審字對
+會住	ue7 tiau5	會牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+月橘	geh8 kiat4	月桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+月橘	gueh8 kiat4	月桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+有一個人	u7 tsit8 e5 lang5	有一个人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+有事可摸	u7 su7 thang1 bong1	有事通摸	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
+有候	u7 tsun7	有陣	apply	教典仝音詞證據 彼候/彼陣; AI 判仝詞 + 人工審字對
+有厝無人住	u7 tshu3 bo5 lang5 tua3	有厝無人蹛	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
+有塊可	u7 te3 thang1	有塊通	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
+有路賭	u7 loo7 kiau2	有路筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+束褲	tsah4 khoo3	紮褲	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
+枯脆	kua1 sau1	枯梢	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
+枵孱飽孱	iau1 tshan1 pa2 tshan1	枵呻飽孱	apply	教典仝音詞證據 哭孱/哭呻; AI 判仝詞 + 人工審字對
+枵釐	iau1 li5	枵厘	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+枵飽孱	iau1 pa2 tshan1	枵飽呻	apply	教典仝音詞證據 哭孱/哭呻; AI 判仝詞 + 人工審字對
+染住	jiam2 tiau5	染牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+柚膩䯖	iu7 ji7 nng5	柚膩瓤	apply	教典仝音詞證據 膩䯖/膩瓤; AI 判仝詞 + 人工審字對
+柝仔槌	khok4 a2 thui5	觳仔槌	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+柴庀	tsha5 phi2	柴疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+柿糬	khi7 tsi5	柿糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+桃仔鋟	tho5 a2 tshiam2	桃仔攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
+桄榔籽	kong1 long5 tsi2	桄榔子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+桌匡	toh4 khing1	桌框	apply	教典仝音詞證據 面匡/面框; AI 判仝詞 + 人工審字對
+梧桐籽	goo5 tong5 tsi2	梧桐子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+梭齒	so1 khi2	鮻齒	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+棉績裘	mi5 tsioh4 hiu5	棉襀裘	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
+椎魯	thui5 loo2	槌魯	apply	教典仝音詞證據 擂椎/擂槌; AI 判仝詞 + 人工審字對
+椪橘	phong3 kiat4	椪桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+楓乳	puinn1 ling1	楓奶	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+橘汁蝦	kiat4 tsiap4 he5	桔汁蝦	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+橘餅茶	kiat4 piann2 te5	桔餅茶	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+機器夾	ki1 khi3 khueh4	機器𤲍	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+橫行	huainn5 tsua7	橫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+欺醜	khi1 bai2	欺䆀	apply	教典仝音詞證據 醜火/䆀火; AI 判仝詞 + 人工審字對
+歁精	kham2 siau5	歁潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+歇悿	hioh4 thiam2	歇忝	apply	教典仝音詞證據 悿頭/忝頭; AI 判仝詞 + 人工審字對
+此個	tsiong2 e5	此个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+此幾個	tsit4 kui2 e5	此幾个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+武綑	bu2 khun2	武捆	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+歸手捧	kui1 tshiu2 phang5	歸手捀	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+歸捧	kui1 phang5	歸捀	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+歹扭捋	phai2 liu2 lak8	歹扭搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+歹理捋	phai2 li2 lak8	歹理搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+歹理捋	phainn2 li2 lak8	歹理搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+歹貓𠢕鼻尋	phainn2 niau1 gau5 phinn7 tshe7	歹貓𠢕鼻揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+歹賭	phainn2 kiau2	歹筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+歹銅庀	phainn2 tang5 phi2	歹銅疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+歹錢庀	phainn2 tsinn5 phi2	歹錢疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+死絕詛	si2 tseh8 tsua7	死絕誓	apply	教典仝音詞證據 咒死絕詛/咒死絕誓; AI 判仝詞 + 人工審字對
+毋在	m7 teh4	毋咧	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+毋插精	m7 tshap4 siau5	毋插潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+每個	mui2 e5	每个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+比沒盡	pi2 bue7 tsin7	比袂盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+水反圬	tsui2 huan2 kau2	水反垢	apply	教典仝音詞證據 水圬/水垢; AI 判仝詞 + 人工審字對
+水浮萍	tsui2 phu5 phio5	水浮薸	apply	教典仝音詞證據 水萍/水薸; AI 判仝詞 + 人工審字對
+污味	u3 bi7	汙味	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+污布	u3 poo3	汙布	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+污氣	u3 khi3	汙氣	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+污著	u3 tioh8	汙著	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+沈人	tim5  lang5	沉人	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈在	tim5 tsai7	沉在	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈底的	tim5 te2 e5	沉底的	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈底的	tim5 tue2 e5	沉底的	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈水	tim5 tsui2	沉水	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈落去	tim5  loh8 khi3	沉落去	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈落去	tim5  loh8 khu3	沉落去	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沉沕船	tiam3 bi7 tsun5	沉沬船	apply	教典仝音詞證據 藏頭沕/藏頭沬; AI 判仝詞 + 人工審字對
+沒了沒盡	bue7 liau2 bue7 tsin7	袂了沒盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒住	bue7 tiau5	袂住	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒來	bue7 lai5	袂來	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒信得	bue7 sin3  tit4	袂信得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒倒	bue7 to2	袂倒	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒做人	bue7 tsue3 lang5	袂做人	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒到本	bue7 kau3 pun2	袂到本	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒去	bue7 khi3	袂去	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒堪得	bue7 kham1  tit4	袂堪得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒得是	bue7 tit4 si7	袂得是	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒得死	bue7 tit4 si2	袂得死	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒成	bue7 sing5	袂成	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒損君沒損民	bue7 sun2 kun1 bue7 sun2 bin5	袂損君沒損民	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒擔蟶	bue7 tann1 than1	袂擔蟶	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒曉可	bue7 hiau2 thang1	袂曉可	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒曉可衰	bue7 hiau2 thang1 sue1	袂曉可衰	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒曉得	bue7 hiau2 tit4	袂曉得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒消	bue7 siau1	袂消	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒能	bue7 ue7	袂能	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒著	bue7 tioh8	袂著	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒著得	bue7 tioh8  teh4	袂著得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒行得	bue7 kiann5  tit4	袂行得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒認得	bue7 jin7  tit4	袂認得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒講得	bue7 kong2  tit4	袂講得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒起	bue7 khi2	袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒起來	bue7 khi2  lai5	袂起來	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒離	bue7 li7	袂離	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒顧得	bue7 koo3  tit4	袂顧得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沙梭	sua1 so1	沙鮻	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+沙鰍	sua1 liu1	沙鰡	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+油掙	iu5 tsinn1	油櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+油柝	iu5 khok4	油觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+泛皮	hang3 phe5	肨皮	apply	教典仝音詞證據 泛奶/肨奶; AI 判仝詞 + 人工審字對
+泛皮	hang3 phue5	肨皮	apply	教典仝音詞證據 泛奶/肨奶; AI 判仝詞 + 人工審字對
+注氣	tu7 khui3	駐氣	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+注水死	tu7 tsui2 si2	駐水死	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+注鹽	tu7 iam5	駐鹽	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+洗槍	sue2 tshing3	洗銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+流庀	liu3 phi2	流疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+浞喉	tsak8 au5	嗾喉	apply	教典仝音詞證據 浞著/嗾著; AI 判仝詞 + 人工審字對
+淡乾	tsiann2 kuann1	汫乾	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡擎擎	tsiann2 pih4 pih4	汫擎擎	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡擎擎	tsiann2 pih8 pih8	汫擎擎	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡淡	tsiann2 tsiann2	汫淡	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡燒	tsiann2 sio1	汫燒	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡脯	tsiann2 poo2	汫脯	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡腐腐	tsiann2 kauh4 kauh4	汫腐腐	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡腐腐	tsiann2 kauh8 kauh8	汫腐腐	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡薄薄	tsiann2 phih8 phuh8	汫薄薄	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡薄薄	tsiann2 phuh8 phuh8	汫薄薄	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡薄薄	tsiann2 pih8 puh8	汫薄薄	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡薄薄	tsiann2 puh8 puh8	汫薄薄	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡身	tsiann2 sin1	汫身	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+湆凍	am2 tang3	泔凍	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆參芋	am2 tsham1 oo7	泔參芋	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆咯咯	am2 kih4 kih4	泔咯咯	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆庀	am2 phi2	湆疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+湆杓	am2 siah8	泔杓	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆模粿	am2 boo5 ke2	泔模粿	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆波	am2 pho1	泔波	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆紕	am2 phue3	泔紕	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆酸	am2 sng1	泔酸	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+湆髓	am2 tshe2	泔髓	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+溜仔囝	liu3 a2 kiann2	遛仔囝	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜囝	liu3 kiann2	遛囝	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜帽	liu3 bo7	遛帽	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜烏巾	liu3 oo1 kin1	遛烏巾	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜烏巾	liu3 oo1 kun1	遛烏巾	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜索仔	liu3 soh4 a2	遛索仔	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜頭鼎	liu3 thau5 tiann2	遛頭鼎	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溶鮭鮭	iunn5 kue5 kue5	溶膎鮭	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+滑溜咻	kut4 liu3 siuh4	滑遛咻	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+滑溜咻	kut8 liu3 siuh4	滑遛咻	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+滾拵	kun2 tsun7	滾捘	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
+滾碖拵	kun2 lun2 tsun7	滾碖捘	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
+漚焦	au1 tsau1	漚㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+漬人鮭	sinn7 lang5 kue5	豉人鮭	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
+漬漬	sinn7 sinn7	豉漬	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
+漬糟	sinn7 tsau1	豉糟	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
+漬肉	sinn7 bah4	豉肉	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
+激猴管	kik4 kau5 kui1	激猴胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+激管	kik4 kui1	激胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+濫血個	lam7 hueh4 e5	濫血个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+濫血個	lam7 huih4 e5	濫血个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+灌管	kuan3 kui1	灌胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+火撓	he2 la7	火抐	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
+火燻船	he2 hun1 tsun5	火薰船	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+火燻船	hue2 hun1 tsun5	火薰船	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+火燻車	he2 hun1 tshia1	火薰車	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+火燻車	hue2 hun1 tshia1	火薰車	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+灰庀	he1 phi2	灰疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+灰磘坑	he1 io5 khinn1	灰窯坑	apply	教典仝音詞證據 瓦磘/瓦窯; AI 判仝詞 + 人工審字對
+灰行	he1 tsua7	灰逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+炭磘坑	thuann3 io5 khinn1	炭窯坑	apply	教典仝音詞證據 瓦磘/瓦窯; AI 判仝詞 + 人工審字對
+炸春餅	tsinn3 tshun1 piann2	糋春餅	apply	教典仝音詞證據 豆乾炸/豆乾糋; AI 判仝詞 + 人工審字對
+炸粿店	tsinn3 ke2 tiam3	糋粿店	apply	教典仝音詞證據 豆乾炸/豆乾糋; AI 判仝詞 + 人工審字對
+烏昲	oo1 phu2	烏殕	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+烏蚶鮭	oo1 ham1 kue5	烏蚶膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+烏透紙	oo1 too3 tsua2	烏𪐞紙	apply	教典仝音詞證據 烏透紅/烏𪐞紅; AI 判仝詞 + 人工審字對
+烏魴	oo1 hang1	烏魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+焚滾水	hiann5 kun2 tsui2	燃滾水	apply	教典仝音詞證據 焚柴/燃柴; AI 判仝詞 + 人工審字對
+無一個無	bo5 tsit8 e5 bo5	無一个無	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+無煙槍	bu5 ian1 tshing3	無煙銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+無釐絲	bo5 li5 si1	無厘絲	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+焦亂	tsau1 luan7	㷮亂	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦查某	tsau1 tsa1 boo2	㷮查某	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦眠	tsau1 bin5	㷮眠	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦老	tsau1 lau2	㷮老	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦老	tsau1 lau7	㷮老	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦色	tsau1 sik4	㷮色	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦薰	tsau1 hun1	㷮薰	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦酒	tsau1 tsiu2	㷮酒	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+焦酒色	tsau1 tsiu2 sik4	㷮酒色	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+熟柝柝	sik8 khok4 khok4	熟觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+熟溜溜	sik8 liu3 liu3	熟遛溜	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+熟皮憨餡	sik8 phe5 gam7 ann7	熟皮儑餡	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+熨鋏	ut4 ngeh4	熨夾	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
+燉燉	tim7 tim7	燖燉	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
+燉罐	tim7 kuan3	燖罐	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
+燉藥	tim7 ioh8	燖藥	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
+燉赤肉	tim7 tshiah4 bah4	燖赤肉	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
+燻強強	hun1 kiang3 kiang3	薰強強	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻強強	hun1 kiang7 kiang7	薰強強	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻烏	hun1 oo1	薰烏	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻燒魚	hun1 sio1 hi5	薰燒魚	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻罩	hun1 ta3	薰罩	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻肉	hun1 bah4	薰肉	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+燻蚊	hun1 bang2	薰蚊	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+爬上	peh4 tsiunn7	𬦰上	apply	教典仝音詞證據 爬山/𬦰山; AI 判仝詞 + 人工審字對
+爬出來	pe5  tshut4 lai5	扒出來	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
+爬柏	pe5 peh4	扒柏	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
+爬梯	peh4 thui1	𬦰梯	apply	教典仝音詞證據 爬山/𬦰山; AI 判仝詞 + 人工審字對
+牛乳凍	gu5 ling1 tang3	牛奶凍	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+牛乳茶	gu5 ling1 te5	牛奶茶	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+特來	thiau1 lai5	刁來	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
+特倩	thiau1 tshiann3	刁倩	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
+特意	thiau1 i3	刁意	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
+特派	thiau1 phai3	刁派	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
+特請	thiau1 tshiann2	刁請	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
+牽無住	khan1 bo5 tiau5	牽無牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+犁頭鉎	le5 thau5 sinn1	犁頭生	apply	教典仝音詞證據 鉎仔/生仔; AI 判仝詞 + 人工審字對
+犁頭鉎	lue5 thau5 sinn1	犁頭生	apply	教典仝音詞證據 鉎仔/生仔; AI 判仝詞 + 人工審字對
+犯僥	huan7 giau5	犯憢	apply	教典仝音詞證據 僥疑/憢疑; AI 判仝詞 + 人工審字對
+狗唸茹	kau2 liam7 ju5	狗唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+狗在吠	kau2 teh4 pui7	狗咧吠	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+狗抵	kau2 tu1	狗㧣	apply	教典仝音詞證據 抵風/㧣風; AI 判仝詞 + 人工審字對
+狗毋吠撈狗喙	kau2 m7 pui7 la7 kau2 tshui3	狗毋吠抐狗喙	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+狗母秪	kau2 bo2 tai1	狗母秮	apply	教典仝音詞證據 秪仔/秮仔; AI 判仝詞 + 人工審字對
+狗母秪	kau2 bu2 tai1	狗母秮	apply	教典仝音詞證據 秪仔/秮仔; AI 判仝詞 + 人工審字對
+狗蟻行	kau2 hia7 tsua7	狗蟻逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+狹袂衫	ueh8 ng2 sann1	狹䘼衫	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+猴在食薄荷	kau5 teh4 tsiah8 poh8 ho5	猴咧食薄荷	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+猴管	kau5 kui1	猴胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+獐腿	kiunn1 thui2	羌腿	apply	教典仝音詞證據 獐仔/羌仔; AI 判仝詞 + 人工審字對
+現銷壓地銀	hian7 siau1 teh4 tue7 gun5	現銷硩地銀	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+理捋	li2 lak8	理搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+瓠仔乾	pu5 a2 kuann1	匏仔乾	apply	教典仝音詞證據 瓠仔/匏仔; AI 判仝詞 + 人工審字對
+甕底水蛙	ang3 te2 sui2 ke1	甕底水雞	apply	教典仝音詞證據 水蛙/水雞; AI 判仝詞 + 人工審字對
+甜橘	tinn1 kiat4	甜桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+甜鹹淡無嫌	tinn1 kiam5 tsiann2 bo5 hiam5	甜鹹汫無嫌	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+生燻香螺	tshinn1 hun1 hiunn1 le5	生薰香螺	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+生疎疎	tshinn1 soo1 soo1	生疏疎	apply	教典仝音詞證據 生疎/生疏; AI 判仝詞 + 人工審字對
+生離個	senn1 li7 e5	生離个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+生離個	sinn1 li5 e5	生離个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+留藏得	lau5  khng3 teh4	留囥得	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+當住著	tong3 tiau5 teh4	當牢著	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+當得住	tong3 tit4 tiau5	當得牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+當沒住	tng1 bue7 tiau5	當袂住	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+當沒住	tong3 bue7 tsu7	當袂住	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+當沒來	tng1 bue7 lai5	當袂來	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+當沒詣	tong3 bue7 ge7	當袂詣	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+當沒起	tng1 bue7 khi2	當袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+當沒起	tong1 bue7 khi2	當袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+疏散疏散	sue1 sam3 sue1 sam3	疏鬖疏散	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+疥庀	kue3 phi2	疥疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+疼筴川挲掐撈躂眉曲干	thiann3 ngeh8 tshng1 so1 khang3 la7 that4 bai5 khiau1 kan1	疼筴川挲掐抐躂眉曲干	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+痚痀注	he1 ku1 tu7	痚痀駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+痟唸茹	siau2 liam7 ju5	痟唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+痟捋捋	siau2 lak8 lak8	痟搦捋	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+癮賭	gian3 kiau2	癮筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+白昲	peh8 phu2	白殕	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+白昲白昲	peh8 phu2 peh8 phu2	白殕白昲	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+白昲色	peh8 phu2 sik4	白殕色	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+白淡	peh8 tsiann2	白汫	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+白燒魚唇	peh8 sio1 hi5 tun5	白燒魚脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+白肉白瓠仔	peh8 bah4 peh8 pu5 a2	白肉白匏仔	apply	教典仝音詞證據 瓠仔/匏仔; AI 判仝詞 + 人工審字對
+白面狸	peh8 bin7 ba5	白面猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
+白鼻狸	peh8 phinn7 ba5	白鼻猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
+皇禮砲	hong5 le2 phau3	皇禮炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+皮溜仔	phe5 liu3 a2	皮遛仔	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+皮溜仔	phue5 liu3 a2	皮遛仔	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+皮鞋唇	phe5 ue5 tun5	皮鞋脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+皮鞋唇	phue5 e5 tun5	皮鞋脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+盔槍帽	khue1 tshing3 bo7	盔銃帽	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+盡息尾	tsin7 suah4 be2	盡煞尾	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+盪幌	tong7 hinn3	盪挕	apply	教典仝音詞證據 幌掉/挕掉; AI 判仝詞 + 人工審字對
+目睭唇	bak8 tsiu1 tun5	目睭脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+盯目	tenn3 bak8	瞪目	apply	教典仝音詞證據 盯力/瞪力; AI 判仝詞 + 人工審字對
+相勁	sann1 king7	相楗	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+相勁腳	sio1 king7 kha1	相楗腳	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+相壓相疊	sann1 teh4 sann1 thah8	相硩相疊	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+相磕	sann1 khok8	相硞	apply	教典仝音詞證據 磕著/硞著; AI 判仝詞 + 人工審字對
+相謔	sann1 gioh8	相虐	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+看傖	khuann3 song5	看倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+睨人𡳞	ge5 lang5 lan7	㤉人𡳞	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
+睨佮恨	ge5 kah4 gin7	㤉佮恨	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
+睨神	ge5 sin5	㤉神	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
+睨𡳞	ge5 lan7	㤉𡳞	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
+石壓地獄	tsioh8 teh4 te7 gak8	石硩地獄	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺印仔	teh4 in3 a2	硩印仔	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺孤注	teh4 koo1 tu3	硩孤注	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺孤烏	teh4 koo1 oo1	硩孤烏	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺寶	teh4 po2	硩寶	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺年	teh4 ni5	硩年	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺撚寶	teh4 lian2 po2	硩撚寶	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺死	teh4 si2	硩死	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺火	teh4 he2	硩火	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺火	teh4 hue2	硩火	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺痰	teh4 tham5	硩痰	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+矺重	teh4 tang7	硩重	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+砲石	phau3 tsioh8	炮石	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+破棉績假氈	phua3 mi5 tsioh4 ke2 tsinn1	破棉襀假氈	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
+硌硞馬	lok8 kok8 be2	碌硞馬	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
+硬柝柝	nge7 khok4 khok4	硬觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+硬柝柝	ngi7 khok4 khok4	硬觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+碗唇	uann2 tun5	碗脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+福州橘	hok4 tsiu1 kiat4	福州桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+福橘	hok4 kiat4	福桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+私傢話	sai1 khia1 ue7	私奇話	apply	教典仝音詞證據 私傢/私奇; AI 判仝詞 + 人工審字對
+私掩私掩	su1 ng1 su1 iap4	私掩私揜	apply	教典仝音詞證據 偷掩/偷揜; AI 判仝詞 + 人工審字對
+秤錘沕	tshin3 thui5 bi7	秤錘沬	apply	教典仝音詞證據 藏頭沕/藏頭沬; AI 判仝詞 + 人工審字對
+秧庀	ng1 phi2	秧疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+秧片	ng1 phiann2	秧鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+秧績	ng1 tsioh4	秧襀	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
+秧績埕	ng1 tsioh4 tiann5	秧襀埕	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
+秫米糬	tsut4 bi2 tsi5	秫米糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+移倚	tshiau5 ua2	撨倚	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
+移移	tshiau5 tshiau5	撨移	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
+移落骨	tshiau5 loh8 kut4	撨落骨	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
+稷仔糬	sik4 a2 tsi5	稷仔糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+穀精籽	kok4 tsing1 tsi2	穀精子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+突着	tuh8  tioh8	突著	apply	教典仝音詞證據 着急/著急; AI 判仝詞 + 人工審字對
+窗仔唇	thang1 a2 tun5	窗仔脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+窗遮	thang1 tsah8	窗閘	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
+窨豉	im3 si7	蔭豉	apply	教典仝音詞證據 窨瓜仔/蔭瓜仔; AI 判仝詞 + 人工審字對
+窨豉仔	im3 si7 a2	蔭豉仔	apply	教典仝音詞證據 窨瓜仔/蔭瓜仔; AI 判仝詞 + 人工審字對
+站山頭家	tiam3 suann1 thau5 ke1	踮山頭家	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站岫	tiam3 siu7	踮岫	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站影	tiam3 ng2	踮影	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站得	tiam3  teh4	踮得	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站摸貓	tiam3 moo1 niau1	踮摸貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站水鬼	tiam3 tsui2 kui2	踮水鬼	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站涵貓	tiam3 am5 iaunn1	踮涵貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站涵貓	tiam3 am5 niau1	踮涵貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站貓	tiam3 iaunn1	踮貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站貓	tiam3 niau1	踮貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站賊	tiam3 tshat8	踮賊	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+站風	tiam3 hong1	踮風	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+竹管狸	tik4 kong2 ba5	竹管猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
+竹裌仔	tik4 kah4 a2	竹䘥仔	apply	教典仝音詞證據 內裌仔/內䘥仔; AI 判仝詞 + 人工審字對
+粗傢俬	tshoo1 ke1 si1	粗家俬	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+糊住	koo5  tiau5	糊牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+糊勁	koo5 king7	糊楗	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+糖鐕	thng5 tshiam2	糖攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+糖鐕客	thng5 tshiam2 kheh4	糖攕客	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+紅泡泡	ang5 pha7 pha7	紅疱泡	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
+紅綠鮭	ang5 lik8 kue5	紅綠膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+紅艷青翠	ang5 iam7 tshenn1 tshui3	紅豔青翠	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+紅艷青翠	ang5 iam7 tshinn1 tshui3	紅豔青翠	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+紅銑水	ang5 sian1 tsui2	紅鉎水	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
+紅銑泉	ang5 sian1 tsuan5	紅鉎泉	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
+紅鮭	ang5 kue5	紅膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+紙糊個	tsua2 koo5 e5	紙糊个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+紫萍	tsi2 phio5	紫薸	apply	教典仝音詞證據 水萍/水薸; AI 判仝詞 + 人工審字對
+細腳個	se3 kha1 e5	細腳个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+細腳個	sue3 kha1 e5	細腳个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+結住	kat4 tiau5	結牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+結夫妻	kiat4 ang1 boo2	結翁妻	apply	教典仝音詞證據 夫仔某/翁仔某; AI 判仝詞 + 人工審字對
+給喙婆	kiap8 tshui3 po5	唊喙婆	apply	教典仝音詞證據 給喙/唊喙; AI 判仝詞 + 人工審字對
+給給叫	kiap8 kiap8 kio3	唊給叫	apply	教典仝音詞證據 給喙/唊喙; AI 判仝詞 + 人工審字對
+絪絪旋	in1 in1 seh8	絪絪踅	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
+綑做伙	khun2 tso3 hue2	捆做伙	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+綑做伙	khun2 tsue3 he2	捆做伙	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+綑綑	khun2 khun2	捆綑	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+綴無著行	te3 bo5 tioh8 tsua7	綴無著逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+綴跋贏賭	te3 puah8 iann5 kiau2	綴跋贏筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+緊中緩	kin2 tiong1 ban7	緊中慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+緊緩針	kin2 ban7 tsiam1	緊慢針	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+縫縫	thinn7 thinn7	紩縫	apply	教典仝音詞證據 縫衫/紩衫; AI 判仝詞 + 人工審字對
+縫行	phang7 tsua7	縫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+縫行	thinn7 tsua7	縫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+縮密密	kiu1 bat8 bat8	勼密密	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮寒	kiu1 kuann5	勼寒	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮得	kiu1  teh4	勼得	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮挾	kiu1 khueh8	勼挾	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮挾挾	kiu1 khueh8 khueh8	勼挾挾	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮頭	kiu1 thau5	勼頭	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+縮頭站	kiu1 thau5 tiam3	勼頭站	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
+總	tsang2	摠	apply	單字: 教典摠 tsáng; 人工審
+纏住	thinn5 tiau5	纏牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+纔到	tshim2 kau3	寢到	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+纔去	tshim2 khi3	寢去	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+纔年	tshim2 ni5	寢年	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+纔纔走	tshim2 tshim2 tsau2	寢纔走	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+缺之值你	kheh4 tsi1 tih8  li2	缺之挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+缺值你	kheh4 tih8  li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+缺值你	kheh4 tih8 li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+缺值你	khueh4 tih8 li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+翁生某妲	ang1 sing1 boo2 tuann3	翁生某旦	apply	教典仝音詞證據 苦妲/苦旦; AI 判仝詞 + 人工審字對
+翹唇	khiau3 tun5	翹脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+翹喙唇	khiau3 tshui3 tun5	翹喙脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+翻舊柴焦	huan1 ku7 tsha5 tsau1	翻舊柴㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+翻草庀	huan1 tshau2 phi2	翻草疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+翻輦轉	huan1 lian3 tng2	翻輾轉	apply	教典仝音詞證據 反輦轉/反輾轉; AI 判仝詞 + 人工審字對
+老柴焦	lau7 tsha5 tsau1	老柴㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+耳仔唇	hinn7 a2 tun5	耳仔脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+耳唇	hi7 tun5	耳脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+耳唇	hinn7 tun5	耳脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+耳腔話	hi7 khang1 ue7	耳空話	apply	教典仝音詞證據 喙腔/喙空; AI 判仝詞 + 人工審字對
+聲頭敁	siann1 thau5 thau2	聲頭敨	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+肉䯖油	bah4 nng5 iu5	肉瓤油	apply	教典仝音詞證據 膩䯖/膩瓤; AI 判仝詞 + 人工審字對
+肉鮭	bah4 ke5	肉膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+肉鮭	bah4 kue5	肉膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+胖版	phong3 pan2	膨版	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+胖碼	phong3 be2	膨碼	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+胖肚	phong3 too2	膨肚	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+胖起來	phong3  khi2 lai5	膨起來	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+胖頭	phong3 thau5	膨頭	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+胖風飽脹	phong3 hong1 pa2 tiunn3	膨風飽脹	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+能了沒盡	ue7 liau2 bue7 tsin7	能了袂盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+能得開刀沒得入鞘	ue7 tit4 khui1 to1 bue7 tit4 jip8 siau3	能得開刀袂得入鞘	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+能成丁沒放槍	ue7 sing5 ting1 bue7 pang3 tshing3	能成丁袂放槍	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+脫一下褲	thng3 tsit8 e7 khoo3	褪一下褲	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫尻桌	thng3 kha1 toh4	褪尻桌	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫枷	thng3 ke5	褪枷	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫站	thng3 tsam7	褪站	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫苦皮	thng3 khoo2 phe5	褪苦皮	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫裼	thng3 theh4	褪裼	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫褲喝大步	thng3 khoo3 huah4 tua7 poo7	褪褲喝大步	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫褲拍舂	thng3 khoo3 phah4 tsing1	褪褲拍舂	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫褲班	thng3 khoo3 pan1	褪褲班	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+脫鬃	thng3 tsang1	褪鬃	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
+腐仙	au3 sian1	漚仙	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐味	au3 bi7	漚味	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐呼	au3 honn1	漚呼	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐拄拄	au3 tuh4 tuh4	漚拄拄	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐樹	au3 tshiu7	漚樹	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐水	au3 tsui2	漚水	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐淺缽	au3 tsian2 puah4	漚淺缽	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐煎盤	au3 tsian1 puann5	漚煎盤	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐煏煏	au3 piak4 piak4	漚煏煏	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐突突	au3 tuh8 tuh8	漚突突	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐節	au3 tsiat4	漚節	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐腐	au3 au3	漚腐	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐腹	au3 pak4	漚腹	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐面	au3 bin7	漚面	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐頭腐面	au3 thau5 au3 bin7	漚頭腐面	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐鮭	au3 kue5	漚鮭	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腦庀	lo2 phi2	腦疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+腳掙	kha1 tsinn1	腳櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+腳掙踢	kha1 tsinn1 that4	腳櫼踢	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+腳鎖鏈	kha1 so2 lian7	腳鎖鍊	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+腹內推	pak4 lai7 tshia1	腹內捙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
+膜住	mooh4 tiau5	𢯾住	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膜去	mooh4  khi3	𢯾去	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膜壁枋	mooh4 piah4 pang1	𢯾壁枋	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膜壁花矸	mooh4 piah4 hue1 kan1	𢯾壁花矸	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膜棺	mooh4 kuan1	𢯾棺	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膜落去	mooh4  loh8 khi3	𢯾落去	apply	教典仝音詞證據 膜壁鬼/𢯾壁鬼; AI 判仝詞 + 人工審字對
+膨尾狸	phong3 bue2 ba5	膨尾猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
+臭喙頷	tshau3 tshui3 ham1	臭喙𦜆	apply	教典仝音詞證據 下頷/下𦜆; AI 判仝詞 + 人工審字對
+臭焦庀	tshau3 ta1 phi2	臭焦疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+臭目鮭	tshau3 bak8 ke5	臭目膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+臭銅庀	tshau3 tang5 phi2	臭銅疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+臭頭庀	tshau3 thau5 phi2	臭頭疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+臭鮭	tshau3 kue5	臭膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+至腹個	tsi3 pak4 e5	至腹个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+舂糬做粿	tsing1 tsi5 tsue3 ke2	舂糍做粿	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+艷旺	iam7 ong7	豔旺	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+艷顯	iam7 hiann2	豔顯	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+艷顯	iam7 iann2	豔顯	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
+芛目	inn2 bak8	穎目	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+芝屄蘡	tsi1 bai1 inn2	芝屄穎	apply	教典仝音詞證據 發蘡/發穎; AI 判仝詞 + 人工審字對
+芥菜籽	kua3 tshai3 tsi2	芥菜子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+花不住枝	hua1 put4 tiau5 ki1	花不牢枝	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+花蘡	hue1 inn2	花穎	apply	教典仝音詞證據 發蘡/發穎; AI 判仝詞 + 人工審字對
+花蠽仔	hue1 tshih8 a2	花蠘仔	apply	教典仝音詞證據 蠽仔/蠘仔; AI 判仝詞 + 人工審字對
+花鋟	hue1 tshiam2	花攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
+花鰍	hue1 liu1	花鰡	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+花鰷魚	hue1 thiau5 hi5	花鮡魚	apply	教典仝音詞證據 花鰷/花鮡; AI 判仝詞 + 人工審字對
+花鰷魚	hue1 thiau5 hu5	花鮡魚	apply	教典仝音詞證據 花鰷/花鮡; AI 判仝詞 + 人工審字對
+芳獐	phang1 kiunn1	芳羌	apply	教典仝音詞證據 獐仔/羌仔; AI 判仝詞 + 人工審字對
+苧仔鐕	tue7 a2 tshiam2	苧仔攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+茁喙齒	puh4 tshui3 khi2	發喙齒	apply	教典仝音詞證據 茁芽/發芽; AI 判仝詞 + 人工審字對
+茁泡	puh4 pha7	茁疱	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
+茁膿	puh4 lang5	發膿	apply	教典仝音詞證據 茁芽/發芽; AI 判仝詞 + 人工審字對
+茈瓜無䯖	tsinn2 kue1 bo5 nng5	茈瓜無瓤	apply	教典仝音詞證據 膩䯖/膩瓤; AI 判仝詞 + 人工審字對
+茶柝仔	te5 khok4 a2	茶觳仔	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+茶籽	te5 tsi2	茶子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+茶籽末	te5 tsi2 buah8	茶子末	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+茶籽箍	te5 tsi2 khoo1	茶子箍	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+茶芛	te5 inn2	茶穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
+茶鹵	te5 loo2	茶滷	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+茹亂	ju5 luan7	挐亂	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹促促	ju5 tshak4 tshak4	挐促促	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹冗	ju5 jiong2	挐冗	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹唸	ju5 liam7	挐唸	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹狂狂	ju5 kong5 kong5	挐狂狂	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹絞絞	ju5 ka3 ka3	挐絞絞	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹絮夢	ju5 su3 bang7	挐絮夢	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹茹	ju5 ju5	挐茹	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹頭散髻	ju5 thau5 sam3 ke3	挐頭散髻	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹頭散髻	ju5 thau5 suann3 ke3	挐頭散髻	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹頭散鬼	ju5 thau5 sam3 kui2	挐頭散鬼	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+草庀仔	tshau2 phi2 a2	草疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+草片灰	tshau2 phiann2 he1	草鉼灰	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+草籽	tshau2 tsi2	草子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+菜快食行難修	tshai3 khuai3 tsiah8 hing5 oh4 siu1	菜快食行僫修	apply	教典仝音詞證據 難做/僫做; AI 判仝詞 + 人工審字對
+菜頭剉	tshai3 thau5 tshuah4	菜頭礤	apply	教典仝音詞證據 冰剉/冰礤; AI 判仝詞 + 人工審字對
+萎萎	tse1 tse1	災萎	apply	教典仝音詞證據 著萎/著災; AI 判仝詞 + 人工審字對
+落梏	loh8 khau3	落銬	apply	教典仝音詞證據 手梏/手銬; AI 判仝詞 + 人工審字對
+落糬	lau3 tsi5	落糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+著死囡仔萎	tioh8 si2 gin2 a2 tse1	著死囡仔災	apply	教典仝音詞證據 著萎/著災; AI 判仝詞 + 人工審字對
+著駘	tioh8 tai5	著𧉟	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
+蓄傢伙	hak4 ke1 he2	蓄家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+蓄傢伙	hak4 ke1 hue2	蓄家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
+蓋印	khap4 in3	匼印	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+蓋印仔	khap4 in3 a2	匼印仔	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+蓋槽	khap4 tso5	匼槽	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+蓋牌	khap4 pi5	匼牌	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+蓋笑	khap4 tshio3	匼笑	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+蓑靪	sui1 tinn1	蓑蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+蓬蓬燻	phong7 phong7 hun1	蓬蓬薰	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+蔀亭	phoo7 ting5	廍亭	apply	教典仝音詞證據 糖蔀/糖廍; AI 判仝詞 + 人工審字對
+蔀公	phoo7 kong1	廍公	apply	教典仝音詞證據 糖蔀/糖廍; AI 判仝詞 + 人工審字對
+蔀腳	phoo7 kha1	廍腳	apply	教典仝音詞證據 糖蔀/糖廍; AI 判仝詞 + 人工審字對
+薄釐絲	poh8 li5 si1	薄厘絲	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+薰皰	hun1 pha7	薰疱	apply	教典仝音詞證據 水皰/水疱; AI 判仝詞 + 人工審字對
+藏怨	khng3 uan3	囥怨	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+藏死錢	khng3 si2 tsinn5	囥死錢	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+藏薯	khng3 tsu5	囥薯	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+藏間	khng3 king1	囥間	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+藝妲棚	ge7 tuann3 ping5	藝旦棚	apply	教典仝音詞證據 苦妲/苦旦; AI 判仝詞 + 人工審字對
+藝妲閣	ge7 tuann3 koh4	藝旦閣	apply	教典仝音詞證據 苦妲/苦旦; AI 判仝詞 + 人工審字對
+藤䯖	tin5 nng5	藤瓤	apply	教典仝音詞證據 膩䯖/膩瓤; AI 判仝詞 + 人工審字對
+蘆橘	loo5 kiat4	蘆桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+蘋蘋颺	phong5 phong5 ing1	蘋蘋坱	apply	教典仝音詞證據 颺埃/坱埃; AI 判仝詞 + 人工審字對
+虎豹賭	hoo2 pa3 kiau2	虎豹筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+蚊仔燻草	bang2 a2 hun1 tshau2	蚊仔薰草	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+蚵鮭	o5 ke5	蚵膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+蜇魴	the7 hang1	蜇魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+蝕紋	sih8 sun5	蝕巡	apply	教典仝音詞證據 重紋/重巡; AI 判仝詞 + 人工審字對
+螟個	bing5 e5	螟个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+螟個囝	bing5 e5 kiann2	螟个囝	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+螺庀珠	le5 phi2 tsu1	螺疕珠	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+蟉蚻翼	ka1 tsuah8 sit8	虼蚻翼	apply	教典仝音詞證據 海蟉蚻/海虼蚻; AI 判仝詞 + 人工審字對
+蟉蚻草	ka1 tsuah8 tshau2	虼蚻草	apply	教典仝音詞證據 海蟉蚻/海虼蚻; AI 判仝詞 + 人工審字對
+蟉蟬	ka1 sian5	虼蟬	apply	教典仝音詞證據 海蟉蚻/海虼蚻; AI 判仝詞 + 人工審字對
+蟾蜍	tsiunn1 tsu5	螿蜍	apply	教典仝音詞證據 蟾蜍/螿蜍; AI 判仝詞 + 人工審字對
+蠽仁	tshih8 jin5	蠘仁	apply	教典仝音詞證據 蠽仔/蠘仔; AI 判仝詞 + 人工審字對
+蠽膏	tshih8 ko1	蠘膏	apply	教典仝音詞證據 蠽仔/蠘仔; AI 判仝詞 + 人工審字對
+衫仔掛	sann1 a2 kui3	衫仔挂	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+衫掛	sann1 kui3	衫挂	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+袂口	ng2 khau2	䘼口	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+袂尾	ng2 be2	䘼尾	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+袪勢命	khiap4 se3 mia7	㾀勢命	apply	教典仝音詞證據 袪勢命/㾀勢命; AI 判仝詞 + 人工審字對
+裂扦	li3 tshuann1	剺扦	apply	教典仝音詞證據 裂破/剺破; AI 判仝詞 + 人工審字對
+裂裂柝柝	li2 li2 khok4 khok4	裂裂觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+裝痟個	tsng1 siau2 e5	裝痟个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+襉龜	king2 ku1	襇龜	apply	教典仝音詞證據 抾襉/抾襇; AI 判仝詞 + 人工審字對
+覆爬虎	phak4 pe5 hoo2	覆扒虎	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
+規片	kui1 phiann2	規鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+規迣	kui1 tsua7	規逝	apply	教典仝音詞證據 跳迣/跳逝; AI 判仝詞 + 人工審字對
+覕相尋	bih4 sann1 tshe7	覕相揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+角靪	kak4 tinn1	角蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+角魴	kak4 hang1	角魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+解姑体	kai2 koo1 thue2	解姑體	apply	教典仝音詞證據 供体/供體; AI 判仝詞 + 人工審字對
+解竅	thau2 khio3	敨竅	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
+解結	thau2 kat4	敨結	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
+解罪	thau2 tse7	敨罪	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
+解股	thau2 koo2	敨股	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
+觸現錢	tiak4 hian7 sian2	觸現仙	apply	教典仝音詞證據 銅錢/銅仙; AI 判仝詞 + 人工審字對
+詨精價	hau1 siau5 ke3	詨潲價	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+詨詨精精	hau1 hau1 siau5 siau5	詨詨潲精	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+話儕	ue7 tse7	話濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+話掠胖碼	ue7 liah8 phong3 be2	話掠膨碼	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+話注	ue7 tu7	話駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+誤錯	goo7 tann7	誤耽	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+說精	seh4 siau5	說潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+說錯	seh4 tann7	說耽	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+謔來謔去	gioh8 lai5 gioh8 khi3	虐來謔去	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔削	gioh8 siah4	虐削	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔削	gioh8 sioh4	虐削	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔燒	gioh8 sio1	虐燒	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔笑	gioh8 tshio3	虐笑	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔誚	gioh8 sioh8	虐誚	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+講敁氣	kong2 thau2 khui3	講敨氣	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+講精講鼻	kong2 siau5 kong2 phinn7	講潲講鼻	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+謝庀	sia7 phi2	謝疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+豉人鮭	sinn7 lang5 ke5	豉人膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+豬寮公	ti1 tiau5 kong1	豬牢公	apply	教典仝音詞證據 牛寮/牛牢; AI 判仝詞 + 人工審字對
+貓面個	ba5 bin7 e5	貓面个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+賭令出聖旨	kiau2 ling7 tshut4 sing3 tsi2	筊令出聖旨	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭例	kiau2 le7	筊例	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭官	kiau2 kuann1	筊官	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭神	kiau2 sin5	筊神	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭紅	kiau2 hong5	筊紅	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭舅	kiau2 ku7	筊舅	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭虱	kiau2 sat4	筊虱	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭邊叼	kiau2 pinn1 lo1	筊邊叼	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭邊囝	kiau2 pinn1 kiann2	筊邊囝	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭銅	kiau2 tang5	筊銅	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭錢	kiau2 tsinn5	筊錢	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭頭	kiau2 thau5	筊頭	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭頭家	kiau2 thau5 ke1	筊頭家	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賭風	kiau2 hong1	筊風	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+賺賭食	tsuan2 kiau2 tsiah8	賺筊食	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+赤昲色	tshiah4 phu2 sik4	赤殕色	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+赤魴	tshiah4 hang1	赤魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+赴沒著	hu3 bue7 tioh8	赴袂著	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+起息	khi2 suah4	起煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+起水皰	khi2 tsui2 pha7	起水疱	apply	教典仝音詞證據 水皰/水疱; AI 判仝詞 + 人工審字對
+起皰	khi2 pha7	起疱	apply	教典仝音詞證據 水皰/水疱; AI 判仝詞 + 人工審字對
+起輦	khi2 lian3	起輾	apply	教典仝音詞證據 反輦轉/反輾轉; AI 判仝詞 + 人工審字對
+趁賭食	than3 kiau2 tsiah8	趁筊食	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+趕鶺	kuann2 tshio1	趕𪁎	apply	教典仝音詞證據 喙鶺/喙𪁎; AI 判仝詞 + 人工審字對
+趡空	nng3 khang1	軁空	apply	教典仝音詞證據 趡鑽/軁鑽; AI 判仝詞 + 人工審字對
+跋戇賭	puah8 gong7 kiau2	跋戇筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+跋米賭	puah8 bi2 kiau2	跋米筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+跋賭黨	puah8 kiau2 tong2	跋筊黨	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+路賭	loo7 kiau2	路筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+踏住得	lap4 tiau5 teh4	踏牢得	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+踏倒靪	tah8 to2 tinn1	踏倒蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+踜走	liong3 tsau2	躘走	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踜起來	liong3  khi2 lai5	躘起來	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踜起來	liong3 khi2 lai5	躘起來	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踜身	liong3 sin1	躘身	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踜開	liong3  khui1	躘開	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踜開	liong3 khui1	躘開	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+蹋在行	tshue5 teh4 kiann5	蹋咧行	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+躉柴草	tun2 tsha5 tshau2	囤柴草	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
+躉疊	tun2 thiap8	囤疊	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
+躉賊	tun2 tshat8	囤賊	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
+躉躉疊疊	tun2 lun2 thap8 lap8	囤躉疊疊	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
+車仔槍	tshia1 a2 tshing3	車仔銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+車參舂	tshia1 sann1 tsing1	車相舂	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+軟廉	nng2 liam2	軟膁	apply	教典仝音詞證據 廉肚/膁肚; AI 判仝詞 + 人工審字對
+軟湆湆	nng2 am2 am2	軟泔湆	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+較停一個	khah4 thing5 tsit8 e5	較停一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+較緩	khah4 ban7	較慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
+輪到何落	lun5 kau3 to2 loh8	輪到佗落	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
+轆鏇	lak4 suan7	轆璇	apply	教典仝音詞證據 鏇石/璇石; AI 判仝詞 + 人工審字對
+轉頭穵角	tng2 thau5 uat4 kak4	轉頭斡角	apply	教典仝音詞證據 穵角/斡角; AI 判仝詞 + 人工審字對
+辟去站	phiah4 khi3 tiam3	辟去踮	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+辟去站	phiah4 khu3 tiam3	辟去踮	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+迣聲	tsua7 siann1	逝聲	apply	教典仝音詞證據 跳迣/跳逝; AI 判仝詞 + 人工審字對
+迮查某	jiok4 tsa1 boo2	逐查某	apply	教典仝音詞證據 走相迮/走相逐; AI 判仝詞 + 人工審字對
+迮錢	jiok4 tsinn5	逐錢	apply	教典仝音詞證據 走相迮/走相逐; AI 判仝詞 + 人工審字對
+透出來	too3 tshut4 lai5	𪐞出來	apply	教典仝音詞證據 烏透紅/烏𪐞紅; AI 判仝詞 + 人工審字對
+透圖	too3 too5	𪐞圖	apply	教典仝音詞證據 烏透紅/烏𪐞紅; AI 判仝詞 + 人工審字對
+透水	too3 tsui2	𪐞水	apply	教典仝音詞證據 烏透紅/烏𪐞紅; AI 判仝詞 + 人工審字對
+透畫	too3 ue7	𪐞畫	apply	教典仝音詞證據 烏透紅/烏𪐞紅; AI 判仝詞 + 人工審字對
+透行	thau3 tsua7	透逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+這庀仔	tsit4 phi2 a2	這疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+這輒	tsit4 tiap4	這霎	apply	教典仝音詞證據 一輒仔久/一霎仔久; AI 判仝詞 + 人工審字對
+通僥疑	thang1 giau5 gi5	通憢疑	apply	教典仝音詞證據 僥疑/憢疑; AI 判仝詞 + 人工審字對
+通敁	thong1 thau2	通敨	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
+連環槍	lian5 khuan5 tshing3	連環銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+過沒處去	ke3 bue7 tang3 khi3	過袂處去	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+過溜	ke3 liu3	過遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+遏息	at4 suah4	遏煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+適合	tu2 hah8	拄合	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
+適遇	tu2 gu7	拄遇	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
+遮火	tsah8 he2	閘火	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
+遷工	tshian5 kang1	延工	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
+遷手	tshian5 tshiu2	延手	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
+遷遷	tshian5 tshian5	延遷	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
+那位	ta2 ui7	佗位	apply	教典仝音詞證據 那落/佗落; AI 判仝詞 + 人工審字對
+那去	ta2 khi3	佗去	apply	教典仝音詞證據 那落/佗落; AI 判仝詞 + 人工審字對
+都在	to1 teh4	都咧	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+鄙厘袪屎	phi2 li5 khiap4 sai2	鄙厘㾀屎	apply	教典仝音詞證據 袪勢命/㾀勢命; AI 判仝詞 + 人工審字對
+鄙釐鬼	phi2 li5 kui2	鄙厘鬼	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+酒拵	tsiu2 tsun7	酒捘	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
+酒柝	tsiu2 khok4	酒觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+酸橘	sng1 kiat4	酸桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+酸湆	sng1 am2	酸泔	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+醃瓜籽	am1 kue1 tsi2	醃瓜子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+醜貨	bai2 he3	䆀貨	apply	教典仝音詞證據 醜火/䆀火; AI 判仝詞 + 人工審字對
+釐戥碗	li5 ting2 uann2	厘戥碗	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+釐末	li5 buat8	厘末	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+釐止	li5 tsi2	厘止	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+金梭	kim1 so1	金鮻	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+金梭魚	kim1 so1 hi5	金鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+金梭魚	kim1 so1 hu5	金鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+金絲黃雀鳥仔	kim1 si1 ng5 tshik4 tsiau2 a2	金絲黃粟鳥仔	apply	教典仝音詞證據 雀鳥仔/粟鳥仔; AI 判仝詞 + 人工審字對
+金行	kim1 tsua7	金逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+金鏈	kim1 lian7	金鍊	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+釘住	ting3 tiau5	釘牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+釣住	tio3 tiau5	釣牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+鉎珠	sinn1 tsu1	生珠	apply	教典仝音詞證據 鉎仔/生仔; AI 判仝詞 + 人工審字對
+鉎鍋	sinn1 ue1	生鍋	apply	教典仝音詞證據 鉎仔/生仔; AI 判仝詞 + 人工審字對
+鉎鼎	sinn1 tiann2	生鼎	apply	教典仝音詞證據 鉎仔/生仔; AI 判仝詞 + 人工審字對
+銀穿裌	gun5 tshing7 kah4	銀穿䘥	apply	教典仝音詞證據 內裌仔/內䘥仔; AI 判仝詞 + 人工審字對
+銀鏈	gun5 lian7	銀鍊	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+銅片	tang5 phiann2	銅鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+銅砲仔	tang5 phau3 a2	銅炮仔	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+銅砲子	tang5 phau3 tsi2	銅炮子	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+銅鋟	tang5 tshiam2	銅攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
+錢銑	tsinn5 sian1	錢鉎	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
+錯掠無錯放	tann7 liah8 bo5 tann7 pang3	耽掠無錯放	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯日	tann7 jit8	耽日	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯算	tann7 sng3	耽算	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯耳	tann7 hinn7	耽耳	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯買	tann7 bue2	耽買	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯賣	tann7 bue7	耽賣	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯路	tann7 loo7	耽路	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯錯	tann7 tann7	耽錯	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+鍋唇	e1 tun5	鍋脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+鎌𠠝	liam5 lik8	鐮𠠝	apply	教典仝音詞證據 鎌𠠝仔/鐮𠠝仔; AI 判仝詞 + 人工審字對
+鎮之精塊	tin3 tsi1 siau5 te3	鎮之潲塊	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+鏇仔	suan7 a2	璇仔	apply	教典仝音詞證據 鏇石/璇石; AI 判仝詞 + 人工審字對
+鏇石手指	suan7 tsioh8 tshiu2 tsi2	璇石手指	apply	教典仝音詞證據 鏇石/璇石; AI 判仝詞 + 人工審字對
+鏈仔伴	lian7 a2 phuan7	鍊仔伴	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+鏈仔伴	lian7 a2 sia3	鍊仔伴	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+鏈帶	lian7 tua3	鍊帶	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
+鐕倚	tshiam2 ua2	攕倚	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕肉	tshiam2 bah4	攕肉	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕著	tshiam2  tioh8	攕著	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕貓	tshiam2 ba5	攕貓	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕貫	tshiam2 kng3	攕貫	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕邊	tshiam2 pinn1	攕邊	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕釘	tshiam2 ting1	攕釘	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕鐕	tshiam2 tshiam2	攕鐕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐵銑油	thih4 sian1 iu5	鐵鉎油	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
+鐵鐕	thih4 tshiam2	鐵攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+門遮	mng5 tsah8	門閘	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
+間行	kainn3 tsua7	間逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+閣一個	koh4 tsit8 e5	閣一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+閣妲	koh4 tuann3	閣旦	apply	教典仝音詞證據 苦妲/苦旦; AI 判仝詞 + 人工審字對
+闊袂	khuah4 ng2	闊䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+阿片籽	a1 phian3 tsi2	阿片子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
+阿片薰鐕	a1 phian3 hun1 tshiam2	阿片薰攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+陭層	kia7 tsan3	崎層	apply	教典仝音詞證據 陭仔/崎仔; AI 判仝詞 + 人工審字對
+陰沈狗	im1 thim1 kau2	陰鴆狗	apply	教典仝音詞證據 陰沈/陰鴆; AI 判仝詞 + 人工審字對
+陰琛面	im1 thim1 bin7	陰鴆面	apply	教典仝音詞證據 陰琛/陰鴆; AI 判仝詞 + 人工審字對
+隨一個	sui5 tsit8 e5	隨一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+隨個	sui5 e5	隨个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+險陭	hiam2 kia7	險崎	apply	教典仝音詞證據 陭仔/崎仔; AI 判仝詞 + 人工審字對
+隱藏	un2 khng3	隱囥	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
+雀猴性	tshik4 kau5 sing3	粟猴性	apply	教典仝音詞證據 雀鳥仔/粟鳥仔; AI 判仝詞 + 人工審字對
+雀鳥仔膽	tshik4 tsiau2 a2 tann2	粟鳥仔膽	apply	教典仝音詞證據 雀鳥仔/粟鳥仔; AI 判仝詞 + 人工審字對
+雙管槍	siang1 kong2 tshing3	雙管銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+雜唸茹	tsap8 liam7 ju5	雜唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+雞鐕	kue1 tshiam2	雞攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+雞駘相	ke1 tai5 siang3	雞𧉟相	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
+雞駘相	kue1 tai5 siang3	雞𧉟相	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
+雞駘神	ke1 tai5 sin5	雞𧉟神	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
+雞駘神	kue1 tai5 sin5	雞𧉟神	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
+難直	oh4 tit8	僫直	apply	教典仝音詞證據 難做/僫做; AI 判仝詞 + 人工審字對
+雨息	hoo7 suah4	雨煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
+雨水儕	hoo7 tsui2 tse7	雨水濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+電火寐	tian7 he2 bai2	電火䆀	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+電火寐	tian7 hue2 bai2	電火䆀	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+青瞑摸	tshenn1 me5 bong1	青盲摸	apply	教典仝音詞證據 青瞑/青盲; AI 判仝詞 + 人工審字對
+青瞑目	tshenn1 me5 bak8	青盲目	apply	教典仝音詞證據 青瞑/青盲; AI 判仝詞 + 人工審字對
+青瞑鰻	tshenn1 me5 mua5	青盲鰻	apply	教典仝音詞證據 青瞑/青盲; AI 判仝詞 + 人工審字對
+靠住	khua3 tiau5	靠牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+面焦	bin7 tsau1	面㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+靪懸	tinn1 kuainn5	蹬懸	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+鞋後靪	e5 au7 tinn1	鞋後蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+鞋後靪	ue5 au7 tinn1	鞋後蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+鞋攄仔	e5 lu3 a2	鞋鑢仔	apply	教典仝音詞證據 攄仔/鑢仔; AI 判仝詞 + 人工審字對
+鞋攄仔	ue5 lu3 a2	鞋鑢仔	apply	教典仝音詞證據 攄仔/鑢仔; AI 判仝詞 + 人工審字對
+頂唇	ting2 tun5	頂脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+頂唇鬚	ting2 tun5 tshiu1	頂脣鬚	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+順溜	sun7 liu3	順遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+頓垂	tam3 se5	頕垂	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+頓神	tam3 sin5	頕神	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+頓落	tam3 loh8	頕落	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+頓落來	tam3  loh8 lai5	頕落來	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
+領沒崎	nia2 bue7 kia7	領袂崎	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+頭一個	thau5 tsit8 e5	頭一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+頭一次	thau5 tsit8 pai2	頭一擺	apply	教典仝音詞證據 下次/下擺; AI 判仝詞 + 人工審字對
+頭喙儕	thau5 tshui3 tse7	頭喙濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
+頭尖喙唇薄	thau5 tsiam1 tshui3 tun5 poh8	頭尖喙脣薄	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+頭椽槍	thau5 ian5 tshing3	頭椽銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+頭毛鋏仔	thau5 mng5 ngeh4 a2	頭毛夾仔	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
+頭班	thau5 pang1	頭幫	apply	教典仝音詞證據 後班/後幫; AI 判仝詞 + 人工審字對
+頭胖面胖	thau5 phong3 bin7 phong3	頭膨面胖	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+頭行	thau5 tsua7	頭逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+頭門槍	thau5 mng5 tshing3	頭門銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+風琴鍾	hong1 khim5 tsing1	風琴鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
+颺蘋蘋	ing1 phong5 phong5	坱蘋蘋	apply	教典仝音詞證據 颺埃/坱埃; AI 判仝詞 + 人工審字對
+飛魴仔	pe1 hang1 a2	飛魟仔	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+飛魴仔	pue1 hang1 a2	飛魟仔	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+食五捧	tsiah8 goo7 phang5	食五捀	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+食人傖	tsiah8 lang5 song5	食人倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+食住	tsiah8 tiau5	食牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+食沒乾	tsiah8 bue7 ta1	食袂乾	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食沒倒	tsiah8 bue7 to2	食袂倒	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食沒消	tsiah8 bue7 siau1	食袂消	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食沒老死沒臭	tsiah8 bue7 lau7 si2 bue7 tshau3	食袂老死沒臭	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食沒肥	tsiah8 bue7 pui5	食袂肥	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食無多精	tsiah8 bo5 tsue7 siau5	食無多潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+食磕	tsiah8 khok8	食硞	apply	教典仝音詞證據 磕著/硞著; AI 判仝詞 + 人工審字對
+飫促	u3 tsak4	飫齪	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
+飼大槍	tshi7 tua7 tshing3	飼大銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+飼槍	tshi7 tshing3	飼銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
+養個	iunn2 e5	養个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+馬裌	be2 kah4	馬䘥	apply	教典仝音詞證據 內裌仔/內䘥仔; AI 判仝詞 + 人工審字對
+馬蹄袂	be2 tue5 ng2	馬蹄䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
+騙痟個	phian3 siau2 e5	騙痟个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+骰仔賭	tau5 a2 kiau2	骰仔筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+骾管	ke5 kui1	骾胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
+高梁	kau1 liang5	高粱	apply	教典仝音詞證據 高梁酒/高粱酒; AI 判仝詞 + 人工審字對
+高梁燒	kau1 liang5 sio1	高粱燒	apply	教典仝音詞證據 高梁酒/高粱酒; AI 判仝詞 + 人工審字對
+高梁米	kau1 liang5 bi2	高粱米	apply	教典仝音詞證據 高梁酒/高粱酒; AI 判仝詞 + 人工審字對
+鬥勁	tau3 king7	鬥楗	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+鬥束	tau3 tsah4	鬥紮	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
+鬥陣個	tau3 tin7 e5	鬥陣个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+鬧鍾	lau7 tsing1	鬧鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
+鬱燠熱	ut4 au3 juah8	鬱漚熱	apply	教典仝音詞證據 燠鬱熱/漚鬱熱; AI 判仝詞 + 人工審字對
+鬱鬱悴悴	ut4 ut4 tsut4 tsut4	鬱鬱卒悴	apply	教典仝音詞證據 鬱悴/鬱卒; AI 判仝詞 + 人工審字對
+魚仔唇	hi7 a2 tun5	魚仔脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+魚拽	hu5 iat8	魚擛	apply	教典仝音詞證據 拽手/擛手; AI 判仝詞 + 人工審字對
+魚鮭	hi5 kue5	魚膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+魚鰍環	hi5 liu1 khuan5	魚鰡環	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+魚鰍草	hi5 liu1 tshau2	魚鰡草	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+魚鰍草	hu5 liu1 tshau2	魚鰡草	apply	教典仝音詞證據 魚鰍/魚鰡; AI 判仝詞 + 人工審字對
+魴仔草	hang1 a2 tshau2	魟仔草	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴刺	hang1 tshi3	魟刺	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴劍	hang1 kiam3	魟劍	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴毒	hang1 tak8	魟毒	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴頭	hang1 thau5	魟頭	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴魚劍	hang1 hi5 kiam3	魟魚劍	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魴鯊狗無分	hang1 sua1 kau2 bo5 hun7	魟鯊狗無分	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+魷魚刀	jiu5 hi5 to1	鰇魚刀	apply	教典仝音詞證據 魷魚/鰇魚; AI 判仝詞 + 人工審字對
+鮭汁	kue5 tsiap4	膎汁	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+鮭鮭	kue5 kue5	膎鮭	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+鮭鯔	ke5 tsi5	膎鯔	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+鰛鮭	un1 kue5	鰛膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+鱠仔魚	ke3 a2 hu5	鱖仔魚	apply	教典仝音詞證據 鱠魚/鱖魚; AI 判仝詞 + 人工審字對
+鱠魚	kue3 hu5	鱖魚	apply	教典仝音詞證據 鱠魚/鱖魚; AI 判仝詞 + 人工審字對
+鳳眼鮭	hong7 gan2 kue5	鳳眼膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+鷹魴	ing1 hang1	鷹魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
+鹵先	loo2 sian1	滷先	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+鹵彩	loo2 tshai2	滷彩	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+鹵盤鴨	loo2 puann5 ah4	滷盤鴨	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+鹵缸	loo2 kng1	滷缸	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+鹵裡幌	loo7 nih4 hinn3	鹵裡挕	apply	教典仝音詞證據 幌掉/挕掉; AI 判仝詞 + 人工審字對
+鹵酥鴨	loo2 soo1 ah4	滷酥鴨	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+鹵鴨	loo2 ah4	滷鴨	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
+麥綑	beh8 khun2	麥捆	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+黃泡泡	ng5 pha7 pha7	黃疱泡	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
+黃葉狸	ng5 hioh8 ba5	黃葉猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
+黍仔糬	sue2 a2 tsi5	黍仔糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+黜秧片	thuh4 ng1 phiann2	黜秧鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
+鼻尋	phinn7 tshe7	鼻揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+鼻行	phinn7 tsua7	鼻逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+齊賭	tsue5 kiau2	齊筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+𧒄仔鮭	kan3 a2 kue5	𧒄仔膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+下罩	e7 tau3	下晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+下罩晡	e7 tau3 poo1	下晝晡	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+下罩頓	e7 tau3 tng3	下晝頓	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+下辨	ha7 pan7	下範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+今瞑	kim1 mi5	今盲	deny	AI 標「換義」+ 人工審
+企管	khia7 kuan2	徛管	deny	AI 標「換義」+ 人工審
+佔--去	tsiam3  khi3	僭--去	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔上風	tsiam3 siang7 hong1	僭上風	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔上風	tsiam3 siong7 hong1	僭上風	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔代先	tsiam3 tai7 sing1	僭代先	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔位	tsiam3 ui7	僭位	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔佔	tsiam3 tsiam3	僭僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔便宜	tsiam3 pan1 gi5	僭便宜	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔去	tsiam3 khi3	僭去	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔去	tsiam3 khu3	僭去	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔地	tsiam3 te7	僭地	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔地	tsiam3 tue7	僭地	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔大	tsiam3 tua7	僭大	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔大頭	tsiam3 tua7 thau5	僭大頭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔尾名	tsiam3 be2 mia5	僭尾名	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔尾名	tsiam3 bue2 mia5	僭尾名	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔房	tsiam3 pang5	僭房	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔據	tsiam3 ki3	僭據	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔據	tsiam3 ku3	僭據	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔有	tsiam3 iu2	僭有	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔有權	tsiam3 iu2 kuan5	僭有權	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔有物	tsiam3 iu2 but8	僭有物	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔柱	tsiam3 thiau7	僭柱	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔權	tsiam3 khuan5	僭權	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔用	tsiam3 iong7	僭用	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔穩	tsiam3 un2	僭穩	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔著	tsiam3  tioh8	僭著	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔買	tsiam3 bue2	僭買	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔賣	tsiam3 bue7	僭賣	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔贏	tsiam3 iann5	僭贏	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔贏不佔輸	tsiam3 iann5 m7 tsiam3 su1	僭贏毋僭輸	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔開	tsiam3 khui1	僭開	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔領	tsiam3 ling2	僭領	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔領	tsiam3 nia2	僭領	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔領區	tsiam3 nia2 khu1	僭領區	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔頭前	tsiam3 thau5 tsing5	僭頭前	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔頭名	tsiam3 thau5 mia5	僭頭名	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔頭坎	tsiam3 thau5 kham2	僭頭坎	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佔風頭	tsiam3 hong1 thau5	僭風頭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+侵佔	tshim1 tsiam3	侵僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+倒湳大燭	to3 lam5 tua7 tsik4	倒淋大燭	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
+凹字	thap4 ji7	塌字	deny	AI 標「換義」+ 人工審
+出辨	tshut4 pan7	出範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+南無阿彌陀佛	lam5 bu5 o1 mi2 to5 hut8	南無呵彌陀佛	deny	AI 標「換義」+ 人工審
+即興	tsit4 hing3	這興	deny	AI 標「換義」+ 人工審
+厝辨	tshu3 pan7	厝範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+厲瘋	le7 hong1	厲風	deny	AI 標「換義」+ 人工審
+反辨	huan2 pan7	反範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+口尚乳臭	khoo2 siong7 ju2 hiu3	口上乳臭	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+吞佔	thun1 tsiam3	吞僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+含酥	ham5 sau1	含梢	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
+吹熄	tshe1 sit4	吹失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+喜捐	hi2 ian5	喜緣	deny	AI 標「換義」+ 人工審
+嘔漏	au2 lau3	嘔落	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+回復	he5 hok4	回覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+圍佔	ui5 tsiam3	圍僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+壓盛	teh4 siann7	壓𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+大辨	tua7 pan7	大範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+奶罩	ling1 tau3	奶晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+奶罩	ni1 tau3	奶晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+安兄	an2 hiann1	按兄	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+對辨	tui3 pan7	對範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+尚且	siong7 tshiann2	上且	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚久	siong7 ku2	上久	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚剩	siong7 sin7	上剩	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚文	siong7 bun5	上文	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚書	siong7 su1	上書	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚武	siong7 bu2	上武	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚義機場	siong7 gi7 ki1 tiunn5	上義機場	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚義街	siong7 gi7 ke1	上義街	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚義街	siong7 gi7 kue1	上義街	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚饗	siong7 hiong2	上饗	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尚齒會	siong7 tshi2 hue7	上齒會	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+居安五莊	ki1 an2 goo5 tsng1	居按五莊	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+屏遮那	he7 sian1 na2	屏遮哪	deny	AI 標「換義」+ 人工審
+崇尚	tsong5 siong7	崇上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+帽罩	bo7 tau3	帽晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+強佔	kiong5 tsiam3	強僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+彼辨	hit4 pan7	彼範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+往復	ong2 hok4	往覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+往復單	ong2 hok4 tuann1	往覆單	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+復復	hok4 hok4	覆覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+復興	hok4 hing1	覆興	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+復興西村	hok4 hing1 sai1 tshaun1	覆興西村	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+復賬	hok4 siau3	覆數	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+必紃	pit4 sun5	必巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+成狀	tsing5 tsong5	情狀	deny	映射 成→情 (tsing5) 換字換義, 整个映射拒絕; 人工審
+成狀	tsing5 tsong7	情狀	deny	映射 成→情 (tsing5) 換字換義, 整个映射拒絕; 人工審
+打熄	phah4 sit4	拍失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+打狗	phah4 kau2	拍狗	deny	AI 標「換義」+ 人工審
+打那岸排水	tann2 na2 gan7 pai5 tsui2	打哪岸排水	deny	AI 標「換義」+ 人工審
+批發	phi1 huat4	披發	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+批發價	phi1 huat4 ke3	披發價	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+掩熄	iam2 sit4	掩失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+搧熄	iat8 sit4	搧失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+支那	tsi1 na2	支哪	deny	AI 標「換義」+ 人工審
+攻佔	kong1 tsiam3	攻僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+敆紃	kap4 sun5	敆巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+散盛	suann3 siann7	散𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+敷敷	tshu1 tshu1	舒舒	deny	AI 標「換義」+ 人工審
+斷斷	tng2 tng2	轉轉	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
+斷斷--去	tng2 tng2  khi3	轉轉--去	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
+斷臍	tng2 tsai5	轉臍	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
+日中罩	jit8 tiong1 tau3	日中晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日半罩	jit8 puann3 tau3	日半晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日罩	jit8 tau3	日晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日罩後	jit8 tau3 au7	日晝後	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日罩罩	jit8 tau3 tau3	日晝晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日罩頓	jit8 tau3 tng3	日晝頓	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日罩飯	jit8 tau3 png7	日晝飯	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日頭罩	jit8 thau5 tau3	日頭晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+映山紅	ng3 suann1 ang5	向山紅	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
+映山黃	ng3 suann1 ng5	向山黃	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
+映望	ng3 bang7	向望	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
+時尚	si5 siong7	時上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+曠礦	lang3 lang3	閬礦	deny	AI 標「換義」+ 人工審
+月熄	geh8 sit4	月失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+月熄	gueh8 sit4	月失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+有孔氣	u7 khang1 khui3	有空氣	deny	AI 標「換義」+ 人工審
+柯仔湳	kho1 a2 lam5	柯仔淋	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
+柴星火熄	tsha5 tshinn1 he2 sit4	柴星火失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+桌罩	toh4 tau3	桌晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+概紃	kai3 sun5	概巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+橫批	huainn5 phi1	橫披	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+橫批	huinn5 phi1	橫披	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+歇罩	hioh4 tau3	歇晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+歕笛仔	pun5 ti5 a2	歕苔仔	deny	映射 笛→苔 (ti5) 換字換義, 整个映射拒絕; 人工審
+正辨	tsiann3 pan7	正範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+歸瞑	kui1 mi5	歸盲	deny	AI 標「換義」+ 人工審
+水湳洞漁港	tsui2 lam5 tong7 hi5 kang2	水淋洞漁港	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
+水辨	tsui2 pan7	水範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+沃熄	ak4 sit4	沃失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+沒尾	buat8 be2	末尾	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+沒尾	buat8 bue2	末尾	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+沒落	buat8 loh8	末落	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+沒趁	buat8 than3	末趁	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+流凊汗	lau5 tshing3 kuann7	流擤汗	deny	AI 標「換義」+ 人工審
+漏交	lau3 kau1	落交	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏口供	lau3 khau2 king1	落口供	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏吐	lau3 thoo3	落吐	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏吐症	lau3 thoo3 tsing3	落吐症	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏大腸頭	lau3 tua7 tng5 thau5	落大腸頭	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏屎	lau3 sai2	落屎	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏屎星	lau3 sai2 tshenn1	落屎星	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏屎星	lau3 sai2 tshinn1	落屎星	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏氣	lau3 khui3	落氣	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏氣代	lau3 khui3 tai7	落氣代	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏溝	lau3 kau1	落溝	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏瀉	lau3 sia3	落瀉	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏空	lau3 khang1	落空	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏空車	lau3 khang1 tshia1	落空車	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏胎	lau3 the1	落胎	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏胎藥	lau3 the1 ioh8	落胎藥	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏腹	lau3 pak4	落腹	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+漏風	lau3 hong1	落風	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+照辨	tsiau3 pan7	照範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+熄火	sit4 he2	失火	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+熄火	sit4 hue2	失火	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+熄燈	sit4 ting1	失燈	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+燈罩	ting1 tau3	燈晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+牛母萵草	gu5 bu2 o1 tshau2	牛母蒿草	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+獨佔	tok8 tsiam3	獨僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+生理沒	sing1 li2 buat8	生理末	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+界紃	kai3 sun5	界巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+當打手	tng1 phah4 tshiu2	當拍手	deny	AI 標「換義」+ 人工審
+白罩燈	peh8 tau3 ting1	白晝燈	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+白蓬蓬	peh8 phong5 phong5	白蘋蘋	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+盛仔	siann7 a2	𣛮仔	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+盛層	siann7 tsan5	𣛮層	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+盛殼	siann7 khak4	𣛮殼	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+盛籃	siann7 na5	𣛮籃	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+目紃	bak8 sun5	目巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+盯出來	tinn3 tshut4 lai5	佯出來	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+盯力	tinn3 lat8	佯力	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+盯尿	tinn3 jio7	佯尿	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+盯屎	tinn3 sai2	佯屎	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+盯目	tinn3 bak8	佯目	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+盯盯	tinn3 tinn3	佯佯	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+相盯	sann1 tinn3	相佯	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+睏罩	khun3 tau3	睏晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+知事	ti1 tai7	知代	deny	AI 標「換義」+ 人工審
+磁石	hui5 tsioh4	瓷石	deny	AI 標「換義」+ 人工審
+磁石	hui5 tsioh8	瓷石	deny	AI 標「換義」+ 人工審
+私佔	su1 tsiam3	私僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+科塊塊	kho5 te3 te3	苛塊塊	deny	映射 科→苛 (kho5) 換字換義, 整个映射拒絕; 人工審
+科塊塊	kho5 teh4 teh4	苛塊塊	deny	映射 科→苛 (kho5) 換字換義, 整个映射拒絕; 人工審
+稟復	pin2 hok4	稟覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+稠酒	tiau5 tsiu2	牢酒	deny	AI 標「換義」+ 人工審
+笛仔	ti5 a2	苔仔	deny	映射 笛→苔 (ti5) 換字換義, 整个映射拒絕; 人工審
+細辨	sue3 pan7	細範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+罩壁黃	tau3 piah4 hong5	晝壁黃	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罩濛	tau3 bong5	晝雺	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罩罩	tau3 tau3	晝晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罩罩--起來	tau3 tau3  khi2 lai5	晝晝--起來	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罩雲	tau3 hun5	晝雲	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罩霧	tau3 bu7	晝霧	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+茼萵	tang5 o1	茼蒿	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+萵香	o1 hiunn1	蒿香	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+蓬勃	phong5 put8	蘋勃	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬弄鬆	phong5 long7 song1	蘋弄鬆	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬蓬沖	phong5 phong5 tshing3	蘋蘋沖	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬蓬著	phong5 phong5 toh8	蘋蘋著	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬蓬颺	phong5 phong5 ing1	蘋蘋颺	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬鬆	phong5 song1	蘋鬆	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蓬鬆物	phong5 song1 mih8	蘋鬆物	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蔭熄	im3 sit4	蔭失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+蠓罩	bang2 tau3	蠓晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+衫罩	sann1 tau3	衫晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+裂紃	lih8 sun5	裂巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+解剖	kai2 phua3	解破	deny	AI 標「換義」+ 人工審
+貨辨	he3 pan7	貨範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+足盛	tsiok4 siann7	足𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+車罩	tshia1 tau3	車晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+輪辨	lun5 pan7	輪範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+轉瘋	tng2 hong1	轉風	deny	AI 標「換義」+ 人工審
+進佔	tsin3 tsiam3	進僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+酥聲	sau1 siann1	梢聲	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
+酥風	sau1 hong1	梢風	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
+重紃	ting5 sun5	重巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+量尚	liang7 siong7	量上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+量尚	liong7 siong7	量上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+開辨	khai1 pan7	開範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+閔損	bin2 sun2	敏損	deny	AI 標「換義」+ 人工審
+闖入	tshuan3 jip8	串入	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
+闖道	tshuan3 to7	串道	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
+闖關	tshuan3 kuan1	串關	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
+難辨	lan5 pan7	難範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+霸佔	pa3 tsiam3	霸僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+頂罩	ting2 tau3	頂晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+風尚	hong1 siong7	風上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+颺蓬蓬	ing1 phong5 phong5	颺蘋蘋	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+食下罩	tsiah8 e7 tau3	食下晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+食罩	tsiah8 tau3	食晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+馬大安	ma1 ta2 an2	馬大按	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+高尚	ko1 siong7	高上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+魚罩	hi5 tau3	魚晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+麻頭罩	mua5 thau5 tau3	麻頭晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+龍比辨	ling5 pi2 pan7	龍比範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+龍罩	ling5 tau3	龍晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審

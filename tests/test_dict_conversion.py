@@ -297,6 +297,215 @@ class TestConvertPipeline:
         assert "無\tbo5\t" in content
 
 
+def _weights(content: str, key: str) -> dict[str, int]:
+    rows = (line.split("\t") for line in content.splitlines())
+    return {r[0]: int(r[2]) for r in rows if len(r) == 3 and r[1] == key}
+
+
+def _convert_normalized(tmp_path, generic_csv, kautian_text=None):
+    """Convert like build_all, then run the final orthography pass."""
+    from scripts.convert_chhoetaigi import normalize_dict_file
+
+    csv_file = tmp_path / "legacy.csv"
+    csv_file.write_text(generic_csv, encoding="utf-8")
+    output = tmp_path / "out.dict.yaml"
+    convert_chhoetaigi([], output, generic_paths=[(csv_file, "taijit")])
+    if kautian_text is not None:
+        kautian = tmp_path / "kautian.csv"
+        kautian.write_text(kautian_text, encoding="utf-8")
+        kipsutian = [kautian]
+    else:
+        kipsutian = []
+    normalize_dict_file(output, kipsutian)
+    return output.read_text(encoding="utf-8")
+
+
+def test_cli_normalize_dict_mode_and_required_args(tmp_path):
+    # --normalize-dict 單獨使會當走 (無需 --input/--output); 一般模式欠參數愛報錯。
+    from scripts.convert_chhoetaigi import main
+
+    dict_file = tmp_path / "out.dict.yaml"
+    dict_file.write_text("---\nname: phah_taibun\n...\n合房\tkap4 pang5\t6430\n", encoding="utf-8")
+    main(["--normalize-dict", str(dict_file)])
+    content = dict_file.read_text(encoding="utf-8")
+    assert "敆房\tkap4 pang5\t6431" in content
+    assert "合房\tkap4 pang5\t6430" in content
+
+    with pytest.raises(SystemExit):
+        main([])
+
+
+class TestOrthographyNormalization:
+    """舊來源用非推薦字時, 推薦寫法愛排頭前, 舊寫法留做後選。"""
+
+    def test_reviewed_kap_word_ranks_recommended_han_first(self, tmp_path):
+        # 台日/台華寫「合房」; kap (接合、調配) 教典 700、LKK 攏寫「敆」。
+        content = _convert_normalized(tmp_path, "KipInput,HanLoTaibunKip,HoaBun\nkap-pang5,合房,圓房\n")
+        assert _weights(content, "kap4 pang5")["敆房"] > _weights(content, "kap4 pang5")["合房"]
+
+    def test_reviewed_kap_word_keeps_other_readings(self, tmp_path):
+        # 「合流」ha̍p-liû 是華語借詞, 毋是 kap, 袂使改做「敆流」。
+        content = _convert_normalized(tmp_path, "KipInput,HanLoTaibunKip,HoaBun\nhap8-liu5,合流,合流\n")
+        assert "敆流" not in content
+
+    def test_moe_headword_outranks_its_listed_variant(self, tmp_path):
+        # 教典「敆作」列「合作」做異用字; 仝讀音時教典詞目愛排頭前 (較早平分)。
+        content = _convert_normalized(
+            tmp_path,
+            "KipInput,HanLoTaibunKip,HoaBun\nkap-tsoh,合作,\n",
+            "漢字,羅馬字,異用字\n敆作,kap-tsoh,合作\n",
+        )
+        assert _weights(content, "kap4 tsoh4")["敆作"] > _weights(content, "kap4 tsoh4")["合作"]
+
+    def test_char_map_generates_recommended_form(self, tmp_path):
+        # 教典「使喙」列「使嘴」做異用字 → 嘴 tshui3 愛改寫喙, 教典寫法排頭前。
+        content = _convert_normalized(
+            tmp_path,
+            "KipInput,HanLoTaibunKip,HoaBun\nsai3-tshui3,使嘴,\n",
+            "漢字,羅馬字,異用字\n使喙,sài-tshuì,使嘴\n",
+        )
+        assert _weights(content, "sai3 tshui3")["使喙"] > _weights(content, "sai3 tshui3")["使嘴"]
+
+    def test_conflicting_recommendations_leave_word_alone(self, tmp_path):
+        # 仝一個 (合, kap4) 有人推薦敆、有人推薦佮 → 無定論, 這个映射愛提掉。
+        kautian = tmp_path / "kautian.csv"
+        kautian.write_text(
+            "漢字,羅馬字,異用字\n敆工,kap-kang,合工\n佮工,kap-kang,合工\n",
+            encoding="utf-8",
+        )
+        from scripts.convert_chhoetaigi import learn_variant_char_maps
+
+        char_maps, _ = learn_variant_char_maps([kautian])
+        assert ("合", "kap4") not in char_maps
+
+    def test_variant_used_by_moe_compound_blocks_map(self, tmp_path):
+        # 教典家己的詞目若用「紃」佇 sun5 (一紃), (紃, sun5) 就袂使映射做巡。
+        content = _convert_normalized(
+            tmp_path,
+            "KipInput,HanLoTaibunKip,HoaBun\nkap-sun5,敆紃,\n",
+            "漢字,羅馬字,異用字\n一紃,tsi̍t-sûn,\n畫巡,uē-sûn,畫紃\n",
+        )
+        assert "敆巡" not in content
+
+    def test_single_syllable_exact_pair_not_reranked(self):
+        # 仝/共 kang7 仝音閬斷: +1 的險勝會害 build_phrases 揀袂出字,
+        # 悄悄仔失去 89 个詞組詞條 (共伊、共你...)。單音節毋免重排。
+        from scripts.convert_chhoetaigi import apply_orthography
+
+        entries = [
+            {"hanlo": "仝", "rime_key": "kang7", "weight": 2232, "source": "moe"},
+            {"hanlo": "共", "rime_key": "kang7", "weight": 2701, "source": "taijit"},
+            {"hanlo": "敆作", "rime_key": "kap4 tsoh4", "weight": 7095, "source": "moe"},
+            {"hanlo": "合作", "rime_key": "kap4 tsoh4", "weight": 7095, "source": "taijit"},
+        ]
+        apply_orthography(entries, {}, {("kang7", "仝", "共"), ("kap4 tsoh4", "敆作", "合作")})
+        by_word = {e["hanlo"]: e["weight"] for e in entries}
+        assert by_word["仝"] == 2232
+        assert by_word["共"] == 2701
+        assert by_word["敆作"] == 7096
+
+    def _normalize(self, tmp_path, rows, kautian_text=None, overrides_text=None, identity_text=None):
+        from scripts.convert_chhoetaigi import normalize_dict_file
+
+        dict_file = tmp_path / "out.dict.yaml"
+        dict_file.write_text("---\nname: phah_taibun\n...\n" + "".join(f"{r}\n" for r in rows), encoding="utf-8")
+        kipsutian = []
+        if kautian_text is not None:
+            (tmp_path / "kautian.csv").write_text(kautian_text, encoding="utf-8")
+            kipsutian = [tmp_path / "kautian.csv"]
+        overrides = tmp_path / "overrides.tsv"
+        overrides.write_text(overrides_text or "", encoding="utf-8")
+        identity = []
+        if identity_text is not None:
+            (tmp_path / "identity.tsv").write_text(identity_text, encoding="utf-8")
+            identity = [tmp_path / "identity.tsv"]
+        normalize_dict_file(dict_file, kipsutian, identity_freq_paths=identity, overrides_path=overrides)
+        return dict_file.read_text(encoding="utf-8")
+
+    def test_corpus_attested_old_form_is_not_outranked(self, tmp_path):
+        # 教典寫法的語料有「熄火」、無「失火」: 自動映射 熄→失 袂使蓋過語料證據。
+        content = self._normalize(
+            tmp_path,
+            ["熄火\tsit4 hue2\t5000"],
+            kautian_text="漢字,羅馬字,異用字\n失神,sit-sîn,熄神\n",
+            identity_text="熄火\tsit4-hue2\t7\n",
+        )
+        assert "失火" not in content
+
+    def test_override_deny_blocks_auto_rewrite(self, tmp_path):
+        content = self._normalize(
+            tmp_path,
+            ["敆紃\tkap4 sun5\t6138"],
+            kautian_text="漢字,羅馬字,異用字\n畫巡,uē-sûn,畫紃\n",
+            overrides_text="# old\tkey\tnew\tdecision\tbasis\n敆紃\tkap4 sun5\t敆巡\tdeny\tmanual\n",
+        )
+        assert "敆巡" not in content
+
+    def test_override_apply_adds_reviewed_spelling(self, tmp_path):
+        # 教典異用字欄無列, 經過審核才套用: 沒曉得 → 袂曉得。
+        content = self._normalize(
+            tmp_path,
+            ["沒曉得\tbue7 hiau2 tit4\t9000"],
+            overrides_text="沒曉得\tbue7 hiau2 tit4\t袂曉得\tapply\treviewed\n",
+        )
+        weights = _weights(content, "bue7 hiau2 tit4")
+        assert weights["袂曉得"] > weights["沒曉得"]
+
+    def test_override_apply_respects_corpus_guard(self, tmp_path):
+        content = self._normalize(
+            tmp_path,
+            ["沒曉得\tbue7 hiau2 tit4\t9000"],
+            overrides_text="沒曉得\tbue7 hiau2 tit4\t袂曉得\tapply\treviewed\n",
+            identity_text="沒曉得\tbue7-hiau2-tit4\t3\n",
+        )
+        assert "袂曉得" not in content
+
+    def test_single_syllable_rewritten_only_by_override(self, tmp_path):
+        content = self._normalize(
+            tmp_path,
+            ["托\tthuh4\t500", "黜\tthuh4\t300"],
+            overrides_text="托\tthuh4\t黜\tapply\treviewed\n",
+        )
+        weights = _weights(content, "thuh4")
+        assert weights["黜"] > weights["托"]
+
+    def test_light_tone_row_gets_recommended_sibling(self, tmp_path):
+        # 輕聲詞 (有 --) 嘛照映射: 打鑼--的 → 拍鑼--的, 舊寫法留做後選。
+        content = self._normalize(
+            tmp_path,
+            ["打鑼--的\tphah4 lo5  e5\t11667"],
+            kautian_text="漢字,羅馬字,異用字\n拍拚,phah-piànn,打拚\n",
+        )
+        weights = _weights(content, "phah4 lo5  e5")
+        assert weights["拍鑼--的"] > weights["打鑼--的"]
+
+    def test_light_tone_alignment_with_multiple_markers(self):
+        # 兩个 -- 嘛愛照音節對齊, 標記留佇原位。
+        from scripts.convert_chhoetaigi import _recommended_spelling
+
+        maps = {("打", "phah4"): "拍"}
+        assert _recommended_spelling("打--起--來", "phah4  khi2  lai5", maps) == "拍--起--來"
+        assert _recommended_spelling("打鑼--的", "phah4 lo5  e5", maps) == "拍鑼--的"
+        # 字數佮音節數對袂齊 → 毋改
+        assert _recommended_spelling("打鑼--的", "phah4 lo5", maps) is None
+
+    def test_duplicate_override_identity_is_rejected(self, tmp_path):
+        # 仝一个 (舊寫法, 讀音) 兩筆決定 → 毋通予檔案順序靜靜仔決定。
+        from scripts.convert_chhoetaigi import load_orthography_overrides
+
+        path = tmp_path / "overrides.tsv"
+        path.write_text("合房\tkap4 pang5\t敆房\tapply\tx\n合房\tkap4 pang5\t佮房\tapply\tx\n", encoding="utf-8")
+        with pytest.raises(ValueError, match="duplicate"):
+            load_orthography_overrides(path)
+
+    def test_shipped_overrides_load(self):
+        from scripts.convert_chhoetaigi import OVERRIDES_PATH, load_orthography_overrides
+
+        apply, deny = load_orthography_overrides(OVERRIDES_PATH)
+        assert apply[("合房", "kap4 pang5")] == "敆房"
+        assert ("敆紃", "kap4 sun5") in deny
+
+
 class TestConvertWithCorpusFreq:
     """Corpus frequency data should boost weights for matching entries."""
 

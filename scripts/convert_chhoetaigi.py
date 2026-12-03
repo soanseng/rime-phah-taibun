@@ -471,6 +471,210 @@ def parse_kipsutian_main_csv(csvfile: TextIO, include_roman_outputs: bool = True
     return entries
 
 
+# Pure-Han spelling (no romanization, no punctuation) with one hanzi per syllable.
+_HAN_ONLY_RE = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003ffff]+$")
+
+# Reviewed orthography decisions (tracked, auditable): one row per word
+# identity `old<TAB>rime_key<TAB>new<TAB>apply|deny<TAB>basis`. `apply`
+# adds `new` as the recommended spelling even when 教典 異用字 does not
+# teach the map (e.g. 合房 → 敆房, kap 接合); `deny` blocks an automatic
+# rewrite that changes the word (e.g. 敆紃 ↛ 敆巡).
+OVERRIDES_PATH = Path(__file__).with_name("orthography_overrides.tsv")
+
+
+def learn_variant_char_maps(
+    kipsutian_paths: list[Path] | None,
+) -> tuple[dict[tuple[str, str], str], set[tuple[str, str, str]]]:
+    """教典詞目 x 異用字 → 逐字映射佮整詞對.
+
+    A word pair whose spellings differ in exactly one hanzi (both pure Han,
+    one hanzi per syllable, more than one syllable) teaches a
+    (variant char, syllable) -> recommended char map. A map is dropped when
+    another pair recommends a different char for the same key, or when any
+    教典 compound itself spells that syllable with the variant char (the
+    variant is a legitimate spelling there, not a substitution).
+
+    Returns:
+        (char_maps, exact_pairs): char_maps maps (variant, syllable) to the
+        recommended char; exact_pairs holds (rime_key, headword, variant)
+        for every whole-word 異用字 pair.
+    """
+    recommendations: dict[tuple[str, str], str] = {}
+    conflicts: set[tuple[str, str]] = set()
+    moe_uses: set[tuple[str, str]] = set()
+    exact_pairs: set[tuple[str, str, str]] = set()
+    for path in kipsutian_paths or []:
+        with open(path, encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                hanlo = clean_hanlo_text(row.get("漢字", ""))
+                reading = row.get("羅馬字", "")
+                if not hanlo or not reading or not _HAN_ONLY_RE.match(hanlo):
+                    continue
+                keys = []
+                for reading_variant in reading.split("/"):
+                    for kip in clean_kip_input(_clean_kipsutian_reading(reading_variant)):
+                        keys.append(normalize_implicit_tone(kip).replace("-", " "))
+                for key in keys:
+                    syllables = key.split()
+                    if len(syllables) > 1 and len(hanlo) == len(syllables):
+                        moe_uses.update(zip(hanlo, syllables, strict=True))
+                for variant in (row.get("異用字") or "").split("/"):
+                    variant = clean_hanlo_text(variant)
+                    if not variant or variant == hanlo:
+                        continue
+                    for key in keys:
+                        exact_pairs.add((key, hanlo, variant))
+                    syllables = key.split()
+                    if len(syllables) < 2 or len(hanlo) != len(variant) or len(variant) != len(syllables):
+                        continue
+                    if not _HAN_ONLY_RE.match(variant):
+                        continue
+                    diff = [i for i in range(len(hanlo)) if hanlo[i] != variant[i]]
+                    if len(diff) != 1:
+                        continue
+                    i = diff[0]
+                    slot = (variant[i], syllables[i])
+                    recommended = hanlo[i]
+                    if slot in recommendations and recommendations[slot] != recommended:
+                        conflicts.add(slot)
+                    else:
+                        recommendations[slot] = recommended
+    char_maps = {
+        slot: recommended
+        for slot, recommended in recommendations.items()
+        if slot not in conflicts and slot not in moe_uses and recommended != slot[0]
+    }
+    return char_maps, exact_pairs
+
+
+def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str], str], set[tuple[str, str]]]:
+    """Read reviewed decisions → (apply: (old, key) → new, deny: {(old, key)})."""
+    apply: dict[tuple[str, str], str] = {}
+    deny: set[tuple[str, str]] = set()
+    if path is None or not path.exists():
+        return apply, deny
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"):
+                continue
+            old, key, new, decision = line.rstrip("\n").split("\t")[:4]
+            if (old, key) in apply or (old, key) in deny:
+                raise ValueError(f"{path}: duplicate decision for {old} [{key}]")
+            if decision == "apply":
+                apply[(old, key)] = new
+            elif decision == "deny":
+                deny.add((old, key))
+            else:
+                raise ValueError(f"{path}: unknown decision {decision!r} in {line!r}")
+    return apply, deny
+
+
+def load_attested_identities(paths: list[Path] | None) -> set[tuple[str, str]]:
+    """(hanlo, single-spaced code) pairs seen in 教典-orthography parallel corpora."""
+    attested: set[tuple[str, str]] = set()
+    for path in paths or []:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 3 and parts[2].isdigit() and int(parts[2]) > 0:
+                    attested.add((parts[0], " ".join(parts[1].replace("-", " ").split())))
+    return attested
+
+
+def _recommended_spelling(hanlo: str, rime_key: str, char_maps: dict[tuple[str, str], str]) -> str | None:
+    """Rewrite variant hanzi to their recommended chars; None if not applicable.
+
+    Light-tone markers (`--`) are kept in place: the hanzi are aligned with
+    the syllables of the code (`打鑼--的` ↔ `phah4 lo5  e5`).
+    """
+    syllables = rime_key.split()
+    core = hanlo.replace("--", "")
+    if len(syllables) < 2 or len(core) != len(syllables) or not _HAN_ONLY_RE.match(core):
+        return None
+    replaced = iter(char_maps.get((char, syllable), char) for char, syllable in zip(core, syllables, strict=True))
+    result = "".join(next(replaced) if char != "-" else char for char in hanlo)
+    return result if result != hanlo else None
+
+
+def apply_orthography(
+    entries: list[dict],
+    char_maps: dict[tuple[str, str], str],
+    exact_pairs: set[tuple[str, str, str]],
+    overrides: dict[tuple[str, str], str] | None = None,
+    deny: set[tuple[str, str]] | None = None,
+    attested: set[tuple[str, str]] | None = None,
+) -> tuple[list[dict], int, int, int]:
+    """推薦寫法排頭前 (詞身份不變: 舊寫法留做後選).
+
+    * Exact 教典 異用字 pairs (multi-syllable): the headword outranks its
+      variant at the same key (ties broken +1).
+    * Reviewed overrides: `apply` rows add their spelling (any length);
+      `deny` rows keep the old spelling on top.
+    * Char substitution: a multi-syllable non-教典 entry (light-tone rows
+      included) whose spelling uses a variant char at a mapped syllable
+      gains a recommended-spelling sibling at weight+1, or boosts an
+      existing one above it.
+    * Corpus guard: when the old spelling is attested in the 教典-
+      orthography corpus and the new one is not, nothing changes — the
+      corpus already shows the accepted spelling of that word.
+
+    Returns:
+        (entries, added, reranked, guarded)
+    """
+    overrides = overrides or {}
+    deny = deny or set()
+    attested = attested or set()
+
+    def guarded_out(old: str, new: str, key: str) -> bool:
+        code = " ".join(key.split())
+        return (old, code) in attested and (new, code) not in attested
+
+    by_id = {(e["hanlo"], e["rime_key"]): e for e in entries}
+    reranked = guarded = 0
+    for key, headword, variant in exact_pairs:
+        if len(key.split()) < 2 or (variant, key) in deny:
+            continue
+        head_entry = by_id.get((headword, key))
+        variant_entry = by_id.get((variant, key))
+        if head_entry is None or variant_entry is None:
+            continue
+        if guarded_out(variant, headword, key):
+            guarded += 1
+            continue
+        if head_entry["weight"] <= variant_entry["weight"]:
+            head_entry["weight"] = variant_entry["weight"] + 1
+            reranked += 1
+    added = 0
+    additions = []
+    for entry in entries:
+        hanlo, key = entry["hanlo"], entry["rime_key"]
+        if (hanlo, key) in overrides:
+            recommended = overrides[(hanlo, key)]
+        elif (hanlo, key) in deny or entry.get("source") == "moe":
+            continue
+        else:
+            recommended = _recommended_spelling(hanlo, key, char_maps)
+        if recommended is None or recommended == hanlo:
+            continue
+        if guarded_out(hanlo, recommended, key):
+            guarded += 1
+            continue
+        existing = by_id.get((recommended, key))
+        if existing is not None:
+            if existing["weight"] <= entry["weight"]:
+                existing["weight"] = entry["weight"] + 1
+                reranked += 1
+            continue
+        sibling = entry.copy()
+        sibling["hanlo"] = recommended
+        sibling["weight"] = entry["weight"] + 1
+        by_id[(recommended, key)] = sibling
+        additions.append(sibling)
+        added += 1
+    entries.extend(additions)
+    return entries, added, reranked, guarded
+
+
 def source_name_from_filename(filename: str) -> str | None:
     """Extract the source name from a ChhoeTaigi CSV filename.
 
@@ -587,6 +791,50 @@ def convert_chhoetaigi(
     write_rime_dict(weighted, output_path)
 
 
+def normalize_dict_file(
+    dict_path: Path,
+    kipsutian_paths: list[Path] | None,
+    identity_freq_paths: list[Path] | None = None,
+    overrides_path: Path | None = OVERRIDES_PATH,
+) -> tuple[int, int, int]:
+    """Apply orthography normalization to an assembled dict.yaml in place.
+
+    Runs AFTER derived-data steps (phrases, light-tone) so their generators
+    keep seeing pre-normalization weights: build_phrases._pick_entry and
+    build_lighttone_entries._top_weight_prefixes break near-ties, and a +1
+    sibling would silently drop their output (89 phrase + 4 light-tone rows
+    in the 0.12.0 cycle). Rows keep their identity; recommended spellings
+    are added as siblings one weight above, exact 教典 pairs re-ranked.
+
+    Returns:
+        (added, reranked, guarded) — guarded counts rewrites skipped
+        because the 教典-orthography corpus attests only the old spelling.
+    """
+    header: list[str] = []
+    rows: list[tuple[str, str, str]] = []
+    with open(dict_path, encoding="utf-8") as f:
+        for line in f:
+            stripped = line.rstrip("\n")
+            if not rows and stripped.startswith(("---", "...", "name:", "version:", "sort:", "use_")):
+                header.append(stripped)
+                continue
+            parts = stripped.split("\t")
+            if len(parts) >= 3:
+                rows.append((parts[0], parts[1], parts[2]))
+            elif stripped:
+                header.append(stripped)
+    entries = [{"hanlo": h, "rime_key": k, "weight": int(w), "source": ""} for h, k, w in rows]
+    char_maps, exact_pairs = learn_variant_char_maps(kipsutian_paths)
+    overrides, deny = load_orthography_overrides(overrides_path)
+    attested = load_attested_identities(identity_freq_paths)
+    entries, added, reranked, guarded = apply_orthography(entries, char_maps, exact_pairs, overrides, deny, attested)
+    with open(dict_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(header) + "\n")
+        for e in entries:
+            f.write(f"{e['hanlo']}\t{e['rime_key']}\t{e['weight']}\n")
+    return added, reranked, guarded
+
+
 def main(argv: list[str] | None = None) -> None:
     """CLI entry point for ChhoeTaigi dictionary conversion."""
     try:
@@ -595,8 +843,14 @@ def main(argv: list[str] | None = None) -> None:
         from build_frequency import load_corpus_frequencies, load_identity_frequencies
 
     parser = argparse.ArgumentParser(description="Convert ChhoeTaigi CSV to Rime dict.yaml")
-    parser.add_argument("--input", type=Path, required=True, help="Path to ChhoeTaigiDatabase directory")
-    parser.add_argument("--output", type=Path, required=True, help="Output directory for dict.yaml files")
+    parser.add_argument("--input", type=Path, required=False, help="Path to ChhoeTaigiDatabase directory")
+    parser.add_argument("--output", type=Path, required=False, help="Output directory for dict.yaml files")
+    parser.add_argument(
+        "--normalize-dict",
+        type=Path,
+        default=None,
+        help="Skip conversion; normalize an assembled dict.yaml in place (uses --kipsutian-csv, --identity-freq)",
+    )
     parser.add_argument(
         "--corpus-freq",
         type=Path,
@@ -620,6 +874,12 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
+    if args.normalize_dict is not None:
+        added, reranked, guarded = normalize_dict_file(args.normalize_dict, args.kipsutian_csv, args.identity_freq)
+        print(f"Orthography: {added} recommended spellings added, {reranked} re-ranked, {guarded} corpus-guarded")
+        return
+    if args.input is None or args.output is None:
+        parser.error("--input and --output are required unless --normalize-dict is given")
     data_dir = args.input / "ChhoeTaigiDatabase"
     if not data_dir.exists():
         data_dir = args.input

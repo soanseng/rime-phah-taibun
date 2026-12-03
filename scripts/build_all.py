@@ -597,6 +597,18 @@ def main(argv: list[str] | None = None) -> None:
                 out_f.write(in_f.read())
             print(f"  Appended light-tone entries from {lighttone_output}")
 
+    # Step 8b: Orthography normalization (recommended spellings first).
+    # Runs after phrases/light-tone so their weight-margin picks keep
+    # seeing pre-normalization rows (a +1 sibling would break the margin
+    # and silently drop generated rows).
+    if dict_rebuilt and dict_yaml.exists():
+        normalize_cmd = [python, "scripts/convert_chhoetaigi.py", "--normalize-dict", str(dict_yaml)]
+        if kipsutian_csv and kipsutian_csv.exists():
+            normalize_cmd.extend(["--kipsutian-csv", str(kipsutian_csv)])
+        if identity_freq.exists():
+            normalize_cmd.extend(["--identity-freq", str(identity_freq)])
+        steps_ok &= run_step("Normalize orthography (教典 recommended spellings)", normalize_cmd)
+
     # Step 9: Enforce long-word-first weight invariant (PLAN section 9-1A)
     if dict_rebuilt and dict_yaml.exists():
         try:
