@@ -11,6 +11,19 @@ import { loadDict } from "./dict.js?v=27";
 const DATA = new URL("../data-public/", import.meta.url);
 const has = (id) => Boolean(document.getElementById(id));
 
+// 方向鈕：模組一執行就接手（毋等 jQuery、毋等下面的動態 import）。較早佇
+// import 了才縛，網路較慢時，載入中點「羅→漢」會落空：鈕仔無變、結果照
+// 漢→羅出（羅馬字原樣倒轉來）。載入中點的方向記佇 preDir＋鈕仔視覺，
+// initConverter 了才交予伊（移除這个 listener，避免雙重處理）。
+let preDir = null;
+const onPreDir = (ev) => {
+  const b = ev.target.closest?.(".seg-btn[data-dir]");
+  if (!b) return;
+  preDir = b.dataset.dir;
+  for (const x of document.querySelectorAll(".seg-btn[data-dir]")) x.classList.toggle("is-active", x === b);
+};
+if (has("cv-in")) document.addEventListener("click", onPreDir);
+
 // worker：fetch＋parse＋反查索引攏佇背景，閣分段傳——主線程逐段
 // yield，無 half長 long task（fallback：直接載，較簡但會阻塞）
 const loadViaWorker = () => new Promise((resolve, reject) => {
@@ -48,22 +61,13 @@ const ready = async () => {
   const vocab = has("vb-in");
   if (!convert && !vocab) return;
   const [{ initConverter }, { initGrammarCheck }, { initVocab }, { initTTS }] = await Promise.all([
-    convert ? import("./ui/converter.js?v=32") : {},
+    convert ? import("./ui/converter.js?v=33") : {},
     convert ? import("./ui/grammarcheck.js?v=29") : {},
     vocab ? import("./ui/vocab.js?v=27") : {},
     // 語音 UI 佮轉換做伙載：詞典好就即時縛事件，免得使用者早勾、事件落空
     has("tts-enable") ? import("./ui/tts.js?v=10") : {},
   ]);
 
-  // 詞典載入中（5–10 秒）方向鈕就先會動：記方向＋鈕仔視覺切換，
-  // initConverter 了照用（off click.preinit 收掉，避免雙重綁）。
-  let preDir = null;
-  $(".seg-btn[data-dir]").on("click.preinit", (ev) => {
-    const $b = $(ev.currentTarget);
-    preDir = $b.data("dir");
-    $(".seg-btn[data-dir]").removeClass("is-active");
-    $b.addClass("is-active");
-  });
   try {
     const hints = convert
       ? await fetch(new URL("hints.json", DATA))
@@ -76,6 +80,7 @@ const ready = async () => {
       })));
     $("#load-state").remove();
     if (convert) {
+      document.removeEventListener("click", onPreDir);
       const conv = initConverter(dict, hints, initGrammarCheck(hints), rev, preDir);
       if (initTTS) initTTS(conv);
       // 例句卡：點了直接轉換、看變調讀音＋POJ

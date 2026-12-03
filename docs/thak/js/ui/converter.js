@@ -216,9 +216,8 @@ export function initConverter(dict, hints, grammarCheck, revIn = null, preDirIn 
   $("#cv-in").on("input", () => {
     if ($("#cv-live").prop("checked")) run();
   });
-  // 詞典載入中就點方向鈕（main.js 的 .preinit handler 已記方向、
-  // 鈕仔視覺嘛有動）：init 了照用，並且收掉 preinit handler 避免雙重綁。
-  $(".seg-btn[data-dir]").off("click.preinit");
+  // 詞典載入中就點方向鈕：main.js 的原生 listener 已記方向、鈕仔視覺嘛有動
+  // （伊佇 init 進前就移除）——init 了照用。
   if (preDirIn && preDirIn !== "h2r") applyDir(preDirIn);
   $(".copy").on("click", (ev) => {
     const $b = $(ev.currentTarget);

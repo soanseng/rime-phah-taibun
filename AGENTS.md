@@ -130,6 +130,7 @@ rime-phah-taibun/
     ├── test_try_practice.py       # node --test tests/js/：練習比對（TL/POJ 等價、對位、評分）、來源、本機記錄
     │                               #   含 check-corpus.test.mjs：教典 200 句誤報率／華語檢出率門檻（寫作檢查規則把關）
     ├── test_thak_tools.py         # bun 跑轉換工具羅→漢回歸斷言
+    ├── test_convert_page_e2e.py   # -m e2e 真 Chromium：轉換頁模組慢到（3 秒）時一開就點「羅→漢」，方向袂使落空（無 Chromium/jQuery CDN 則 skip）
     ├── test_tts_assets.py         # 語音模型部署把關：docs/ 逐檔 ≤25 MiB、切塊合起來 sha256 對、parts 檔名含版本
     ├── test_pronounce_page.py     # 拼音發音教學：課程涵蓋韻母/聲母/聲調/變調/POJ、逐題有音檔、官方網址、第 8 調照書面
     ├── test_build_article_data.py # 讀文章：版面重組（右欄續文、作者、私用區字）、目錄篇數、音檔一對一
