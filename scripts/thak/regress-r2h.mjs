@@ -39,6 +39,10 @@ ok("的 選中", r2.han.includes("的"));
 // 教典推薦用字（rime 正規化配對 → dict.json p）：kap 接合寫「敆」，語料無差距時推薦寫法排頭前
 ok("kap-pâng → 敆房", decodeTlToHan("kap-pâng", rev, lm).han === "敆房");
 ok("kap-io̍h-á → 敆藥仔", decodeTlToHan("kap-io̍h-á", rev, lm).han === "敆藥仔");
+// 教典主詞目讀音（bóo-mí-lâng）補入轉換詞典：本典層干焦有 boo2 mih4 lang5，較早切做 某猛人
+ok("Bóo-mí-lâng → 某乜人", decodeTlToHan("Bóo-mí-lâng", rev, lm).han === "某乜人");
+// 補讀音附佇後壁：漢→羅預設讀音（第一个）毋變
+ok("某乜人 頭一个讀音毋變", dict["某乜人"].r[0] === "boo2 mih4 lang5");
 // 標點/換行/未命中原樣保留
 const keep = decodeTlToHan("Guá kin-á-ji̍t beh khì Tâi-pak.\nLí kám ē? xyz!", rev, lm);
 ok("換行保留", keep.han.includes("\n"));

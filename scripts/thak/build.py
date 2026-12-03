@@ -251,6 +251,25 @@ def build(mode: str, rime: Path, out_dir: Path) -> None:
             cs = [r for r, _ in sorted(d.items(), key=lambda kv: -kv[1])]
             table[w] = [r for r in cs if sane(w, r)] + [r for r in cs if not sane(w, r)]
 
+    # 教典主詞目讀音（含又唸作／俗唸作）：轉換詞典已經有這个詞、煞欠教典讀音
+    # 的，附佇讀音清單後壁——羅→漢反查會當對著（bóo-mí-lâng → 某乜人，較早
+    # 本典層干焦 boo2 mih4 lang5，切做 某猛人）；漢→羅預設讀音（頭一个）毋變。
+    # 干焦 ≥2 字的詞：單字補文讀／又音會增加單音節同音競爭（實測 的 tik、
+    # 頭 thio 搶走 竹塹、挑），羅→漢反倒變穤。
+    reg("moereading", "教育部《臺灣台語常用詞辭典》主詞目讀音（CC BY-ND 3.0 TW，標示來源）"
+        "——干焦補轉換詞典已有詞條欠的讀音")
+    kautians = sorted((data / "KipSutianDataMirror" / "public").glob("*/bunji/kautian.csv"))
+    if kautians:
+        with open(kautians[-1], encoding="utf-8-sig") as f:
+            for e in cc.parse_kipsutian_main_csv(f, include_roman_outputs=False):
+                w = e["hanlo"]
+                if len(w) < 2 or w not in table or "--" in e["kip_input"]:
+                    continue
+                r = " ".join(e["rime_key"].split())
+                if r not in table[w] and sane(w, r):
+                    table[w].append(r)
+                    manifest["moereading"]["entries"] += 1
+
     # 教典推薦用字 (rime 正規化步驟寫出 data/orthography_pairs.tsv:
     # 舊寫法→推薦寫法, 仝讀音): 兩个寫法攏佇轉換詞典的讀音, 推薦寫法就標
     # p（讀音清單）, 羅→漢解碼平分時排頭前; 語料若有明確證據猶原照語料。
