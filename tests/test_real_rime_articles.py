@@ -409,6 +409,11 @@ def test_article_corpus_first_candidate_ratchet(real_rime_articles, article_corp
     2026-12 重新起基: 教典推薦用字正規化 + 轉換工具 runi/推薦寫法 改了 roman.json 分詞,
     列集換 391/新 523 (5,420→5,552); 全部 top-1 0.6747→0.6785, 兩爿攏有的 5,029 列
     0.6606→0.6612 (失 2 得 5), 零「找不到」。
+
+    2026-12 已知退步 (使用者接受、另外處理): 沒落 bue7 loh8→袂落 正規化了後, 轉換工具
+    左到右貪食最長詞共 0402-40「放袂落心」切做 袂落+心 (正確是 袂+落心), 列
+    「落心 loh8 sim1」(rank 1) 無去, 干焦拍掉這列。根因是延伸詞會切破本典詞——文章
+    2,660 段有 456 段受影響 (的王|爺、人信|仰), 待轉換工具分詞改進時處理。
     """
     states = real_rime_articles
     rows, _ = article_corpus

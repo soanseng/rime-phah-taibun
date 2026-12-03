@@ -58,6 +58,11 @@ def test_landing_wordlength_chart_matches_dictionary():
     for key, count in buckets.items():
         assert rendered.get(key) == str(count), f"{key}-syllable bucket: page {rendered.get(key)} vs dict {count}"
     assert sum(int(v) for v in rendered.values()) == total
+    # The visible label must be the same number, not a stale copy.
+    shown = re.findall(r'data-count="(\d+)".*?class="wl-value">([\d,]+)<', chart.group(0), re.S)
+    assert len(shown) == len(rows)
+    for count, label in shown:
+        assert label == f"{int(count):,}", f"chart label {label} vs data-count {count}"
 
 
 def test_landing_multi_reading_stat_and_examples_match_dictionary():
