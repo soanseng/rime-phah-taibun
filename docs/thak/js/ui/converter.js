@@ -129,8 +129,20 @@ export function initConverter(dict, hints, grammarCheck, revIn = null, preDirIn 
   };
   const paintR2H = () => {
     const input = String($("#cv-in").val() ?? "");
+    // 語言模型猶咧載：先毋出貪婪反查（同音揀字較穤，會先出怪字才換），
+    // 等載好才畫；載入失敗（lm === false）才退回貪婪反查。
+    if (lm === null) {
+      ensureLM().then(() => { if (dir === "r2h") paint(); });
+      r2h.pieces = [];
+      $("#cv-h1").text("漢字（實驗）");
+      $("#cv-h2").text("詞對照");
+      $("#cv-tl").text(input.trim() ? "語言模型載入中…" : "—");
+      $("#cv-poj").empty().removeClass("roman").text("—");
+      $("#cv-anno").hide().empty();
+      $("#cv-gram").hide().prop("hidden", true).empty();
+      return;
+    }
     const r = lm ? decodeTlToHan(input, rev, lm) : tlToHan(input, rev);
-    if (!lm) ensureLM().then((m) => { if (m && dir === "r2h") paint(); });
     r2h.pieces = r2hPieces(r);
     r2h.overrides.clear();
     $("#cv-h1").text("漢字（實驗）");

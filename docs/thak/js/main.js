@@ -61,7 +61,7 @@ const ready = async () => {
   const vocab = has("vb-in");
   if (!convert && !vocab) return;
   const [{ initConverter }, { initGrammarCheck }, { initVocab }, { initTTS }] = await Promise.all([
-    convert ? import("./ui/converter.js?v=33") : {},
+    convert ? import("./ui/converter.js?v=34") : {},
     convert ? import("./ui/grammarcheck.js?v=29") : {},
     vocab ? import("./ui/vocab.js?v=27") : {},
     // 語音 UI 佮轉換做伙載：詞典好就即時縛事件，免得使用者早勾、事件落空
