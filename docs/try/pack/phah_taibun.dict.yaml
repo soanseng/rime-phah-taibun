@@ -5,8 +5,6 @@ version: "0.12.0"
 sort: by_weight
 use_preset_vocabulary: false
 ...
-一个一個	tsit8 e5 tsit8 e5	59162
-一個一個	tsit8 e5 tsit8 e5	59161
 紲落來的	sua3 loh8 lai5 e5	51594
 烏山頭水庫風景區	oo1 suann1 thau5 tsui2 khoo3 hong1 king2 khu1	50999
 手指頭仔	tshiu2 tsing2 thau5 a2	50696
@@ -40,7 +38,8 @@ use_preset_vocabulary: false
 中央研究院	tiong1 iong1 gian2 kiu3 inn7	39467
 後龍鎮	au7 lang5 tin3	39442
 陽明山國家公園	iong5 bing5 san1 kok4 ka1 kong1 hng5	39278
-一个一个	tsit8 e5 tsit8 e5	39149
+一个一个	tsit8 e5 tsit8 e5	39150
+一個一個	tsit8 e5 tsit8 e5	39149
 臺灣高速鐵路	tai5 uan5 ko1 sok4 thih4 loo7	38997
 bē曉得講	be7 hiau2 tit4 kong2	38990
 會使看著	e7 sai2 khuann3 tioh8	38602
@@ -3696,10 +3695,11 @@ m̄成三兩	m7 tsiann5 sann1 nng7	20289
 大農場	tua7 long5 tiunn5	20182
 樂利路	lok8 li7 loo7	20181
 西部平原	se1 poo7 ping5 guan5	20180
+畫一不二	ue7 it4 put4 li7	20179
+劃一不二	ue7 it4 put4 li7	20178
 的邊仔	e5 pinn1 a2	20178
 邊仔的	pinn1 a2 e5	20178
 佮一般的	kap4 it4 puann1 e5	20177
-劃一不二	ue7 it4 put4 li7	20177
 實際測量	sit8 tse3 tshik4 liong7	20177
 庄仔底	tsng1 a2 te2	20177
 鳥鼠藥	niau2 tshu2 ioh8	20177
@@ -4441,7 +4441,7 @@ khiú手後靪	khiu2 tshiu2 au7 tinn1	19378
 寶斗鎮	po2 tau2 tin3	19358
 風水先生	hong1 sui2 sian1 sinn1	19356
 姑表姊妹	koo1 piau2 tsi2 be7	19355
-五个五個	goo7 e5 goo7 e5	19353
+五个五个	goo7 e5 goo7 e5	19353
 單擺原理	tuann1 pai2 guan5 li2	19353
 機器人	ki1 khi3 lang5	19353
 芋莖菜尾	oo7 huainn5 tshai3 be2	19353
@@ -4785,9 +4785,9 @@ tsńg頭仔	tsng2 thau5 a2	19020
 百分數圓形圖	pah4 hun1 soo3 inn5 hing5 too5	18994
 後竹圍街	au7 tik4 ui5 kue1	18993
 節省用水	tsiat4 sing2 iong7 tsui2	18993
+魚鱗𤺅仔	hi5 lan5 tshe3 a2	18993
 七十外	tshit4 tsap8 gua7	18992
-魚鱗𤺅仔	hi5 lan5 tshe3 a2	18992
-裂裂觳柝	li2 li2 khok4 khok4	18989
+裂裂觳觳	li2 li2 khok4 khok4	18989
 小三牲	sio2 sam1 sing1	18988
 萬板路	ban7 pan2 loo7	18988
 裂裂柝柝	li2 li2 khok4 khok4	18988
@@ -5362,6 +5362,7 @@ khah停仔	khah4 thing5 a2	18507
 民族西路	bin5 tsok8 se1 loo7	18455
 上下平分	siong7 ha7 ping5 hun1	18453
 無依無倚	bo5 i1 bo5 ua2	18453
+澈底澄清	thiat4 tue2 ting5 tshing1	18451
 結果擲捒	kiat4 ko2 tan3 sak4	18451
 講白賊	kong2 peh8 tshat8	18451
 後勁溪	au7 nge7 khe1	18450
@@ -5568,6 +5569,7 @@ khah停仔	khah4 thing5 a2	18507
 無路用	bo5 loo7 iong7	18282
 山脚路	suann1 kha1 loo7	18276
 山腳路	suann1 kha1 loo7	18276
+澈底澄清	thiat4 te2 ting5 tshing1	18275
 茂林遊客中心	boo7 lim5 iu5 kheh4 tiong1 sim1	18275
 徹底澄清	thiat4 te2 ting5 tshing1	18274
 綠島遊客中心	lik8 too2 iu5 kheh4 tiong1 sim1	18274
@@ -6495,8 +6497,8 @@ m̄是勢	m7 si7 se3	17589
 未曾未	bue7 tsing5 bue7	17565
 腳尾燭	kha1 be2 tsik4	17565
 四分音符	si3 hun1 im1 hu5	17564
+魚鱗𤺅仔	hu5 lan5 tshe3 a2	17563
 捷看尻川	tsiap8 khuann3 kha1 tshng1	17562
-魚鱗𤺅仔	hu5 lan5 tshe3 a2	17562
 二十六秒	ji7 tsap8 lak8 bio2	17559
 錢架仔	tsinn5 ke3 a2	17557
 四十六秒	si3 tsap8 lak8 bio2	17556
@@ -6898,6 +6900,7 @@ m̄是勢	m7 si7 si3	17328
 無絕對	bo5 tsuat8 tui3	17261
 艱艱苦苦	kan1 kan1 khoo2 khoo2	17261
 叔伯姊妹	tsik4 peh4 tsi2 be7	17259
+畫時代	ue7 si5 tai7	17259
 眾人目	tsing3 lang5 bak8	17259
 劃時代	ue7 si5 tai7	17258
 滿腹牢騷	mua2 pak4 lau5 sau1	17258
@@ -8450,8 +8453,8 @@ gâu做人	gau5 tso3 lang5	16302
 如此仔如此	ju5 tshu2 a2 ju5 tshu2	16302
 毛了了	mng5 liau2 liau2	16302
 老古早	lau7 koo2 tsa2	16302
+南五味子	lam5 ngoo2 bi7 tsi2	16301
 袂得是	bue7 tit4 si7	16301
-南五味子	lam5 ngoo2 bi7 tsi2	16300
 沒得是	bue7 tit4 si7	16300
 女學生	li2 hak8 sing1	16298
 弄新娘	lang7 sin1 niu5	16298
@@ -9163,7 +9166,7 @@ bē見笑	bue7 kian3 siau3	15981
 頭前埕	thau5 tsing5 tiann5	15978
 嘴食物	tshui3 tsiah8 mih8	15977
 水師統領	tsui2 su1 thong2 ling2	15977
-袂了沒盡	bue7 liau2 bue7 tsin7	15977
+袂了袂盡	bue7 liau2 bue7 tsin7	15977
 頭門銃	thau5 mng5 tshing3	15977
 做過頭	tsue3 ke3 thau5	15976
 所得稅	soo2 tit4 sue3	15976
@@ -9752,11 +9755,11 @@ m̄著勢	m7 tioh8 si3	15766
 做風颱	tsue3 hong1 thai1	15751
 惹代誌	lia2 tai7 tsi3	15751
 下半年	e7 puann3 ni5	15750
-一疕庀仔	tsit8 phi2 phi2 a2	15749
 查母嶼	tsa1 boo2 su7	15749
 生理沒	sing1 li2 buat8	15749
-一庀庀仔	tsit8 phi2 phi2 a2	15748
+一疕疕仔	tsit8 phi2 phi2 a2	15748
 艱苦錢	kan1 khoo2 tsinn5	15748
+一庀庀仔	tsit8 phi2 phi2 a2	15747
 無人道	bo5 jin5 to7	15747
 公使大臣	kong1 sai3 tai7 sin5	15746
 早起晡	tsa2 khi2 poo1	15746
@@ -10091,6 +10094,7 @@ gín仔人	gin2 a2 lang5	15652
 崁腳溝排水	kham3 kha1 kau1 pai5 tsui2	15634
 糕仔頭	ko1 a2 thau5	15634
 衛生部	ue7 sing1 poo7	15634
+計畫書	ke3 ue7 su1	15634
 計劃書	ke3 ue7 su1	15633
 北埔老街	pak4 poo1 ku7 ke1	15632
 娥眉豆	ngoo5 bi5 tau7	15632
@@ -10588,7 +10592,6 @@ boeh親像	beh4 tshin1 tshiunn7	15484
 桌面頂	toh4 bin7 ting2	15479
 烏海水	oo1 hai2 tsui2	15479
 細號刺蔥	sue3 ho7 tshi3 tshang1	15479
-一疕疕仔	tsit8 phi2 phi2 a2	15478
 內垵北漁港	lai7 uann1 pak4 hi5 kang2	15477
 大學士	tai7 hak8 su7	15476
 崁頂鄉	kham3 ting2 hiong1	15476
@@ -11411,6 +11414,7 @@ m̄敢當	m7 kann2 tng1	15278
 上蓋濟	siong7 kai3 tse7	15238
 中國人	tiong1 kok4 lang5	15238
 女店員	li2 tiam3 uan5	15238
+感嘆詞	kam2 than3 su5	15238
 手肚肉	tshiu2 too2 bah4	15238
 柴印仔	tsha5 in3 a2	15238
 無天無良	bo5 thian1 bo5 liong5	15238
@@ -13613,6 +13617,7 @@ tuè-bē著陣	tue3 bo5 tioh8 tin7	14706
 好種族	ho2 tsing2 tsok8	14699
 搖頭丸	io5 thau5 uan5	14699
 桃園市	tho5 hng5 tshi7	14699
+橄欖球	kan1 na2 kiu5	14699
 的需求	e5 su1 kiu5	14699
 紅眠床	ang5 bin5 tshng5	14699
 除了予	ti5 liau2 hoo7	14699
@@ -14233,6 +14238,7 @@ m̄去	m7 khi3	14571
 犯人欺	huan7 lang5 khia1	14570
 輪到何落	lun5 kau3 to2 loh8	14570
 龜山頭	ku1 suann1 thau5	14570
+雜細籠	tsap8 se3 lang2	14569
 上歲頭	tsiunn7 hue3 thau5	14568
 九十歲的	kau2 tsap8 hue3 e5	14568
 十九歲的	tsap8 kau2 hue3 e5	14568
@@ -15273,7 +15279,7 @@ phīng運氣	phing3 un7 khi3	14385
 寮仔門	liau5 a2 mng5	14364
 新市五路	sin1 tshi7 goo7 loo7	14364
 時錶仔	si5 pio2 a2	14364
-楗來勁去	king7 lai5 king7 khi3	14364
+楗來楗去	king7 lai5 king7 khi3	14364
 死亡率	si2 bong5 lut8	14364
 臭火薰	tshau3 hue2 hun1	14364
 門字殼	bun5 ji7 khak4	14364
@@ -16207,7 +16213,7 @@ m̄限定	m7 han7 tiann7	14217
 白了工	peh8 liau2 kang1	14199
 的技術	e5 ki1 sut8	14199
 直心性	tit8 sim1 sing3	14199
-相報參號	sann1 po3 sann1 ho7	14199
+相報相號	sann1 po3 sann1 ho7	14199
 納厝稅	lap8 tshu3 se3	14199
 藥材王	ioh8 tsai5 ong5	14199
 金面頭	kim1 bin7 thau5	14199
@@ -16836,7 +16842,7 @@ me-lí-á	me1 li2 a2	14087
 炮仔心	phau3 a2 sim1	14086
 福順路	hok4 sun7 loo7	14086
 不上目	m7 tsiunn7 bak8	14085
-支支厘釐	tsi1 tsi1 li5 li5	14085
+支支厘厘	tsi1 tsi1 li5 li5	14085
 敢會	kam2 e7	14085
 烏魚kui	oo1 hi5 kui1	14085
 相捅頭	sio1 thong2 thau5	14085
@@ -17657,7 +17663,7 @@ pinn手尾	pinn1 tshiu2 be2	13962
 花枝船	hue1 ki1 tsun5	13958
 說明文	suat4 bing5 bun5	13958
 通m̄通	thang1 m7 thang1	13958
-白殕白昲	peh8 phu2 peh8 phu2	13957
+白殕白殕	peh8 phu2 peh8 phu2	13957
 耳空鬼	hi7 khang1 kui2	13957
 tshē人命	tshe7 jin5 bing7	13956
 北新竹	pak4 sin1 tik4	13956
@@ -18578,6 +18584,7 @@ kám仔貨	kam2 a2 he3	13822
 餐廳的	tshan1 thiann1 e5	13818
 全無膽懾	tsuan5 bo5 tann2 liap4	13817
 好遭遇	ho2 tso1 gu7	13817
+才來講	tsiah4 lai5 kong2	13817
 田雞仔	tshan5 ke1 a2	13817
 粉腸仔	hun2 tng5 a2	13817
 臭水溝	tshau3 tsui2 kau1	13817
@@ -19289,6 +19296,7 @@ khǹg著頭	khng3 tioh8 thau5	13750
 無沙無圾	bo5 sua1 bo5 sap4	13708
 牛性地	gu5 sing3 tue7	13708
 現做現報	hian7 tsue3 hian7 po3	13708
+畫清界線	ue7 tshing1 kai3 suann3	13708
 約號頭	iok4 ho7 thau5	13708
 紅外線	ang5 gua7 suann3	13708
 賊情命案	tshat8 tsing5 mia7 an3	13708
@@ -19960,6 +19968,7 @@ lia̍h魚個	liah8 hi5 e5	13613
 後斗銃	au7 tau2 tshing3	13606
 旗杆尾	ki5 kuann1 be2	13606
 烏蛄蟲	oo1 ku1 thang5	13606
+石沉大海	tsioh8 tim5 tua7 hai2	13606
 裝奇做怪	tsng1 ki5 tsue3 kuai3	13606
 鄧公路	ting7 kong1 loo7	13606
 開台聖王	khai1 tai5 sing3 ong5	13606
@@ -20256,7 +20265,7 @@ phah電影	phah4 tian7 iann2	13571
 牽性命	khan1 senn3 mia7	13562
 裁縫車	tshai5 hong5 tshia1	13562
 青瞑之	tshinn1 mi5 tsi1	13562
-呸頭唾面	phui3 thau5 phui3 bin7	13561
+呸頭呸面	phui3 thau5 phui3 bin7	13561
 泰山區	thai3 san1 khu1	13561
 貧惰仙	pin5 tuann7 sian1	13561
 同心肝	tang5 sim1 kuann1	13560
@@ -20590,30 +20599,10 @@ bat透透	pat4 thau3 thau3	13539
 專做名聲	tsuan1 tsue3 mia5 siann1	13517
 有歲矣	u7 he3 a7	13517
 枋仔崙	pang1 a2 lun7	13517
-滿千滿萬	mua2 tshing1 mua2 ban7	13517
-相思仔	siunn1 si1 a2	13517
-金魚蟲	kim1 hi5 thang5	13517
 風風雨雨	hong1 hong1 u2 u2	13517
-串口供	tshuan3 khau2 king1	13516
 化工業	hua3 kang1 giap8	13516
-台北小城	tai5 pak4 sio2 siann5	13516
-忠孝三路	tiong1 hau3 sann1 loo7	13516
-楔紅包	seh4 ang5 pau1	13516
 瓜笠仔	kue1 leh8 a2	13516
-粒仔血	liap8 a2 huih4	13516
 販賣機	huan3 be7 ki1	13516
-遇造化	tu2 tso7 hua3	13516
-風火目	hong1 hue2 bak8	13516
-墨盤盒	bak8 puann5 ah8	13515
-徛大頭	khia7 tua7 thau5	13515
-敗脾胃	pai7 pi5 ui7	13515
-文衡聖帝	bun5 hing5 sing3 te3	13515
-牽電火	khan1 tian7 hue2	13515
-近廟欺神	kun7 bio7 khi1 sin5	13515
-釣魚翁	tio3 hu5 ang1	13515
-雞母瀾	kue1 bu2 nua7	13515
-魚鱗扯	hi5 lan5 tshe2	13515
-坦橫生	than2 huainn5 senn1	13514
 治本	ti7 pun2	13514
 無受著	bo5 siu7 tioh8	13514
 真濟	tsin1 tsue7	13511
@@ -21086,6 +21075,7 @@ gín仔豚	gin2 a2 thun5	12950
 查埔囝	ta1 poo1 kiann2	12937
 爆冷門	pok8 ling2 mng5	12935
 得力助手	tit4 lik8 tsoo7 tshiu2	12934
+拍矸樂	phah4 kan1 lok8	12933
 拍矸轆	phah4 kan1 lok8	12932
 跳格仔	thiau3 keh4 a2	12932
 靴鞋	hia1 e5	12932
@@ -22103,6 +22093,7 @@ bih相找	bih4 sio1 tshue7	11608
 直溜溜	tit8 liu1 liu1	11385
 氣掣掣	khi3 tshuah4 tshuah4	11384
 青山綠水	tshing1 san1 lik8 sui2	11381
+䆀䆀火	bai2 bai2 hue2	11379
 冰淇淋	ping1 ki5 lim5	11379
 香油錢	hiunn1 iu5 tsinn5	11379
 了後	liau2 au7	11378
@@ -23153,6 +23144,7 @@ gìm龜雞	gim3 ku1 ke1	10662
 頭家	thau5 ke1	10099
 抄近路	tshau1 kin7 loo7	10098
 看出	khuann3 tshut4	10097
+實櫼櫼	tsat8 tsinn1 tsinn1	10096
 父公業	pe7 kong1 giap8	10096
 不過	put4 ko3	10095
 到期	kau3 ki5	10095
@@ -31682,7 +31674,7 @@ bē曉	bue7 hiau2	7864
 耳空	hinn7 khang1	7847
 補貼	poo2 thiap4	7847
 哥哥	ko1 ko1	7846
-溶膎鮭	iunn5 kue5 kue5	7846
+溶膎膎	iunn5 kue5 kue5	7846
 舵船	tua7 tsun5	7846
 船舵	tsun5 tua7	7846
 調到	tiau3 kau3	7846
@@ -38043,6 +38035,7 @@ pān勢	pan7 se3	6632
 厚雨	kau7 hoo7	6630
 古井	koo2 tsinn2	6630
 民情	bin5 tsing5	6630
+炮火	phau3 hue2	6630
 煏空	piak4 khang1	6630
 礤冰	tshuah4 ping1	6630
 紲後	sua3 au7	6630
@@ -38390,6 +38383,7 @@ kán婢	kan2 pi7	6573
 謊報	hong2 po3	6572
 挨推	e1 the1	6571
 嚴防	giam5 hong5	6570
+才著	tsiah4 tioh8	6570
 打歹	phah4 phainn2	6570
 擲捒	tan3 sak4	6570
 散文	san3 bun5	6570
@@ -39926,6 +39920,7 @@ siān-siān	sian7 sian7	6302
 賢會	hian5 hue7	6298
 重量	tiong7 liong7	6298
 開台	khai1 tai5	6298
+仇家	siu5 ka1	6297
 反光	huan2 kng1	6297
 孕育	in7 iok8	6297
 忍痛	jim2 thiann3	6297
@@ -40541,6 +40536,7 @@ láu仔	lau2 a2	6178
 腳頭	kha1 thau5	6176
 鉤椅	kau1 i2	6176
 鴨角	ah4 kak4	6176
+炮轟	phau3 hong1	6175
 突顯	tut8 hian2	6175
 容量	iong5 liong7	6174
 忠孝	tiong1 hau3	6174
@@ -40709,7 +40705,7 @@ khà-sàng	kha3 sang3	6137
 綑縛	khun2 pak8	6134
 謗影	pong3 iann2	6134
 鰲鼓	go5 koo2	6134
-災萎	tse1 tse1	6133
+災災	tse1 tse1	6133
 膀胱	phong5 kong1	6133
 藏bī	tshang3 bi7	6133
 厘厘	li5 li5	6132
@@ -41187,6 +41183,7 @@ phah噠	phah4 tat8	6032
 血絲	hueh4 si1	6030
 詐財	tsa3 tsai5	6030
 車拼	tshia1 piann3	6030
+下脣	e7 tun5	6029
 包車	pau1 tshia1	6029
 天龍	thian1 liong5	6029
 秘密	pi3 bit8	6029
@@ -41478,7 +41475,7 @@ tàm頭	tam3 thau5	5972
 色狼	sik4 long5	5964
 難移	lan5 i5	5964
 好淫	honn3 im5	5963
-挐茹	ju5 ju5	5963
+挐挐	ju5 ju5	5963
 煉鋼	lian7 kng3	5963
 不德	put4 tik4	5962
 稱霸	tshing1 pa3	5962
@@ -41696,7 +41693,7 @@ khuî儉	khiu5 khiam7	5934
 he龜	he1 ku1	5911
 開嘴	khui1 tshui3	5911
 傷跡	siong1 jiah4	5910
-呸唾	phui3 phui3	5910
+呸呸	phui3 phui3	5910
 唸唸	liam7 liam7	5909
 唾唾	phui3 phui3	5909
 憨慢	ham1 ban7	5909
@@ -42098,6 +42095,7 @@ pûn氣	pun5 khui3	5817
 毀損	hui2 sun2	5812
 物力	but8 lik8	5812
 磅表	pong7 pio2	5812
+遛狗	liu3 kau2	5812
 銅疕	tang5 phi2	5812
 phah損	phah4 sng2	5811
 蜜蜂	bit8 phang1	5811
@@ -42385,6 +42383,7 @@ bā-hio̍h	ba7 hioh8	5730
 遺產	i5 san2	5728
 乞討	khit4 tho2	5727
 低溫	ke7 un1	5727
+沉亡	tim5 bong5	5727
 討乞	tho2 khit4	5727
 頓倒	tun3 tau2	5727
 收囥	siu1 khng3	5726
@@ -42636,6 +42635,7 @@ thìng候	thing3 hau7	5674
 tháu氣	thau2 khui3	5653
 跤曲	kha1 khiau1	5652
 寒冬	han5 tong1	5651
+沉淪	tim5 lun5	5651
 管轄	kuan2 hat8	5651
 囥床	khong3 tshng5	5650
 沈淪	tim5 lun5	5650
@@ -43359,7 +43359,7 @@ tshiám仔	tshiam2 a2	5403
 鷓鴣	tsia3 koo1	5381
 khiàn損	khian3 sng2	5380
 國慶	kok4 khing3	5380
-擛搧	iat8 iat8	5380
+擛擛	iat8 iat8	5380
 搧搧	iat8 iat8	5379
 坦豎	than2 khia7	5378
 豆殼	tau7 khak4	5378
@@ -43505,7 +43505,7 @@ làng空	lang3 khang1	5316
 獲勝	hik8 sing3	5314
 香客	hiunn1 kheh4	5314
 偷抾	thau1 khioh4	5313
-漚腐	au3 au3	5313
+漚漚	au3 au3	5313
 thún踏	thun2 tah8	5312
 商銀	siong1 gin5	5312
 濫墾	lam7 khun2	5312
@@ -43534,7 +43534,7 @@ thún踏	thun2 tah8	5312
 分批	hun1 phue1	5300
 出招	tshut4 tsiau1	5297
 撥出	puah4 tshut4	5297
-捆綑	khun2 khun2	5296
+捆捆	khun2 khun2	5296
 東山	tong1 san1	5296
 攤還	thuann1 hing5	5295
 曠曠	long3 khong3	5295
@@ -43691,7 +43691,7 @@ lān-sui	lan7 sui1	5228
 輕耍	khin1 sng2	5200
 撤出	thiat4 tshut4	5199
 耕田	king1 tian5	5198
-鬖散	sam3 sam3	5198
+鬖鬖	sam3 sam3	5198
 散散	sam3 sam3	5197
 過量	kue3 liang7	5195
 青椒	tshenn1 tsio1	5195

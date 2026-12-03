@@ -405,6 +405,10 @@ def test_article_corpus_first_candidate_ratchet(real_rime_articles, article_corp
 
     2026-11 重新起基 (使用者接受): 拿掉 iTaigi、植物名彙、白話字文獻館, 教育部詞條權重
     1000→1500 了後, 5,420 列 top-1 失 61 得 56 (0.6756→0.6747)。
+
+    2026-12 重新起基: 教典推薦用字正規化 + 轉換工具 runi/推薦寫法 改了 roman.json 分詞,
+    列集換 391/新 523 (5,420→5,552); 全部 top-1 0.6747→0.6785, 兩爿攏有的 5,029 列
+    0.6606→0.6612 (失 2 得 5), 零「找不到」。
     """
     states = real_rime_articles
     rows, _ = article_corpus

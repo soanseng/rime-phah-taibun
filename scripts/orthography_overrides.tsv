@@ -2,17 +2,17 @@
 # Read by scripts/convert_chhoetaigi.py (normalize_dict_file, build_all Step 8b).
 # Columns: old<TAB>rime_key<TAB>new<TAB>decision<TAB>basis
 #   apply: add `new` as the recommended spelling one weight above `old` (old stays a candidate)
-#   deny : keep `old` on top; block the automatic 教典 異用字 char-map rewrite for this word
+#   deny : block only the rewrite old→new named in this row (other rewrites of `old` still apply)
 # A corpus guard still applies to `apply`: if the 教典-orthography corpus (identity_freq)
 # attests `old` but never `new`, the row is skipped.
-一個一個	tsit8 e5 tsit8 e5	一个一個	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+一個一個	tsit8 e5 tsit8 e5	一个一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一個一斤	tsit8 e5 tsit8 kun1	一个一斤	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一個人	tsit8 e5 lang5	一个人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一個半斤曲	tsit8 e5 puann3 kin1 khiau3	一个半斤曲	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一個錢	tsit8 e5 tsinn5	一个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一個面	tsit8 e5 bin7	一个面	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 一好佮一懛	tsit8 ho2 kah4 tsit8 tai1	一好佮一呆	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
-一庀庀仔	tsit8 phi2 phi2 a2	一疕庀仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+一庀庀仔	tsit8 phi2 phi2 a2	一疕疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 一捧箭	tsit8 phang5 tsinn3	一捀箭	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
 一撈一臭	tsit8 la7 tsit8 tshau3	一抐一臭	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 一旋	tsit8 seh8	一踅	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
@@ -22,6 +22,7 @@
 七推五耙	tshit4 tshia1 goo7 pe5	七捙五耙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
 三個半人	sann1 e5 puann3 lang5	三个半人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 三個錢	sann1 e5 tsinn5	三个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+三歎	sam1 than3	三嘆	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 三遇四毋着	sann1 tu2 si3 m7 tioh8	三遇四毋著	apply	教典仝音詞證據 着急/著急; AI 判仝詞 + 人工審字對
 上梏	tsiunn7 khau3	上銬	apply	教典仝音詞證據 手梏/手銬; AI 判仝詞 + 人工審字對
 上蓋儕	siang7 kai3 tse7	上蓋濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
@@ -29,9 +30,11 @@
 上行	tsiunn7 tsua7	上逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 上銑	tsiunn7 sian1	上鉎	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
 上頭撈屎	tsiunn7 thau5 la7 sai2	上頭抐屎	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+下唇	e7 tun5	下脣	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 下錠	he7 tiann7	下碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
 且藏	tshiann2 khng3	且囥	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
 丘萍	khiu1 phio5	丘薸	apply	教典仝音詞證據 水萍/水薸; AI 判仝詞 + 人工審字對
+串瓜子	tshng2 kue1 tsi2	吮瓜子	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 串芛	tshuan3 inn2	串穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
 之龜溜	tsi1 ku1 liu3	之龜遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 九籠糖十一個頭家	kau1 lang2 thng5 tsap8 it4 e5 thau5 ke1	九籠糖十一个頭家	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
@@ -44,8 +47,9 @@
 了傢伙	liau2 ke1 hue2	了家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
 了儕咯	liau2 tse7 loo3	了濟咯	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
 二門槍	ji7 mng5 tshing3	二門銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
-五個五個	goo7 e5 goo7 e5	五个五個	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+五個五個	goo7 e5 goo7 e5	五个五个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 五個錢	goo7 e5 tsinn5	五个錢	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+五味籽	ngoo2 bi7 tsi2	五味子	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 五穀籽	ngoo2 kok4 tsi2	五穀子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
 五筋鮭	goo7 kun1 ke5	五筋膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
 五錢仔	goo7 sian2 a2	五仙仔	apply	教典仝音詞證據 銅錢/銅仙; AI 判仝詞 + 人工審字對
@@ -60,7 +64,7 @@
 住局	tiau5 kiok8	牢局	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 住得	tua3 teh4	蹛得	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
 住心	tiau5 sim1	牢心	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
-住心住肝	tiau5 sim1 tiau5 kuann1	牢心住肝	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
+住心住肝	tiau5 sim1 tiau5 kuann1	牢心牢肝	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 住戲	tua3 hi3	蹛戲	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
 住落性	tua3 loh8 sing3	蹛落性	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
 住賊	tua3 tshat8	蹛賊	apply	教典仝音詞證據 借住/借蹛; AI 判仝詞 + 人工審字對
@@ -78,6 +82,7 @@
 促耳	tsak4 hi7	齪耳	apply	教典仝音詞證據 促嘈/齪嘈; AI 判仝詞 + 人工審字對
 俾彼	hoo7  he1	予彼	apply	教典仝音詞證據 俾伊/予伊; AI 判仝詞 + 人工審字對
 倒坦蓋	to2 than2 khap4	倒坦匼	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
+倒欺	to3 khia1	倒欹	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 倒頭掙	to3 thau5 tsinn1	倒頭櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 倕糬	thui7 tsi5	倕糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
 值大代	ti7 tua7 tai7	底大代	apply	教典仝音詞證據 值代/底代; AI 判仝詞 + 人工審字對
@@ -104,7 +109,9 @@
 做硌硞	tso3 lok8 khok8	做碌硞	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
 做硌硞	tsue3 lok8 khok8	做碌硞	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
 偷束	thau1 tsah4	偷紮	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
-傖傖	song5 song5	倯傖	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+傍聽	pong5 thing3	旁聽	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+傍邊	pong5 pian1	旁邊	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+傖傖	song5 song5	倯倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 傖壁壁	song5 piah4 piah4	倯壁壁	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 傖筒	song5 tang5	倯筒	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 傖筒氣	song5 tang5 khi3	倯筒氣	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
@@ -116,7 +123,8 @@
 儕彌滿	tse7 mi2 mua2	濟彌滿	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
 儕彌滿	tsue7 mi2 mua2	濟彌滿	apply	教典仝音詞證據 儕話/濟話; AI 判仝詞 + 人工審字對
 允頓	un2 tam3	允頕	apply	教典仝音詞證據 頓低/頕低; AI 判仝詞 + 人工審字對
-入頑出頑	jip8 ban5 tshut4 ban5	入蠻出頑	apply	教典仝音詞證據 頑皮/蠻皮; AI 判仝詞 + 人工審字對
+兔唇	thoo3 tun5	兔脣	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+入頑出頑	jip8 ban5 tshut4 ban5	入蠻出蠻	apply	教典仝音詞證據 頑皮/蠻皮; AI 判仝詞 + 人工審字對
 內山傖	lai7 suann1 song5	內山倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 內行個	lai7 hang5 e5	內行个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 兩個仔	nng7 e5 a2	兩个仔	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
@@ -138,17 +146,26 @@
 分釐絲仔	hun1 li5 si1 a2	分厘絲仔	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
 初合房	tshoo1 kap4 pang5	初敆房	apply	kap 接合/調配; 教典700 #192、LKK #192 寫敆; 逐詞審台日/台華解說
 到彼個時	kau3 hit4 e5 si5	到彼个時	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+刻劃	khik4 ue7	刻畫	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 剔擱	thik4 kak8	剔捔	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
 剝殼	peh4 khak4	擘殼	apply	教典仝音詞證據 剝開/擘開; AI 判仝詞 + 人工審字對
 剩下得	tshun1 he7 teh4	賰下得	apply	教典仝音詞證據 剩錢/賰錢; AI 判仝詞 + 人工審字對
 剩長	tshun1 tiong5	賰長	apply	教典仝音詞證據 剩錢/賰錢; AI 判仝詞 + 人工審字對
 創耍個	tshong3 sng2 e5	創耍个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+劃一	ue7 it4	畫一	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃一不二	ue7 it4 put4 li7	畫一不二	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃定	ue7 ting7	畫定	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃時代	ue7 si5 tai7	畫時代	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃歸	ue7 kui1	畫歸	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃清界線	ue7 tshing1 kai3 suann3	畫清界線	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃界	ue7 kai3	畫界	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+劃策	ue7 tshik4	畫策	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 加冬鮭	ka1 tang1 kue5	加冬膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
 加圇個	ka1 nng7 e5	加圇个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 加遷	ke1 tshian5	加延	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
 加長個	ke1 tiong5 e5	加長个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
-勁來勁去	king7 lai5 king7 khi3	楗來勁去	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
-勁勁	king7 king7	楗勁	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勁來勁去	king7 lai5 king7 khi3	楗來楗去	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
+勁勁	king7 king7	楗楗	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
 勁灶	king7 tsau3	楗灶	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
 勁轎腳	king7 kio7 kha1	楗轎腳	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
 勼之溜	kiu1 tsi1 liu3	勼之遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
@@ -161,13 +178,18 @@
 午時砲	goo7 si5 phau3	午時炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
 半個	puann3 e5	半个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 半遮門	puann3 tsah8 mng5	半閘門	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
+即來講	tsiah4 lai5 kong2	才來講	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 即個	tsiah4 e5	即个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+即是咧	tsiah4 si7  leh4	才是咧	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 即纔光	tsiah4 tshim2 kng1	即寢光	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+即著	tsiah4 tioh8	才著	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+即閣來	tsiah4 koh4 lai5	才閣來	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 卷壓	kng3 teh4	卷硩	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 卸槍	sia3 tshing3	卸銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 卸錠	sia3 tiann7	卸碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
 厚唇	kau7 tun5	厚脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 厚心思	kau7 sim1 su7	厚心事	apply	教典仝音詞證據 心思/心事; AI 判仝詞 + 人工審字對
+厚煙塵	kau7 ian1 thun5	厚煙黗	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 參仝	sann1 kang5	相仝	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參仝	sann1 kang7	相仝	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參依倚	sann1 i1 ua2	相依倚	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
@@ -176,7 +198,7 @@
 參倚近	sann1 ua2 kun7	相倚近	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參合	sann1 hah8	相合	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參唬	sann1 hoo2	相唬	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
-參報參號	sann1 po3 sann1 ho7	相報參號	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
+參報參號	sann1 po3 sann1 ho7	相報相號	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參夾	sann1 kah4	相夾	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參幫贊	sann1 pang1 tsan7	相幫贊	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 參拚	sann1 piann3	相拚	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
@@ -198,8 +220,10 @@
 反蓋	ping2 khap4	反匼	apply	教典仝音詞證據 倒蓋/倒匼; AI 判仝詞 + 人工審字對
 受恿	siu7 sing7	受倖	apply	教典仝音詞證據 寵恿/寵倖; AI 判仝詞 + 人工審字對
 受恿囝	siu7 sing7 kiann2	受倖囝	apply	教典仝音詞證據 寵恿/寵倖; AI 判仝詞 + 人工審字對
+口燥唇乾	khoo2 so3 tun5 kan1	口燥脣乾	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 叨一個	toh4 tsit8 e5	叨一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 叫耍個	kio3 sng2 e5	叫耍个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+可歎	kho2 than3	可嘆	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 可精惡	kho2 siau5 oo3	可潲惡	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 司公袂	sai1 kong1 ng2	司公䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
 各件	tak8 kiann7	逐件	apply	教典仝音詞證據 各家/逐家; AI 判仝詞 + 人工審字對
@@ -247,20 +271,25 @@
 含緩	ham5 ban7	含慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
 含脆瓷	ham5 sau1 hui5	含梢瓷	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
 含脆聲	ham5 sau1 siann1	含梢聲	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
-吵吵撈撈	tsha2 tsha2 la7 la7	吵吵抐撈	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
+吵吵撈撈	tsha2 tsha2 la7 la7	吵吵抐抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 吵家撈宅	tsha1 ke1 la7 theh8	吵家抐宅	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 吵家撈枷	tsha1 ke1 la7 kue5	吵家抐枷	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 呆憨戇	gai5 gam7 gong7	呆儑戇	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+咒懺詈	tsiu3 tsham3 lue2	咒讖詈	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 咒死捋詛	tsiu3 si2 lak8 tsua7	咒死搦詛	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
 咬住	ka7 tiau5	咬牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 咳浞	ka1 tsak8	咳嗾	apply	教典仝音詞證據 浞著/嗾著; AI 判仝詞 + 人工審字對
 咽喉奶仔	na5 au5 ling1 a2	嚨喉奶仔	apply	教典仝音詞證據 咽喉/嚨喉; AI 判仝詞 + 人工審字對
 咽喉底	na5 au5 tue2	嚨喉底	apply	教典仝音詞證據 咽喉/嚨喉; AI 判仝詞 + 人工審字對
+唇亡齒寒	tun5 bong5 tshi2 han5	脣亡齒寒	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 唇紅	tun5 hong5	脣紅	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+唇紅齒白	tun5 hong5 tshi2 pik8	脣紅齒白	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+唇音	tun5 im1	脣音	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+唇齒	tun5 khi2	脣齒	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 唚喙唇	tsim1 tshui3 tun5	唚喙脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 唸茹	liam7 ju5	唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
-唾唾	phui3 phui3	呸唾	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
-唾頭唾面	phui3 thau5 phui3 bin7	呸頭唾面	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
+唾唾	phui3 phui3	呸呸	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
+唾頭唾面	phui3 thau5 phui3 bin7	呸頭呸面	apply	教典仝音詞證據 唾瀾/呸瀾; AI 判仝詞 + 人工審字對
 喙下頷	tshui3 e7 ham1	喙下𦜆	apply	教典仝音詞證據 下頷/下𦜆; AI 判仝詞 + 人工審字對
 喙唇珠	tshui3 tun5 tsu1	喙脣珠	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 喙弄喙	tshui3 tsian7 tshui3	喙賤喙	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
@@ -282,7 +311,7 @@
 地雷火砲	tue7 lui5 he2 phau3	地雷火炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
 坦平行	than2 pinn5 tsua7	坦平逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 塊可	te3 thang1	塊通	apply	教典仝音詞證據 可好/通好; AI 判仝詞 + 人工審字對
-塌塌	nah4 nah4	凹塌	apply	教典仝音詞證據 塌窩/凹窩; AI 判仝詞 + 人工審字對
+塌塌	nah4 nah4	凹凹	apply	教典仝音詞證據 塌窩/凹窩; AI 判仝詞 + 人工審字對
 塌落	nah4 loh8	凹落	apply	教典仝音詞證據 塌窩/凹窩; AI 判仝詞 + 人工審字對
 塌頭推	thap4 thau5 tshia1	塌頭捙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
 塞喙齒空	sueh4 tshui3 khi2 khang1	楔喙齒空	apply	教典仝音詞證據 狹塞/狹楔; AI 判仝詞 + 人工審字對
@@ -303,7 +332,7 @@
 壓底	teh4 tue2	硩底	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 壓底貨	teh4 tue2 he3	硩底貨	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 壓房糕	teh4 pang5 ko1	硩房糕	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
-壓拖壓駝	teh4 thua1 teh4 to5	硩拖壓駝	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+壓拖壓駝	teh4 thua1 teh4 to5	硩拖硩駝	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 壓拜	teh4 pai3	硩拜	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 壓案	teh4 an3	硩案	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 壓桌	teh4 toh4	硩桌	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
@@ -349,6 +378,7 @@
 大個	tua7 e5	大个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 大傢伙	tua7 ke1 hue2	大家伙	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
 大孕	tua7 kui7	大膭	apply	教典仝音詞證據 帶孕/帶膭; AI 判仝詞 + 人工審字對
+大層	tua7 tsan1	大齻	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 大心思	tua7 sim1 su7	大心事	apply	教典仝音詞證據 心思/心事; AI 判仝詞 + 人工審字對
 大氣注	tua7 khui3 tu7	大氣駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
 大注賭	tua7 tu3 kiau2	大注筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
@@ -364,8 +394,8 @@
 夯壓	gia5 teh4	夯硩	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 夯夫枷	gia5 ang1 ke5	夯翁枷	apply	教典仝音詞證據 夫仔某/翁仔某; AI 判仝詞 + 人工審字對
 夯妻枷	gia5 boo2 ke5	夯某枷	apply	教典仝音詞證據 大妻/大某; AI 判仝詞 + 人工審字對
-夾夾	khueh4 khueh4	𤲍夾	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
-夾夾截截	khueh4 khueh4 tsueh8 tsueh8	𤲍夾截截	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾夾	khueh4 khueh4	𤲍𤲍	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+夾夾截截	khueh4 khueh4 tsueh8 tsueh8	𤲍𤲍截截	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
 夾密密	khueh4 bat4 bat4	𤲍密密	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
 夾截	khueh4 tsueh8	𤲍截	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
 夾擒	kiap4 khinn5	夾拑	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
@@ -377,6 +407,7 @@
 奓菜花	tha3 tshai3 hue1	挓菜花	apply	教典仝音詞證據 奓火/挓火; AI 判仝詞 + 人工審字對
 好鼻找	ho2 phinn7 tshue7	好鼻揣	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
 妄傖客	bong7 song5 kheh4	妄倯客	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
+妖艷	iau1 iam7	妖豔	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 妻仔	boo2 a2	某仔	apply	教典仝音詞證據 大妻/大某; AI 判仝詞 + 人工審字對
 媌片	ba5 phiann2	媌鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
 媒人姊	hm5 lang5 tsia2	媒人姐	apply	教典仝音詞證據 姊母/姐母; AI 判仝詞 + 人工審字對
@@ -387,11 +418,11 @@
 孤對個	koo1 tui3 e5	孤對个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 守更柝	tsiu2 kinn1 khok4	守更觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
 安更槍	an1 kinn1 tshing3	安更銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
-寐寐火	bai2 bai2 he2	䆀寐火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
-寐寐火	bai2 bai2 hue2	䆀寐火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
-實掙掙	tsat8 tsinn1 tsinn1	實櫼掙	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+寐寐火	bai2 bai2 he2	䆀䆀火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+寐寐火	bai2 bai2 hue2	䆀䆀火	apply	教典仝音詞證據 寐火/䆀火; AI 判仝詞 + 人工審字對
+實掙掙	tsat8 tsinn1 tsinn1	實櫼櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 將此候	tsiong1 tsit4 tsun7	將此陣	apply	教典仝音詞證據 彼候/彼陣; AI 判仝詞 + 人工審字對
-尋尋	tshe7 tshe7	揣尋	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
+尋尋	tshe7 tshe7	揣揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
 尋日	tshe7 jit8	揣日	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
 尋縫	tshe7 phang7	揣縫	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
 尋見	tshe7 kinn3	揣見	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
@@ -422,7 +453,7 @@
 帽唇	bo7 tun5	帽脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 幾何個	kui2 a7 e5	幾何个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 幾若個	kui2 na7 e5	幾若个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
-庀庀仔	phi2 phi2 a2	疕庀仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+庀庀仔	phi2 phi2 a2	疕疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 庄腳傖	tsng1 kha1 song5	庄腳倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 庄裡傖	tsng1 li2 song5	庄裡倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
 庄裡傖	tsng1 nih8 song5	庄裡倯	apply	教典仝音詞證據 草地傖/草地倯; AI 判仝詞 + 人工審字對
@@ -431,7 +462,7 @@
 弄傢俬	lang7 ke1 si1	弄家俬	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
 弄恨	lang7 gin7	弄猌	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
 弄手	tsian7 tshiu2	賤手	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
-弄腳弄手	tsian7 kha1 tsian7 tshiu2	賤腳弄手	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
+弄腳弄手	tsian7 kha1 tsian7 tshiu2	賤腳賤手	apply	教典仝音詞證據 手弄/手賤; AI 判仝詞 + 人工審字對
 彼個	hiong2 e5	彼个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 彼個人	hit4 e5 lang5	彼个人	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 彼庀仔	hit4 phi2 a2	彼疕仔	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
@@ -440,13 +471,17 @@
 後行街	au7 tsua7 kue1	後逝街	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 後靪	au7 tinn1	後蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
 徛壁個	khia7 piah4 e5	徛壁个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+徹底	thiat4 ti2	澈底	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+徹底澄清	thiat4 te2 ting5 tshing1	澈底澄清	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+徹底澄清	thiat4 tue2 ting5 tshing1	澈底澄清	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 心肝芛	sim1 kuann1 inn2	心肝穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
 心芛	sim1 inn2	心穎	apply	教典仝音詞證據 發芛/發穎; AI 判仝詞 + 人工審字對
 必唇	pit4 tun5	必脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 快機砲	khuai3 ki1 phau3	快機炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
 怙武個	koo7 bu2 e5	怙武个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
-恨恨	gin7 gin7	猌恨	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
+恨恨	gin7 gin7	猌猌	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
 恨𡳞	gin7 lan7	猌𡳞	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
+恩將讎報	un1 tsiong1 siu5 po3	恩將仇報	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 息尾位	suah4 be2 ui7	煞尾位	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
 息尾字	suah4 be2 ji7	煞尾字	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
 息後	suah4 au7	煞後	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
@@ -455,24 +490,26 @@
 息桌	suah4 toh4	煞桌	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
 息靜	suah4 tsinn7	煞靜	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
 息飯	suah4 png7	煞飯	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
-悶焦焦	bun7 tsau1 tsau1	悶㷮焦	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
+悶焦焦	bun7 tsau1 tsau1	悶㷮㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
 悿身	thiam2 sin1	忝身	apply	教典仝音詞證據 悿頭/忝頭; AI 判仝詞 + 人工審字對
 想貪趡雞掩	siunn7 tham1 nng3 kue1 am1	想貪軁雞掩	apply	教典仝音詞證據 趡鑽/軁鑽; AI 判仝詞 + 人工審字對
 惹虱頭上爬	jia2 sat4 thau5 tsiunn7 pe5	惹虱頭上扒	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
 愛值	ai3 tih8	愛挃	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
 愛撈	ai3 la7	愛抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
-憋心憋肝	peh4 sim1 peh4 kuann1	擘心憋肝	apply	教典仝音詞證據 憋腹/擘腹; AI 判仝詞 + 人工審字對
-憨憨	gam7 gam7	儑憨	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
+感歎詞	kam2 than3 su5	感嘆詞	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+慢即	ban7 tsiah4	慢才	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+憋心憋肝	peh4 sim1 peh4 kuann1	擘心擘肝	apply	教典仝音詞證據 憋腹/擘腹; AI 判仝詞 + 人工審字對
+憨憨	gam7 gam7	儑儑	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
 憨拗魚	gam7 au2 hi5	儑拗魚	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
 憨皮鹹餡	gam7 phe5 kiam5 ann7	儑皮鹹餡	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
 憨緩	ham1 ban7	憨慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
 憨緩腳數	ham1 ban7 kha1 siau3	憨慢腳數	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
 懛子	tai1 tsu2	呆子	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
-懛懛	tai1 tai1	呆懛	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
+懛懛	tai1 tai1	呆呆	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
 懛戇	tai1 gong7	呆戇	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
 懛猴	tai1 kau5	呆猴	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
 懛神	tai1 sin5	呆神	apply	教典仝音詞證據 大箍懛/大箍呆; AI 判仝詞 + 人工審字對
-懷懷束束	kui5 kui5 tsah4 tsah4	懷懷紮束	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
+懷懷束束	kui5 kui5 tsah4 tsah4	懷懷紮紮	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
 戇賭	gong7 kiau2	戇筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 成個銀	tsiann5 e5 gun5	成个銀	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 成適好	tsiann5 tu2 ho2	成拄好	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
@@ -500,6 +537,8 @@
 拍毋適好	phah4 m7 tu2 ho2	拍毋拄好	apply	教典仝音詞證據 毋適好/毋拄好; AI 判仝詞 + 人工審字對
 拍沒直	phah4 bue7 tit8	拍袂直	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 拍沒開	phah4 bue7 khui1	拍袂開	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+拍烞	phah4 phok8	拍噗	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+拍矸轆	phah4 kan1 lok8	拍矸樂	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 拍磕	phah4 khok8	拍硞	apply	教典仝音詞證據 磕著/硞著; AI 判仝詞 + 人工審字對
 拍袪	phah4 khiap4	拍㾀	apply	教典仝音詞證據 袪勢命/㾀勢命; AI 判仝詞 + 人工審字對
 拍鍾	phah4 tsing1	拍鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
@@ -510,8 +549,9 @@
 拕船	tioh4 tsun5	擢船	apply	教典仝音詞證據 拕舌根/擢舌根; AI 判仝詞 + 人工審字對
 拕賭仔	tiuh4 kiau2 a2	拕筊仔	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 拖靪	thua1 tinn1	拖蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
+拗鞋靪	au2 e5 tinn1	拗鞋蹬	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 拗鞋靪	au2 ue5 tinn1	拗鞋蹬	apply	教典仝音詞證據 手後靪/手後蹬; AI 判仝詞 + 人工審字對
-拴拴	tshuan5 tshuan5	攢拴	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
+拴拴	tshuan5 tshuan5	攢攢	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
 拴腳手	tshuan5 kha1 tshiu2	攢腳手	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
 拴齊	tshuan5 tsue5	攢齊	apply	教典仝音詞證據 拴辦/攢辦; AI 判仝詞 + 人工審字對
 拵頭	tsun7 thau5	捘頭	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
@@ -523,11 +563,11 @@
 挹尾	iap4 bue2	揜尾	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
 挹後	iap4 au7	揜後	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
 挹懾	iap4 liap4	揜懾	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
-挹挹	iap4 iap4	揜挹	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
-挹此挹遐	iap4 tsia1 iap4 hia1	揜此挹遐	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹挹	iap4 iap4	揜揜	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
+挹此挹遐	iap4 tsia1 iap4 hia1	揜此揜遐	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
 挹翼	iap4 sit8	揜翼	apply	教典仝音詞證據 挹尾狗/揜尾狗; AI 判仝詞 + 人工審字對
 捧寶	phang5 po2	捀寶	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
-捧捧	phang5 phang5	捀捧	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
+捧捧	phang5 phang5	捀捀	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
 捧甜	phang5 tinn1	捀甜	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
 捧碗	phang5 uann2	捀碗	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
 捧簷	phang5 tsinn5	捀簷	apply	教典仝音詞證據 捧場/捀場; AI 判仝詞 + 人工審字對
@@ -541,14 +581,14 @@
 排行	pai5 tsua7	排逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 掙出去	tsinn1  tshut4 khi3	櫼出去	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掙實	tsinn1 tsat8	櫼實	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
-掙掙	tsinn1 tsinn1	櫼掙	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+掙掙	tsinn1 tsinn1	櫼櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掙死	tsinn1  si2	櫼死	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掙油	tsinn1 iu5	櫼油	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掙藥	tsinn1 ioh8	櫼藥	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掙開	tsinn1  khui1	櫼開	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
 掛住	kua3 tiau5	掛牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 掛得	kui3  teh4	挂得	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
-掛掛	kui3 kui3	挂掛	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
+掛掛	kui3 kui3	挂挂	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
 掛燈	kui3 ting1	挂燈	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
 掛破	kui3 phua3	挂破	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
 掛衫	kui3 sann1	挂衫	apply	教典仝音詞證據 掛紙/挂紙; AI 判仝詞 + 人工審字對
@@ -582,7 +622,7 @@
 搥布	tui5 poo3	捶布	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
 搥扁	tui5 pinn2	捶扁	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
 搥拳掠龍	tui5 kun5 liah8 ling5	捶拳掠龍	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
-搥搥	tui5 tui5	捶搥	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
+搥搥	tui5 tui5	捶捶	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
 搥死	tui5 si2	捶死	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
 搥牛	tui5 gu5	捶牛	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
 搥胸	tui5 hing1	捶胸	apply	教典仝音詞證據 搥心肝/捶心肝; AI 判仝詞 + 人工審字對
@@ -593,14 +633,14 @@
 搧尾	iat8 be2	擛尾	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
 搧帆	iat8 phang5	擛帆	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
 搧弟仔	iat8 ti7 a2	擛弟仔	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
-搧搧	iat8 iat8	擛搧	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
+搧搧	iat8 iat8	擛擛	apply	教典仝音詞證據 搧手/擛手; AI 判仝詞 + 人工審字對
 搬推	puann1 tshia1	搬捙	apply	教典仝音詞證據 推倒/捙倒; AI 判仝詞 + 人工審字對
 摃柝	kong3 khok4	摃觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
-摒摒	phenn1 phenn1	伻摒	apply	教典仝音詞證據 分摒/分伻; AI 判仝詞 + 人工審字對
+摒摒	phenn1 phenn1	伻伻	apply	教典仝音詞證據 分摒/分伻; AI 判仝詞 + 人工審字對
 摘鋏	tiah4 ngeh4	摘夾	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
-摤摤	sang2 sang2	聳摤	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+摤摤	sang2 sang2	聳聳	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
 摤柴	sang2 tsha5	聳柴	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
-摤腳摤手	sang2 kha1 sang2 tshiu2	聳腳摤手	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
+摤腳摤手	sang2 kha1 sang2 tshiu2	聳腳聳手	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
 撈倒	la7 tau2	抐倒	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 撑住	thinn3 tiau5	牚住	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
 撑起來	thinn3 khi2 lai5	牚起來	apply	教典仝音詞證據 撑腿/牚腿; AI 判仝詞 + 人工審字對
@@ -621,11 +661,13 @@
 撓門路	la7 mng5 loo7	抐門路	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
 撓頭	la7 thau5	抐頭	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
 撠唇	ngiauh4 tun5	撠脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+撮仔	tshe3 a2	摖仔	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+撮傷	tshe3 siong1	摖傷	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 擒住	khi5 tiau5	擒牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 擒儉	khinn5 khiam7	拑儉	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
 擒壁籐	khinn5 piah4 tin5	拑壁籐	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
 擒壁龍	khinn5 piah4 ling5	拑壁龍	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
-擒擒	khinn5 khinn5	拑擒	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
+擒擒	khinn5 khinn5	拑拑	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
 擒棺	khinn5 kuan1	拑棺	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
 擒烏烏	khinn5 oo1 oo1	拑烏烏	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
 擒糊	khinn5 koo5	拑糊	apply	教典仝音詞證據 擒家/拑家; AI 判仝詞 + 人工審字對
@@ -635,12 +677,13 @@
 擱入	kak8 jip8	捔入	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
 擱出去	kak8  tshut4 khi3	捔出去	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
 擱去	kak8 khi3	捔去	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
-擱擱	kak8 kak8	捔擱	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
+擱擱	kak8 kak8	捔捔	apply	教典仝音詞證據 抾擱/抾捔; AI 判仝詞 + 人工審字對
 攄喙齒	lu3 tshui3 khi2	鑢喙齒	apply	教典仝音詞證據 攄仔/鑢仔; AI 判仝詞 + 人工審字對
 攝私傢	liap4 sai1 khia1	攝私奇	apply	教典仝音詞證據 私傢/私奇; AI 判仝詞 + 人工審字對
 攪撈	kiau2 la7	攪抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 攬住	lam2 tiau5	攬牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
-支支釐釐	tsi1 tsi1 li5 li5	支支厘釐	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+支支釐釐	tsi1 tsi1 li5 li5	支支厘厘	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
+放禮砲	pang3 le2 phau3	放禮炮	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 敁挩	thau2 thuah4	敨挩	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
 敁氣	thau2 khi3	敨氣	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
 敁縛	thau2 pak8	敨縛	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
@@ -652,12 +695,13 @@
 敢頑	kann2 ban5	敢蠻	apply	教典仝音詞證據 頑皮/蠻皮; AI 判仝詞 + 人工審字對
 散撈	suann2 la7	散抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 散撈	suann3 la7	散抐	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
-散散	sam3 sam3	鬖散	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+散散	sam3 sam3	鬖鬖	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
 散毛狗	sam3 moo5 kau2	鬖毛狗	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
 散淡	sam3 tam7	鬖淡	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
 散袍衫	sam3 poo5 sann1	鬖袍衫	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
 數個仔	siau3 e5 a2	數个仔	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 斧頭掙	poo2 thau5 tsinn1	斧頭櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
+新蘡	sin1 inn2	新穎	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 斷錠	tng7 tiann7	斷碇	apply	教典仝音詞證據 拋錠/拋碇; AI 判仝詞 + 人工審字對
 旋尾螺	seh8 be2 le5	踅尾螺	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
 旋燈	seh8 ting1	踅燈	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
@@ -700,7 +744,7 @@
 有路賭	u7 loo7 kiau2	有路筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 束褲	tsah4 khoo3	紮褲	apply	教典仝音詞證據 撆束/撆紮; AI 判仝詞 + 人工審字對
 枯脆	kua1 sau1	枯梢	apply	教典仝音詞證據 含脆/含梢; AI 判仝詞 + 人工審字對
-枵孱飽孱	iau1 tshan1 pa2 tshan1	枵呻飽孱	apply	教典仝音詞證據 哭孱/哭呻; AI 判仝詞 + 人工審字對
+枵孱飽孱	iau1 tshan1 pa2 tshan1	枵呻飽呻	apply	教典仝音詞證據 哭孱/哭呻; AI 判仝詞 + 人工審字對
 枵釐	iau1 li5	枵厘	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
 枵飽孱	iau1 pa2 tshan1	枵飽呻	apply	教典仝音詞證據 哭孱/哭呻; AI 判仝詞 + 人工審字對
 染住	jiam2 tiau5	染牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
@@ -708,6 +752,8 @@
 柝仔槌	khok4 a2 thui5	觳仔槌	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
 柴庀	tsha5 phi2	柴疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 柿糬	khi7 tsi5	柿糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
+根深柢固	kin1 tshim1 ti3 koo3	根深蒂固	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+根深柢固	kun1 tshim1 ti3 koo3	根深蒂固	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 桃仔鋟	tho5 a2 tshiam2	桃仔攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
 桄榔籽	kong1 long5 tsi2	桄榔子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
 桌匡	toh4 khing1	桌框	apply	教典仝音詞證據 面匡/面框; AI 判仝詞 + 人工審字對
@@ -717,10 +763,15 @@
 椎魯	thui5 loo2	槌魯	apply	教典仝音詞證據 擂椎/擂槌; AI 判仝詞 + 人工審字對
 椪橘	phong3 kiat4	椪桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
 楓乳	puinn1 ling1	楓奶	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+橄仔球	kan1 na2 kiu5	橄欖球	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+橘汁	kiat4 tsiap4	桔汁	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 橘汁蝦	kiat4 tsiap4 he5	桔汁蝦	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
+橘皮	kiat4 phe5	桔皮	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 橘餅茶	kiat4 piann2 te5	桔餅茶	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
 機器夾	ki1 khi3 khueh4	機器𤲍	apply	教典仝音詞證據 夾燒/𤲍燒; AI 判仝詞 + 人工審字對
+橫眩	huinn5 hian5	橫痃	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 橫行	huainn5 tsua7	橫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
+櫛篦鬍	sat4 pin3 hoo5	蝨篦鬍	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 欺醜	khi1 bai2	欺䆀	apply	教典仝音詞證據 醜火/䆀火; AI 判仝詞 + 人工審字對
 歁精	kham2 siau5	歁潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 歇悿	hioh4 thiam2	歇忝	apply	教典仝音詞證據 悿頭/忝頭; AI 判仝詞 + 人工審字對
@@ -739,6 +790,7 @@
 死絕詛	si2 tseh8 tsua7	死絕誓	apply	教典仝音詞證據 咒死絕詛/咒死絕誓; AI 判仝詞 + 人工審字對
 毋在	m7 teh4	毋咧	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
 毋插精	m7 tshap4 siau5	毋插潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+每個	mue2 e5	每个	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 每個	mui2 e5	每个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 比沒盡	pi2 bue7 tsin7	比袂盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 水反圬	tsui2 huan2 kau2	水反垢	apply	教典仝音詞證據 水圬/水垢; AI 判仝詞 + 人工審字對
@@ -746,16 +798,37 @@
 污味	u3 bi7	汙味	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
 污布	u3 poo3	汙布	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
 污氣	u3 khi3	汙氣	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+污水	u3 tsui2	汙水	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+污漬	u3 tsu3	汙漬	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+污穢	u3 e3	汙穢	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+污穢	u3 ue3	汙穢	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 污著	u3 tioh8	汙著	apply	教典仝音詞證據 貪官污吏/貪官汙吏; AI 判仝詞 + 人工審字對
+污血	u3 hiat4	汙血	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+污辱	u3 jiok8	汙辱	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+污點	u3 tiam2	汙點	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈亡	tim5 bong5	沉亡	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 沈人	tim5  lang5	沉人	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
 沈在	tim5 tsai7	沉在	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
 沈底的	tim5 te2 e5	沉底的	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
 沈底的	tim5 tue2 e5	沉底的	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈思	tim5 su1	沉思	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈憂	tim5 iu1	沉憂	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 沈水	tim5 tsui2	沉水	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈沒	tim5 but8	沉沒	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈浸	tim5 tsim3	沉浸	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈淪	tim5 lun5	沉淪	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈溺	tim5 lik8	沉溺	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈眠	tim5 bin5	沉眠	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈睡	tim5 sui7	沉睡	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈船	tim5 tsun5	沉船	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 沈落去	tim5  loh8 khi3	沉落去	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
 沈落去	tim5  loh8 khu3	沉落去	apply	教典仝音詞證據 沈底/沉底; AI 判仝詞 + 人工審字對
+沈醉	tim5 tsui3	沉醉	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈重	tim5 tiong7	沉重	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈靜	tim5 tsing7	沉靜	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+沈鬱	tim5 ut4	沉鬱	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 沉沕船	tiam3 bi7 tsun5	沉沬船	apply	教典仝音詞證據 藏頭沕/藏頭沬; AI 判仝詞 + 人工審字對
-沒了沒盡	bue7 liau2 bue7 tsin7	袂了沒盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒了沒盡	bue7 liau2 bue7 tsin7	袂了袂盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒住	bue7 tiau5	袂住	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒來	bue7 lai5	袂來	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒信得	bue7 sin3  tit4	袂信得	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
@@ -767,7 +840,7 @@
 沒得是	bue7 tit4 si7	袂得是	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒得死	bue7 tit4 si2	袂得死	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒成	bue7 sing5	袂成	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
-沒損君沒損民	bue7 sun2 kun1 bue7 sun2 bin5	袂損君沒損民	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+沒損君沒損民	bue7 sun2 kun1 bue7 sun2 bin5	袂損君袂損民	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒擔蟶	bue7 tann1 than1	袂擔蟶	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒曉可	bue7 hiau2 thang1	袂曉可	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 沒曉可衰	bue7 hiau2 thang1 sue1	袂曉可衰	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
@@ -795,10 +868,11 @@
 洗槍	sue2 tshing3	洗銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 流庀	liu3 phi2	流疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 浞喉	tsak8 au5	嗾喉	apply	教典仝音詞證據 浞著/嗾著; AI 判仝詞 + 人工審字對
+浮沈	hu5 tim5	浮沉	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 淡乾	tsiann2 kuann1	汫乾	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 淡擎擎	tsiann2 pih4 pih4	汫擎擎	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 淡擎擎	tsiann2 pih8 pih8	汫擎擎	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
-淡淡	tsiann2 tsiann2	汫淡	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+淡淡	tsiann2 tsiann2	汫汫	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 淡燒	tsiann2 sio1	汫燒	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 淡脯	tsiann2 poo2	汫脯	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 淡腐腐	tsiann2 kauh4 kauh4	汫腐腐	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
@@ -823,22 +897,24 @@
 溜帽	liu3 bo7	遛帽	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 溜烏巾	liu3 oo1 kin1	遛烏巾	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 溜烏巾	liu3 oo1 kun1	遛烏巾	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+溜狗	liu3 kau2	遛狗	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 溜索仔	liu3 soh4 a2	遛索仔	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 溜頭鼎	liu3 thau5 tiann2	遛頭鼎	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
-溶鮭鮭	iunn5 kue5 kue5	溶膎鮭	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+溶鮭鮭	iunn5 kue5 kue5	溶膎膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
 滑溜咻	kut4 liu3 siuh4	滑遛咻	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 滑溜咻	kut8 liu3 siuh4	滑遛咻	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 滾拵	kun2 tsun7	滾捘	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
 滾碖拵	kun2 lun2 tsun7	滾碖捘	apply	教典仝音詞證據 水拵/水捘; AI 判仝詞 + 人工審字對
 漚焦	au1 tsau1	漚㷮	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
 漬人鮭	sinn7 lang5 kue5	豉人鮭	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
-漬漬	sinn7 sinn7	豉漬	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
+漬漬	sinn7 sinn7	豉豉	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
 漬糟	sinn7 tsau1	豉糟	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
 漬肉	sinn7 bah4	豉肉	apply	教典仝音詞證據 漬鹽/豉鹽; AI 判仝詞 + 人工審字對
 激猴管	kik4 kau5 kui1	激猴胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
 激管	kik4 kui1	激胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
 濫血個	lam7 hueh4 e5	濫血个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 濫血個	lam7 huih4 e5	濫血个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+瀵地鼠	bun3 te7 tshu2	鼢地鼠	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 灌管	kuan3 kui1	灌胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
 火撓	he2 la7	火抐	apply	教典仝音詞證據 撓話頭/抐話頭; AI 判仝詞 + 人工審字對
 火燻船	he2 hun1 tsun5	火薰船	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
@@ -850,6 +926,7 @@
 灰行	he1 tsua7	灰逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 炭磘坑	thuann3 io5 khinn1	炭窯坑	apply	教典仝音詞證據 瓦磘/瓦窯; AI 判仝詞 + 人工審字對
 炸春餅	tsinn3 tshun1 piann2	糋春餅	apply	教典仝音詞證據 豆乾炸/豆乾糋; AI 判仝詞 + 人工審字對
+炸砲	tsa3 phau3	炸炮	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 炸粿店	tsinn3 ke2 tiam3	糋粿店	apply	教典仝音詞證據 豆乾炸/豆乾糋; AI 判仝詞 + 人工審字對
 烏昲	oo1 phu2	烏殕	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
 烏蚶鮭	oo1 ham1 kue5	烏蚶膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
@@ -868,11 +945,11 @@
 焦薰	tsau1 hun1	㷮薰	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
 焦酒	tsau1 tsiu2	㷮酒	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
 焦酒色	tsau1 tsiu2 sik4	㷮酒色	apply	教典仝音詞證據 柴焦/柴㷮; AI 判仝詞 + 人工審字對
-熟柝柝	sik8 khok4 khok4	熟觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
-熟溜溜	sik8 liu3 liu3	熟遛溜	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
+熟柝柝	sik8 khok4 khok4	熟觳觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+熟溜溜	sik8 liu3 liu3	熟遛遛	apply	教典仝音詞證據 溜手/遛手; AI 判仝詞 + 人工審字對
 熟皮憨餡	sik8 phe5 gam7 ann7	熟皮儑餡	apply	教典仝音詞證據 憨面/儑面; AI 判仝詞 + 人工審字對
 熨鋏	ut4 ngeh4	熨夾	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
-燉燉	tim7 tim7	燖燉	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
+燉燉	tim7 tim7	燖燖	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
 燉罐	tim7 kuan3	燖罐	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
 燉藥	tim7 ioh8	燖藥	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
 燉赤肉	tim7 tshiah4 bah4	燖赤肉	apply	教典仝音詞證據 燉鍋/燖鍋; AI 判仝詞 + 人工審字對
@@ -889,6 +966,7 @@
 爬梯	peh4 thui1	𬦰梯	apply	教典仝音詞證據 爬山/𬦰山; AI 判仝詞 + 人工審字對
 牛乳凍	gu5 ling1 tang3	牛奶凍	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
 牛乳茶	gu5 ling1 te5	牛奶茶	apply	教典仝音詞證據 乳齒/奶齒; AI 判仝詞 + 人工審字對
+牛扽鬃	gu5 tun3 tsang1	牛頓鬃	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 特來	thiau1 lai5	刁來	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
 特倩	thiau1 tshiann3	刁倩	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
 特意	thiau1 i3	刁意	apply	教典仝音詞證據 特工/刁工; AI 判仝詞 + 人工審字對
@@ -909,14 +987,16 @@
 猴在食薄荷	kau5 teh4 tsiah8 poh8 ho5	猴咧食薄荷	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
 猴管	kau5 kui1	猴胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
 獐腿	kiunn1 thui2	羌腿	apply	教典仝音詞證據 獐仔/羌仔; AI 判仝詞 + 人工審字對
+玲角燈	ling5 kak4 ting1	菱角燈	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 現銷壓地銀	hian7 siau1 teh4 tue7 gun5	現銷硩地銀	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
 理捋	li2 lak8	理搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
 瓠仔乾	pu5 a2 kuann1	匏仔乾	apply	教典仝音詞證據 瓠仔/匏仔; AI 判仝詞 + 人工審字對
 甕底水蛙	ang3 te2 sui2 ke1	甕底水雞	apply	教典仝音詞證據 水蛙/水雞; AI 判仝詞 + 人工審字對
 甜橘	tinn1 kiat4	甜桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
 甜鹹淡無嫌	tinn1 kiam5 tsiann2 bo5 hiam5	甜鹹汫無嫌	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
+生為	sinn1 tso3	生做	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 生燻香螺	tshinn1 hun1 hiunn1 le5	生薰香螺	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
-生疎疎	tshinn1 soo1 soo1	生疏疎	apply	教典仝音詞證據 生疎/生疏; AI 判仝詞 + 人工審字對
+生疎疎	tshinn1 soo1 soo1	生疏疏	apply	教典仝音詞證據 生疎/生疏; AI 判仝詞 + 人工審字對
 生離個	senn1 li7 e5	生離个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 生離個	sinn1 li5 e5	生離个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 留藏得	lau5  khng3 teh4	留囥得	apply	教典仝音詞證據 藏步/囥步; AI 判仝詞 + 人工審字對
@@ -928,15 +1008,16 @@
 當沒詣	tong3 bue7 ge7	當袂詣	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 當沒起	tng1 bue7 khi2	當袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 當沒起	tong1 bue7 khi2	當袂起	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
-疏散疏散	sue1 sam3 sue1 sam3	疏鬖疏散	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
+疏散疏散	sue1 sam3 sue1 sam3	疏鬖疏鬖	apply	教典仝音詞證據 破散/破鬖; AI 判仝詞 + 人工審字對
 疥庀	kue3 phi2	疥疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 疼筴川挲掐撈躂眉曲干	thiann3 ngeh8 tshng1 so1 khang3 la7 that4 bai5 khiau1 kan1	疼筴川挲掐抐躂眉曲干	apply	教典仝音詞證據 吵撈/吵抐; AI 判仝詞 + 人工審字對
 痚痀注	he1 ku1 tu7	痚痀駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
 痟唸茹	siau2 liam7 ju5	痟唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
-痟捋捋	siau2 lak8 lak8	痟搦捋	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+痟捋捋	siau2 lak8 lak8	痟搦搦	apply	教典仝音詞證據 歹扭捋/歹扭搦; AI 判仝詞 + 人工審字對
+癡騃	tshi1 gai5	痴騃	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 癮賭	gian3 kiau2	癮筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 白昲	peh8 phu2	白殕	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
-白昲白昲	peh8 phu2 peh8 phu2	白殕白昲	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
+白昲白昲	peh8 phu2 peh8 phu2	白殕白殕	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
 白昲色	peh8 phu2 sik4	白殕色	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
 白淡	peh8 tsiann2	白汫	apply	教典仝音詞證據 淡水/汫水; AI 判仝詞 + 人工審字對
 白燒魚唇	peh8 sio1 hi5 tun5	白燒魚脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
@@ -964,6 +1045,7 @@
 睨神	ge5 sin5	㤉神	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
 睨𡳞	ge5 lan7	㤉𡳞	apply	教典仝音詞證據 睨目/㤉目; AI 判仝詞 + 人工審字對
 石壓地獄	tsioh8 teh4 te7 gak8	石硩地獄	apply	教典仝音詞證據 壓嗽/硩嗽; AI 判仝詞 + 人工審字對
+石沈大海	tsioh8 tim5 tua7 hai2	石沉大海	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 矺印仔	teh4 in3 a2	硩印仔	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
 矺孤注	teh4 koo1 tu3	硩孤注	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
 矺孤烏	teh4 koo1 oo1	硩孤烏	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
@@ -975,12 +1057,21 @@
 矺火	teh4 hue2	硩火	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
 矺痰	teh4 tham5	硩痰	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
 矺重	teh4 tang7	硩重	apply	教典仝音詞證據 矺嗽/硩嗽; AI 判仝詞 + 人工審字對
+砲座	phau3 tso7	炮座	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲法	phau3 huat4	炮法	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲火	phau3 he2	炮火	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲火	phau3 hue2	炮火	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 砲石	phau3 tsioh8	炮石	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
+砲聲	phau3 siann1	炮聲	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲艦	phau3 lam7	炮艦	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲轟	phau3 hong1	炮轟	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+砲隊	phau3 tui7	炮隊	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 破棉績假氈	phua3 mi5 tsioh4 ke2 tsinn1	破棉襀假氈	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
 硌硞馬	lok8 kok8 be2	碌硞馬	apply	教典仝音詞證據 硌硞馬/碌硞馬; AI 判仝詞 + 人工審字對
-硬柝柝	nge7 khok4 khok4	硬觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
-硬柝柝	ngi7 khok4 khok4	硬觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+硬柝柝	nge7 khok4 khok4	硬觳觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+硬柝柝	ngi7 khok4 khok4	硬觳觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
 碗唇	uann2 tun5	碗脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
+祇有	tsi2 iu2	只有	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 福州橘	hok4 tsiu1 kiat4	福州桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
 福橘	hok4 kiat4	福桔	apply	教典仝音詞證據 橘仔/桔仔; AI 判仝詞 + 人工審字對
 私傢話	sai1 khia1 ue7	私奇話	apply	教典仝音詞證據 私傢/私奇; AI 判仝詞 + 人工審字對
@@ -992,7 +1083,7 @@
 秧績埕	ng1 tsioh4 tiann5	秧襀埕	apply	教典仝音詞證據 棉績被/棉襀被; AI 判仝詞 + 人工審字對
 秫米糬	tsut4 bi2 tsi5	秫米糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
 移倚	tshiau5 ua2	撨倚	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
-移移	tshiau5 tshiau5	撨移	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
+移移	tshiau5 tshiau5	撨撨	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
 移落骨	tshiau5 loh8 kut4	撨落骨	apply	教典仝音詞證據 推移/推撨; AI 判仝詞 + 人工審字對
 稷仔糬	sik4 a2 tsi5	稷仔糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
 穀精籽	kok4 tsing1 tsi2	穀精子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
@@ -1013,6 +1104,7 @@
 站貓	tiam3 niau1	踮貓	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
 站賊	tiam3 tshat8	踮賊	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
 站風	tiam3 hong1	踮風	apply	教典仝音詞證據 站空龜/踮空龜; AI 判仝詞 + 人工審字對
+竹撮	tik4 tshe3	竹摖	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 竹管狸	tik4 kong2 ba5	竹管猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
 竹裌仔	tik4 kah4 a2	竹䘥仔	apply	教典仝音詞證據 內裌仔/內䘥仔; AI 判仝詞 + 人工審字對
 粗傢俬	tshoo1 ke1 si1	粗家俬	apply	教典仝音詞證據 分傢伙/分家伙; AI 判仝詞 + 人工審字對
@@ -1020,7 +1112,8 @@
 糊勁	koo5 king7	糊楗	apply	教典仝音詞證據 相勁/相楗; AI 判仝詞 + 人工審字對
 糖鐕	thng5 tshiam2	糖攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
 糖鐕客	thng5 tshiam2 kheh4	糖攕客	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
-紅泡泡	ang5 pha7 pha7	紅疱泡	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
+紅橘	ang5 kiat4	紅桔	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+紅泡泡	ang5 pha7 pha7	紅疱疱	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
 紅綠鮭	ang5 lik8 kue5	紅綠膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
 紅艷青翠	ang5 iam7 tshenn1 tshui3	紅豔青翠	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
 紅艷青翠	ang5 iam7 tshinn1 tshui3	紅豔青翠	apply	教典仝音詞證據 艷色/豔色; AI 判仝詞 + 人工審字對
@@ -1033,17 +1126,18 @@
 細腳個	sue3 kha1 e5	細腳个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 結住	kat4 tiau5	結牢	apply	教典仝音詞證據 住腹/牢腹; AI 判仝詞 + 人工審字對
 結夫妻	kiat4 ang1 boo2	結翁妻	apply	教典仝音詞證據 夫仔某/翁仔某; AI 判仝詞 + 人工審字對
+結晶体	kiat4 tsinn1 the2	結晶體	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 給喙婆	kiap8 tshui3 po5	唊喙婆	apply	教典仝音詞證據 給喙/唊喙; AI 判仝詞 + 人工審字對
-給給叫	kiap8 kiap8 kio3	唊給叫	apply	教典仝音詞證據 給喙/唊喙; AI 判仝詞 + 人工審字對
+給給叫	kiap8 kiap8 kio3	唊唊叫	apply	教典仝音詞證據 給喙/唊喙; AI 判仝詞 + 人工審字對
 絪絪旋	in1 in1 seh8	絪絪踅	apply	教典仝音詞證據 旋螺梯/踅螺梯; AI 判仝詞 + 人工審字對
 綑做伙	khun2 tso3 hue2	捆做伙	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
 綑做伙	khun2 tsue3 he2	捆做伙	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
-綑綑	khun2 khun2	捆綑	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
+綑綑	khun2 khun2	捆捆	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
 綴無著行	te3 bo5 tioh8 tsua7	綴無著逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 綴跋贏賭	te3 puah8 iann5 kiau2	綴跋贏筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 緊中緩	kin2 tiong1 ban7	緊中慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
 緊緩針	kin2 ban7 tsiam1	緊慢針	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
-縫縫	thinn7 thinn7	紩縫	apply	教典仝音詞證據 縫衫/紩衫; AI 判仝詞 + 人工審字對
+縫縫	thinn7 thinn7	紩紩	apply	教典仝音詞證據 縫衫/紩衫; AI 判仝詞 + 人工審字對
 縫行	phang7 tsua7	縫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 縫行	thinn7 tsua7	縫逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 縮密密	kiu1 bat8 bat8	勼密密	apply	教典仝音詞證據 伸縮/伸勼; AI 判仝詞 + 人工審字對
@@ -1058,11 +1152,12 @@
 纔到	tshim2 kau3	寢到	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
 纔去	tshim2 khi3	寢去	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
 纔年	tshim2 ni5	寢年	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
-纔纔走	tshim2 tshim2 tsau2	寢纔走	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
+纔纔走	tshim2 tshim2 tsau2	寢寢走	apply	教典仝音詞證據 纔頭/寢頭; AI 判仝詞 + 人工審字對
 缺之值你	kheh4 tsi1 tih8  li2	缺之挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
 缺值你	kheh4 tih8  li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
 缺值你	kheh4 tih8 li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
 缺值你	khueh4 tih8 li2	缺挃你	apply	教典仝音詞證據 毋值/毋挃; AI 判仝詞 + 人工審字對
+罌粟籽	ing1 sik4 tsi2	罌粟子	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 翁生某妲	ang1 sing1 boo2 tuann3	翁生某旦	apply	教典仝音詞證據 苦妲/苦旦; AI 判仝詞 + 人工審字對
 翹唇	khiau3 tun5	翹脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 翹喙唇	khiau3 tshui3 tun5	翹喙脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
@@ -1087,6 +1182,8 @@
 能了沒盡	ue7 liau2 bue7 tsin7	能了袂盡	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 能得開刀沒得入鞘	ue7 tit4 khui1 to1 bue7 tit4 jip8 siau3	能得開刀袂得入鞘	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 能成丁沒放槍	ue7 sing5 ting1 bue7 pang3 tshing3	能成丁袂放槍	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+脈沈	beh8 tim5	脈沉	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+脈沈	meh8 tim5	脈沉	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 脫一下褲	thng3 tsit8 e7 khoo3	褪一下褲	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
 脫尻桌	thng3 kha1 toh4	褪尻桌	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
 脫枷	thng3 ke5	褪枷	apply	教典仝音詞證據 脫殼/褪殼; AI 判仝詞 + 人工審字對
@@ -1108,10 +1205,10 @@
 腐煏煏	au3 piak4 piak4	漚煏煏	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腐突突	au3 tuh8 tuh8	漚突突	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腐節	au3 tsiat4	漚節	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
-腐腐	au3 au3	漚腐	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐腐	au3 au3	漚漚	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腐腹	au3 pak4	漚腹	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腐面	au3 bin7	漚面	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
-腐頭腐面	au3 thau5 au3 bin7	漚頭腐面	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
+腐頭腐面	au3 thau5 au3 bin7	漚頭漚面	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腐鮭	au3 kue5	漚鮭	apply	教典仝音詞證據 腐腳/漚腳; AI 判仝詞 + 人工審字對
 腦庀	lo2 phi2	腦疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
 腳掙	kha1 tsinn1	腳櫼	apply	教典仝音詞證據 實掙/實櫼; AI 判仝詞 + 人工審字對
@@ -1165,7 +1262,7 @@
 茹狂狂	ju5 kong5 kong5	挐狂狂	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
 茹絞絞	ju5 ka3 ka3	挐絞絞	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
 茹絮夢	ju5 su3 bang7	挐絮夢	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
-茹茹	ju5 ju5	挐茹	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+茹茹	ju5 ju5	挐挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
 茹頭散髻	ju5 thau5 sam3 ke3	挐頭散髻	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
 茹頭散髻	ju5 thau5 suann3 ke3	挐頭散髻	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
 茹頭散鬼	ju5 thau5 sam3 kui2	挐頭散鬼	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
@@ -1174,7 +1271,7 @@
 草籽	tshau2 tsi2	草子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
 菜快食行難修	tshai3 khuai3 tsiah8 hing5 oh4 siu1	菜快食行僫修	apply	教典仝音詞證據 難做/僫做; AI 判仝詞 + 人工審字對
 菜頭剉	tshai3 thau5 tshuah4	菜頭礤	apply	教典仝音詞證據 冰剉/冰礤; AI 判仝詞 + 人工審字對
-萎萎	tse1 tse1	災萎	apply	教典仝音詞證據 著萎/著災; AI 判仝詞 + 人工審字對
+萎萎	tse1 tse1	災災	apply	教典仝音詞證據 著萎/著災; AI 判仝詞 + 人工審字對
 落梏	loh8 khau3	落銬	apply	教典仝音詞證據 手梏/手銬; AI 判仝詞 + 人工審字對
 落糬	lau3 tsi5	落糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
 著死囡仔萎	tioh8 si2 gin2 a2 tse1	著死囡仔災	apply	教典仝音詞證據 著萎/著災; AI 判仝詞 + 人工審字對
@@ -1204,6 +1301,8 @@
 蘋蘋颺	phong5 phong5 ing1	蘋蘋坱	apply	教典仝音詞證據 颺埃/坱埃; AI 判仝詞 + 人工審字對
 虎豹賭	hoo2 pa3 kiau2	虎豹筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 蚊仔燻草	bang2 a2 hun1 tshau2	蚊仔薰草	apply	教典仝音詞證據 火燻/火薰; AI 判仝詞 + 人工審字對
+蚵仔胎	o5 a2 te1	蚵仔炱	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+蚵胎煎	o5 te1 tsian1	蚵炱煎	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 蚵鮭	o5 ke5	蚵膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
 蜇魴	the7 hang1	蜇魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
 蝕紋	sih8 sun5	蝕巡	apply	教典仝音詞證據 重紋/重巡; AI 判仝詞 + 人工審字對
@@ -1222,7 +1321,7 @@
 袂尾	ng2 be2	䘼尾	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
 袪勢命	khiap4 se3 mia7	㾀勢命	apply	教典仝音詞證據 袪勢命/㾀勢命; AI 判仝詞 + 人工審字對
 裂扦	li3 tshuann1	剺扦	apply	教典仝音詞證據 裂破/剺破; AI 判仝詞 + 人工審字對
-裂裂柝柝	li2 li2 khok4 khok4	裂裂觳柝	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
+裂裂柝柝	li2 li2 khok4 khok4	裂裂觳觳	apply	教典仝音詞證據 柝仔/觳仔; AI 判仝詞 + 人工審字對
 裝痟個	tsng1 siau2 e5	裝痟个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 襉龜	king2 ku1	襇龜	apply	教典仝音詞證據 抾襉/抾襇; AI 判仝詞 + 人工審字對
 覆爬虎	phak4 pe5 hoo2	覆扒虎	apply	教典仝音詞證據 爬癢/扒癢; AI 判仝詞 + 人工審字對
@@ -1237,15 +1336,17 @@
 解罪	thau2 tse7	敨罪	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
 解股	thau2 koo2	敨股	apply	教典仝音詞證據 解放/敨放; AI 判仝詞 + 人工審字對
 觸現錢	tiak4 hian7 sian2	觸現仙	apply	教典仝音詞證據 銅錢/銅仙; AI 判仝詞 + 人工審字對
+計劃書	ke3 ue7 su1	計畫書	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 詨精價	hau1 siau5 ke3	詨潲價	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
-詨詨精精	hau1 hau1 siau5 siau5	詨詨潲精	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
+詨詨精精	hau1 hau1 siau5 siau5	詨詨潲潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 話儕	ue7 tse7	話濟	apply	教典仝音詞證據 上儕/上濟; AI 判仝詞 + 人工審字對
 話掠胖碼	ue7 liah8 phong3 be2	話掠膨碼	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
 話注	ue7 tu7	話駐	apply	教典仝音詞證據 注死/駐死; AI 判仝詞 + 人工審字對
+誕誤	tann7 goo7	耽誤	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 誤錯	goo7 tann7	誤耽	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 說精	seh4 siau5	說潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 說錯	seh4 tann7	說耽	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
-謔來謔去	gioh8 lai5 gioh8 khi3	虐來謔去	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
+謔來謔去	gioh8 lai5 gioh8 khi3	虐來虐去	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
 謔削	gioh8 siah4	虐削	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
 謔削	gioh8 sioh4	虐削	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
 謔燒	gioh8 sio1	虐燒	apply	教典仝音詞證據 礙謔/礙虐; AI 判仝詞 + 人工審字對
@@ -1254,9 +1355,17 @@
 講敁氣	kong2 thau2 khui3	講敨氣	apply	教典仝音詞證據 敁放/敨放; AI 判仝詞 + 人工審字對
 講精講鼻	kong2 siau5 kong2 phinn7	講潲講鼻	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 謝庀	sia7 phi2	謝疕	apply	教典仝音詞證據 一庀仔/一疕仔; AI 判仝詞 + 人工審字對
+讎家	siu5 ka1	仇家	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+讎怨	siu5 uan3	仇怨	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+讎殺	siu5 sat4	仇殺	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+讎視	siu5 si7	仇視	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+讎隙	siu5 khik4	仇隙	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 豉人鮭	sinn7 lang5 ke5	豉人膎	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
+豫科	u7 khe1	預科	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 豬寮公	ti1 tiau5 kong1	豬牢公	apply	教典仝音詞證據 牛寮/牛牢; AI 判仝詞 + 人工審字對
 貓面個	ba5 bin7 e5	貓面个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+貪污罪	tham1 u1 tsue7	貪汙罪	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+賞歎	siong2 than3	賞嘆	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 賭令出聖旨	kiau2 ling7 tshut4 sing3 tsi2	筊令出聖旨	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 賭例	kiau2 le7	筊例	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 賭官	kiau2 kuann1	筊官	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
@@ -1272,9 +1381,11 @@
 賭頭家	kiau2 thau5 ke1	筊頭家	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 賭風	kiau2 hong1	筊風	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 賺賭食	tsuan2 kiau2 tsiah8	賺筊食	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+贈助	tsan7 tsoo7	贊助	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 赤昲色	tshiah4 phu2 sik4	赤殕色	apply	教典仝音詞證據 拍昲光/拍殕光; AI 判仝詞 + 人工審字對
 赤魴	tshiah4 hang1	赤魟	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
 赴沒著	hu3 bue7 tioh8	赴袂著	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+起交拼	khi2 kau1 penn1	起交繃	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 起息	khi2 suah4	起煞	apply	教典仝音詞證據 執死息/執死煞; AI 判仝詞 + 人工審字對
 起水皰	khi2 tsui2 pha7	起水疱	apply	教典仝音詞證據 水皰/水疱; AI 判仝詞 + 人工審字對
 起皰	khi2 pha7	起疱	apply	教典仝音詞證據 水皰/水疱; AI 判仝詞 + 人工審字對
@@ -1294,7 +1405,10 @@
 踜身	liong3 sin1	躘身	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
 踜開	liong3  khui1	躘開	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
 踜開	liong3 khui1	躘開	apply	教典仝音詞證據 滾踜/滾躘; AI 判仝詞 + 人工審字對
+踢干轆	that4 kan1 lok8	踢干樂	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 蹋在行	tshue5 teh4 kiann5	蹋咧行	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
+蹋本	lap4 pun2	塌本	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+蹋窩	lap4 u1	塌窩	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 躉柴草	tun2 tsha5 tshau2	囤柴草	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
 躉疊	tun2 thiap8	囤疊	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
 躉賊	tun2 tshat8	囤賊	apply	教典仝音詞證據 躉貨/囤貨; AI 判仝詞 + 人工審字對
@@ -1302,7 +1416,7 @@
 車仔槍	tshia1 a2 tshing3	車仔銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 車參舂	tshia1 sann1 tsing1	車相舂	apply	教典仝音詞證據 參佮/相佮; AI 判仝詞 + 人工審字對
 軟廉	nng2 liam2	軟膁	apply	教典仝音詞證據 廉肚/膁肚; AI 判仝詞 + 人工審字對
-軟湆湆	nng2 am2 am2	軟泔湆	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
+軟湆湆	nng2 am2 am2	軟泔泔	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
 較停一個	khah4 thing5 tsit8 e5	較停一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 較緩	khah4 ban7	較慢	apply	教典仝音詞證據 且緩/且慢; AI 判仝詞 + 人工審字對
 輪到何落	lun5 kau3 to2 loh8	輪到佗落	apply	教典仝音詞證據 何位/佗位; AI 判仝詞 + 人工審字對
@@ -1331,7 +1445,7 @@
 遮火	tsah8 he2	閘火	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
 遷工	tshian5 kang1	延工	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
 遷手	tshian5 tshiu2	延手	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
-遷遷	tshian5 tshian5	延遷	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
+遷遷	tshian5 tshian5	延延	apply	教典仝音詞證據 延遷/延延; AI 判仝詞 + 人工審字對
 那位	ta2 ui7	佗位	apply	教典仝音詞證據 那落/佗落; AI 判仝詞 + 人工審字對
 那去	ta2 khi3	佗去	apply	教典仝音詞證據 那落/佗落; AI 判仝詞 + 人工審字對
 都在	to1 teh4	都咧	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
@@ -1343,12 +1457,14 @@
 酸湆	sng1 am2	酸泔	apply	教典仝音詞證據 漿湆/漿泔; AI 判仝詞 + 人工審字對
 醃瓜籽	am1 kue1 tsi2	醃瓜子	apply	教典仝音詞證據 結籽/結子; AI 判仝詞 + 人工審字對
 醜貨	bai2 he3	䆀貨	apply	教典仝音詞證據 醜火/䆀火; AI 判仝詞 + 人工審字對
+醞食	un3 tsiah8	搵食	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 釐戥碗	li5 ting2 uann2	厘戥碗	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
 釐末	li5 buat8	厘末	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
 釐止	li5 tsi2	厘止	apply	教典仝音詞證據 公釐/公厘; AI 判仝詞 + 人工審字對
 金梭	kim1 so1	金鮻	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
 金梭魚	kim1 so1 hi5	金鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
 金梭魚	kim1 so1 hu5	金鮻魚	apply	教典仝音詞證據 狗母梭/狗母鮻; AI 判仝詞 + 人工審字對
+金橘	kim1 kiat4	金桔	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 金絲黃雀鳥仔	kim1 si1 ng5 tshik4 tsiau2 a2	金絲黃粟鳥仔	apply	教典仝音詞證據 雀鳥仔/粟鳥仔; AI 判仝詞 + 人工審字對
 金行	kim1 tsua7	金逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 金鏈	kim1 lian7	金鍊	apply	教典仝音詞證據 金鏈仔/金鍊仔; AI 判仝詞 + 人工審字對
@@ -1364,14 +1480,14 @@
 銅砲子	tang5 phau3 tsi2	銅炮子	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
 銅鋟	tang5 tshiam2	銅攕	apply	教典仝音詞證據 鋟仔/攕仔; AI 判仝詞 + 人工審字對
 錢銑	tsinn5 sian1	錢鉎	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
-錯掠無錯放	tann7 liah8 bo5 tann7 pang3	耽掠無錯放	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯掠無錯放	tann7 liah8 bo5 tann7 pang3	耽掠無耽放	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯日	tann7 jit8	耽日	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯算	tann7 sng3	耽算	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯耳	tann7 hinn7	耽耳	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯買	tann7 bue2	耽買	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯賣	tann7 bue7	耽賣	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 錯路	tann7 loo7	耽路	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
-錯錯	tann7 tann7	耽錯	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
+錯錯	tann7 tann7	耽耽	apply	教典仝音詞證據 相錯誤/相耽誤; AI 判仝詞 + 人工審字對
 鍋唇	e1 tun5	鍋脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 鎌𠠝	liam5 lik8	鐮𠠝	apply	教典仝音詞證據 鎌𠠝仔/鐮𠠝仔; AI 判仝詞 + 人工審字對
 鎮之精塊	tin3 tsi1 siau5 te3	鎮之潲塊	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
@@ -1387,9 +1503,10 @@
 鐕貫	tshiam2 kng3	攕貫	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
 鐕邊	tshiam2 pinn1	攕邊	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
 鐕釘	tshiam2 ting1	攕釘	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
-鐕鐕	tshiam2 tshiam2	攕鐕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+鐕鐕	tshiam2 tshiam2	攕攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
 鐵銑油	thih4 sian1 iu5	鐵鉎油	apply	教典仝音詞證據 生銑/生鉎; AI 判仝詞 + 人工審字對
 鐵鐕	thih4 tshiam2	鐵攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
+長歎	tiong5 than3	長嘆	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 門遮	mng5 tsah8	門閘	apply	教典仝音詞證據 遮光/閘光; AI 判仝詞 + 人工審字對
 間行	kainn3 tsua7	間逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 閣一個	koh4 tsit8 e5	閣一个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
@@ -1408,6 +1525,7 @@
 雀鳥仔膽	tshik4 tsiau2 a2 tann2	粟鳥仔膽	apply	教典仝音詞證據 雀鳥仔/粟鳥仔; AI 判仝詞 + 人工審字對
 雙管槍	siang1 kong2 tshing3	雙管銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 雜唸茹	tsap8 liam7 ju5	雜唸挐	apply	教典仝音詞證據 茹氅氅/挐氅氅; AI 判仝詞 + 人工審字對
+雜貨籠	tsap8 se3 lang2	雜細籠	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 雞鐕	kue1 tshiam2	雞攕	apply	教典仝音詞證據 鐕仔/攕仔; AI 判仝詞 + 人工審字對
 雞駘相	ke1 tai5 siang3	雞𧉟相	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
 雞駘相	kue1 tai5 siang3	雞𧉟相	apply	教典仝音詞證據 雞駘/雞𧉟; AI 判仝詞 + 人工審字對
@@ -1443,7 +1561,7 @@
 頭椽槍	thau5 ian5 tshing3	頭椽銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 頭毛鋏仔	thau5 mng5 ngeh4 a2	頭毛夾仔	apply	教典仝音詞證據 火鋏/火夾; AI 判仝詞 + 人工審字對
 頭班	thau5 pang1	頭幫	apply	教典仝音詞證據 後班/後幫; AI 判仝詞 + 人工審字對
-頭胖面胖	thau5 phong3 bin7 phong3	頭膨面胖	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
+頭胖面胖	thau5 phong3 bin7 phong3	頭膨面膨	apply	教典仝音詞證據 胖床/膨床; AI 判仝詞 + 人工審字對
 頭行	thau5 tsua7	頭逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 頭門槍	thau5 mng5 tshing3	頭門銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 風琴鍾	hong1 khim5 tsing1	風琴鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
@@ -1456,7 +1574,7 @@
 食沒乾	tsiah8 bue7 ta1	食袂乾	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 食沒倒	tsiah8 bue7 to2	食袂倒	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 食沒消	tsiah8 bue7 siau1	食袂消	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
-食沒老死沒臭	tsiah8 bue7 lau7 si2 bue7 tshau3	食袂老死沒臭	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
+食沒老死沒臭	tsiah8 bue7 lau7 si2 bue7 tshau3	食袂老死袂臭	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 食沒肥	tsiah8 bue7 pui5	食袂肥	apply	教典仝音詞證據 沒做得/袂做得; AI 判仝詞 + 人工審字對
 食無多精	tsiah8 bo5 tsue7 siau5	食無多潲	apply	教典仝音詞證據 孽精/孽潲; AI 判仝詞 + 人工審字對
 食磕	tsiah8 khok8	食硞	apply	教典仝音詞證據 磕著/硞著; AI 判仝詞 + 人工審字對
@@ -1464,9 +1582,12 @@
 飼大槍	tshi7 tua7 tshing3	飼大銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 飼槍	tshi7 tshing3	飼銃	apply	教典仝音詞證據 手槍/手銃; AI 判仝詞 + 人工審字對
 養個	iunn2 e5	養个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+首飾	tshiu2 sik4	手飾	apply	第二輪：AI 判仝詞 + 人工逐條審核准
+馬槍	be2 tshing3	馬銃	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 馬裌	be2 kah4	馬䘥	apply	教典仝音詞證據 內裌仔/內䘥仔; AI 判仝詞 + 人工審字對
 馬蹄袂	be2 tue5 ng2	馬蹄䘼	apply	教典仝音詞證據 手袂/手䘼; AI 判仝詞 + 人工審字對
 騙痟個	phian3 siau2 e5	騙痟个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
+驚歎	king1 than3	驚嘆	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 骰仔賭	tau5 a2 kiau2	骰仔筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
 骾管	ke5 kui1	骾胿	apply	教典仝音詞證據 脹管/脹胿; AI 判仝詞 + 人工審字對
 高梁	kau1 liang5	高粱	apply	教典仝音詞證據 高梁酒/高粱酒; AI 判仝詞 + 人工審字對
@@ -1477,7 +1598,7 @@
 鬥陣個	tau3 tin7 e5	鬥陣个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 鬧鍾	lau7 tsing1	鬧鐘	apply	教典仝音詞證據 嚨喉鍾仔/嚨喉鐘仔; AI 判仝詞 + 人工審字對
 鬱燠熱	ut4 au3 juah8	鬱漚熱	apply	教典仝音詞證據 燠鬱熱/漚鬱熱; AI 判仝詞 + 人工審字對
-鬱鬱悴悴	ut4 ut4 tsut4 tsut4	鬱鬱卒悴	apply	教典仝音詞證據 鬱悴/鬱卒; AI 判仝詞 + 人工審字對
+鬱鬱悴悴	ut4 ut4 tsut4 tsut4	鬱鬱卒卒	apply	教典仝音詞證據 鬱悴/鬱卒; AI 判仝詞 + 人工審字對
 魚仔唇	hi7 a2 tun5	魚仔脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 魚拽	hu5 iat8	魚擛	apply	教典仝音詞證據 拽手/擛手; AI 判仝詞 + 人工審字對
 魚鮭	hi5 kue5	魚膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
@@ -1493,7 +1614,7 @@
 魴鯊狗無分	hang1 sua1 kau2 bo5 hun7	魟鯊狗無分	apply	教典仝音詞證據 魴仔魚/魟仔魚; AI 判仝詞 + 人工審字對
 魷魚刀	jiu5 hi5 to1	鰇魚刀	apply	教典仝音詞證據 魷魚/鰇魚; AI 判仝詞 + 人工審字對
 鮭汁	kue5 tsiap4	膎汁	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
-鮭鮭	kue5 kue5	膎鮭	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+鮭鮭	kue5 kue5	膎膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
 鮭鯔	ke5 tsi5	膎鯔	apply	教典仝音詞證據 五筋鮭/五筋膎; AI 判仝詞 + 人工審字對
 鰛鮭	un1 kue5	鰛膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
 鱠仔魚	ke3 a2 hu5	鱖仔魚	apply	教典仝音詞證據 鱠魚/鱖魚; AI 判仝詞 + 人工審字對
@@ -1508,20 +1629,69 @@
 鹵酥鴨	loo2 soo1 ah4	滷酥鴨	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
 鹵鴨	loo2 ah4	滷鴨	apply	教典仝音詞證據 鹵卵/滷卵; AI 判仝詞 + 人工審字對
 麥綑	beh8 khun2	麥捆	apply	教典仝音詞證據 綑縛/捆縛; AI 判仝詞 + 人工審字對
-黃泡泡	ng5 pha7 pha7	黃疱泡	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
+黃泡泡	ng5 pha7 pha7	黃疱疱	apply	教典仝音詞證據 水泡/水疱; AI 判仝詞 + 人工審字對
 黃葉狸	ng5 hioh8 ba5	黃葉猫	apply	教典仝音詞證據 果子狸/果子猫; AI 判仝詞 + 人工審字對
 黍仔糬	sue2 a2 tsi5	黍仔糍	apply	教典仝音詞證據 流糬/流糍; AI 判仝詞 + 人工審字對
 黜秧片	thuh4 ng1 phiann2	黜秧鉼	apply	教典仝音詞證據 亞鉛片/亞鉛鉼; AI 判仝詞 + 人工審字對
 鼻尋	phinn7 tshe7	鼻揣	apply	教典仝音詞證據 搜尋/搜揣; AI 判仝詞 + 人工審字對
 鼻行	phinn7 tsua7	鼻逝	apply	教典仝音詞證據 單行/單逝; AI 判仝詞 + 人工審字對
 齊賭	tsue5 kiau2	齊筊	apply	教典仝音詞證據 剪賭/剪筊; AI 判仝詞 + 人工審字對
+齒白唇紅	tshi2 peh8 tun5 hong5	齒白脣紅	apply	第二輪：AI 判仝詞 + 人工逐條審核准
 𧒄仔鮭	kan3 a2 kue5	𧒄仔膎	apply	教典仝音詞證據 珠螺鮭/珠螺膎; AI 判仝詞 + 人工審字對
+一幅	tsit8 pak4	一腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+一應俱全	it4 ing3 ku7 tsuan5	一應具全	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+一穿	tsit8 tshng1	一瘡	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+七巧圖	tshit4 khau2 too5	七口圖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+三冬	sam1 tong1	三當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+三砲臺	sam1 phau3 tai5	三炮臺	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+下屆	e7 kai3	下界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 下罩	e7 tau3	下晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 下罩晡	e7 tau3 poo1	下晝晡	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 下罩頓	e7 tau3 tng3	下晝頓	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+下腳袍	e7 kha1 poo5	下腳裒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 下辨	ha7 pan7	下範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+不勞而獲	put4 lo5 ji5 hik8	不勞而核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+世誼	se3 gi7	世義	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+中桅	tiong1 ui5	中圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+中胡	tiong1 oo5	中湖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+中鈸	tiong1 puat8	中菝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+串仔	tshng2 a2	吮仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+串仔魚	tshng2 a2 hi5	吮仔魚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+串仔魚	tshng2 a2 hu5	吮仔魚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+乏人問津	huat8 jin5 bun7 tsin1	乏人問真	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+九層	kau2 tsan1	九齻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+乞食硿	khit4 tsiah8 khang1	乞食空	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+了徹	liau2 thiat4	了澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+五德餌砲	ngoo2 tik4 ni2 phau3	五德餌炮	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+五空頂砲臺	goo7 khang1 ting2 phau3 tai5	五空頂炮臺	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+亞魁	a3 khue1	亞溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+交誼	kau1 gi7	交義	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+交誼廳	kau1 gi7 thiann1	交義廳	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+亦即	ia2 tsiah4	亦才	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+人參	jin5 sam1	人杉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+人參	lin5 sam1	人杉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+人影	lang5 ng2	人蔭	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+人颼	lang5 sau1	人梢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 今瞑	kim1 mi5	今盲	deny	AI 標「換義」+ 人工審
+仕商行旅	su7 siong1 hing5 lu2	事商行旅	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仕豐路	su7 hong1 loo7	事豐路	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+仲冬	tiong7 tong1	仲當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲夏	tiong7 ha7	重夏	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲孫	tiong7 sun1	重孫	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+仲尼	tiong7 ni5	重尼	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+仲春	tiong7 tshun1	重春	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲秋	tiong7 tshiu1	重秋	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲聖仙師	tiong7 sing3 sian1 su1	重聖仙師	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+仲裁	tiong7 tshai5	重裁	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲賣	tiong7 bue7	重賣	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲銀	tiong7 gun5	重銀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+仲長	tiong7 tiong5	重長	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+企劃廳	khi3 ue7 thiann1	企畫廳	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 企管	khia7 kuan2	徛管	deny	AI 標「換義」+ 人工審
+伯仲	pik4 tiong7	伯重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+伺機而動	su7 ki1 li5 tong7	侍機而動	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+佈署	poo3 su7	佈事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+佔	tsiam3	僭	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 佔--去	tsiam3  khi3	僭--去	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 佔上風	tsiam3 siang7 hong1	僭上風	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 佔上風	tsiam3 siong7 hong1	僭上風	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
@@ -1560,29 +1730,228 @@
 佔頭名	tsiam3 thau5 mia5	僭頭名	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 佔頭坎	tsiam3 thau5 kham2	僭頭坎	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 佔風頭	tsiam3 hong1 thau5	僭風頭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+佛手簪	hut8 siu2 tsiam1	佛手針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+作揖	tsok4 ip4	作挹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+作用	tso3 iong7	做用	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+佳玲	ka1 ling5	佳菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+併仲	ping3 tiong7	併重	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+使唆	sai2 so1	使嗦	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍其	si7 ki5	視其	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+侍女	si7 lu2	視女	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍妾	si7 tshiap4	視妾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍婢	si7 pi7	視婢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍從武官	si7 tsiong7 bu2 kuann1	視從武官	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍者	si7 tsia2	視者	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍者公	si7 tsia2 kong1	視者公	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍臣	si7 sin5	視臣	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍衛	si7 ue7	視衛	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍講	si7 kang2	視講	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍讀	si7 thok8	視讀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侍郎	si7 nng5	視郎	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+依原	i1 uan5	依丸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 侵佔	tshim1 tsiam3	侵僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+侵蝕	tshim1 sit8	侵實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侵蝕作用	tshim1 sit8 tsok4 iong7	侵實作用	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+侵蝕風化	tshim1 sit8 hong1 hua3	侵實風化	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+促促	tsak4 tsak4	齪促	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+保生垵	po2 sing1 uann1	保生鞍	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+俱佳	ku7 ka1	具佳	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+俱全	ku7 tsuan5	具全	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+俱樂部	ku7 lok8 poo7	具樂部	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+個個	e5 e5	个個	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+倍革胡	pue7 kik4 oo5	倍革湖	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+倒倒	tau2 tau2	篤倒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+倒倒	to3 tau2	倒篤	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+倒帶	tau2 tua3	篤帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+倒換	tau2 uann7	篤換	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 倒湳大燭	to3 lam5 tua7 tsik4	倒淋大燭	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
+倒路站	tau2 loo7 tsam7	篤路站	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+倒車	tau2 tshia1	篤車	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+倦術	sian7 suh8	𤺪術	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+做科	tso3 khe1	做稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+做科	tsue3 khe1	做稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+傍訓	pong5 hun3	旁訓	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+備忘錄	pi7 bong5 liok8	備忘陸	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+僬著	tsiau5 tioh8	齊著	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+儉相	khiunn7 siunn3	噤相	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+入戶屆	jip8 hoo7 kai3	入戶界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+內垵北漁港	lai7 uann1 pak4 hi5 kang2	內鞍北漁港	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+內垵南漁港	lai7 uann1 lam5 hi5 kang2	內鞍南漁港	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+內垵觀音山	lai7 uann1 kuan1 im1 suann1	內鞍觀音山	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+內首	lai7 tshiu2	內手	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+全懺	tsng5 tsham3	全讖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+全領	tsuan1 ling2	專領	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+兩敗俱傷	liong2 pai7 ku7 siong1	兩敗具傷	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+八房科	pueh4 pang5 khe1	八房稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+公合	kong1 kap4	公佮	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+六賊	liok8 tsik8	六籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬令救濟	tong1 ling7 kiu3 tse3	當令救濟	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+冬季	tong1 kui3	當季	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬季葡萄	tong1 kui3 po5 to5	當季葡萄	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬眠	tong1 bin5	當眠	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬至	tong1 tsi3	當至	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬蟲	tong1 thiong5	當蟲	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬蟲夏草	tong1 thiong5 ha7 tsho2	當蟲夏草	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬防	tong1 hong5	當防	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬雨	tong1 u2	當雨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+冬青的樹	tong1 tshing1 e5 tshiu7	當青的樹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+凶神惡煞	hong1 sin5 ok4 suah4	風神惡煞	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+凶陷	hong1 ham7	風陷	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+凶險症	hong1 hiam2 tsing3	風險症	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 凹字	thap4 ji7	塌字	deny	AI 標「換義」+ 人工審
+出痘	tshut4 tau7	出豆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 出辨	tshut4 pan7	出範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+分戶屆	hun1 hoo7 kai3	分戶界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+利用廢物	li7 iong7 hue3 but8	利用貨物	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+到大胡	kau3 tua7 oo5	到大湖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+到熟水	kau3 sik4 tsui2	到識水	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+刺襪	tshiah4 beh8	刺麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+前科	tsian5 khe1	前稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+前胡	tsian5 oo5	前湖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+剔剔	thak8 thik4	剔斥	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+剔剔	thik4 thik4	斥剔	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+剔骨	thik4 kut4	斥骨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+副署	hu3 su7	副事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+劃撥	ue7 puah4	畫撥	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+劍戟	kiam3 kik4	劍激	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+加法直式紀錄	ka1 huat4 tit8 sik4 ki3 liok8	加法直式紀陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+加陞	ka1 sing1	加生	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+包仔襪	pau1 a2 beh8	包仔麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+北汕漁港	pak4 suann3 hi5 kang2	北線漁港	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+北風垵	pak4 hong1 uann1	北風鞍	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+匙仔簪	si5 a2 tsiam1	匙仔針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+匯兌	hue5 tui7	回兌	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+匯率	hue5 lut8	回率	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+匯率	hue5 sut4	回率	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+匯豐銀行	hue5 hong1 gin5 hing5	回豐銀行	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+匯豐銀行	hue5 hong1 gun5 hing5	回豐銀行	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+匯費	hue5 hui3	回費	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+匯集	hue5 tsip8	回集	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+十千沽酒	sip8 tshian1 koo1 tsiu2	十千姑酒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+半截襪	puan3 tsiat8 beh8	半截麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+半截襪	puann3 tsueh8 beh8	半截麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+半生熟	puann3 tshenn1 sik4	半生識	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+半生熟	puann3 tshinn1 sik4	半生識	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+半鈸	puann3 puat8	半菝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+卓蘭鄉	ta3 lan5 hiong1	罩蘭鄉	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+卓蘭鎮	ta3 lan5 tin3	罩蘭鎮	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+南方垵	lam5 hong1 uann1	南方鞍	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
 南無阿彌陀佛	lam5 bu5 o1 mi2 to5 hut8	南無呵彌陀佛	deny	AI 標「換義」+ 人工審
+卡	khah8	闔	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+即即仔	tsiah4 tsiah4 a2	才即仔	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+即呢	tsiah4 ni2	才呢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+即呢	tsiah4 nih4	才呢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+即呢仔大	tsiah4 ni2 a2 tua7	才呢仔大	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 即興	tsit4 hing3	這興	deny	AI 標「換義」+ 人工審
+厚誼	hoo7 gi7	厚義	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 厝辨	tshu3 pan7	厝範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+原也	uan5 a7	丸也	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 厲瘋	le7 hong1	厲風	deny	AI 標「換義」+ 人工審
+去桅	khi3 ui5	去圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+參仔氣	sam1 a2 khui3	杉仔氣	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+參拜	sann1 pai3	相拜	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+參水猿	sim1 sui2 uan5	參水員	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+友誼	iu2 gi7	友義	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 反辨	huan2 pan7	反範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+受雇	siu7 koo3	受顧	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 口尚乳臭	khoo2 siong7 ju2 hiu3	口上乳臭	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+叮鼕	thian1 thong1	叮通	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+叮鼕	thin1 thong1	叮通	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+叮鼕叮鼕	thin1 thong1 thin1 thong1	叮通叮鼕	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+各樣	tak8 iunn7	逐樣	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+合倚	kap4 ua2	佮倚	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+合嘴	hah8 tshui3	合翠	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+合法掩胡	hap8 huat4 am1 oo5	合法掩湖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+合約	kap4 iok4	佮約	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+吊襪帶	tiau3 beh8 tua3	吊麥帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 吞佔	thun1 tsiam3	吞僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 含酥	ham5 sau1	含梢	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
+含颼痕	ham5 sau1 hun5	含梢痕	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 吹熄	tshe1 sit4	吹失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+呵糟	o1 tso1	呵慒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+咬個	ka7 kainn5	咬睚	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+唆使	so1 su2	嗦使	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+唆弄	so1 long7	嗦弄	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+啞合合	e2 kap4 kap4	啞佮合	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+喙注注	tshui3 tu7 tu7	喙駐注	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 喜捐	hi2 ian5	喜緣	deny	AI 標「換義」+ 人工審
+喝玲瑯	huah4 ling5 long1	喝菱瑯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+單襪	tuann1 beh8	單麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 嘔漏	au2 lau3	嘔落	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+嚴冬	giam5 tong1	嚴當	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+囉囉唆唆	lo1 lo1 so1 so1	囉囉嗦唆	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+四夷	su3 i5	四移	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 回復	he5 hok4	回覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+囡仔工	gin2 na2 kang1	囡欖工	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+囥床几	khong3 tshng5 ki2	曠床几	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 圍佔	ui5 tsiam3	圍僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+圓拱眉	uan5 kong1 bai5	圓栱眉	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+圖銷作廢	too5 siau1 tsok4 hue3	圖銷作貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+土乖	too7 kuai1	杜乖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+土扒	too7 peh4	杜扒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+土蚓蒸	too7 un2 tshing3	杜蚓蒸	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+地祇	te7 ki5	地奇	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+地租科	te7 tsoo1 khe1	地租稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+地門冬	te7 bun5 tong1	地門當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+地門冬	tue7 bun5 tong1	地門當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+地震	te7 tsin2	地賑	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+型錄	hing5 liok8	型陸	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+執住住	tsip4 tiau5 tiau5	執牢住	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+堤頂大道	the5 ting2 tai7 to7	提頂大道	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+報廢	po3 hue3	報貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+塌襪	thap4 beh8	塌麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+塵埃	thun5 ai1	黗埃	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+塵汰	thun5 thua7	黗汰	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+塵烏色	thun5 oo1 sik4	黗烏色	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 壓盛	teh4 siann7	壓𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+外併內仲	gua7 ping3 lai7 tiong7	外併內重	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+外垵漁港	gua7 uann1 hi5 kang2	外鞍漁港	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+外垵餌砲	gua7 uann1 ni2 phau3	外垵餌炮	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+外科	gua7 khe1	外稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大巧若拙	tai7 khau2 jiok8 tsuat4	大口若拙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大幅聯	tua7 pak4 lian5	大腹聯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大戟	tai7 kik4	大激	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大桅	tua7 ui5	大圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大科年	tua7 khe1 ni5	大稽年	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 大辨	tua7 pan7	大範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+大魁天下	tai7 khue1 thian1 ha7	大溪天下	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+大魁星君	tai7 khue1 tshinn1 kun1	大溪星君	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+天冬	thian1 tong1	天當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+天即纔光	thinn1 tsiah4 tshiam2 kng1	天才纔光	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+天然痘	thian1 jian5 tau7	天然豆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+天署	thian1 su7	天事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+天門冬	thian1 bun5 tong1	天門當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+夷則	i5 tsik4	移則	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+夷狄	i5 tik8	移狄	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+奉侍	hong7 si7	奉視	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+奉金垵	hong7 kim1 uann1	奉金鞍	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+套徹	tho3 thiat4	套澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+奶穿	ling1 tshng1	奶瘡	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 奶罩	ling1 tau3	奶晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 奶罩	ni1 tau3	奶晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+奸賊	kan1 tsik8	奸籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+姻誼	ian1 gi7	姻義	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+嬈玲瑯	hiau5 ling5 long1	嬈菱瑯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+嬋娟	sian5 kuan1	嬋觀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+孟冬	bing7 tong1	孟當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+季冬	kui3 tong1	季當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+孱弱	tshan1 jiok8	呻弱	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 安兄	an2 hiann1	按兄	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+安妮	an1 ni5	安哖	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+客冬	khik4 tong1	客當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+客雅	khiah4 a2	客仔	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+客雅山	khiah4 a2 suann1	客仔山	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+害翏翏	hai7 liu3 liu3	害遛翏	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+家賊難防	ka1 tsik8 lan5 hong5	家籍難防	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+家醜	ka1 tshiu2	家手	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+富倒	pu3 tau2	富篤	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+寒冬	han5 tong1	寒當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+寬手	khuann3 tshiu2	看手	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+寬瑯瑯	khuann3 long1 long1	看瑯瑯	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 對辨	tui3 pan7	對範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+小串	sio2 tshng2	小吮	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+小兒科	siau2 ji5 khe1	小兒稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+小鈸	sio2 puat8	小菝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 尚且	siong7 tshiann2	上且	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 尚久	siong7 ku2	上久	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 尚剩	siong7 sin7	上剩	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
@@ -1594,10 +1963,94 @@
 尚義街	siong7 gi7 kue1	上義街	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 尚饗	siong7 hiong2	上饗	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 尚齒會	siong7 tshi2 hue7	上齒會	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+尼泊爾	ni5 poh8 ni2	尼薄爾	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+尾桅	be2 ui5	尾圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 居安五莊	ki1 an2 goo5 tsng1	居按五莊	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+屆出人	kai3 tshut4 jin5	界出人	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+屆時	kai3 si5	界時	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+屆書	kai3 su1	界書	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+屆期	kai3 ki5	界期	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+屆滿	kai3 mua2	界滿	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+屎眥	sai2 tsu7	屎自	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+屎羓	sai2 pa1	屎巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 屏遮那	he7 sian1 na2	屏遮哪	deny	AI 標「換義」+ 人工審
+屧屧疊疊	siap4 siap4 tiap8 tiap8	屧屧揲疊	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+山垵	suann1 uann1	山鞍	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+山脚路	suann1 kha1 loo7	山跤路	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+山西胡麻	suann1 sai1 oo5 mua5	山西湖麻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+岩石影	gam5 tsioh8 ng2	岩石蔭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+峨嵋溪	geh8 bai5 khe1	月嵋溪	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+峨嵋溪	geh8 bai5 khue1	月嵋溪	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+峨眉湖	geh8 bai5 oo5	月眉湖	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+峨眉湖環湖步道	geh8 bai5 oo5 khuan5 oo5 poo7 to7	月眉湖環湖步道	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 崇尚	tsong5 siong7	崇上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+崙子脚路	lun7 a2 kha1 loo7	崙子跤路	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+巧妙	khau2 biau7	口妙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧婦	khau2 hu7	口婦	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧婦鳥	khau2 hu7 tsiau2	口婦鳥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧所	khau2 soo2	口所	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+巧拙	khau2 tsuat4	口拙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧月	khau2 guat8	口月	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧氣病	khau2 khi3 penn7	口氣病	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧氣病	khau2 khi3 pinn7	口氣病	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧者拙之奴	khau2 tsia2 tsuat4 tsi1 loo5	口者拙之奴	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧聖先師	khau2 sing3 sian1 su1	口聖先師	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧言	khau2 gian5	口言	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧計	khau2 ke3	口計	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巧遲	khau2 ti5	口遲	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巨幅	ki7 pak4	巨腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巨幅	ku7 pak4	巨腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巨魁	ku7 khue1	巨溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+差	tsuah8	縒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+巴戟	pa1 kik4	巴激	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+巴戟天	pa1 kik4 thian1	巴激天	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+布幅	poo3 pak4	布腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+帥仕相	kun1 su7 tshiunn7	帥事相	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 帽罩	bo7 tau3	帽晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+干仔孫	kan1 na2 sun1	干欖孫	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+庄中科派	tsng1 tiong1 khe1 phai3	庄中稽派	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+底挓	te2 tioh4	底擢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+底挓	tue2 tioh4	底擢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+廢人	hue3 jin5	貨人	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢兵	hue3 ping1	貨兵	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢刊	hue3 khan1	貨刊	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢塚	hue3 thiong2	貨塚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢墜	hue3 tui7	貨墜	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢墟	hue3 hi1	貨墟	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢墳	hue3 hun5	貨墳	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢婚	hue3 hun1	貨婚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢官	hue3 kuann1	貨官	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢寢忘餐	hue3 tshim2 bong5 tshan1	貨寢忘餐	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢帝	hue3 te3	貨帝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢廟	hue3 bio7	貨廟	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢廢	hue3 hue3	貨廢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢戶屆	hue3 hoo7 kai3	廢戶界	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+廢掉	hue3 tiau7	貨掉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢料	hue3 liau7	貨料	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢朝	hue3 tiau5	貨朝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢棄物	hue3 khi3 but8	貨棄物	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢業	hue3 giap8	貨業	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢標	hue3 pio1	貨標	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢止	hue3 tsi2	貨止	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢氣	hue3 khi3	貨氣	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢水	hue3 tsui2	貨水	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢油回收桶	hue3 iu5 hue5 siu1 thang2	貨油回收桶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢無	hue3 bo5	貨無	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢版	hue3 pan2	貨版	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢物	hue3 mih8	貨物	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢物利用	hue3 but8 li7 iong7	貨物利用	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢疾	hue3 tsik8	貨疾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢票	hue3 phio3	貨票	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢約	hue3 iok4	貨約	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢紙	hue3 tsua2	貨紙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢親	hue3 tshin1	貨親	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢鄉	hue3 hiong1	貨鄉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢鐵	hue3 thih4	貨鐵	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢除	hue3 ti5	貨除	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+廢除	hue3 tu5	貨除	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+弄巧反拙	long7 khau2 huan2 tsuat4	弄口反拙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+弄弄	tsian7 tsian7	賤弄	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+弓羓	king1 pa1	弓巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 強佔	kiong5 tsiam3	強僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 彼辨	hit4 pan7	彼範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
 往復	ong2 hok4	往覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
@@ -1606,58 +2059,278 @@
 復興	hok4 hing1	覆興	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
 復興西村	hok4 hing1 sai1 tshaun1	覆興西村	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
 復賬	hok4 siau3	覆數	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
+徹化	thiat4 hua3	澈化	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+徹夜	thiat4 ia7	澈夜	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+徹悟	thiat4 ngoo7	澈悟	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+徹查	thiat4 tsa1	澈查	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+必穿	pit4 tshng1	必瘡	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 必紃	pit4 sun5	必巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+忍倒	lun2 tau2	忍篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+忍冬花	jim2 tong1 hue1	忍當花	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+忍冬藤	jim2 tong1 tin5	忍當藤	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+怠仔蟲	pin5 a2 thang5	貧仔蟲	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+怠惰	tai7 to7	代惰	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+怠慢	tai7 ban7	代慢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+性知識	sing3 ti3 sik4	性智識	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+怯	khiap4	㾀	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+恤釐局	sut4 li5 kiok8	恤厘局	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+恩科	un1 khe1	恩稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+惝科	siang3 khe1	惝稽	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+意馬心猿	i3 ma2 sim1 uan5	意馬心員	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+慧玲	hui7 ling5	慧菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+憂腐腐	iu1 kauh4 kauh4	憂𩛩腐	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+應屆	ing3 kai3	應界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+懺悔	tsham3 hue2	讖悔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+戇囡仔	gong7 gin2 na2	戇囡欖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 成狀	tsing5 tsong5	情狀	deny	映射 成→情 (tsing5) 換字換義, 整个映射拒絕; 人工審
 成狀	tsing5 tsong7	情狀	deny	映射 成→情 (tsing5) 換字換義, 整个映射拒絕; 人工審
+戕賊	tshong5 tsik8	戕籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+截獲	tsiat8 hik8	截核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+戰袍	tsian3 pau5	戰包	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+戲弄	hi2 lang1	戲郎	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+房科	pang5 khe1	房稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+扂扂仔	tiam7 tiam7 a2	恬扂仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+扒扒	put4 put4	柫扒	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+扒拼	peh4 penn1	扒繃	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 打熄	phah4 sit4	拍失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
 打狗	phah4 kau2	拍狗	deny	AI 標「換義」+ 人工審
 打那岸排水	tann2 na2 gan7 pai5 tsui2	打哪岸排水	deny	AI 標「換義」+ 人工審
+托	thuh4	黜	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+扯極	tshik4 kik8	策極	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+扯活結	tshik4 uah8 kat4	策活結	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 批發	phi1 huat4	披發	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
 批發價	phi1 huat4 ke3	披發價	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+扽張	tun3 tiunn1	頓張	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+扽扽	tun3 tun3	頓扽	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+扽紗	tun3 se1	頓紗	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+抽仲銀	thiu1 tiong7 gun5	抽重銀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+抾獲	khioh4 hik8	抾核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+拍處	phah4 tah4	拍搭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+拔子埔	pat8 a2 poo1	菝子埔	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+拔子山	pat8 a2 suann1	菝子山	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+拜大懺	pai3 tua7 tsham3	拜大讖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+拜懺	pai3 tsham3	拜讖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+拜揖	pai3 ip4	拜挹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+拼拔	penn1 puih8	繃拔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+拼拼	penn1 penn1	繃拼	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+指日高陞	tsi2 jit8 ko1 sing1	指日高生	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挑唆	thiau1 so1	挑嗦	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾債	hiap8 tse3	拹債	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾勢	hiap8 se3	拹勢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾勢	hiap8 si3	拹勢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾嫌	hiap8 hiam5	拹嫌	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾帶	hiap8 tua3	拹帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾怨	hiap8 uan3	拹怨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾恨	hiap8 hun7	拹恨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾持	hiap8 tshi5	拹持	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾擊	hiap8 kik4	拹擊	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+挾疑	hiap8 gi5	拹疑	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+捎倒	siau1 tau2	捎篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+捐贈	kuan1 tsan7	捐贊	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+捕獲	poo7 hik8	捕核	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+接洽	tsiap4 hap8	接合	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+接獲	tsiap4 hik8	接核	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+接獲報案	tsiap4 hik8 po3 an3	接核報案	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+接獲檢舉	tsiap4 hik8 kiam2 ki2	接核檢舉	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 掩熄	iam2 sit4	掩失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+揀赤掏餅	king2 tsiann1 to5 phiann1	揀精掏餅	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+揖禮	ip4 le2	挹禮	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+揚揚	ing1 ing1	坱揚	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+揭揭	giah4 giah4	撠揭	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+揭斑	giah4 pan1	撠斑	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+揭椪把	giah4 phong3 pe2	撠椪把	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+揭開	giah4 khui1	撠開	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+搗牌	tau2 pai5	斗牌	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 搧熄	iat8 sit4	搧失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+搨片	thap4 phinn3	塌片	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+搬唆	puan1 so1	搬嗦	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+搭肉綾	tah4 bah4 lin5	搭肉仁	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+摘錄	tiah4 liok8	摘陸	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+摘錄式	tiah4 liok8 sik4	摘陸式	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+撐去	thann2  khi3	挺去	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+撐懸	thann2 kuan5	挺懸	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+撐撐	thann2 thann2	挺撐	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+擋搗	tong3 tau2	擋斗	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+擒住住	khi5 tiau5 tiau5	擒牢住	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+擒獲	khim5 hik8	擒核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+擱垵	kua1 uann1	擱鞍	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+擿注	tih4 tuh4	擿拄	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+攪唆	kiau1 so1	攪嗦	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+攪唆	kiau2 so1	攪嗦	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+支署	tsi1 su7	支事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 支那	tsi1 na2	支哪	deny	AI 標「換義」+ 人工審
+收獲	siu1 hik8	收核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+收錄	siu1 liok8	收陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+改印屆	kai2 in3 kai3	改印界	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 攻佔	kong1 tsiam3	攻僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
 敆紃	kap4 sun5	敆巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+敢即呢	kann2 tsiah4  ni2	敢才呢	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+敢趁敢蝕	kann2 than3 kann2 sit8	敢趁敢實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+散步	sam3 poo7	鬖步	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 散盛	suann3 siann7	散𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+散袍	san3 poo5	散裒	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 敷敷	tshu1 tshu1	舒舒	deny	AI 標「換義」+ 人工審
+文美傢俱	bun5 bi2 ka1 ku7	文美傢具	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+文魁	bun5 khue1	文溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+斜桅	sia5 ui5	斜圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+斬獲	tsam2 hik8	斬核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 斷斷	tng2 tng2	轉轉	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
 斷斷--去	tng2 tng2  khi3	轉轉--去	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
 斷臍	tng2 tsai5	轉臍	deny	映射 斷→轉 (tng2) 換字換義, 整个映射拒絕; 人工審
+方天戟	hong1 thian1 kik4	方天激	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+旋旋	seh8 leh8	踅旋	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+旋旋	seh8 seh8	踅旋	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+旌幡	sing1 huan1	升幡	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+旌節花	sing1 tsiat4 hue1	升節花	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+旌表	sing1 piau2	升表	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+既好	kah4 ho2	甲好	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 日中罩	jit8 tiong1 tau3	日中晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日半罩	jit8 puann3 tau3	日半晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+日影	jit8 ng2	日蔭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 日罩	jit8 tau3	日晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日罩後	jit8 tau3 au7	日晝後	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日罩罩	jit8 tau3 tau3	日晝晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日罩頓	jit8 tau3 tng3	日晝頓	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日罩飯	jit8 tau3 png7	日晝飯	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 日頭罩	jit8 thau5 tau3	日頭晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+昆仲	khun1 tiong7	昆重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 映山紅	ng3 suann1 ang5	向山紅	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
 映山黃	ng3 suann1 ng5	向山黃	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
 映望	ng3 bang7	向望	deny	映射 映→向 (ng3) 換字換義, 整个映射拒絕; 人工審
+昨昏	tsah8 hng1	閘昏	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 時尚	si5 siong7	時上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+晉元路	tsin3 guan5 loo7	進元路	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉升	tsin3 sing1	進升	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+晉朝	tsin3 tiau5	進朝	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉武帝	tsin3 bu2 te3	進武帝	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉水	tsin3 sui2	進水	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉江	tsin3 kang1	進江	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉江街	tsin3 kang1 ke1	進江街	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉江街	tsin3 kang1 kue1	進江街	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+晉見	tsin3 kian3	進見	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+晉身	tsin3 sin1	進身	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+晚季	un2 kui3	穩季	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+晚稻	un2 tiu7	穩稻	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+晚米	un2 bi2	穩米	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+曝羓	phak8 pa1	曝巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+曝龍袍	phak8 ling5 poo5	曝龍裒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+曠曠	long3 long3	閬曠	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+曠曠曠曠	long3 long3 khong3 khong3	閬曠曠曠	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 曠礦	lang3 lang3	閬礦	deny	AI 標「換義」+ 人工審
+曾參	tsing1 tsham1	精參	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+曾孫	tsing1 sun1	精孫	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+曾祖	tsing1 tsoo2	精祖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+曾祖母	tsing1 tsoo2 bu2	精祖母	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+曾祖父	tsing1 tsoo2 hu7	精祖父	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+會魁	hue7 khue1	會溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 月熄	geh8 sit4	月失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
 月熄	gueh8 sit4	月失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+月蝕	geh8 sit8	月實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+月蝕	gueh8 sit8	月實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 有孔氣	u7 khang1 khui3	有空氣	deny	AI 標「換義」+ 人工審
+服侍	hok8 si7	服視	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+木賊	bok8 tsik8	木籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+杆仔樹	kan1 na2 tshiu7	杆欖樹	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+杜仲	too7 tiong7	杜重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+枝半的桅	ki1 puann3  e5 ui5	枝半的圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+枸橘	koo2 kiat4	枸桔	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+柝圈	khok4 khian1	觳圈	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+查某囡仔	tsa1 boo2 gin2 na2	查某囡欖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 柯仔湳	kho1 a2 lam5	柯仔淋	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
 柴星火熄	tsha5 tshinn1 he2 sit4	柴星火失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+柴油廢氣	tsha5 iu5 hue3 khi3	柴油貨氣	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+柴胡	tsha5 oo5	柴湖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+桅仔花	ui5 a2 hue1	圍仔花	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+桅尾	ui5 be2	圍尾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+桅拄	ui5 tu2	圍拄	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 桌罩	toh4 tau3	桌晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+梭羅樹	so1 lo5 tshiu7	鮻羅樹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+棄廢	khi3 hue3	棄貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+棉蚼蠅	mi5 ku1 sin5	棉龜蠅	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+椅眥仔	i2 tsu7 a2	椅自仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+極倒	kik8 tau2	極篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+極扯	kik8 tshik4	極策	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 概紃	kai3 sun5	概巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+榮獲	ing5 hik8	榮核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+槳扣	tsiunn2 khau1	槳薅	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+橋梭	kio5 so1	橋鮻	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+橘紅	kiat4 hong5	桔紅	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 橫批	huainn5 phi1	橫披	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
 橫批	huinn5 phi1	橫披	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+橫澈澈	huainn5 theh4 theh4	橫裼澈	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+欺矇	khi1 bong5	欺雺	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 歇罩	hioh4 tau3	歇晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 歕笛仔	pun5 ti5 a2	歕苔仔	deny	映射 笛→苔 (ti5) 換字換義, 整个映射拒絕; 人工審
+正痘	tsiann3 tau7	正豆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 正辨	tsiann3 pan7	正範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+武仲	bu2 tiong7	武重	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+武夷山吊蘭	bu2 i5 suann1 tiau3 lan5	武移山吊蘭	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+武夷茶	bu2 i5 te5	武移茶	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+武魁	bu2 khue1	武溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+歷屆	lik8 kai3	歷界	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 歸瞑	kui1 mi5	歸盲	deny	AI 標「換義」+ 人工審
+歸綏街	kui1 sui1 ke1	歸祟街	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+歸綏街	kui1 sui1 kue1	歸祟街	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+歹癖片	phai2 phiah4 phinn7	歹癖鼻	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+歹癖片	phainn2 phiah4 phinn7	歹癖鼻	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+死亡屆	su2 bong5 kai3	死亡界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+死產屆	si2 san2 kai3	死產界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+殘廢	tsan5 hue3	殘貨	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+殼仔絃	khok4 a2 hian5	觳仔絃	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+毛蟹	moo5 hue7	毛會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+毛蟹目	mng5 hue7 bak8	毛會目	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+毛蟹穴	mng5 hue7 hiat8	毛會穴	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+毛蟹草	mng5 hue7 tshau2	毛會草	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+毫釐	ho5 li5	毫厘	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+水垵漁港	tsui2 uann1 hi5 kang2	水鞍漁港	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 水湳洞漁港	tsui2 lam5 tong7 hi5 kang2	水淋洞漁港	deny	映射 湳→淋 (lam5) 換字換義, 整个映射拒絕; 人工審
+水痘	tsui2 tau7	水豆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+水穿蛇	tsui2 tshng1 tsua5	水瘡蛇	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+水蔞	tsui2 loo5	水蘆	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 水辨	tsui2 pan7	水範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+汕尾漁港	suann3 bue2 hi5 kang2	線尾漁港	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+汕頭仔	suann3 thau5 a2	線頭仔	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
 沃熄	ak4 sit4	沃失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+沈仔	thiam7 a2	填仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+沈仔酒	thiam7 a2 tsiu2	填仔酒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+沈酒	thiam7 tsiu2	填酒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+沈錢	thiam7 tsinn5	填錢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 沒尾	buat8 be2	末尾	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
 沒尾	buat8 bue2	末尾	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
 沒落	buat8 loh8	末落	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+沒落	bue7 loh8	袂落	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 沒趁	buat8 than3	末趁	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+沙垵	sua1 uann1	沙鞍	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+河堤	ho5 the5	河提	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+河堤路	ho5 the5 loo7	河提路	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+油串	iu5 tshng2	油吮	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+沽酒	koo1 tsiu2	姑酒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+洗澈	se2 theh4	洗裼	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+洗澈	sue2 theh4	洗裼	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+洽詢	hap8 sun5	合詢	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+洽購	hap8 koo3	合購	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 流凊汗	lau5 tshing3 kuann7	流擤汗	deny	AI 標「換義」+ 人工審
+海參	hai2 sam1	海杉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+海蝕	hai2 sit8	海實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+海蝕崁	hai2 sit8 kham3	海實崁	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+海蝕平台	hai2 sit8 penn5 tai5	海實平台	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+海蝕洞	hai2 sit8 tong7	海實洞	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+海蟹	hai2 hue7	海會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+淋瓷搪	lam5 hui5 thng7	淋瓷碭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+淑娟	siok4 kuan1	淑觀	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+淑玲	siok4 ling5	淑菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+淚炎	le7 iam7	鱺炎	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+湖泊	oo5 poh8	湖薄	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+湖西拱北砲臺	oo5 sai1 kiong2 pak4 phau3 tai5	湖西拱北炮臺	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+湛窟仔	thiam7 khut4 a2	填窟仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+湯匙簪	thng1 si5 tsiam1	湯匙針	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+湳雅街	lam3 a2 ke1	湳仔街	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+湳雅街	lam3 a2 kue1	湳仔街	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+溺愛	lik8 ai3	綠愛	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+滑頭魚	khut8 thau5 hi5	𣮈頭魚	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+滯倒	tu3 tau2	滯篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+漁獲	hi5 hik8	漁核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+漁獲	hu5 hik8	漁核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 漏交	lau3 kau1	落交	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
 漏口供	lau3 khau2 king1	落口供	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
 漏吐	lau3 thoo3	落吐	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
@@ -1676,49 +2349,341 @@
 漏胎藥	lau3 the1 ioh8	落胎藥	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
 漏腹	lau3 pak4	落腹	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
 漏風	lau3 hong1	落風	deny	映射 漏→落 (lau3) 換字換義, 整个映射拒絕; 人工審
+澈澈	theh4 theh4	裼澈	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+激倒	kik4 tau2	激篤	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+激動	kik8 tong7	劇動	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濃濃	lok4 lok4	漉濃	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+濃腿	lok4 thui2	漉腿	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+濾仔	lu7 a2	慮仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾仔巾	lu7 a2 kun1	慮仔巾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾仔布	lu7 a2 poo3	慮仔布	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾出來	lu7  tshut4 lai5	慮出來	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾出來	lu7 tshut4 lai5	慮出來	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾巾	lu7 kun1	慮巾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾桶	lu7 thang2	慮桶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾水器	lu7 tsui2 khi3	慮水器	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾油器	lu7 iu5 khi3	慮油器	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾淨	lu7 tsing7	慮淨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾清	lu7 tshing1	慮清	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾篩	lu7 thai1	慮篩	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾紙	lu7 tsua2	慮紙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+濾酒	lu7 tsiu2	慮酒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+瀵瀵	bun3 bun3	鼢瀵	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+火塵烙	he2 thun5 loo1	火黗烙	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+火塵烙	hue2 thun5 loo1	火黗烙	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+火影	he2 ng2	火蔭	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+烏將	oo1 kun1	烏筋	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+烏影誕	oo1 iann2 tann7	烏影耽	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+烏淨	oo1 tsiann7	烏掙	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+烏磯猿	oo1 ki1 uan5	烏磯員	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+烏腐腐	oo1 kauh4 kuah4	烏𩛩腐	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+烹羓	phing1 pa1	烹巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+煎煎	tsuann3 tsuann3	炸煎	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+煏羓	piak4 pa1	煏巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+照字影	tsio3 ji7 ng2	照字蔭	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+照紀照綱	tsiau3 khi2 tsiau3 kang1	照紀照工	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 照辨	tsiau3 pan7	照範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+煮滾	tsi2 kun2	紫滾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+煮食	tsi2 tsiah8	紫食	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+煮飯	tsi2 png7	紫飯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+煮飯仔	tsi2 png7 a2	紫飯仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+煮飯花	tsi2 png7 hue1	紫飯花	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 熄火	sit4 he2	失火	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
 熄火	sit4 hue2	失火	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
 熄燈	sit4 ting1	失燈	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+熟熟人	sik4 sik4 lang5	識熟人	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+熟猴	sik4 kau5	識猴	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+熟能生巧	siok8 ling5 sing1 khau2	熟能生口	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+熟腳	sik4 kha1	識腳	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+熟身	sik4 sin1	識身	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 燈罩	ting1 tau3	燈晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+燕京	ian1 kiann1	煙京	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+營務署	iann5 bu7 su7	營務事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+爛爛濃濃	nua7 nua7 lok4 lok4	爛爛漉濃	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+爬升	pe5 sing1	扒升	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 牛母萵草	gu5 bu2 o1 tshau2	牛母蒿草	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+牛皮羓	gu5 phe5 pa1	牛皮巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+特特	thiau1 thiau1	刁特	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+特科	tik8 khe1	特稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+犁頭鉎	le5 thau5 senn1	犁頭生	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+狹注注	ueh8 tuh4 tuh4	狹拄注	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+猶原	iu5 uan5	猶丸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+猶豫不決	iu5 u7 put4 kuat4	猶預不決	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+猷豫	iu5 u7	猷預	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+猿山步道	uan5 suann1 poo7 to7	員山步道	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 獨佔	tok8 tsiam3	獨僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+獲利	hik8 li7	核利	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲勝	hik8 sing3	核勝	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲得	hik8 tik4	核得	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲得	hik8 tit4	核得	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲救	hik8 kiu3	核救	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲獎	hik8 tsiong2	核獎	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲益	hik8 ik4	核益	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲知	hik8 ti1	核知	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲罪	hik8 tsue7	核罪	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲致	hik8 ti3	核致	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獲選	hik8 suan2	核選	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+獻倒	hian3 tau2	獻篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+玉玲	giok8 ling5	玉菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+玉簪	gik8 tsiam1	玉針	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+玉簪	giok8 tsiam1	玉針	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+玉簪花	gik8 tsiam1 hue1	玉針花	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+玉簪花	giok8 tsiam1 hue1	玉針花	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+玲璫鼓	ling5 long1 koo2	菱璫鼓	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+玲瓏遨	ling5 long5 go5	菱瓏遨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+珍妮	tin1 ni5	珍哖	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+琴簪	khim5 tsiam1	琴針	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+環堤大道	kuan5 the5 tai7 to7	環提大道	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+甘言巧語	kam1 gian5 khau2 gu2	甘言口語	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+生烏痘	sinn1 oo1 tsu1	生烏珠	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 生理沒	sing1 li2 buat8	生理末	deny	映射 沒→末 (buat8) 換字換義, 整个映射拒絕; 人工審
+田棓帽	tshan5 pe1 bo7	田扒帽	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+甲即久	kah4 tsiah4 ku2	甲才久	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+甲科	kah4 khe1	甲稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 界紃	kai3 sun5	界巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
 當打手	tng1 phah4 tshiu2	當拍手	deny	AI 標「換義」+ 人工審
+疊打	tiap8 tann2	揲打	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+疊打醫生	tiap8 tann2 i1 sing1	揲打醫生	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+疊次	tiap8 tshu3	揲次	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+疊疊	tiap8 tiap8	揲疊	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+疊韻	tiap8 un7	揲韻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+疏疏	lang7 lang7	俍疏	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+疤痕	pa1 hun5	巴痕	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+疤跡	pa1 liah4	巴跡	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+疫痘	ik8 tsu1	疫珠	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+疹症	phiah8 tsing3	癖症	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+痘熱症	tau7 jiat8 tsing3	豆熱症	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+痘症	tau7 tsing3	豆症	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+痘瘡	tau7 tshng1	豆瘡	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+痛恨	thiong3 hin7	暢恨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+痛恨	thiong3 hun7	暢恨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+瘦梭	san2 so1	瘦鮻	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+瘦梭巧路	san2 so1 khiau2 loo7	瘦鮻巧路	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+瘦羓羓	san2 pa1 pa1	瘦巴羓	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+白將	peh8 kun1	白筋	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+白絲個	peh8 si1 kainn5	白絲睚	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 白罩燈	peh8 tau3 ting1	白晝燈	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 白蓬蓬	peh8 phong5 phong5	白蘋蘋	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+的污染	e5 u1 jiam2	的汙染	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+盛	siann7	𣛮	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 盛仔	siann7 a2	𣛮仔	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
 盛層	siann7 tsan5	𣛮層	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
 盛殼	siann7 khak4	𣛮殼	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
 盛籃	siann7 na5	𣛮籃	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+盜賊	to7 tsik8	盜籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+監獄署	kann1 gak8 su7	監獄事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+目夷	bok8 i5	目移	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 目紃	bak8 sun5	目巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+目錄	bok8 liok8	目陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 盯出來	tinn3 tshut4 lai5	佯出來	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
 盯力	tinn3 lat8	佯力	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
 盯尿	tinn3 jio7	佯尿	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
 盯屎	tinn3 sai2	佯屎	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
 盯目	tinn3 bak8	佯目	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
 盯盯	tinn3 tinn3	佯佯	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+相熟	siang1 sik4	相識	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 相盯	sann1 tinn3	相佯	deny	映射 盯→佯 (tinn3) 換字換義, 整个映射拒絕; 人工審
+相鬥	sann1 too2	相賭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+看誕	khuann3 tann7	看耽	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+看誕去	khuann3 tann7 khi3	看耽去	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+看誕去	khuann3 tann7 khu3	看耽去	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+看誕目	khuann3 tann7 bak8	看耽目	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+眥仔	tsu7 a2	自仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+眼科	gan2 khe1	眼稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+眼科醫生	gan2 khe1 i1 sing1	眼稽醫生	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 睏罩	khun3 tau3	睏晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+瞄準	biau5 tsun2	描準	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+瞭若指掌	liau2 jiok8 tsi2 tsiang2	了若指掌	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+瞭若指掌	liau2 jiok8 tsi2 tsiong2	了若指掌	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+矇矇眩	bong5 bong5 hin5	雺矇眩	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+矇騙	bong5 phian3	雺騙	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+矛戟	mau5 kik4	矛激	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 知事	ti1 tai7	知代	deny	AI 標「換義」+ 人工審
+砂馬蟹	sua1 be2 hue7	砂馬會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+砲豬崠	phau3 ti1 tang3	炮豬崠	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+破獲	pho3 hik8	破核	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+破獲一个	pho3 hik8 tsit8 e5	破核一个	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+硨反	tshia1 ping2	捙反	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+硨磲	tshia1 ku5	捙磲	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+硨鉗	tshia1 khinn5	捙鉗	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+硬蟹	ngi7 hue7	硬會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 磁石	hui5 tsioh4	瓷石	deny	AI 標「換義」+ 人工審
 磁石	hui5 tsioh8	瓷石	deny	AI 標「換義」+ 人工審
+示眾	si3 tsing3	世眾	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+禮誼	le2 gi7	禮義	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+秀娟	siu3 kuan1	秀觀	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+秀才錄	siu3 tsai5 liok8	秀才陸	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+秀玲	siu3 ling5	秀菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 私佔	su1 tsiam3	私僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+私塾	su1 siok8	私屬	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+私塾仔	su1 siok8 a2	私屬仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+私錄	su1 liok8	私陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科別	khe1 piat8	稽別	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科場	khe1 tiunn5	稽場	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 科塊塊	kho5 te3 te3	苛塊塊	deny	映射 科→苛 (kho5) 換字換義, 整个映射拒絕; 人工審
 科塊塊	kho5 teh4 teh4	苛塊塊	deny	映射 科→苛 (kho5) 換字換義, 整个映射拒絕; 人工審
+科學	khe1 hak8	稽學	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科年	khe1 ni5	稽年	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科派	khe1 phai3	稽派	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科甲場	khe1 kah4 tiunn5	稽甲場	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科目	khe1 bok8	稽目	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科進	khe1 tsin3	稽進	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科運	khe1 un7	稽運	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科錢	khe1 tsinn5	稽錢	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+科長	khe1 tiunn2	稽長	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 稟復	pin2 hok4	稟覆	deny	映射 復→覆 (hok4) 換字換義, 整个映射拒絕; 人工審
 稠酒	tiau5 tsiu2	牢酒	deny	AI 標「換義」+ 人工審
+種疫痘	tsing3 ik8 tau7	種疫豆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿山甲	tshng1 suann1 kah4	瘡山甲	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿山龍	tshng1 suann1 ling5	瘡山龍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿扇葉	tshng1 sinn3 hioh8	瘡扇葉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿插	tshng1 tshah4	瘡插	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿梭	tshng1 so1	瘡梭	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿穿	tshng1 tshng1	瘡穿	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿線器	tshng1 suann3 khi3	瘡線器	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿縫	tshng1 phang7	瘡縫	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿藤	tshng1 tin5	瘡藤	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿襪	tshing7 beh8	穿麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿迵過	tshng1 thang3 ke3	瘡迵過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿迵過	tshng1 thang3 kue3	瘡迵過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿透過	tshng1 thau3 ke3	瘡透過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿透過	tshng1 thau3 kue3	瘡透過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿過	tshng1 ke3	瘡過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿過	tshng1 kue3	瘡過	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿針	tshng1 tsiam1	瘡針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+穿鼻龍	tshng1 phinn7 ling5	瘡鼻龍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+窮冬	kiong5 tong1	窮當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+站站	tiam3 tiam3	踮站	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+竹埒	tik4 luah8	竹剌	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+竹梭	tik4 so1	竹鮻	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+竹節簪	tik4 tsat4 tsiam1	竹節針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+竹茹	tik4 ju5	竹挐	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+竹茹	tiok4 ju5	竹挐	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+笑誼誼	tshio3 gi7 gi7	笑義誼	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 笛仔	ti5 a2	苔仔	deny	映射 笛→苔 (ti5) 換字換義, 整个映射拒絕; 人工審
+筆錄	pit4 liok8	筆陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+簪仔頭插	tsiam1 a2 thau5 tshah4	針仔頭插	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+簪掛	tsiam1 kua3	針掛	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+簪花	tsiam1 hue1	針花	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+粒仔疤	liap8 a2 pa1	粒仔巴	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+糟亂	tso1 luan7	慒亂	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+糟心糟肝	tso1 sim1 tso1 kuann1	慒心糟肝	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+糟料	tso1 liau7	慒料	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+糟耳	tso1 hi7	慒耳	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+紀錄片	ki3 liok8 phinn3	紀陸片	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+紅九層	ang5 kau2 tsan1	紅九齻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+紅仕	ang5 su7	紅事	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+紅淨	ang5 tsiann7	紅掙	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+紅玉簪	ang5 gik8 tsiam1	紅玉針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+紅綾	ang5 lin5	紅仁	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+紅鮭魚	ang5 kue5 hi5	紅膎魚	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+紅鮭魚	ang5 kue5 hu5	紅膎魚	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+紙泊	tsua2 poh8	紙薄	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+級頭	khiat4 thau5	碣頭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+紫金錠	tsi2 kim1 tiann7	紫金碇	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 細辨	sue3 pan7	細範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+結疤	kiat4 pa1	結巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+絮袍	su3 poo5	絮裒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+絲仔襪	si1 a2 beh8	絲仔麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綁桅	pong2 ui5	綁圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綏遠路	sui1 uan2 loo7	祟遠路	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+經懺	king1 tsham3	經讖	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+經殼仔	kenn1 khok4 a2	經觳仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+經殼仔	kinn1 khok4 a2	經觳仔	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+經襪	kinn1 beh8	經麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+經魁	king1 khue1	經溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綱目	kang1 bok8	工目	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綱要	kang1 iau3	工要	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+網梭	bang7 so1	網鮻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綾緞	lin5 tuan7	仁緞	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綾羅	lin5 lo5	仁羅	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+綿襪	mi5 beh8	綿麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+緊倒	an5 tau2	緊篤	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+線襪	suann3 beh8	線麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+縫袍	pang5 poo5	縫裒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+總綱	tsong2 kang1	總工	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+罅颼	ha3 sau1	罅梢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 罩壁黃	tau3 piah4 hong5	晝壁黃	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 罩濛	tau3 bong5	晝雺	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 罩罩	tau3 tau3	晝晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 罩罩--起來	tau3 tau3  khi2 lai5	晝晝--起來	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 罩雲	tau3 hun5	晝雲	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 罩霧	tau3 bu7	晝霧	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+罪魁	tsue7 khue1	罪溪	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+罪魁禍首	tsue7 khue1 ho7 siu2	罪溪禍首	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+羊脯	iunn5 hu2	羊拊	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+美玲	bi2 ling5	美菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+羓秘	pa1 pi3	巴秘	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+羓羓	pa1 pa1	巴羓	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+義塾	gi7 siok8	義屬	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+羽綾	u2 lin5	羽仁	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+翁仲	ong1 tiong7	翁重	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+翏頭頂	liu3 thau5 ting2	遛頭頂	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+翏額	liu3 hiah8	遛額	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+翏𡳞	liu3 lan7	遛𡳞	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+耐震	nai7 tsin2	耐賑	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+耒子	lue7 tsi2	篱子	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+耳科	hi7 khe1	耳稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+聯誼	lian5 gi7	聯義	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+聲淚俱下	siann1 lui7 ku7 ha7	聲淚具下	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+職員錄	tsit4 uan5 liok8	職員陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+肉羓	bah4 pa1	肉巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+背銚	pe7 tio7	背癜	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+胡人	oo5 jin5	湖人	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡厝	oo5 tshu3	湖厝	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡志強的	oo5 tsi3 kiong5 e5	湖志強的	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+胡撥	oo5 puah4	湖撥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡桃	oo5 tho5	湖桃	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡桐	oo5 tong5	湖桐	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡琴	oo5 khim5	湖琴	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡籮蔔	oo5 lo5 pok8	湖籮蔔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡脂麻	oo5 tsi1 mua5	湖脂麻	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡蔥	oo5 tshang1	湖蔥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+胡麻鮸	oo5 mua5 bian2	湖麻鮸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+脂檨	tsi2 suainn7	子檨	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+脂肪	tsi2 hong5	子肪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+脫	thuah4	挩	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+腐汗	kauh4 kuann7	𩛩汗	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+腐米	kauh4 bi2	𩛩米	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+腐蝕	hu2 sit8	腐實	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+腐蝕作用	hu2 sit8 tsok4 iong7	腐實作用	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+腐蝕性	hu2 sit8 sing3	腐實性	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+腦震盪	nau2 tsin2 tong7	腦賑盪	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+腳絆	khia1 hang2	奇絆	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+腳腕	kha1 uann2	腳碗	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+腳襪	kha1 beh8	腳麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+膜拜	mooh4 pai3	𢯾拜	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+臭油罈	tshau3 iu5 tham5	臭油潭	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+臺中市長胡志強	tai5 tiong1 tshi7 tiunn2 oo5 tsi3 kiong5	臺中市長湖志強	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+臺北港北堤重要溼地	tai5 pak4 kang2 pak4 the5 tiong7 iau3 sip4 te7	臺北港北提重要溼地	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+與會	i2 hue7	椅會	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+與民爭利	i2 bin5 tsing1 li7	椅民爭利	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+與生俱來	i2 sing1 ku7 lai5	椅生俱來	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+與眾不同	i2 tsiong3 put4 tong5	椅眾不同	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+興倒	hing3 tau2	興篤	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+興廢	hing1 hue3	興貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+舉人錄	ku2 jin5 liok8	舉人陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+舊誼	kiu7 gi7	舊義	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+船桅	tsun5 ui5	船圍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+花言巧語	hua1 gian5 khau2 gu2	花言口語	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+花魁	hua1 khue1	花溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+苓雅溪	ling5 a2 khue1	苓仔溪	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+苟且	koo2 tshiann2	古且	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+苟簡	koo2 kan2	古簡	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+苟若	koo2 na7	古若	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+苦糟仔	khoo2 tso1 a2	苦慒仔	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+茶釐	te5 li5	茶厘	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 茼萵	tang5 o1	茼蒿	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+草賊	tsho2 tsik8	草籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+荒公廢事	hong1 kong1 hue3 su7	荒公貨事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+荒廢	hng1 hue3	荒貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+荒廢	hong1 hue3	荒貨	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 萵香	o1 hiunn1	蒿香	deny	映射 萵→蒿 (o1) 換字換義, 整个映射拒絕; 人工審
+落科	loh8 khe1	落稽	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+著扦	tioh8 tshian1	著千	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+葫蘆簪	hoo5 loo5 tsiam1	葫蘆針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蓋棺旌	kai3 kuan1 sing1	蓋棺升	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蓋蓋	khap4 khap4	匼蓋	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 蓬勃	phong5 put8	蘋勃	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
 蓬弄鬆	phong5 long7 song1	蘋弄鬆	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
 蓬蓬沖	phong5 phong5 tshing3	蘋蘋沖	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
@@ -1726,37 +2691,241 @@
 蓬蓬颺	phong5 phong5 ing1	蘋蘋颺	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
 蓬鬆	phong5 song1	蘋鬆	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
 蓬鬆物	phong5 song1 mih8	蘋鬆物	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+蔭影	im3 ng2	蔭蔭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 蔭熄	im3 sit4	蔭失	deny	映射 熄→失 (sit4) 換字換義, 整个映射拒絕; 人工審
+薪津	sin1 tsin1	薪真	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蘇袍	soo1 poo5	蘇裒	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+蛀穿	tsiu3 tshng1	蛀瘡	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+蜈蜞襪	goo5 khi5 beh8	蜈蜞麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蝕日	sit8 jit8	實日	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蝕月	sit8 geh8	實月	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蝕月	sit8 gueh8	實月	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蝕本	sit8 pun2	實本	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蝕水	sit8 tsui2	實水	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蟹仔埔	hue7 a2 poo1	會仔埔	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 蠓罩	bang2 tau3	蠓晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+蠻夷	ban5 i5	蠻移	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+血泊	hiat4 poh8	血薄	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+行誕	kiann5 tann7	行耽	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+衙署	ge5 su7	衙事	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 衫罩	sann1 tau3	衫晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 裂紃	lih8 sun5	裂巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
+裌襪	kiap4 beh8	裌麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+褪澈澈	thng3 theh4 theh4	褪裼澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+襪布	beh8 poo3	麥布	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪帶	beh8 tua3	麥帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪底	beh8 tue2	麥底	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪束	beh8 sok4	麥束	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪桶	beh8 thang2	麥桶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪牆	beh8 tshiunn5	麥牆	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪船	beh8 tsun5	麥船	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+襪車	beh8 tshia1	麥車	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+西嶼內垵塔公塔婆	sai1 su7 lai7 uann1 thah4 kong1 thah4 po5	西嶼內鞍塔公塔婆	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+覷懵	tshuh4 bang2	眵懵	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+觜月猴	tsu1 guat8 hoo5	觜月狐	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 解剖	kai2 phua3	解破	deny	AI 標「換義」+ 人工審
+解解	thau2 thau2	敨解	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+解雇	kai2 koo3	解顧	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+言行錄	gian5 hing7 liok8	言行陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+記錄	ki3 liok8	記陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+誕字	tann7 ji7	耽字	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+誕漏	tann7 lau7	耽漏	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+誕目	tann7 bak8	耽目	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+誕筆	tann7 pit4	耽筆	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+誼誼笑	gi7 gi7 tshio3	義誼笑	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+謄正	ting5 tsiann3	澄正	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+謄真	ting5 tsin1	澄真	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+警政署	king2 tsing3 su7	警政事	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+警方接獲	king2 hong1 tsiap4 hik8	警方接核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+警方查獲	king2 hong1 tsa1 hik8	警方查核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+警方破獲	king2 hong1 pho3 hik8	警方破核	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+議事錄	gi7 su7 liok8	議事陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+象對	siong3 tui3	相對	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+貓貓級級	niau1 niau1 khiat4 khiat4	貓貓碣級	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+貨腳	he2 kha1	火腳	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 貨辨	he3 pan7	貨範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+貫徹	kuan3 thiat4	貫澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+貴參參	kui3 sam1 sam1	貴杉參	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+貴昆仲	kui3 khun1 tiong7	貴昆重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+賢昆仲	hian5 khun1 tiong7	賢昆重	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+賦與	hu3 i2	賦椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+贈與	tsan7 i2	贈椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+贈與	tsing7 i2	贈椅	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+贈錢	tsan7 tsinn5	贊錢	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+起級	khi2 khiat4	起碣	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 足盛	tsiok4 siann7	足𣛮	deny	映射 盛→𣛮 (siann7) 換字換義, 整个映射拒絕; 人工審
+踅玲瑯	seh8 ling5 long1	踅菱瑯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+蹋步	lap4 poo7	塌步	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+蹋死	lap4 si2	塌死	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+蹺玲瑯	khiau1 ling5 long1	蹺菱瑯	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 車罩	tshia1 tau3	車晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+車魁	tshia1 khue1	車溪	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+較迅	khah4 si7	較是	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 輪辨	lun5 pan7	輪範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+轉寄留屆	tsuan2 kia3 liu5 kai3	轉寄留界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+轉居屆	tsuan2 ku1 kai3	轉居界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 轉瘋	tng2 hong1	轉風	deny	AI 標「換義」+ 人工審
+辛夷	sin1 i5	辛移	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+迷津	be5 tsin1	迷真	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+退留屆	the3 liu5 kai3	退留界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+通徹	thong1 thiat4	通澈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+連家合口	lian5 ke1 kap4 khau2	連家佮口	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+連署	lian5 su7	連事	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+連署人	lian5 su7 jin5	連事人	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+逮獲	tai7 hik8	逮核	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+進一步釐清	tsin3 tsit8 poo7 li5 tshing1	進一步厘清	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 進佔	tsin3 tsiam3	進僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+進士錄	tsin3 su7 liok8	進士陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+過怠金	ko3 tai7 kim1	過代金	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+適適即	tu2 tu2 tsiah4	拄適即	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+遺失屆	ui5 sit4 kai3	遺失界	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+那	na2	哪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+郵政劃撥	iu5 tsing3 ue7 puah4	郵政畫撥	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+酒罈	tsiu2 tham5	酒潭	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 酥聲	sau1 siann1	梢聲	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
 酥風	sau1 hong1	梢風	deny	映射 酥→梢 (sau1) 換字換義, 整个映射拒絕; 人工審
+醜八怪	tshiu2 pat4 kuai3	手八怪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+醜化	tshiu2 hua3	手化	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+醜惡	tshiu2 ok4	手惡	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+醜業婦	tshiu2 giap8 hu7	手業婦	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+醜聞	tshiu2 bun5	手聞	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+醞釀	un3 jiong3	搵釀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+重倒	tang7 tau2	重篤	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+重劃	tiong5 ue7	重畫	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
 重紃	ting5 sun5	重巡	deny	映射 紃→巡 (sun5) 換字換義, 整个映射拒絕; 人工審
 量尚	liang7 siong7	量上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 量尚	liong7 siong7	量上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+釐定	li5 ting7	厘定	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+釐捐局	li5 kuan1 kiok8	厘捐局	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+釐訂	li5 ting3	厘訂	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+釐金	li5 kim1	厘金	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+釐金局	li5 kim1 kiok8	厘金局	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+金剛懺	kim1 kong1 tsham3	金剛讖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+金玉鑽	kim1 gik8 suan7	金玉璇	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+金鈸仔	kim1 puat8 a2	金菝仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+金錠	kim1 tiann7	金碇	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+金錢蟹	kim1 tsinn5 hue7	金錢會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+金雀花	kim1 tshik4 hue1	金粟花	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+針衫	pin2 sann1	鉼衫	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+鈸仔銀	puat8 a2 gun5	菝仔銀	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鉤耳簪	kau1 hinn7 tsiam1	鉤耳針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+銀鈸仔	gun5 puat8 a2	銀菝仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+銀錠	gin5 tiann7	銀碇	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+銀錠	gun5 tiann7	銀碇	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+銅鈸仔	tang5 puat8 a2	銅菝仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+銚仔	tio7 a2	癜仔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄取	liok8 tshu2	陸取	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄取率	liok8 tshu2 lut8	陸取率	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄影	liok8 iann2	陸影	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄影帶	liok8 iann2 tua3	陸影帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄影機	liok8 iann2 ki1	陸影機	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄用	liok8 iong7	陸用	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄落來	liok8  loh8 lai5	陸落來	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄製	liok8 tse3	陸製	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄音	liok8 im1	陸音	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄音帶	liok8 im1 tua3	陸音帶	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錄音機	liok8 im1 ki1	陸音機	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+錫杖簪	sik4 thng7 tsiam1	錫杖針	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鍘銚	tshiah4 thio1	鍘挑	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+鎌村路	liam5 tshuan1 loo7	鐮村路	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+鐃鈸	la5 puah8	鐃拔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鐃鈸	lau5 puah8	鐃拔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鐃鈸	na5 puah8	鐃拔	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鐃鈸鼓	na5 puah8 koo2	鐃拔鼓	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鐵銚	thih4 tio7	鐵癜	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+長堤	tiong5 the5	長提	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+長拺拺	tng5 siang3 siang3	長摔拺	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+長桶襪	tng5 thang2 beh8	長桶麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+閃影	siam2 ng2	閃蔭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+開寬	khui1 khuann3	開看	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 開辨	khai1 pan7	開範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
 閔損	bin2 sun2	敏損	deny	AI 標「換義」+ 人工審
 闖入	tshuan3 jip8	串入	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
 闖道	tshuan3 to7	串道	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
 闖關	tshuan3 kuan1	串關	deny	映射 闖→串 (tshuan3) 換字換義, 整个映射拒絕; 人工審
+阨幅	eh8 pak4	阨腹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+防波堤	hong5 pho1 the5	防波提	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+附錄	hu3 liok8	附陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+陰陰沈沈	im1 im1 tim5 tim5	陰陰沉沈	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+隨處	sui5 tah4	隨搭	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+隨錄	sui5 liok8	隨陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+隱居屆	un2 ku1 kai3	隱居界	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+雅玲	nga2 ling5	雅菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+雇主	koo3 tsu2	顧主	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+雇員	koo3 uan5	顧員	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+雜錄	tsap8 liok8	雜陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+雞羓	kue1 pa1	雞巴	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 難辨	lan5 pan7	難範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
+震卦	tsin2 kua3	賑卦	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+震怒	tsin2 noo7	賑怒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+霧鹿砲臺	bu7 lok8 phau3 tai5	霧鹿炮臺	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 霸佔	pa3 tsiam3	霸僭	deny	映射 佔→僭 (tsiam3) 換字換義, 整个映射拒絕; 人工審
+面注注	bin7 tu7 tu7	面駐注	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+革胡	kik4 oo5	革湖	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+鞋襪	ue5 beh8	鞋麥	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鞋襪帽	ue5 beh8 bo7	鞋麥帽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+韭菜袍	ku2 tshai3 poo5	韭菜裒	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
 頂罩	ting2 tau3	頂晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+頂股簪	ting2 koo2 tsiam1	頂股針	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+頓倒	tun3 tau2	頓篤	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+頭層齒	thau5 tsan1 khi2	頭齻齒	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+頭廷魁	thau5 ting5 khue1	頭廷溪	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+風垵	hong1 uann1	風鞍	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 風尚	hong1 siong7	風上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
 颺蓬蓬	ing1 phong5 phong5	颺蘋蘋	deny	映射 蓬→蘋 (phong5) 換字換義, 整个映射拒絕; 人工審
+颼心	sau1 sim1	梢心	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+颼軟	sau1 nng2	梢軟	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
 食下罩	tsiah8 e7 tau3	食下晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 食罩	tsiah8 tau3	食晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+飯籬樹	png7 le7 tshiu7	飯篱樹	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+餃餃輪	kauh4 kauh4 lin3	𩛩餃輪	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+養子緣組屆	iong2 tsu2 ian5 tsoo1 kai3	養子緣組界	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+香茹	hiong1 ju5	香挐	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+香蕉灣漁港	king1 tsio1 uan5 hi5 kang2	弓蕉灣漁港	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+馬可仕	ma2 kho2 su7	馬可事	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
 馬大安	ma1 ta2 an2	馬大按	deny	映射 安→按 (an2) 換字換義, 整个映射拒絕; 人工審
+馬賊	be2 tsik8	馬籍	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+騰錄	thing5 liok8	騰陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+骨簪仔	kut4 tsiam1 a2	骨針仔	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
 高尚	ko1 siong7	高上	deny	映射 尚→上 (siong7) 換字換義, 整个映射拒絕; 人工審
+高胡	ko1 oo5	高湖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+高誼	ko1 gi7	高義	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+高麗參	ko1 le5 sam1	高麗杉	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鬥猛	too2 bing2	賭猛	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+鬥硬氣	too2 nge7 khi3	賭硬氣	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+鬥硬氣	too2 ngi7 khi3	賭硬氣	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+鬥鬥	too2 too2	賭鬥	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+鬼蟹	kui2 hue7	鬼會	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁圓	khue1 uan5	溪圓	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星	khue1 sing1	溪星	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星公	khue1 sing1 kong1	溪星公	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星帽	khue1 sing1 bo7	溪星帽	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星朱熹	khue1 sing1 tsu1 hi1	溪星朱熹	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星樓	khue1 sing1 lau5	溪星樓	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星爺	khue1 sing1 ia5	溪星爺	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魁星躂斗吊	khue1 sing1 that4 tau2 tiau3	溪星躂斗吊	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+魚栽濾	hi5 tsai1 lu7	魚栽慮	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 魚罩	hi5 tau3	魚晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+魯仲連	loo2 tiong7 lian5	魯重連	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+鮭魚	ke5 hi5	膎魚	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+鮭魚	ke5 hu5	膎魚	deny	兩輪 AI 判華語借詞（第二輪信心 low；未人工逐條）
+鮭鮭	ke5 ke5	膎鮭	deny	兩輪 AI 判無仝詞（第二輪信心 low；未人工逐條）
+鯁魚	kenn2 hi5	耞魚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+鯁魚	kenn2 hu5	耞魚	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+麗倒	le3 tau2	麗篤	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+麗娟	le5 kuan1	麗觀	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+麗玲	le5 ling5	麗菱	deny	兩輪 AI 判華語借詞（第二輪信心 high；未人工逐條）
+麥冬	bik8 tong1	麥當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+麥文冬	bik8 bun5 tong1	麥文當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+麥門冬	beh8 bun5 tong1	麥門當	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 麻頭罩	mua5 thau5 tau3	麻頭晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+黃仕	ng5 su7	黃事	deny	兩輪 AI 判華語借詞（第二輪信心 medium；未人工逐條）
+黃酸囡仔	ng5 sng1 gin2 na2	黃酸囡欖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+黑痘	hik4 tau7	黑豆	deny	兩輪 AI 判無仝詞（第二輪信心 medium；未人工逐條）
+默示錄	bik8 si7 liok8	默示陸	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+黨魁	tong2 khue1	黨溪	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+齋懺	tse1 tsham3	齋讖	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
 龍比辨	ling5 pi2 pan7	龍比範	deny	映射 辨→範 (pan7) 換字換義, 整个映射拒絕; 人工審
 龍罩	ling5 tau3	龍晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
+龍袍	ling5 pau5	龍包	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）
+龍袍	ling5 poo5	龍裒	deny	兩輪 AI 判無仝詞（第二輪信心 high；未人工逐條）

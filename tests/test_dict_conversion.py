@@ -441,6 +441,28 @@ class TestOrthographyNormalization:
         )
         assert "敆巡" not in content
 
+    def test_override_deny_blocks_only_the_named_rewrite(self, tmp_path):
+        # deny「合嘴→合翠」(錯的候選) 毋通連 嘴→喙 自動改寫 (合嘴→合喙) 嘛擋去。
+        content = self._normalize(
+            tmp_path,
+            ["合嘴\thah8 tshui3\t5000"],
+            kautian_text="漢字,羅馬字,異用字\n使喙,sài-tshuì,使嘴\n",
+            overrides_text="合嘴\thah8 tshui3\t合翠\tdeny\tx\n",
+        )
+        weights = _weights(content, "hah8 tshui3")
+        assert weights["合喙"] > weights["合嘴"]
+        assert "合翠" not in weights
+
+    def test_moe_headword_never_rewritten_into_its_listed_variant(self, tmp_path):
+        # 教典主詞目「某乜人」列「某物人」做異用字; 乜→物 映射 (由 啥物/啥乜 學來)
+        # 袂使共主詞目改做伊家己的異用字。
+        content = self._normalize(
+            tmp_path,
+            ["某乜人\tboo2 mih4 lang5\t12212"],
+            kautian_text="漢字,羅馬字,異用字\n啥物,siánn-mih,啥乜\n某乜人,bóo-mí-lâng,某物人\n",
+        )
+        assert "某物人" not in content
+
     def test_override_apply_adds_reviewed_spelling(self, tmp_path):
         # 教典異用字欄無列, 經過審核才套用: 沒曉得 → 袂曉得。
         content = self._normalize(
@@ -504,6 +526,23 @@ class TestOrthographyNormalization:
         apply, deny = load_orthography_overrides(OVERRIDES_PATH)
         assert apply[("合房", "kap4 pang5")] == "敆房"
         assert ("敆紃", "kap4 sun5") in deny
+
+    def test_shipped_apply_rows_replace_every_occurrence(self):
+        # 字對審核核准的是「(字, 音節) → 推薦字」: 疊字詞愛全部換 (一个一个),
+        # 換一半 (一个一個) 會產生不存在的寫法。
+        from scripts.convert_chhoetaigi import OVERRIDES_PATH, load_orthography_overrides
+
+        apply, _ = load_orthography_overrides(OVERRIDES_PATH)
+        half = []
+        for (old, key), new in apply.items():
+            syllables = key.split()
+            if len(old) != len(new) or len(old) != len(syllables):
+                continue
+            triples = list(zip(old, syllables, new, strict=True))
+            changed = {(o, s) for o, s, n in triples if o != n}
+            if any((o, s) in changed for o, s, n in triples if o == n):
+                half.append((old, new))
+        assert not half, half[:10]
 
     def test_normalize_writes_applied_pairs(self, tmp_path):
         # 網頁轉換工具 (docs/thak) 靠這份配對知影推薦寫法: 舊→新 逐條列出。

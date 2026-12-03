@@ -547,10 +547,14 @@ def learn_variant_char_maps(
     return char_maps, exact_pairs
 
 
-def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str], str], set[tuple[str, str]]]:
-    """Read reviewed decisions → (apply: (old, key) → new, deny: {(old, key)})."""
+def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], str]]:
+    """Read reviewed decisions → (apply, deny), both (old, key) → new.
+
+    A deny row blocks only the rewrite to its own `new` spelling; another
+    rewrite of the same word (e.g. a valid 教典 char map) still applies.
+    """
     apply: dict[tuple[str, str], str] = {}
-    deny: set[tuple[str, str]] = set()
+    deny: dict[tuple[str, str], str] = {}
     if path is None or not path.exists():
         return apply, deny
     with open(path, encoding="utf-8") as f:
@@ -563,7 +567,7 @@ def load_orthography_overrides(path: Path | None) -> tuple[dict[tuple[str, str],
             if decision == "apply":
                 apply[(old, key)] = new
             elif decision == "deny":
-                deny.add((old, key))
+                deny[(old, key)] = new
             else:
                 raise ValueError(f"{path}: unknown decision {decision!r} in {line!r}")
     return apply, deny
@@ -601,7 +605,7 @@ def apply_orthography(
     char_maps: dict[tuple[str, str], str],
     exact_pairs: set[tuple[str, str, str]],
     overrides: dict[tuple[str, str], str] | None = None,
-    deny: set[tuple[str, str]] | None = None,
+    deny: dict[tuple[str, str], str] | None = None,
     attested: set[tuple[str, str]] | None = None,
     applied: list[tuple[str, str, str]] | None = None,
 ) -> tuple[list[dict], int, int, int]:
@@ -610,7 +614,7 @@ def apply_orthography(
     * Exact 教典 異用字 pairs (multi-syllable): the headword outranks its
       variant at the same key (ties broken +1).
     * Reviewed overrides: `apply` rows add their spelling (any length);
-      `deny` rows keep the old spelling on top.
+      `deny` rows block only the rewrite to their own target spelling.
     * Char substitution: a multi-syllable non-教典 entry (light-tone rows
       included) whose spelling uses a variant char at a mapped syllable
       gains a recommended-spelling sibling at weight+1, or boosts an
@@ -625,7 +629,7 @@ def apply_orthography(
         appended to it (consumed by the web tools' converter build).
     """
     overrides = overrides or {}
-    deny = deny or set()
+    deny = deny or {}
     attested = attested or set()
 
     def guarded_out(old: str, new: str, key: str) -> bool:
@@ -635,7 +639,7 @@ def apply_orthography(
     by_id = {(e["hanlo"], e["rime_key"]): e for e in entries}
     reranked = guarded = 0
     for key, headword, variant in sorted(exact_pairs):
-        if len(key.split()) < 2 or (variant, key) in deny:
+        if len(key.split()) < 2 or deny.get((variant, key)) == headword:
             continue
         head_entry = by_id.get((headword, key))
         variant_entry = by_id.get((variant, key))
@@ -649,17 +653,21 @@ def apply_orthography(
             reranked += 1
         if applied is not None:
             applied.append((variant, key, headword))
+    # 教典主詞目袂使改做伊家己列的異用字 (某乜人 ↛ 某物人), 毋管讀音。
+    listed_variants = {(headword, variant) for _key, headword, variant in exact_pairs}
     added = 0
     additions = []
     for entry in entries:
         hanlo, key = entry["hanlo"], entry["rime_key"]
         if (hanlo, key) in overrides:
             recommended = overrides[(hanlo, key)]
-        elif (hanlo, key) in deny or entry.get("source") == "moe":
+        elif entry.get("source") == "moe":
             continue
         else:
             recommended = _recommended_spelling(hanlo, key, char_maps)
-        if recommended is None or recommended == hanlo:
+        if recommended is None or recommended == hanlo or deny.get((hanlo, key)) == recommended:
+            continue
+        if (hanlo, recommended) in listed_variants:
             continue
         if guarded_out(hanlo, recommended, key):
             guarded += 1
