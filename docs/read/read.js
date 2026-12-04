@@ -10,7 +10,7 @@ import {
   groupArticles,
   sourceLine,
   rubySegments,
-} from "./read-core.js?v=2";
+} from "./read-core.js?v=3";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) =>

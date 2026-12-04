@@ -50,3 +50,16 @@ def test_public_bundle_has_post_build_steps_applied():
     d = json.loads((bundle / "dict.json").read_text(encoding="utf-8"))
     assert "it4" in d["一"]["r"] and "it8" not in d["一"]["r"], "欠 build-lexfix"
     assert "siong1" in d["相"]["r"], "欠 build-lexfix"
+
+
+def test_public_bundle_marks_non_lexical_extension_words_for_segmentation():
+    """segment() 靠 f 標記共「毋是詞」的延伸詞加成本: 語料片語 (new_phrases.txt,
+    逐 (詞, 讀音) 攏對著才算: 的上/嘛無) 佮 台日「沒X」改寫的「袂+動詞」組合
+    (袂落 bue7 loh8, 教典無收)。字典來的延伸詞 (不同、初七) 佮教典詞 (袂曉) 無標。
+    「袂+動詞」照收 (羅→漢 buē-lo̍h 猶原揣有、網頁試拍字典猶原有), 干焦分詞加成本。"""
+    import json
+
+    d = json.loads((REPO_ROOT / "docs" / "thak" / "data-public" / "dict.json").read_text(encoding="utf-8"))
+    assert d["的上"].get("f") == 1 and d["嘛無"].get("f") == 1
+    assert d["袂落"].get("f") == 1 and d["袂來"].get("f") == 1
+    assert "f" not in d["不同"] and "f" not in d["初七"] and "f" not in d["袂曉"]

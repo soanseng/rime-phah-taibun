@@ -1,7 +1,7 @@
 // 轉換頁語音的純函式（瀏覽器佮 node 測試共用）：
 // 任何輸入（漢羅／TL／POJ／數字調）→ 模型字母句（POJ 調符、本調、細寫），閣編碼做模型 token。
 // 模型 Meta MMS-TTS nan 的字母表是 POJ（有 c、o͘、無 z），毋認得 ⁿ 佮標點。
-import { render } from "./dict.js?v=27";
+import { render } from "./dict.js?v=28";
 import { pojToTl, tlToPoj, formatRomanization, pojFixDiacritics } from "./roman.js?v=26";
 
 const ROMAN_CH = "A-Za-z\\u00C0-\\u024F\\u0300-\\u036f\\u0358\\u207F0-9";

@@ -6,7 +6,7 @@
 import {
   pojToTl, stripTones, formatRomanization, tlToPoj, pojFixDiacritics, toNumeric, addImplicitTone,
 } from "../thak/js/roman.js?v=26";
-import { sylKey } from "../try/practice-core.js?v=3";
+import { sylKey } from "../try/practice-core.js?v=4";
 import {
   findGrammar, wordSpans, calqueAllowed, lighttoneAllowed,
 } from "./grammar-rules.js?v=2";

@@ -3,7 +3,7 @@
 // 拼音轉換用轉換工具（../thak/js）的核心，import 指定字串愛佮工具頁內底仝款（?v=26），
 // 模組才袂載兩擺。
 import { pojToTl, stripTones, formatRomanization, tlToPoj, pojFixDiacritics } from "../thak/js/roman.js?v=26";
-import { isHan } from "../thak/js/dict.js?v=27";
+import { isHan } from "../thak/js/dict.js?v=28";
 
 // 一个音節的去調 TL 鍵：POJ 先轉 TL（pojToTl 對 TL 本身無影響），閣除調號。
 // 舊式 o· 中點佮無點 ı（維基文庫 1920 年代文本）先正規化。

@@ -33,7 +33,7 @@ test("漢字照詞典讀音轉做 POJ（本調，毋做變調）", () => {
 test("切句干焦看句尾標點（。？！；. ? ! ;、換行），逗號毋切", () => {
   const { sentences } = say("我是台灣人，我愛講台語。guá sī lâng! Lí hó? 好；好");
   assert.equal(sentences.length, 5);
-  assert.match(sentences[0], /^góa-sī-tâi-oân-lâng, góa-ài/, "逗號留做句內停頓");
+  assert.match(sentences[0], /^góa-sī-tâi-oân-lâng, góa /, "逗號留做句內停頓");
   for (const s of sentences) assert.doesNotMatch(s, /[，。！？；.!?;]/);
 });
 

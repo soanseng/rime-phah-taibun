@@ -16,6 +16,7 @@ Usage: uv run python scripts/thak/build.py [--mode public|local] [--rime-dir DIR
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -194,11 +195,32 @@ def build(mode: str, rime: Path, out_dir: Path) -> None:
             continue
         d = rime_tbl.setdefault(w, {})
         d[" ".join(syl)] = max(d.get(" ".join(syl), 0), f)
+    # 分詞資料（segment() 用）：「毋是詞」的延伸詞標 f，分詞加成本（照收，
+    # 羅→漢、網頁試拍字典攏猶原有）——(1) 輸入法語料片語（new_phrases.txt，的上／
+    # 嘛無），逐个讀音攏是片語 (詞, 讀音) 才算，有字典讀音的詞無標；(2) 台日「沒X」
+    # 改寫來的「袂+動詞」組合（袂落、袂去，攏讀 bue7），教典無收，會切破後壁的詞
+    # （放袂落心）閣逼 袂 讀 buē（教典詞 袂曉、袂赴 無標）。
+    phrase_pairs: set[tuple[str, str]] = set()
+    phrases_path = data / "new_phrases.txt"
+    if phrases_path.exists():
+        for ln in open(phrases_path, encoding="utf-8"):
+            p = ln.rstrip("\n").split("\t")
+            if len(p) >= 2:
+                phrase_pairs.add((p[0], " ".join(p[1].split())))
+    kautian_words: set[str] = set()
+    for kp in sorted((data / "KipSutianDataMirror" / "public").glob("*/bunji/kautian.csv"))[-1:]:
+        with open(kp, encoding="utf-8-sig") as f:
+            kautian_words = {row["漢字"] for row in csv.DictReader(f)}
     rime_added: set[str] = set()
+    non_lexical: set[str] = set()
     for w, d in rime_tbl.items():
         if w in words or w in cur:  # 干焦補本典層無收的詞
             continue
         rime_added.add(w)
+        if all((w, r) in phrase_pairs for r in d) or (
+            len(w) == 2 and w[0] == "袂" and w not in kautian_words and all(r.startswith("bue7 ") for r in d)
+        ):
+            non_lexical.add(w)
         for r in sorted(d, key=lambda x: -d[x]):
             cur_add(w, r, d[r], "", "rimeword")
 
@@ -290,7 +312,8 @@ def build(mode: str, rime: Path, out_dir: Path) -> None:
                    **({"h": gloss[w]} if w in gloss else {}),
                    **({"src": "rime-moe" if w in tw_titles else "rime"}
                       if w in rime_added else {}),
-                   **({"p": preferred[w]} if w in preferred else {})}
+                   **({"p": preferred[w]} if w in preferred else {}),
+                   **({"f": 1} if w in non_lexical else {})}
                for w, rs in table.items()}
     out_dir.mkdir(parents=True, exist_ok=True)
     js = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

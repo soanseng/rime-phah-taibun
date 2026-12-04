@@ -1,5 +1,5 @@
 // 讀文章蓋趣味：純函式（建置腳本 scripts/thak/article-roman.mjs 佮頁面共用）。
-import { segment, render } from "../thak/js/dict.js?v=27";
+import { segment, render } from "../thak/js/dict.js?v=28";
 import { toNumeric, addImplicitTone } from "../thak/js/roman.js?v=26";
 
 // 手冊台羅（調符、- 連音、-- 輕聲、空白分詞）→ 詞典格式數字調：

@@ -108,6 +108,7 @@ REMOVED_SOURCE_MISSES = frozenset(
         "廟裡",
         "徛咧",
         "想袂到",
+        "愛丁堡",
         "揣的",
         "攏會使",
         "斷層",
@@ -335,7 +336,8 @@ def test_article_corpus_builder_shapes(article_corpus):
     rows, report = article_corpus
     primary = [row for row in rows if not row["extra"]]
     official = [row for row in rows if row["official"]]
-    assert len(primary) >= 5000, f"語料傷少: {len(primary)}"
+    # 2026-12 分詞改最短路徑、語料片語切開了後, 相異 (詞, 讀音) 列 5,551→4,987 (片語組合變做重複的常用詞)
+    assert len(primary) >= 4500, f"語料傷少: {len(primary)}"
     assert len(official) >= 700, f"官方讀音列傷少: {len(official)}"
     for row in rows:
         assert row["keys"] and "---" not in row["keys"], row
@@ -410,10 +412,11 @@ def test_article_corpus_first_candidate_ratchet(real_rime_articles, article_corp
     列集換 391/新 523 (5,420→5,552); 全部 top-1 0.6747→0.6785, 兩爿攏有的 5,029 列
     0.6606→0.6612 (失 2 得 5), 零「找不到」。
 
-    2026-12 已知退步 (使用者接受、另外處理): 沒落 bue7 loh8→袂落 正規化了後, 轉換工具
-    左到右貪食最長詞共 0402-40「放袂落心」切做 袂落+心 (正確是 袂+落心), 列
-    「落心 loh8 sim1」(rank 1) 無去, 干焦拍掉這列。根因是延伸詞會切破本典詞——文章
-    2,660 段有 456 段受影響 (的王|爺、人信|仰), 待轉換工具分詞改進時處理。
+    2026-12 重新起基: 轉換工具分詞改最短路徑、「毋是詞」的延伸詞 (語料片語 的上/有一、
+    「袂+動詞」袂落) 標 f 加成本; roman.json 256 段重切, 放袂落心 → 袂|落心
+    (「落心 loh8 sim1」列轉來). 兩爿攏有的 4,807 列 top-1 0.6432→0.6434 (失 0 得 1);
+    全部 0.6784→0.6479 是列組成變: 拍掉的 744 列 (片語組合, top-1 0.9059) 換做
+    180 列實詞 (0.7667). 零「找不到」(愛丁堡 干焦 iTaigi 有, 列入 REMOVED_SOURCE_MISSES)。
     """
     states = real_rime_articles
     rows, _ = article_corpus

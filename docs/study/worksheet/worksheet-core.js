@@ -1,7 +1,7 @@
 // 學習單核心（無 DOM）：揀句佮版型資料結構，畫圖佇 worksheet.js。
 // import 指定字串佮練習頁仝款（?v=2／?v=26），模組才袂載兩擺。
-import { readingOf } from "../../try/practice-core.js?v=3";
-import { isHan } from "../../thak/js/dict.js?v=27";
+import { readingOf } from "../../try/practice-core.js?v=4";
+import { isHan } from "../../thak/js/dict.js?v=28";
 
 // 揀 n 句：有華語釋義的優先（華語→台語版型佮老師改攏愛）；部分 Fisher–Yates 免重複。
 export function pickBankItems(items, n, rng = Math.random) {

@@ -5,8 +5,8 @@
 // 差異與 BY-SA 分發義務仍待最終授權複核，部署狀態以該複核為條件）。
 
 // 頁面專用模組攏 import() 動態載：文法頁免載詞典、轉換程式（較緊出內容）。
-import { buildReverseIndex } from "./dict.js?v=27";
-import { loadDict } from "./dict.js?v=27";
+import { buildReverseIndex } from "./dict.js?v=28";
+import { loadDict } from "./dict.js?v=28";
 
 const DATA = new URL("../data-public/", import.meta.url);
 const has = (id) => Boolean(document.getElementById(id));
@@ -29,7 +29,7 @@ if (has("cv-in")) document.addEventListener("click", onPreDir);
 const loadViaWorker = () => new Promise((resolve, reject) => {
   const dict = {};
   const rev = new Map(); // 逐段 set，免收煞才一擺 new Map(20 萬筆) 變長任務
-  const w = new Worker(new URL("./dict-worker.js?v=27", import.meta.url), { type: "module" });
+  const w = new Worker(new URL("./dict-worker.js?v=28", import.meta.url), { type: "module" });
   const raf = () => new Promise(requestAnimationFrame);
   let ready = Promise.resolve();
   w.onmessage = (ev) => {
@@ -61,11 +61,11 @@ const ready = async () => {
   const vocab = has("vb-in");
   if (!convert && !vocab) return;
   const [{ initConverter }, { initGrammarCheck }, { initVocab }, { initTTS }] = await Promise.all([
-    convert ? import("./ui/converter.js?v=34") : {},
+    convert ? import("./ui/converter.js?v=35") : {},
     convert ? import("./ui/grammarcheck.js?v=29") : {},
-    vocab ? import("./ui/vocab.js?v=27") : {},
+    vocab ? import("./ui/vocab.js?v=28") : {},
     // 語音 UI 佮轉換做伙載：詞典好就即時縛事件，免得使用者早勾、事件落空
-    has("tts-enable") ? import("./ui/tts.js?v=10") : {},
+    has("tts-enable") ? import("./ui/tts.js?v=11") : {},
   ]);
 
   try {

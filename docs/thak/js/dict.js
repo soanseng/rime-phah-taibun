@@ -16,8 +16,11 @@ export async function loadDict(url) {
   return res.json();
 }
 
-// Greedy longest-match segmentation (codepoint-based: astral chars such as
-// 𤆬/𨑨 are single units, unlike UTF-16 string indices).
+// 漢字段用最短路徑分詞（逐字碼位：𤆬/𨑨 這款 astral 字算一字）：每詞成本 1，
+// 「毋是詞」的延伸詞（f：輸入法語料片語「的上」「嘛無」、「袂+動詞」組合「袂落」）
+// 加 FRAG_COST，干焦會減兩詞以上才揀，袂閣切破本典詞（的上元 → 的|上元、
+// 放袂落心 → 放|袂|落心）；成本仝款揀頭一个較長的詞（無衝突時佮最長匹配仝款：初七|的）。
+// 教典例句金標（scripts/thak/segment-eval.mjs）：詞段 F1 64.96→78.08%、預設讀音 93.74→93.88%。
 // Returns segments: {t:"w",han,readings,gloss,si} | {t:"r",s} | {t:"miss",s}
 // rev（反查索引）有傳入時：羅馬字尾直接黏漢字（混寫、無空白）當做仝一个
 // 詞——羅馬字去調音節反查起頭漢字，佮後壁漢字組詞典最長匹配，讀音前綴
@@ -77,24 +80,45 @@ export function segment(text, dict, rev = null) {
       i = j;
       continue;
     }
-    let hit = null;
-    let hitLen = 0;
-    for (let L = Math.min(MAX_WORD, cps.length - i); L > 0; L--) {
-      const cand = cps.slice(i, i + L).join("");
-      if ([...cand].some((c) => !isHan(c))) continue;
-      if (dict[cand]) { hit = cand; hitLen = L; break; }
+    let j = i;
+    while (j < cps.length && isHan(cps[j])) j++;
+    for (const w of hanRunWords(cps.slice(i, j), dict)) {
+      const e = dict[w];
+      if (e) {
+        segs.push({ t: "w", han: w, readings: e.r, gloss: e.h || "", si, src: e.src });
+        si++;
+      } else {
+        segs.push({ t: "miss", s: w });
+      }
     }
-    if (hit) {
-      const e = dict[hit];
-      segs.push({ t: "w", han: hit, readings: e.r, gloss: e.h || "", si, src: e.src });
-      si++;
-      i += hitLen;
-    } else {
-      segs.push({ t: "miss", s: cps[i] });
-      i++;
-    }
+    i = j;
   }
   return segs;
+}
+
+const FRAG_COST = 1.5;
+
+// 一段純漢字 → 詞（詞典無的字單獨一个）；由尾倒算最低成本，L 由長到短、
+// 嚴格較細才換，所以成本仝款的時頭一个詞揀較長的。
+function hanRunWords(run, dict) {
+  const n = run.length;
+  const best = new Array(n + 1).fill(Infinity);
+  const len = new Array(n + 1).fill(1);
+  best[n] = 0;
+  for (let p = n - 1; p >= 0; p--) {
+    for (let L = Math.min(MAX_WORD, n - p); L >= 1; L--) {
+      const e = dict[run.slice(p, p + L).join("")];
+      if (!e && L > 1) continue;
+      const cost = 1 + (e?.f ? FRAG_COST : 0) + best[p + L];
+      if (cost < best[p]) {
+        best[p] = cost;
+        len[p] = L;
+      }
+    }
+  }
+  const words = [];
+  for (let p = 0; p < n; p += len[p]) words.push(run.slice(p, p + len[p]).join(""));
+  return words;
 }
 
 // Segments → {tl, poj} lines. picks: Map(wordIndex → reading offset).
