@@ -23,7 +23,7 @@
 
 ### 下載安裝（手動）
 
-1. 到 [Releases](https://github.com/soanseng/rime-trime-taigi/releases) 下載對應手機架構的 APK——大多數手機是 `arm64-v8a`，電腦模擬器用 `x86_64`。
+1. 到 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 下載對應手機架構的 APK——大多數手機是 `arm64-v8a`，電腦模擬器用 `x86_64`。
 2. 點開 APK → 系統要求允許「安裝未知應用程式」→ 允許後安裝。
 3. 系統設定 → 語言與輸入法 → 啟用 **寫台文 Trime**，並把預設輸入法切成它。
 4. 直接打 `gua beh khi tshit tho` →「我 beh 去 tshit-thô」。方案已預選；模式切換用長按中文鍵的寫台文面板。
@@ -205,7 +205,7 @@ patch:
 
 ## 更新
 
-**客製 APK**：從 [rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases) 下載新版 APK 覆蓋安裝，或用 Obtainium 自動更新（見上）。**一鍵包／逐檔**：每次發新版：
+**客製 APK**：從 [rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 下載新版 APK 覆蓋安裝，或用 Obtainium 自動更新（見上）。**一鍵包／逐檔**：每次發新版：
 
 1. 下載最新 `PhahTaiBun-Trime.zip`（一鍵包）覆蓋，或再下載 `PhahTaiBun-source.zip` 逐檔更新。
 2. 覆蓋正式的 `phah_taibun*` schema、主字典、規則檔與 `lua/phah_taibun_*.lua`；嘸蝦米是你自己裝的，一鍵包不會動它。
