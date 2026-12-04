@@ -480,7 +480,6 @@
 必唇	pit4 tun5	必脣	apply	教典仝音詞證據 喙唇/喙脣; AI 判仝詞 + 人工審字對
 快機砲	khuai3 ki1 phau3	快機炮	apply	教典仝音詞證據 大砲/大炮; AI 判仝詞 + 人工審字對
 怙武個	koo7 bu2 e5	怙武个	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
-怯	khiap4	㾀	apply	2026-12 外部查證改判 apply：教典 㾀屎 異用字 怯屎；台日 怯「歹命運；凍霜」= 教典 㾀勢命、㾀屎；教典 怯 單字不成詞
 恨恨	gin7 gin7	猌猌	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
 恨𡳞	gin7 lan7	猌𡳞	apply	教典仝音詞證據 起恨/起猌; AI 判仝詞 + 人工審字對
 恩將讎報	un1 tsiong1 siu5 po3	恩將仇報	apply	第二輪：AI 判仝詞 + 人工逐條審核准
@@ -518,7 +517,6 @@
 戴一個天	ti3 tsit8 e5 thinn1	戴一个天	apply	教典仝音詞證據 別個/別个; AI 判仝詞 + 人工審字對
 扭在刷	khiu2 teh4 tshue3	扭咧刷	apply	教典仝音詞證據 在欲/咧欲; AI 判仝詞 + 人工審字對
 扶腳摤手	phoo5 kha1 sang2 tshiu2	扶腳聳手	apply	教典仝音詞證據 摤勢/聳勢; AI 判仝詞 + 人工審字對
-扽張	tun3 tiunn1	頓張	apply	2026-12 外部查證改判 apply：施文彬台語歌〈頓張〉(tùn-tiunn)；教典 tùn 寫 頓（牛頓草、頓手），牛扽鬃→牛頓鬃 已核准
 找死路	tshue7 si2 loo7	揣死路	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
 找錢	tshue7 tsinn5	揣錢	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
 找麻煩	tshue7 ma5 huan5	揣麻煩	apply	教典仝音詞證據 找空縫/揣空縫; AI 判仝詞 + 人工審字對
@@ -2086,6 +2084,7 @@
 怠惰	tai7 to7	代惰	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
 怠慢	tai7 ban7	代慢	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
 性知識	sing3 ti3 sik4	性智識	deny	第二輪：AI 判仝詞，人工逐條審拒絕（換義/部分疊字/地名/無把握）
+怯	khiap4	㾀	deny	兩輪 AI 判無仝詞（第二輪信心 medium；2026-12 medium 全看：無法確認；2026-12 外部查證：教典 㾀屎 異用字 怯屎 干焦證明複合詞；單字 怯（台日：歹命運、凍霜）佮 教典 㾀（變壞、醜）義項無對，查無證據）
 恤釐局	sut4 li5 kiok8	恤厘局	deny	兩輪 AI 判華語借詞（第二輪信心 medium；2026-12 medium 全看：人工確認）
 恩科	un1 khe1	恩稽	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
 惝科	siang3 khe1	惝稽	deny	兩輪 AI 判無仝詞（第二輪信心 medium；2026-12 外部查證確認：台華 惝科＝逗哏，科 = 戲曲動作（科介）；稽 干焦 稽考）
@@ -2113,6 +2112,7 @@
 扯活結	tshik4 uah8 kat4	策活結	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
 批發	phi1 huat4	披發	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
 批發價	phi1 huat4 ke3	披發價	deny	映射 批→披 (phi1) 換字換義, 整个映射拒絕; 人工審
+扽張	tun3 tiunn1	頓張	deny	兩輪 AI 判無仝詞（第二輪信心 medium；2026-12 medium 全看：無法確認；2026-12 外部查證：證據相反——頓張 干焦歌名無釋義；潘科元〈教育部台語辭典無收个常用詞：扽蹬〉(taigi.page) 刁工寫「扽張 tùn-tiunn」，講 頓 白話音是 tǹg；教典無收）
 扽扽	tun3 tun3	頓扽	deny	兩輪 AI 判無仝詞（第二輪信心 medium；2026-12 抽查人工確認）
 扽紗	tun3 se1	頓紗	deny	兩輪 AI 判無仝詞（第二輪信心 medium；2026-12 medium 全看：無法確認；2026-12 外部查證（教典全文、7 語料庫、網路）查無證據）
 抽仲銀	thiu1 tiong7 gun5	抽重銀	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
