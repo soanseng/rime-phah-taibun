@@ -475,7 +475,14 @@ html.js .wl-row.inview .wl-fill {
   color: white;
 }
 
+.reverse-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+
 .screen-shot {
+  justify-self: center;
+  max-width: 100%;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.08);
   padding: 0.7rem;
@@ -483,7 +490,7 @@ html.js .wl-row.inview .wl-fill {
 
 .screen-shot img {
   border-radius: 9px;
-  width: 100%;
+  height: auto;
 }
 
 /* Updates */
@@ -622,6 +629,7 @@ html.js .wl-row.inview .wl-fill {
   border-radius: 14px;
   box-shadow: 0 16px 40px var(--color-shadow-lg);
   width: 100%;
+  height: auto;
 }
 
 /* FAQ */
