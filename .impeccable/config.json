@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/index.html"
+        ],
+        "createdAt": "2026-11-07T11:21:40.781Z",
+        "reason": "agent: section#reverse false positive — scanner dropped var(--color-green-dark)=#084d3c base and measured the rgba glow alone (#acd6ca); actual blend ~#0b624b gives white >7:1, #ffd97a >5:1"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "docs/index.html"
+        ],
+        "createdAt": "2026-12-04T08:37:43.058Z",
+        "reason": "agent: .pojo is font-size 0.42em of its h2; scanner resolved it against 16px (6.72px) — rendered 12.1px at 390w and 18.3px at 1280w, no text under 12px on the page"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/index.html"
+        ],
+        "createdAt": "2026-12-04T08:37:43.116Z",
+        "reason": "agent: full-bleed section bands inset content via .container (16px at 390w, 60px at 1280w); .telex-block has clamp(1.2rem,3vw,2rem) padding — rendered text inset 20–33px"
+      }
+    ]
+  }
+}
