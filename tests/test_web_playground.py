@@ -63,6 +63,37 @@ def test_selection_keeps_corpus_attested_everyday_words_over_heavier_unattested_
     assert got == [("食飯", "tsiah8 png7", 3591)]
 
 
+def test_selection_keeps_old_spelling_alongside_its_recommended_spelling_past_the_limit():
+    """舊寫法愛留做較低的候選: 推薦寫法 (毋甘心) 入選時, 對應的舊寫法 (不甘心)
+    名額滿矣嘛愛綴入來, 權重照主字典 — 若無, 使用者打慣勢的寫法煞打袂出來。"""
+    main = {("食飯", "tsiah8 png7"): 20000, ("毋甘心", "m7 kam1 sim1"): 13625, ("不甘心", "m7 kam1 sim1"): 13624}
+    orthography = [("不甘心", "m7 kam1 sim1", "毋甘心")]
+    got = select_web_entries(main, set(main), word_limit=2, single_min=1000, orthography=orthography)
+    assert ("不甘心", "m7 kam1 sim1", 13624) in got
+    assert len(got) == 3
+
+
+def test_selection_adds_old_spelling_only_when_recommended_one_is_in_and_old_is_public():
+    """新寫法無入選就毋免舊寫法; 舊寫法無佇公開詞庫 (授權) 嘛袂綴入來。"""
+    main = {
+        ("食飯", "tsiah8 png7"): 20000,
+        ("毋甘心", "m7 kam1 sim1"): 13625,
+        ("不甘心", "m7 kam1 sim1"): 13624,
+        ("敆房", "kap4 pang5"): 9000,
+        ("合房", "kap4 pang5"): 8999,
+    }
+    public = set(main) - {("合房", "kap4 pang5")}
+    orthography = [("不甘心", "m7 kam1 sim1", "毋甘心"), ("合房", "kap4 pang5", "敆房")]
+    got = {
+        (t, r) for t, r, _ in select_web_entries(main, public, word_limit=1, single_min=1000, orthography=orthography)
+    }
+    assert got == {("食飯", "tsiah8 png7")}
+    got = {
+        (t, r) for t, r, _ in select_web_entries(main, public, word_limit=10, single_min=1000, orthography=orthography)
+    }
+    assert ("合房", "kap4 pang5") not in got and ("不甘心", "m7 kam1 sim1") in got
+
+
 def test_public_pairs_normalizes_reading_whitespace():
     """讀台文詞庫有雙空白讀音 (ku2 ku2  a2), 對主字典鍵前愛正規化。"""
     assert public_pairs({"久久仔": {"r": ["ku2 ku2  a2"]}}) == {("久久仔", "ku2 ku2 a2")}

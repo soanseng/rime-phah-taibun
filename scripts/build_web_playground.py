@@ -36,6 +36,7 @@ import hashlib
 import json
 import re
 import shutil
+from collections.abc import Iterable
 from pathlib import Path
 
 import yaml
@@ -100,6 +101,7 @@ def select_web_entries(
     attested: dict[tuple[str, str], int] | None = None,
     word_limit: int = WORD_LIMIT,
     single_min: int = SINGLE_MIN,
+    orthography: Iterable[tuple[str, str, str]] = (),
 ) -> list[tuple[str, str, int]]:
     """Concise dictionary: public multi-char words + main singles, main weights unchanged.
 
@@ -107,6 +109,9 @@ def select_web_entries(
     desc), then by main weight desc. Main weights deliberately inflate long
     words (長詞不敗), so ranking by weight alone would drop everyday words
     (食飯 3591) for rare compounds. 詞身份 = (漢字, 讀音): everything is per pair.
+    ``orthography`` (old, reading, new) from the 教典 normalization: an old
+    spelling rides along with its selected recommended spelling, past the word
+    limit, so it stays a lower candidate (不甘心 beside 毋甘心).
     Output sorted by weight desc, then text/reading for byte-stable builds.
     """
     attested = attested or {}
@@ -118,10 +123,26 @@ def select_web_entries(
         ),
         key=lambda e: (-attested.get((e[0], e[1]), 0), -e[2], e[0], e[1]),
     )[:word_limit]
+    chosen = {(text, reading) for text, reading, _ in words}
+    for old, reading, new in orthography:
+        pair = (old, reading)
+        if len(old) > 1 and (new, reading) in chosen and pair in public and pair in main and pair not in chosen:
+            words.append((old, reading, main[pair]))
+            chosen.add(pair)
     singles = [
         (text, reading, weight) for (text, reading), weight in main.items() if len(text) == 1 and weight >= single_min
     ]
     return sorted(words + singles, key=lambda e: (-e[2], e[0], e[1]))
+
+
+def read_orthography_pairs(path: Path) -> list[tuple[str, str, str]]:
+    """data/orthography_pairs.tsv (old\\treading\\tnew) → triples, reading whitespace normalized."""
+    triples = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split("\t")
+        if len(parts) == 3:
+            triples.append((parts[0], " ".join(parts[1].split()), parts[2]))
+    return triples
 
 
 def corpus_counts(pairs: set[tuple[str, str]], identity_freq: Path, reading_freq: Path) -> dict[tuple[str, str], int]:
@@ -192,7 +213,13 @@ def vendor_engine(dist: Path, out: Path) -> None:
         shutil.copyfile(license_src, out / "LICENSE-my-rime.txt")
 
 
-def build(out: Path, public_dict: Path, my_rime_dist: Path | None, corpus_freq: tuple[Path, Path]) -> list[str]:
+def build(
+    out: Path,
+    public_dict: Path,
+    my_rime_dist: Path | None,
+    corpus_freq: tuple[Path, Path],
+    orthography_pairs: Path,
+) -> list[str]:
     out.mkdir(parents=True, exist_ok=True)
     if my_rime_dist is not None:
         vendor_engine(my_rime_dist, out)
@@ -221,7 +248,8 @@ def build(out: Path, public_dict: Path, my_rime_dist: Path | None, corpus_freq: 
     with (data / "phah_taibun.dict.yaml").open("w", encoding="utf-8") as f:
         f.write("# 網頁精簡字典 (scripts/build_web_playground.py 產生): 讀台文公開詞庫 x 主字典權重 + 主字典單字\n")
         f.write(header)
-        for text, reading, weight in select_web_entries(main_entries, public, attested):
+        orthography = read_orthography_pairs(orthography_pairs)
+        for text, reading, weight in select_web_entries(main_entries, public, attested, orthography=orthography):
             f.write(f"{text}\t{reading}\t{weight}\n")
     # 全羅整句分詞 (phah_taibun_data.wordlist_codes): 對網頁字典產生, 詞界與候選一致
     generate_wordlist(data / "phah_taibun.dict.yaml", data / "phah_taibun.wordlist")
@@ -246,10 +274,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args.public_dict.is_file():
         raise SystemExit(f"錯誤, 找不到讀台文公開詞庫 {args.public_dict} (用 --public-dict 指定)")
     corpus_freq = (args.data_dir / "identity_freq.tsv", args.data_dir / "ungian_freq.tsv")
-    for path in corpus_freq:
+    orthography_pairs = args.data_dir / "orthography_pairs.tsv"
+    for path in (*corpus_freq, orthography_pairs):
         if not path.is_file():
-            raise SystemExit(f"錯誤, 找不到詞頻 {path} (先跑 scripts/build_all.py)")
-    files = build(args.output, args.public_dict, args.my_rime_dist, corpus_freq)
+            raise SystemExit(f"錯誤, 找不到 {path} (先跑 scripts/build_all.py)")
+    files = build(args.output, args.public_dict, args.my_rime_dist, corpus_freq, orthography_pairs)
     size = sum((args.output / PACK_DIR / f).stat().st_size for f in files)
     print(f"{args.output}: {len(files)} data files, {size // 1024} KiB")
     return 0

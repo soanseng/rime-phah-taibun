@@ -229,7 +229,7 @@ uv run ruff format scripts/ tests/     # format
 
 # === 網頁工具（改字典後照順序重跑再 commit）===
 uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
-uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json 與 data/*_freq.tsv
+uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json、data/*_freq.tsv 與 data/orthography_pairs.tsv（推薦寫法入選，舊寫法綴入做較低候選）
 #   第一次加 --my-rime-dist <@libreservice/my-rime 0.10.9 的 dist/>（引擎檔 vendor 進 docs/try/）
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
 
