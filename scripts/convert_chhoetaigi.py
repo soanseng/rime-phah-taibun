@@ -234,7 +234,10 @@ def clean_kip_input(kip_input: str, hanlo: str | None = None) -> list[str]:
 
     def _normalize(raw: list[str]) -> list[str]:
         result = []
-        for variant in (unicode_tones_to_numeric(v.strip()) for v in raw if v.strip()):
+        # 教典 headwords of standalone light-tone words (矣 `--ah`) carry a
+        # leading `--`: not part of the typable key, so drop it (the marked
+        # form is still emitted as the moe_tl/moe_poj output text).
+        for variant in (re.sub(r"^--(?!-)", "", unicode_tones_to_numeric(v.strip())) for v in raw if v.strip()):
             if is_valid_kip_input(variant) and variant not in result:
                 result.append(variant)
         return result
@@ -447,7 +450,10 @@ def parse_kipsutian_main_csv(csvfile: TextIO, include_roman_outputs: bool = True
                         "source": "moe",
                     }
                 )
-                if include_roman_outputs:
+                # A leading `--` is stripped from the key, so a marked
+                # `--ah` output row would share kip `ah` with 鴨's `ah` and
+                # trip the kip-keyed TL/POJ integrity gate; skip it.
+                if include_roman_outputs and not reading_variant.startswith("--"):
                     tl_output = clean_hanlo_text(reading_variant)
                     poj_output = clean_hanlo_text(tl_to_poj(reading_variant))
                     entries.append(

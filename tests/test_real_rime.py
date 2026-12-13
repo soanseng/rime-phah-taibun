@@ -292,6 +292,15 @@ def test_dictionary_word_outranks_fragments(real_rime_states):
             assert whole < i, f"single-char candidate {text!r} outranks 食飯"
 
 
+def test_light_tone_particles_are_typable_without_marker(real_rime_states):
+    """教典 headwords `矣 --ah` / `啊 --ah` carry a leading `--`; typing plain
+    `ah` must still offer them, beside (not replacing) 曷 a̍h / 鴨 ah."""
+    texts = [c["text"] for key in ("particle_ah", "particle_ah#p2") for c in real_rime_states[key]["candidates"]]
+    assert "矣" in texts, texts
+    assert "啊" in texts, texts
+    assert "曷" in texts, texts
+
+
 def test_hot_single_chars_do_not_fragment_dictionary_word(real_rime_states):
     """Hot-char no-hijack (PLAN section 9-1C).
 

@@ -60,6 +60,25 @@ class TestCleanKipInput:
         """Double dash -- indicates tone sandhi, keep it."""
         assert clean_kip_input("kong2--e5") == ["kong2--e5"]
 
+    def test_leading_light_tone_particle_is_kept(self):
+        """教典 prefixes standalone light-tone headwords with `--` (矣 `--ah`).
+        Drop only the leading `--` so typing `ah` finds 矣; reject single `-`
+        affix markers and malformed `---`."""
+        assert clean_kip_input("--ah") == ["ah"]
+        assert clean_kip_input("--tsi̍t-kuá") == ["tsit8-kua2"]
+        assert clean_kip_input("--jī-pōo-tshit-á/--lī-pōo-tshit-á") == [
+            "ji7-poo7-tshit-a2",
+            "li7-poo7-tshit-a2",
+        ]
+        assert clean_kip_input("--") == []
+        assert clean_kip_input("---ah") == []
+        assert clean_kip_input("-hi5") == []
+
+    def test_kipsutian_particle_headword_gets_typable_key(self):
+        csv_text = "漢字,羅馬字\n矣,--ah\n"
+        entries = parse_kipsutian_main_csv(io.StringIO(csv_text), include_roman_outputs=True)
+        assert [(e["hanlo"], e["rime_key"], e["source"]) for e in entries] == [("矣", "ah4", "moe")]
+
     def test_combined_tai_and_slash(self):
         assert clean_kip_input("tsit8(替)/it4") == ["tsit8", "it4"]
 

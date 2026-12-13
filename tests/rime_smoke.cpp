@@ -308,6 +308,14 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
 
 
+  // Sentence-final particles (矣 `--ah`, 啊 `--ah`) must be typable as plain
+  // `ah`: dump the first two menu pages.
+  api->simulate_key_sequence(session, "ah");
+  print_state(api, session, "particle_ah");
+  api->process_key(session, 0xFF56, 0);  // Page_Down
+  print_state(api, session, "particle_ah#p2");
+  api->clear_composition(session);
+
   // Hot-char no-hijack (PLAN section 9-1C): high-frequency single
   // characters (我 gua2) must not fragment a dictionary word (食飯).
   api->simulate_key_sequence(session, "gua2-tsiah8-png7");
