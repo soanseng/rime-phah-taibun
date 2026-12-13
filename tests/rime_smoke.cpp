@@ -316,6 +316,17 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "particle_ah#p2");
   api->clear_composition(session);
 
+  // 完成貌 `X--ah`：來矣 愛贏過 來啊（矣 ah4 權重高過 啊）。
+  api->simulate_key_sequence(session, "lai-ah");
+  print_state(api, session, "lai_ah");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "lai5-ah4");
+  print_state(api, session, "lai_ah_toned");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "tsiahpaah");
+  print_state(api, session, "tsiahpa_ah");
+  api->clear_composition(session);
+
   // Hot-char no-hijack (PLAN section 9-1C): high-frequency single
   // characters (我 gua2) must not fragment a dictionary word (食飯).
   api->simulate_key_sequence(session, "gua2-tsiah8-png7");

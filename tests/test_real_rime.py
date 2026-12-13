@@ -301,6 +301,16 @@ def test_light_tone_particles_are_typable_without_marker(real_rime_states):
     assert "曷" in texts, texts
 
 
+def test_completion_particle_ranks_before_interjection(real_rime_states):
+    """來矣 (完成貌 --ah) 愛排佇 來啊 頭前, 矣 嘛愛佇 ah 第一頁."""
+    texts = [c["text"] for c in real_rime_states["lai_ah"]["candidates"]]
+    assert "來矣" in texts[:3], texts
+    if "來啊" in texts:
+        assert texts.index("來矣") < texts.index("來啊"), texts
+    page1 = [c["text"] for c in real_rime_states["particle_ah"]["candidates"]]
+    assert "矣" in page1, page1
+
+
 def test_hot_single_chars_do_not_fragment_dictionary_word(real_rime_states):
     """Hot-char no-hijack (PLAN section 9-1C).
 

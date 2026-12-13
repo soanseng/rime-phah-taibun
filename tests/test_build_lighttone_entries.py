@@ -582,3 +582,16 @@ class TestBuildDeterminism:
             outputs.append(out.read_text(encoding="utf-8"))
 
         assert outputs[0] == outputs[1], "light-tone output order varies with hash seed"
+
+
+def test_ah_suffix_emits_completion_variant_ranked_above_interjection(tmp_path):
+    """來--啊 的兄弟 來--矣（完成貌）排頭前：同鍵，權重 +1；啊 猶原留。"""
+    dict_file = tmp_path / "d.dict.yaml"
+    dict_file.write_text("---\n...\n來\tlai5\t3000\n啊\tah4\t1320\n矣\tah4\t2800\n", encoding="utf-8")
+    rules = tmp_path / "r.json"
+    rules.write_text('[{"tl": "--ah", "hanzi": "啊", "rule": "分寫"}]', encoding="utf-8")
+    freq = tmp_path / "f.tsv"
+    freq.write_text("lai5--ah\t100\n", encoding="utf-8")
+    got = {(e["hanlo"], e["rime_key"]): e["weight"] for e in build_lighttone_entries(dict_file, rules, [freq])}
+    assert got[("來--矣", "lai5  ah4")] == got[("來--啊", "lai5  ah4")] + 1
+    assert got[("來矣", "lai5 ah4")] == got[("來--矣", "lai5  ah4")]

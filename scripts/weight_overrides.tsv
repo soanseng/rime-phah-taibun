@@ -1,0 +1,5 @@
+# 寫台文 weight overrides — 語料量袂著、但打字頻率明顯的詞（人工定權重）。
+# Read by scripts/convert_chhoetaigi.py (normalize_dict_file, build_all Step 8b).
+# Columns: hanlo<TAB>rime_key<TAB>weight<TAB>basis
+# 該列 (hanlo, rime_key) 必須存在於字典，否則 build 失敗（防舊列悶佇遮）。
+矣	ah4	2800	完成貌句尾助詞 --ah（教典 矣）；語料讀音無標輕聲，identity 無計著，煞輸 啊 1320／押 2415，來矣、食飽矣 組句出「來啊」

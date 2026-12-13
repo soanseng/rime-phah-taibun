@@ -965,3 +965,19 @@ class TestPojIntegrityGate:
 
         with pytest.raises(SystemExit):
             conv.convert_chhoetaigi([], [], tmp_path / "out.dict.yaml", kipsutian_paths=[csv])
+
+
+def test_weight_overrides_apply_and_reject_stale_rows(tmp_path):
+    """Curated weights replace the computed one; a row for a missing entry fails loud."""
+    from scripts.convert_chhoetaigi import apply_weight_overrides
+
+    entries = [{"hanlo": "矣", "rime_key": "ah4", "weight": 1200}, {"hanlo": "啊", "rime_key": "ah4", "weight": 1320}]
+    ok = tmp_path / "w.tsv"
+    ok.write_text("# c\n矣\tah4\t2800\t理由\n", encoding="utf-8")
+    assert apply_weight_overrides(entries, ok) == 1
+    assert entries[0]["weight"] == 2800 and entries[1]["weight"] == 1320
+
+    stale = tmp_path / "s.tsv"
+    stale.write_text("矣\tah9\t2800\t舊列\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="no dictionary entry"):
+        apply_weight_overrides(entries, stale)

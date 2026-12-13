@@ -21,6 +21,7 @@ except ModuleNotFoundError:
     from repair_bare_syllables import load_entries as _load_repair_entries
 
 _CJK = re.compile(r"[\u3400-\u9fff]")
+_AH_FROM, _AH_TO = "啊", "矣"
 
 
 def kip_to_rime_key(kip: str) -> str:
@@ -534,6 +535,18 @@ def build_lighttone_entries(
                     "weight": weight,
                 }
             )
+            # 完成貌句尾 --ah 教典寫 矣；規則表第一个字是 啊（來--啊）。
+            # 補一條 矣 的兄弟，權重 +1 排頭前，啊 猶原留做後選。
+            if hanlo.endswith(_AH_FROM) and rime_key.split()[-1] == "ah4":
+                sibling = hanlo[: -len(_AH_FROM)] + _AH_TO
+                if (sibling, rime_key) not in existing_rimekeys and (sibling, rime_key) not in seen:
+                    seen.add((sibling, rime_key))
+                    new_entries.append({"hanlo": sibling, "rime_key": rime_key, "weight": weight + 1})
+                # 連寫形 來矣（無 --）：拍 laiah 抑 lai ah 免靠 --，組句嘛免輸予 梨仔 之類模糊音。
+                plain = (sibling.replace("--", ""), " ".join(rime_key.split()))
+                if plain not in existing_rimekeys and plain not in seen:
+                    seen.add(plain)
+                    new_entries.append({"hanlo": plain[0], "rime_key": plain[1], "weight": weight + 1})
 
     return new_entries
 

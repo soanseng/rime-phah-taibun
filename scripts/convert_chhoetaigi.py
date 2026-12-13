@@ -486,6 +486,31 @@ _HAN_ONLY_RE = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003ffff]+$")
 # teach the map (e.g. 合房 → 敆房, kap 接合); `deny` blocks an automatic
 # rewrite that changes the word (e.g. 敆紃 ↛ 敆巡).
 OVERRIDES_PATH = Path(__file__).with_name("orthography_overrides.tsv")
+WEIGHT_OVERRIDES_PATH = Path(__file__).with_name("weight_overrides.tsv")
+
+
+def apply_weight_overrides(entries: list[dict], path: Path | None) -> int:
+    """Set curated weights from `hanlo<TAB>rime_key<TAB>weight<TAB>basis` rows.
+
+    Every row must hit an existing (hanlo, rime_key) entry: a stale row fails
+    the build instead of silently doing nothing. Returns rows applied.
+    """
+    if path is None or not path.exists():
+        return 0
+    index = {(e["hanlo"], e["rime_key"]): e for e in entries}
+    applied = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) < 3:
+            raise ValueError(f"weight_overrides: bad row {line!r}")
+        entry = index.get((parts[0], parts[1]))
+        if entry is None:
+            raise ValueError(f"weight_overrides: no dictionary entry {parts[0]}\t{parts[1]}")
+        entry["weight"] = int(parts[2])
+        applied += 1
+    return applied
 
 
 def learn_variant_char_maps(
@@ -769,6 +794,7 @@ def convert_chhoetaigi(
     identity_freq: dict[tuple[str, str], int] | None = None,
     generic_paths: list[tuple[Path, str]] | None = None,
     kipsutian_paths: list[Path] | None = None,
+    weight_overrides_path: Path | None = None,
 ) -> None:
     """Convert ChhoeTaigi CSV files to Rime dict.yaml.
 
@@ -782,6 +808,7 @@ def convert_chhoetaigi(
             from aligned parallel corpora; ranks same-code homophones
         generic_paths: Optional list of (path, source_name) tuples for additional CSVs
         kipsutian_paths: Optional KipSutian kautian.csv files to include in the main dictionary
+        weight_overrides_path: Optional curated weights, applied before any derived step reads weights
     """
     try:
         from scripts.build_frequency import compute_weights, enforce_long_word_invariant
@@ -817,6 +844,7 @@ def convert_chhoetaigi(
     weighted = compute_weights(all_entries, corpus_freq=corpus_freq, identity_freq=identity_freq)
     weighted, raised = enforce_long_word_invariant(weighted)
     print(f"Long-word invariant raised {raised} entries")
+    apply_weight_overrides(weighted, weight_overrides_path)
     write_rime_dict(weighted, output_path)
 
 
@@ -917,11 +945,20 @@ def main(argv: list[str] | None = None) -> None:
         default=[],
         help="Path to KipSutian kautian.csv to include in the main dictionary",
     )
+    parser.add_argument(
+        "--weight-overrides",
+        type=Path,
+        default=None,
+        help="Curated hanlo\\tkey\\tweight TSV (scripts/weight_overrides.tsv), applied after weighting",
+    )
     args = parser.parse_args(argv)
 
     if args.normalize_dict is not None:
         added, reranked, guarded = normalize_dict_file(
-            args.normalize_dict, args.kipsutian_csv, args.identity_freq, pairs_out=args.pairs_out
+            args.normalize_dict,
+            args.kipsutian_csv,
+            args.identity_freq,
+            pairs_out=args.pairs_out,
         )
         print(f"Orthography: {added} recommended spellings added, {reranked} re-ranked, {guarded} corpus-guarded")
         return
@@ -981,6 +1018,7 @@ def main(argv: list[str] | None = None) -> None:
         identity_freq=identity_freq,
         generic_paths=generic_paths,
         kipsutian_paths=args.kipsutian_csv,
+        weight_overrides_path=args.weight_overrides,
     )
     print(f"Written: {output_path}")
 

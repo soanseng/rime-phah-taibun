@@ -287,6 +287,7 @@ def main(argv: list[str] | None = None) -> None:
             convert_cmd.extend(["--identity-freq", str(identity_freq)])
         if kipsutian_csv and kipsutian_csv.exists():
             convert_cmd.extend(["--kipsutian-csv", str(kipsutian_csv)])
+        convert_cmd.extend(["--weight-overrides", "scripts/weight_overrides.tsv"])
         if run_step(
             "Convert ChhoeTaigi CSVs to Rime dictionary",
             convert_cmd,
