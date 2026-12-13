@@ -5,8 +5,8 @@
 // 差異與 BY-SA 分發義務仍待最終授權複核，部署狀態以該複核為條件）。
 
 // 頁面專用模組攏 import() 動態載：文法頁免載詞典、轉換程式（較緊出內容）。
-import { buildReverseIndex } from "./dict.js?v=28";
-import { loadDict } from "./dict.js?v=28";
+import { buildReverseIndex } from "./dict.js?v=29";
+import { loadDict } from "./dict.js?v=29";
 
 const DATA = new URL("../data-public/", import.meta.url);
 const has = (id) => Boolean(document.getElementById(id));

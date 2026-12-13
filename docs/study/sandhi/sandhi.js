@@ -2,7 +2,7 @@
 // B. 變調小測驗（教典例句的連字號詞、問連讀變調、10 題一輪、記錄入 study-store）。
 // 外部資料（詞典＝分析、listen.json＝測驗）干焦用讀的；畫面一律 textContent，無 innerHTML。
 import { createStudy } from "../study-store.js?v=1";
-import { segment, isHan } from "../../thak/js/dict.js?v=28";
+import { segment, isHan } from "../../thak/js/dict.js?v=29";
 import { loadDictBundle } from "../../try/practice-sources.js?v=6";
 import {
   analyzeRoman, analyzeHanlo, applySandhi, toggleEnd, romanOf,

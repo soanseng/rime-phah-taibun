@@ -2,7 +2,7 @@
 
 import {
   segment, wordVariants, buildReverseIndex, tlToHan, decodeTlToHan, buildLM, sutianUrl,
-} from "../dict.js?v=28";
+} from "../dict.js?v=29";
 import { formatRomanization, stripTones } from "../roman.js?v=26";
 import { sentenceGroups, renderGroups, splitAtSentenceEnds, displayTokens } from "../tts-core.js?v=6";
 

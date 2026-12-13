@@ -107,6 +107,9 @@ ok("ping1→peng（ing→eng）", pj("ping1") === "peng");
 const kw = render(segment("我看水。", dict, rev), new Map(), {});
 ok("e2e POJ 雙軌", nfc(kw.poj).includes(nfc("Góa")) && nfc(kw.poj).includes(nfc("khòaⁿ")) && nfc(kw.poj).includes(nfc("chúi")));
 ok("e2e TL 照舊 nn/ts", nfc(kw.tl).includes("khu\u00E0nn") && nfc(kw.tl).includes("tsu\u00ED"));
+// 輕聲語氣詞：`--honnh`（乎）語料罕見，毋通輸予 unknown 留羅馬字；--ah 照舊 矣
+ok("--honnh → 乎", decodeTlToHan("Lí ē lâi--honnh?", rev, lm).han.includes("乎"));
+ok("--lah → 啦", decodeTlToHan("Lí lâi--lah.", rev, lm).han.includes("啦"));
 console.log("KNOWN 同音誤合（嘛/罵 攏 ma7）:", render(segment("mā人格", dict, rev), new Map(), {}).tl, "（應 mā jîn-keh；語境歧義，和 r2h 仝類）");
 console.log(fail ? `${fail} FAILED` : "ALL PASS");
 process.exit(fail ? 1 : 0);

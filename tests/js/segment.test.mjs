@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { segment } from "../../docs/thak/js/dict.js?v=28";
+import { segment } from "../../docs/thak/js/dict.js?v=29";
 
 const words = (segs) => segs.map((s) => s.han ?? s.s);
 const core = (r) => ({ r: [r] });

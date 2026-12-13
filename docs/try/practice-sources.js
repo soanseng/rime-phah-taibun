@@ -2,7 +2,7 @@
 // 瀏覽器即時讀，無存檔）、自訂文章（漢羅或羅馬字）。
 // 每个來源回 {title, url, license, kind, key, items}；item = {text, slots, gloss?}。
 import { alignSentence, romanSlots, splitSentences, sylKey, buildCharKeys, tokenize } from "./practice-core.js?v=4";
-import { loadDict, segment, buildReverseIndex, buildLM, decodeTlToHan, practicePool } from "../thak/js/dict.js?v=28";
+import { loadDict, segment, buildReverseIndex, buildLM, decodeTlToHan, practicePool } from "../thak/js/dict.js?v=29";
 import { pojToTl, formatRomanization } from "../thak/js/roman.js?v=26";
 
 // 模組相對：/try/ 佮 /study/*/ 頁攏會當用（資料佇 /thak/data-public/）

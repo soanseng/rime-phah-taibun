@@ -444,8 +444,13 @@ export function decodeTlToHan(tlText, rev, lm, opts = {}) {
           const inT = tones.slice(i, i + L).join("");
           const hasExact = inT.includes("0") || list.some((c) => c.toned === inT);
           for (const c of list.slice(0, 24)) {
+            const ws = wordScore(st.last2, st.last, c, tones, i, L, bare.slice(i, i + L).join(" "), hasExact);
             beams[i + L].push({
-              score: st.score + wordScore(st.last2, st.last, c, tones, i, L, bare.slice(i, i + L).join(" "), hasExact),
+              // 使用者明寫 `--X` 輕聲的單音節：句尾語氣詞（乎 honnh 等）語料罕見，
+              // 分數會輸 unknownCost 煞留羅馬字；有字典詞條就不輸 unknown。
+              score: st.score + (L === 1 && neutral[i]
+                ? Math.max(ws, 1 - unknownCost)
+                : ws),
               last: c.word, last2: st.last,
               node: { pos: i, tok: c.word, prev: st.node, syl: L },
             });
