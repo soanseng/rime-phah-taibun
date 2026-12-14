@@ -43,7 +43,7 @@ $INTERACTIVE = ($ProjectRoot -eq "")
 
 # 發行資產版本（後備值）：命令列安裝會先查 GitHub 最新 release，
 # 查詢失敗或被網路擋下時才使用此固定版本。
-$RELEASE_VERSION = "0.12.0"
+$RELEASE_VERSION = "0.20.0"
 $GITHUB_REPO = "soanseng/rime-phah-taibun"
 # 命令列安裝逐檔從固定 release tag 下載（raw.githubusercontent.com），不下載整份
 # 來源封存檔：release 資產經 objects.githubusercontent.com 轉址，部分網路對它
@@ -301,15 +301,39 @@ if ($ProjectRoot -ne "") {
 } else {
     # 單行安裝：自動跟隨 GitHub 最新 release（查詢失敗就退回上方固定版本），
     # 之後逐檔下載，不抓整份來源封存檔。
+    $latestTag = $null
+    $versionResolved = $false
     try {
         $latestRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$GITHUB_REPO/releases/latest" -Method Get -TimeoutSec 10
-        if ($latestRelease.tag_name -match '^v(\d+\.\d+\.\d+)$') {
-            $RELEASE_VERSION = $Matches[1]
-            $GITHUB_API = "https://api.github.com/repos/$GITHUB_REPO/git/trees/v$RELEASE_VERSION`?recursive=1"
-            $GITHUB_RAW = "https://raw.githubusercontent.com/$GITHUB_REPO/v$RELEASE_VERSION"
-        }
+        $latestTag = $latestRelease.tag_name
     } catch { }
+    if ($latestTag -notmatch '^v\d+\.\d+\.\d+$') {
+        # API 未登入每小時限 60 次，被擋時改讀 /releases/latest 的轉址（不計 API 額度）。
+        try {
+            $req = [System.Net.HttpWebRequest]::Create("https://github.com/$GITHUB_REPO/releases/latest")
+            $req.AllowAutoRedirect = $false
+            $req.Timeout = 10000
+            $resp = $req.GetResponse()
+            $location = $resp.Headers["Location"]
+            $resp.Close()
+            if ($location) { $latestTag = ($location -split '/')[-1] }
+        } catch { }
+    }
+    if ($latestTag -match '^v(\d+\.\d+\.\d+)$') {
+        $RELEASE_VERSION = $Matches[1]
+        $GITHUB_API = "https://api.github.com/repos/$GITHUB_REPO/git/trees/v$RELEASE_VERSION`?recursive=1"
+        $GITHUB_RAW = "https://raw.githubusercontent.com/$GITHUB_REPO/v$RELEASE_VERSION"
+        $versionResolved = $true
+    } else {
+        Write-Host "警告：查不到 GitHub 最新版本，改用內建的 v$RELEASE_VERSION（可能不是最新）。" -ForegroundColor Yellow
+    }
     $USE_LOCAL_PAYLOAD = $false
+}
+
+if ($USE_LOCAL_PAYLOAD -or -not $versionResolved) {
+    Write-Host "安裝版本：v$RELEASE_VERSION（安裝器內建）" -ForegroundColor Cyan
+} else {
+    Write-Host "安裝版本：v$RELEASE_VERSION（GitHub 最新 release）" -ForegroundColor Cyan
 }
 
 # 進度條函數（from rime-liur）

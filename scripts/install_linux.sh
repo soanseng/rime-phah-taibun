@@ -60,6 +60,18 @@ echo "======================================"
 echo "  寫台文 Siá Tâi-bûn 自動安裝工具"
 echo "  (Linux / fcitx5 + ibus)"
 echo "======================================"
+
+# 版本：git checkout 用 git describe（落後 tag 幾個 commit 會顯示 v0.12.0-27-g…），
+# 沒有 .git（打包安裝器、tarball）就讀隨附 schema 的 version。
+INSTALL_VERSION=""
+if command -v git >/dev/null 2>&1 && [ -e "$PROJ_DIR/.git" ]; then
+    INSTALL_VERSION="$(git -C "$PROJ_DIR" describe --tags 2>/dev/null || true)"
+fi
+if [ -z "$INSTALL_VERSION" ] && [ -f "$PROJ_DIR/schema/phah_taibun.schema.yaml" ]; then
+    _schema_ver="$(sed -n 's/^ *version: *"\([0-9][0-9.]*\)".*/\1/p' "$PROJ_DIR/schema/phah_taibun.schema.yaml" | head -1)"
+    [ -n "$_schema_ver" ] && INSTALL_VERSION="v$_schema_ver"
+fi
+echo "  安裝版本：${INSTALL_VERSION:-未知}"
 echo
 
 # ============================================================

@@ -44,7 +44,8 @@ def test_windows_installer_tracks_latest_release_and_skips_existing_liur_files()
 
     assert "releases/latest" in installer
     assert "tag_name" in installer
-    assert '$RELEASE_VERSION = "0.12.0"' in installer
+    assert '$RELEASE_VERSION = "0.20.0"' in installer
+    assert "安裝版本\uff1av$RELEASE_VERSION" in installer
     assert "$liurSizes" in installer
     assert ".Length -eq $liurSizes[$file]" in installer
     assert "[已安裝]" in installer
@@ -168,6 +169,49 @@ def test_windows_installer_parses_as_iex_payload():
     )
     out = subprocess.run([pwsh, "-NoProfile", "-Command", code], capture_output=True, text=True, cwd=".")
     assert "PARSE-OK" in out.stdout, out.stdout + out.stderr
+
+
+def _run_linux_installer_without_rime(tmp_path: Path, *args: str) -> subprocess.CompletedProcess:
+    """Run the real Linux installer with no fcitx5/ibus on PATH: it prints its banner, then stops."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for tool in ("bash", "dirname", "git", "sed", "head"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    home = tmp_path / "home"
+    home.mkdir()
+    env = {"PATH": str(bin_dir), "HOME": str(home), "TMPDIR": str(tmp_path)}
+    return subprocess.run(
+        [str(bin_dir / "bash"), "scripts/install_linux.sh", *args],
+        capture_output=True,
+        text=True,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        cwd=".",
+    )
+
+
+def test_linux_installer_prints_git_version_of_checkout(tmp_path):
+    """A checkout ahead of the last tag must say so (v0.12.0-27-g…), so users can tell it is newer."""
+    if shutil.which("git") is None or not Path(".git").exists():
+        pytest.skip("needs a git checkout")
+    expected = subprocess.run(["git", "describe", "--tags"], capture_output=True, text=True, check=True).stdout.strip()
+
+    out = _run_linux_installer_without_rime(tmp_path)
+
+    assert f"安裝版本\uff1a{expected}" in out.stdout, out.stdout + out.stderr
+
+
+def test_linux_installer_prints_schema_version_without_git(tmp_path):
+    """Staged bundles have no .git: the version comes from the shipped schema."""
+    staged = tmp_path / "staged"
+    (staged / "schema").mkdir(parents=True)
+    (staged / "lua").mkdir()
+    shutil.copy("schema/phah_taibun.schema.yaml", staged / "schema")
+    version = re.search(r'version: "([\d.]+)"', read_prefix("schema/phah_taibun.schema.yaml")).group(1)
+
+    out = _run_linux_installer_without_rime(tmp_path, "--project-root", str(staged))
+
+    assert f"安裝版本\uff1av{version}" in out.stdout, out.stdout + out.stderr
 
 
 def test_release_payload_excludes_unused_standalone_reverse_dictionary():
@@ -319,7 +363,7 @@ def test_installers_ship_and_register_the_fluency_variant():
 
 
 def test_release_version_is_consistent_across_runtime_and_packaging_metadata():
-    version = "0.12.0"
+    version = "0.20.0"
 
     assert f'version = "{version}"' in read("pyproject.toml")
     assert f'version: "{version}"' in read_prefix("schema/phah_taibun.schema.yaml")

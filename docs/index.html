@@ -63,7 +63,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "0.12.0",
+            "softwareVersion": "0.20.0",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases",
@@ -706,6 +706,28 @@
           </div>
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
+              <time datetime="2026-12-15">2026-12-15</time>
+              <h3>0.20.0：教典推薦用字、輕聲助詞、轉換工具修正、Windows 安裝顯示版本</h3>
+              <ul>
+                <li>
+                  詞庫換用教育部推薦用字（合房→<code>敆房</code> 等），舊寫法猶原留做後選；
+                  逐筆審核的決定記佇 <code>orthography_overrides.tsv</code>。
+                </li>
+                <li>
+                  輕聲助詞 矣、啊：<code>ah</code> 拍會出來（啊 <code>ah4</code> 權重提懸），
+                  來矣、去矣 這款完成貌詞條嘛補齊。
+                </li>
+                <li>
+                  網頁轉換工具：羅→漢分詞改用上短路徑，詞典載入中點方向鈕袂閣落空，
+                  補教典多字詞讀音（Bóo-mí-lâng → 某乜人），<code>--honnh</code> 轉 乎。
+                </li>
+                <li>
+                  Windows、Linux 安裝時會印出「安裝版本」；Windows 查無最新版本會警告，
+                  毋才閣悄悄裝舊版。
+                </li>
+              </ul>
+            </article>
+            <article>
               <time datetime="2026-11-07">2026-11-07</time>
               <h3>0.12.0：連打照完整音節切、Telex 單音節修正、詞庫來源整理</h3>
               <ul>
@@ -736,24 +758,6 @@
                 </li>
                 <li>
                   字典提掉私用區字元（無特定字型會變方框）；詞組挖掘保留聲調，袂閣造出「曹的」「衫字」這款假詞。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-10-07">2026-10-07</time>
-              <h3>0.10.0：改名寫台文、Windows 一鍵裝好、POJ 修正</h3>
-              <ul>
-                <li>
-                  拍台文改名「寫台文」，換新圖示；詞庫、設定佮升級方式攏無變。
-                </li>
-                <li>
-                  Windows 安裝包內底就有小狼毫：電腦猶無 Rime 嘛會使一擺裝好；Emoji
-                  資料補包入去，安裝失敗會留記錄檔。
-                </li>
-                <li>
-                  POJ 修正：漢羅 POJ 模式 <code>sīng酒</code> 改出
-                  <code>sēng酒</code>，大寫音節嘛會轉；字典修正斜線讀音拆毋著的詞（梅子雞袂閣佔
-                  <code>kue</code>）；Telex 方案嘛會學你揀過的詞。
                 </li>
               </ul>
             </article>
