@@ -1,3 +1,4 @@
+# ruff: noqa: RUF002 - 台文原文佮規則用全形標點
 """Tests for light-tone (輕聲) dictionary entry generation."""
 
 import pytest

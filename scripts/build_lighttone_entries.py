@@ -1,3 +1,4 @@
+# ruff: noqa: RUF003 - 台文原文佮規則用全形標點
 """Build light-tone (輕聲) dictionary entries from corpus frequency data.
 
 Scans corpus frequency TSV files for words containing the light tone marker `--`,
