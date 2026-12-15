@@ -168,6 +168,8 @@ SENTENCE_WORDLIST = (
     "做\ttso3|tsue3\n"
     "工課\tkhang1 khue3\n"
     "日頭\tjit8 thau5\n"
+    "字\tji7|li7\n"
+    "作\ttso3|tsoh4\n"
 )
 
 
@@ -231,6 +233,24 @@ def test_sentence_romanization_unknown_syllable_keeps_typed_key():
             SENTENCE_WORDLIST,
             r"""
             eq("abbrev", data.format_sentence_romanization("一个人", "tsit e l", false), "tsi\u{030D}t e\u{0302} l")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_sentence_romanization_exact_spelling_beats_fuzzy_heavier_reading():
+    """模糊音 (j/l、尾 h) 干焦是後備: 字典有拍的拼法就用伊, 毋通揀權重較懸的模糊讀音。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("li", data.format_sentence_romanization("一字", "tsit li", false), "tsi\u{030D}t li\u{0304}")
+            eq("ji", data.format_sentence_romanization("一字", "tsit ji", false), "tsi\u{030D}t ji\u{0304}")
+            eq("tsoh", data.format_sentence_romanization("一作", "tsit tsoh", false), "tsi\u{030D}t tsoh")
+            eq("tso", data.format_sentence_romanization("一作", "tsit tso", false), "tsi\u{030D}t tso\u{0300}")
+            eq("POJ chok", data.format_sentence_romanization("一作", "chit choh", true), "chi\u{030D}t choh")
             print("OK")
             """,
         )
