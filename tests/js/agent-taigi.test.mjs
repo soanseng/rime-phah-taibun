@@ -4,7 +4,7 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, readFileSync, statSync, existsSync } from "node:fs";
+import { mkdtempSync, readFileSync, statSync, existsSync, writeFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -118,6 +118,14 @@ test("離線包：免網路、免 repo，用包內 site/ 檢查", async () => {
   assert.equal(r.status, 0, r.stderr);
   assert.equal(JSON.parse(r.stdout)[0].fix, "毋");
   assert.ok(!existsSync(join(out, "no-cache")), "離線包毋通去網路抓");
+  assert.match(readFileSync(join(out, "LICENSE"), "utf8"), /CC BY-NC-SA/, "愛附逐來源授權（含非商用）");
+});
+
+test("離線包：輸出目錄已經存在就拒絕，原有檔案無去動著", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "taigi-exist-"));
+  writeFileSync(join(dir, "keep.txt"), "keep");
+  await assert.rejects(() => bundle(dir, docs), /已經存在/);
+  assert.equal(readFileSync(join(dir, "keep.txt"), "utf8"), "keep");
 });
 
 test("MCP stdio：initialize、tools/list、tools/call", async () => {

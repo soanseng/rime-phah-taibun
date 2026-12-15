@@ -7,6 +7,7 @@ description: 檢查佮修正台語文（台灣閩南語；漢羅、台羅 TL、�
 
 規則佮詞典佮 <https://taigi.anatomind.com/check/> 寫作檢查頁仝一份。
 工具是 `scripts/taigi.mjs`（Node 20.19+／22.12+ 抑是 Bun；無外部相依）。
+詞典含非商用授權（CC BY-NC-SA）來源，限非商業用途；逐來源授權見 repo（離線包內）的 `LICENSE`。
 規則佮詞典：離線包（`site/` 資料夾）直接用包內的；若無，頭一擺執行會對網站下載（約 10 MB）到 `~/.cache/taigi-check/`，一工上濟更新一擺；`--refresh` 強制更新。
 
 ## 指令

@@ -7,7 +7,7 @@
 //   彼是 Cloudflare 免費方案的靜態檔（無 Worker、無計費），用 ETag 條件請求，一工上濟檢查一擺。
 // 會使用 TAIGI_ROOT 指定（本機 docs 目錄抑是網址）。
 import {
-  cpSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync, statSync,
+  cpSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync, statSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
@@ -52,14 +52,16 @@ async function collect(get) {
   return [...seen];
 }
 
-// 離線包：skill 資料夾（SKILL.md、scripts/）＋ site/（規則佮詞典），另外免網路就會使用。
+// 離線包：skill 資料夾（SKILL.md、scripts/）＋ site/（規則佮詞典）＋ LICENSE（逐來源授權，含非商用），
+// 另外免網路就會使用。輸出目錄愛是新的：已經有的毋蓋、毋刪。
 export async function bundle(outDir, root = defaultRoot()) {
   if (/^https?:\/\//.test(root)) throw new Error("bundle 愛佇 repo 內底跑（讀本機 docs/）");
-  rmSync(outDir, { recursive: true, force: true });
+  if (existsSync(outDir)) throw new Error(`輸出目錄已經存在，請指定新的目錄：${outDir}`);
   const skillDir = resolve(here, "..");
   for (const f of ["SKILL.md", "scripts/taigi.mjs", "scripts/mcp.mjs"]) {
     cpSync(join(skillDir, f), join(outDir, f));
   }
+  cpSync(resolve(root, "../LICENSE"), join(outDir, "LICENSE"));
   const files = await collect(async (path) => readFileSync(join(root, path), "utf8"));
   for (const f of files) cpSync(join(root, f), join(outDir, "site", f));
   return files.length;
