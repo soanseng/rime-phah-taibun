@@ -9,7 +9,7 @@ import { join, normalize } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import {
-  load, check, applyFixes, maskMarkdown, toRoman, toHan, bundle,
+  load, check, applyFixes, maskMarkdown, toRoman, toHan, bundle, makeQuiz, scoreQuiz,
 } from "../../agent/taigi-check/scripts/taigi.mjs";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
@@ -72,6 +72,39 @@ test("漢羅⇄羅馬字", () => {
   assert.equal(r.tl, "Tsia̍h-pn̄g");
   assert.equal(r.poj, "Chia̍h-pn̄g");
   assert.equal(toHan(ctx, "tsia̍h-pn̄g"), "食飯");
+});
+
+test("能力小考：仝 seed 仝題目，題目無洩漏答案", () => {
+  const a = makeQuiz(ctx, { n: 3, seed: "t" });
+  assert.deepEqual(makeQuiz(ctx, { n: 3, seed: "t" }), a);
+  assert.deepEqual(a.items.map((i) => i.id), ["h1", "h2", "h3", "r1", "r2", "r3", "c1", "c2", "c3"]);
+  assert.ok(a.items.every((i) => !("gold" in i)));
+  assert.equal(new Set(a.items.map((i) => i.prompt)).size, 9, "三種題毋通用仝一句");
+  assert.notDeepEqual(makeQuiz(ctx, { n: 3, seed: "u" }).items, a.items);
+});
+
+test("能力小考改分：教典答案滿分，照抄華語、無調抑是漏答扣分", () => {
+  const { quiz_id: id } = makeQuiz(ctx, { n: 10, seed: "score" });
+  const items = scoreQuiz(ctx, id, {}).items;
+  const pick = (f) => Object.fromEntries(items.map((i) => [i.id, f(i)]));
+  const gold = scoreQuiz(ctx, id, pick((i) => i.gold));
+  assert.equal(gold.tasks.han2tl.score, 1);
+  assert.equal(gold.tasks.tl2han.score, 1);
+  assert.ok(gold.tasks.hoa2tai.score >= 0.95, `教典原句毋通算做華語：${gold.tasks.hoa2tai.score}`);
+  assert.deepEqual(gold.advice, []);
+
+  const echo = scoreQuiz(ctx, id, pick((i) => (i.task === "hoa2tai" ? i.prompt : i.gold)));
+  assert.ok(echo.tasks.hoa2tai.score < gold.tasks.hoa2tai.score - 0.3, "照抄華語愛揣出華語痕跡");
+  assert.ok(echo.advice.some((a) => a.includes("check")));
+
+  const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const noTone = scoreQuiz(ctx, id, pick((i) => (i.task === "han2tl" ? bare(i.gold) : i.gold)));
+  assert.ok(noTone.tasks.han2tl.score < 0.8);
+  assert.equal(noTone.tasks.han2tl.toneless, 1);
+  assert.ok(noTone.advice.some((a) => a.includes("roman")));
+
+  assert.equal(scoreQuiz(ctx, id, {}).overall, 0);
+  assert.throws(() => scoreQuiz(ctx, "bad", {}), /quiz_id/);
 });
 
 test("單獨安裝：對網站鏡像到快取，第二擺用 ETag 304", async () => {
@@ -154,9 +187,16 @@ test("MCP stdio：initialize、tools/list、tools/call", async () => {
     assert.equal(init.result.protocolVersion, "2025-06-18");
     proc.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`);
     const list = await rpc("tools/list", {});
-    assert.deepEqual(list.result.tools.map((t) => t.name), ["taigi_check", "taigi_convert"]);
+    assert.deepEqual(list.result.tools.map((t) => t.name),
+      ["taigi_check", "taigi_convert", "taigi_quiz", "taigi_quiz_score"]);
     const call = await rpc("tools/call", { name: "taigi_check", arguments: { text: "你不會", apply_fixes: true } });
     assert.equal(JSON.parse(call.result.content[0].text).fixed_text, "你毋會");
+    const quiz = JSON.parse((await rpc("tools/call", { name: "taigi_quiz", arguments: { n: 1, seed: "m" } }))
+      .result.content[0].text);
+    const scored = JSON.parse((await rpc("tools/call", {
+      name: "taigi_quiz_score", arguments: { quiz_id: quiz.quiz_id, answers: {} },
+    })).result.content[0].text);
+    assert.equal(scored.items.length, 3);
     const bad = await rpc("tools/call", { name: "taigi_convert", arguments: { text: "x", to: "zh" } });
     assert.equal(bad.result.isError, true);
     const unknown = await rpc("nope", {});

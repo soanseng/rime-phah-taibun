@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // 寫台文 MCP server（stdio，一逝一个 JSON-RPC 訊息；無外部相依）。
-// 工具：taigi_check（檢查，會使順紲套用建議）、taigi_convert（漢羅⇄羅馬字）。
+// 工具：taigi_check（檢查，會使順紲套用建議）、taigi_convert（漢羅⇄羅馬字）、
+//       taigi_quiz／taigi_quiz_score（台語能力小考：出題、改分）。
 // 詞典頭一擺用著才載（約 1–2 秒），了後重複用。
 import { createInterface } from "node:readline";
-import { load, check, applyFixes, toRoman, toHan, STYLES } from "./taigi.mjs";
+import {
+  load, check, applyFixes, toRoman, toHan, makeQuiz, scoreQuiz, STYLES,
+} from "./taigi.mjs";
 
 const PROTOCOL = "2025-06-18";
 const CATS = ["style", "spelling", "syllable", "hyphen", "hanji", "calque", "hoabun", "grammar", "legacy"];
@@ -47,6 +50,32 @@ const TOOLS = [
       required: ["text", "to"],
     },
   },
+  {
+    name: "taigi_quiz",
+    description:
+      "台語能力小考出題（教典例句）：華語→台語漢字、漢字→台羅、台羅→漢字三種題。"
+      + "作答愛用模型家己的智識，毋通呼叫 taigi_check／taigi_convert；答了交予 taigi_quiz_score。"
+      + "Quiz the agent's own Taiwanese Hokkien ability before relying on it.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        n: { type: "integer", minimum: 1, maximum: 50, description: "每種題的題數（預設 5）" },
+        seed: { type: "string", description: "固定題目（仝 seed 仝題目，會當佮別个 agent 比）" },
+      },
+    },
+  },
+  {
+    name: "taigi_quiz_score",
+    description: "台語能力小考改分：回傳三種題的分數（0–1）、逐題教典答案佮建議（哪一種工作愛靠工具）。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        quiz_id: { type: "string" },
+        answers: { type: "object", additionalProperties: { type: "string" }, description: "{ 題號: 答案 }" },
+      },
+      required: ["quiz_id", "answers"],
+    },
+  },
 ];
 
 let ctxPromise = null;
@@ -72,6 +101,8 @@ async function callTool(name, args = {}) {
     if (args.to === "han") return { han: toHan(c, args.text) };
     throw new Error(`to 愛是 roman 抑是 han：${args.to}`);
   }
+  if (name === "taigi_quiz") return makeQuiz(await ctx(), { n: args.n, seed: args.seed });
+  if (name === "taigi_quiz_score") return scoreQuiz(await ctx(), args.quiz_id, args.answers);
   throw new Error(`無這个工具：${name}`);
 }
 

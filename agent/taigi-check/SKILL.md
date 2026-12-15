@@ -54,6 +54,17 @@ hoabun 華語用字、grammar 華語句式、legacy 舊式寫法（提醒，毋�
 5. **家己生成台文**（文章、簡報、Word、發文草稿攏仝款）：寫好先 `check`，修到無 spelling／syllable／hanji 問題才交出去；
    `grammar`／`calque`／`hoabun` 留落來的，佇回覆內底講明是刁故意的。
 
+## 台語能力小考（使用者想知影你的台語有偌好）
+
+使用者講「考你的台語」「先測台語能力」，抑是想知影會當偌信任你寫的台文：
+
+1. `node $T quiz`（每種 5 題；`--n 10` 加題；`--seed X` 固定題目，會當佮別个 agent 比）。
+2. **用你家己的智識作答**：毋通用 `check`／`fix`／`roman`／`han`，毋通讀快取抑是 `site/` 的資料檔，若無分數就無意義。
+3. 答案寫入暫存檔 `{"quiz_id":"…","answers":{"h1":"…","r1":"…","c1":"…"}}`，`node $T quiz --score 檔案` 改分。
+4. 共總分、三種題的分數佮「建議」原文報予使用者，莫家己美化；了後寫台文就照建議用工具（例：標音低分就一律用 `roman`）。
+
+三種題：`h` 華語→台語漢字（算華語痕跡）、`r` 漢字→台羅（音節正確率）、`c` 台羅→漢字（字正確率）；標準答案是教典例句。
+
 ## 判斷原則
 
 - `spelling`、`hyphen`、`hanji` 的 `fix` 是機械替換，大部分會當直接採用；`legacy` 干焦提醒，毋免改。
@@ -65,4 +76,4 @@ hoabun 華語用字、grammar 華語句式、legacy 舊式寫法（提醒，毋�
 
 ## MCP
 
-仝款的功能嘛有 stdio MCP server：`node scripts/mcp.mjs`（工具 `taigi_check`（參數 `style` 仝頂面）、`taigi_convert`）。
+仝款的功能嘛有 stdio MCP server：`node scripts/mcp.mjs`（工具 `taigi_check`（參數 `style` 仝頂面）、`taigi_convert`、`taigi_quiz`／`taigi_quiz_score`）。

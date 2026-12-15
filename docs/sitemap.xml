@@ -127,6 +127,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://taigi.anatomind.com/agent.md</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://taigi.anatomind.com/articles/llm-taigi-2026-12.md</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://taigi.anatomind.com/tools.md</loc>
     <lastmod>2026-10-14</lastmod>
     <changefreq>monthly</changefreq>

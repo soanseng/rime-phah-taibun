@@ -14,6 +14,7 @@
 | 修正 | 套用建議，會使干焦套用指定的分類 |
 | 漢羅 → 羅馬字 | 漢字轉台羅（TL）佮白話字（POJ） |
 | 羅馬字 → 漢羅 | 實驗性，同音詞愛人檢查 |
+| 台語能力小考 | 考 agent 家己的台語：華語→台語、漢字→台羅、台羅→漢字，改分了後講哪一種工作愛靠工具 |
 
 會當處理的內容：Markdown、純文字、Word（.docx）、PowerPoint（.pptx）、社群發文、agent 家己生成的台文。Word 佮 PowerPoint 愛有 [officecli](https://github.com/iOfficeAI/OfficeCli)，agent 會用伊提文字、改原文，字型格式袂走。
 
@@ -159,12 +160,33 @@ Skill 複製到 `~/.gemini/skills/taigi-check`（抑是 `~/.agents/skills/`）�
 
 Agent 會：提文字 → 檢查 → 拼寫、用字這款機械的錯誤直接改 → 華語痕跡（文法、直譯）列出來予你決定 → 報告改幾條、略過啥物。
 
+## 台語能力小考
+
+用進前，會當先考 agent 的台語，知影伊寫的台文會當偌信任：
+
+- 「用 taigi-check 考你的台語，報分數予我。」
+- 「用 seed abc 考你的台語，每種 10 題。」（仝 seed 仝題目，會當佮別个 agent 比）
+
+題目對教育部台語辭典的例句抽，三種題：
+
+| 題 | 考啥 | 按怎算分 |
+|---|---|---|
+| `h` 華語→台語漢字 | 會曉講台語，抑是華語換字 | 華語痕跡（華語句式、直譯、用字），一條扣 1/3 |
+| `r` 漢字→台羅 | 讀音佮聲調 | 音節正確率（另外列無算聲調的） |
+| `c` 台羅→漢字 | 看羅馬字寫漢字 | 字正確率 |
+
+Agent 愛用家己的智識作答，毋通用檢查、轉換工具。改分了後會列出毋著的題目佮教典答案，閣講哪一種工作愛靠工具（例：標音低分 → 一律用 `roman` 轉，莫予 agent 家己標）。
+
+幾个 AI 模型實際考的結果，見文章[AI 模型的台語考試](articles/llm-taigi-2026-12.md)。
+
 ## MCP 工具
 
 | 工具 | 參數 | 回傳 |
 |---|---|---|
 | `taigi_check` | `text`、`style`（hanji／hanlo／tl／poj）、`markdown`、`apply_fixes`、`cats` | 問題清單；`apply_fixes` 時閣有改好的全文 |
 | `taigi_convert` | `text`、`to`（roman／han） | 台羅＋白話字，抑是漢羅 |
+| `taigi_quiz` | `n`（每種題數，預設 5）、`seed` | 小考題目佮作答說明（無答案） |
+| `taigi_quiz_score` | `quiz_id`、`answers`（{題號: 答案}） | 三種題的分數、逐題教典答案、建議 |
 
 ## CLI
 
@@ -175,6 +197,8 @@ node $T check 文章.md --style tl --json     # 全羅台羅標準，JSON 輸出
 node $T fix 文章.md --cats spelling,hanji --write   # 套用指定分類，寫回原檔
 echo '我欲去食飯' | node $T roman           # 漢羅 → 台羅＋白話字
 echo 'Guá beh khì tsia̍h-pn̄g' | node $T han  # 羅馬字 → 漢羅（實驗性）
+node $T quiz --n 10 --seed abc              # 台語能力小考：出題
+node $T quiz --score 答案.json              # 改分（{"quiz_id":…,"answers":{題號:答案}}）
 ```
 
 | 選項 | 意思 |
@@ -182,7 +206,7 @@ echo 'Guá beh khì tsia̍h-pn̄g' | node $T han  # 羅馬字 → 漢羅（實�
 | `--style hanji\|hanlo\|tl\|poj` | 寫法（見頂面） |
 | `--md` | Markdown：略過程式碼、網址、HTML（`.md` 檔自動） |
 | `--cats a,b` | `fix` 干焦套用遮的分類 |
-| `--json` | `check` 輸出 JSON |
+| `--json` | `check`、`quiz` 輸出 JSON |
 | `--write` | `fix` 寫回原檔 |
 | `--refresh` | 馬上對網站更新規則佮詞典 |
 

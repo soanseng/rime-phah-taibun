@@ -22,6 +22,7 @@ const DATA = {
   yongji: "study/data/yongji.json",
   hyphen: "check/data/hyphen-words.json",
   bigrams: "thak/data-public/bigrams.json",
+  listen: "study/data/listen.json",
 };
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -281,6 +282,149 @@ export function toHan(ctx, text) {
     .replace(/(?<=\p{Script=Han}) +(?=\p{Script=Han})/gu, "");
 }
 
+// ---------- 台語能力小考（quiz） ----------
+// 題目對教典例句（漢字、台羅、華語三欄攏是教育部原文）用 seed 抽，仝 seed 仝題目，
+// 所以 quiz_id 就會當重建題目佮標準答案，免另外囥檔。
+// 三種題：hoa2tai 華語→台語漢字、han2tl 漢字→台羅、tl2han 台羅→漢字。
+export const QUIZ_TASKS = {
+  hoa2tai: "華語句翻做台語，用漢字寫（教育部推薦用字）",
+  han2tl: "台語漢字句標台羅（TL，Unicode 調號，詞內用連字號）",
+  tl2han: "台羅句寫做台語漢字（教育部推薦用字）",
+};
+const TASK_KEYS = Object.keys(QUIZ_TASKS);
+const PREFIX = { hoa2tai: "h", han2tl: "r", tl2han: "c" };
+const TRACE_CATS = new Set(["grammar", "calque", "hoabun", "hanji"]);
+
+function seededRandom(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed)) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function quizItems(ctx, quizId) {
+  const m = /^q1-(\d+)-(.+)$/.exec(String(quizId));
+  if (!m) throw new Error(`quiz_id 格式毋著：${quizId}`);
+  const n = Number(m[1]);
+  ctx.listen ??= JSON.parse(readFileSync(join(ctx.dir, DATA.listen), "utf8")).items
+    .filter((d) => d.han.length >= 10 && d.han.length <= 30 && d.hoa && d.tl);
+  const pool = [...ctx.listen];
+  const rand = seededRandom(m[2]);
+  const items = [];
+  for (const task of TASK_KEYS) {
+    for (let i = 1; i <= n; i++) {
+      const d = pool.splice(Math.floor(rand() * pool.length), 1)[0];
+      const [prompt, gold] = task === "hoa2tai" ? [d.hoa, d.han] : task === "han2tl" ? [d.han, d.tl] : [d.tl, d.han];
+      items.push({ id: `${PREFIX[task]}${i}`, task, prompt, gold });
+    }
+  }
+  return items;
+}
+
+// → { quiz_id, instructions, items: [{ id, task, prompt }] }（無標準答案）
+export function makeQuiz(ctx, { n = 5, seed } = {}) {
+  if (!Number.isInteger(n) || n < 1 || n > 50) throw new Error("n 愛是 1–50");
+  const quizId = `q1-${n}-${seed ?? Math.random().toString(36).slice(2, 8)}`;
+  const items = quizItems(ctx, quizId).map(({ id, task, prompt }) => ({ id, task, prompt }));
+  const instructions = [
+    "台語能力小考。請用你家己的台語智識作答：毋通用 taigi-check 的 check／fix／roman／han，"
+      + "毋通查詞典、網路抑是快取檔，若無分數就無意義。",
+    ...TASK_KEYS.map((t) => `${PREFIX[t]}＝${t}：${QUIZ_TASKS[t]}。`),
+    `答案寫做 JSON：{"quiz_id":"${quizId}","answers":{"h1":"…","r1":"…","c1":"…"}}，`
+      + "交予 `taigi.mjs quiz --score <檔案>` 抑是 MCP taigi_quiz_score 改分。",
+  ].join("\n");
+  return { quiz_id: quizId, instructions, items };
+}
+
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+const accuracy = (ans, gold) => (gold.length ? Math.max(0, 1 - editDistance(ans, gold) / gold.length) : 1);
+const sylls = (s) => String(s ?? "").normalize("NFC").toLowerCase()
+  .replace(/[^\p{L}\p{M}\p{N}-]+/gu, " ").split(/[\s-]+/).filter(Boolean);
+const toneless = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+const hanChars = (s) => [...String(s ?? "").normalize("NFC").replace(/[^\p{L}\p{N}]/gu, "")];
+const bigramSet = (cs) => new Set(cs.slice(1).map((c, i) => cs[i] + c));
+function dice(a, b) {
+  const [x, y] = [bigramSet(a), bigramSet(b)];
+  if (!x.size || !y.size) return 0;
+  let common = 0;
+  for (const g of x) if (y.has(g)) common++;
+  return (2 * common) / (x.size + y.size);
+}
+
+const ADVICE = {
+  hoa2tai: "華語痕跡較濟：叫 agent 寫好一定愛 `check`，grammar／calque／hoabun 逐條看。",
+  han2tl: "標音較無準：台羅抑是白話字一律用 `roman` 轉，莫予 agent 家己標。",
+  tl2han: "羅馬字轉漢字較無準：用 `han` 轉了後閣人工看同音詞。",
+};
+
+// answers：{ 題號: 答案 } → 逐題分數佮三種題的平均（0–1）。
+//   han2tl：音節正確率（編輯距離；另外列無算聲調的）；tl2han：字正確率；
+//   hoa2tai：無華語痕跡的程度（寫作檢查 grammar／calque／hoabun／hanji，一條扣 1/3），
+//            佮教典原句的相像度（字 bigram Dice）干焦參考，翻譯本底就有濟種講法。
+export function scoreQuiz(ctx, quizId, answers = {}) {
+  const items = quizItems(ctx, quizId).map((it) => {
+    const answer = String(answers[it.id] ?? "").trim();
+    const r = { ...it, answer };
+    if (!answer) return { ...r, score: 0 };
+    if (it.task === "han2tl") {
+      const [a, g] = [sylls(answer), sylls(it.gold)];
+      return { ...r, score: accuracy(a, g), toneless: accuracy(a.map(toneless), g.map(toneless)) };
+    }
+    if (it.task === "tl2han") return { ...r, score: accuracy(hanChars(answer), hanChars(it.gold)) };
+    // 輕聲 -- 的提醒（教典漢字本底就無寫 --）毋算華語痕跡。
+    const traces = check(ctx, answer).issues
+      .filter((i) => TRACE_CATS.has(i.cat) && i.fix?.replaceAll("--", "") !== i.text);
+    return {
+      ...r,
+      score: Math.max(0, 1 - traces.length / 3),
+      similarity: dice(hanChars(answer), hanChars(it.gold)),
+      traces: traces.map((i) => `${i.text}${i.fix != null ? `→${i.fix}` : ""}`),
+    };
+  });
+  const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
+  const tasks = {};
+  for (const t of TASK_KEYS) {
+    const its = items.filter((i) => i.task === t);
+    tasks[t] = { score: mean(its.map((i) => i.score)), n: its.length };
+    if (t === "han2tl") tasks[t].toneless = mean(its.map((i) => i.toneless ?? 0));
+    if (t === "hoa2tai") tasks[t].similarity = mean(its.map((i) => i.similarity ?? 0));
+  }
+  const advice = TASK_KEYS.filter((t) => tasks[t].score < 0.8).map((t) => ADVICE[t]);
+  return { quiz_id: quizId, overall: mean(TASK_KEYS.map((t) => tasks[t].score)), tasks, advice, items };
+}
+
+const pct = (x) => `${Math.round(x * 100)}%`;
+function formatScore(r) {
+  const t = r.tasks;
+  const lines = [
+    `台語能力小考 ${r.quiz_id}：總分 ${pct(r.overall)}`,
+    `  華語→台語漢字 ${pct(t.hoa2tai.score)}（無華語痕跡；佮教典原句相像度 ${pct(t.hoa2tai.similarity)}）`,
+    `  漢字→台羅     ${pct(t.han2tl.score)}（音節，含聲調；無算聲調 ${pct(t.han2tl.toneless)}）`,
+    `  台羅→漢字     ${pct(t.tl2han.score)}（字）`,
+    ...(r.advice.length ? ["建議：", ...r.advice.map((a) => `  - ${a}`)] : ["三項攏 80% 以上；寫好猶是愛 `check`。"]),
+    "毋著的題目（答案 ／ 教典）：",
+  ];
+  for (const i of r.items.filter((x) => x.score < 1)) {
+    lines.push(`  ${i.id} ${pct(i.score)} ${i.answer || "（無作答）"} ／ ${i.gold}${i.traces?.length ? `  華語痕跡：${i.traces.join("、")}` : ""}`);
+  }
+  return lines.join("\n");
+}
+
 // ---------- CLI ----------
 
 const USAGE = `用法：taigi.mjs <指令> [選項] [檔案｜-]
@@ -289,6 +433,8 @@ const USAGE = `用法：taigi.mjs <指令> [選項] [檔案｜-]
   fix     套用建議，輸出改好的全文（--write 直接寫回檔案）
   roman   漢羅 → 台羅（TL）佮白話字（POJ）
   han     台羅／白話字 → 漢羅（實驗性）
+  quiz    台語能力小考：出題（--n 每種題數，預設 5；--seed 固定題目）；
+          --score 答案.json 改分（{"quiz_id":…,"answers":{題號:答案}}）
   bundle  產生離線包到指定目錄（skill＋規則佮詞典；愛佇 repo 內底跑）
 選項：
   --style S           寫法：hanji（漢字為主、教育部推薦用字，預設）｜hanlo（漢羅混寫、LKK 用字）
@@ -297,7 +443,7 @@ const USAGE = `用法：taigi.mjs <指令> [選項] [檔案｜-]
   --target tl|poj     單獨指定羅馬字系統（預設照文中多數；全羅照 --style）
   --md                當做 Markdown（.md 檔自動）：略過程式碼、網址、HTML
   --cats a,b          fix 干焦套用遮的分類（style,spelling,syllable,hyphen,hanji,calque,hoabun,grammar,legacy）
-  --json              check 輸出 JSON
+  --json              check、quiz 輸出 JSON
   --write             fix 寫回原檔
   --refresh           重新對網站同步規則佮詞典
 無檔案抑是 - ＝讀 stdin。`;
@@ -306,7 +452,7 @@ function parseArgs(argv) {
   const a = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (["--style", "--mode", "--target", "--cats"].includes(k)) a[k.slice(2)] = argv[++i];
+    if (["--style", "--mode", "--target", "--cats", "--n", "--seed", "--score"].includes(k)) a[k.slice(2)] = argv[++i];
     else if (k.startsWith("--")) a[k.slice(2)] = true;
     else a._.push(k);
   }
@@ -316,13 +462,26 @@ function parseArgs(argv) {
 async function main(argv) {
   const a = parseArgs(argv);
   const [cmd, file = "-"] = a._;
-  if (!cmd || a.help || !["check", "fix", "roman", "han", "bundle"].includes(cmd)) {
+  if (!cmd || a.help || !["check", "fix", "roman", "han", "quiz", "bundle"].includes(cmd)) {
     console.log(USAGE);
     return cmd && !a.help ? 2 : 0;
   }
   if (cmd === "bundle") {
     if (!a._[1]) throw new Error("bundle 愛指定輸出目錄");
     console.error(`${a._[1]}：${await bundle(a._[1])} 个規則佮資料檔`);
+    return 0;
+  }
+  if (cmd === "quiz") {
+    const ctx = await load({ refresh: !!a.refresh });
+    if (a.score) {
+      const sub = JSON.parse(readFileSync(a.score === "-" ? 0 : a.score, "utf8"));
+      const r = scoreQuiz(ctx, sub.quiz_id, sub.answers);
+      console.log(a.json ? JSON.stringify(r, null, 2) : formatScore(r));
+      return 0;
+    }
+    const q = makeQuiz(ctx, { n: a.n ? Number(a.n) : undefined, seed: a.seed });
+    console.log(a.json ? JSON.stringify(q, null, 2)
+      : `${q.instructions}\n\n${q.items.map((i) => `${i.id}　${i.prompt}`).join("\n")}`);
     return 0;
   }
   const text = readFileSync(file === "-" ? 0 : file, "utf8");
