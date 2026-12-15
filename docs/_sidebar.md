@@ -4,6 +4,7 @@
   - [漢羅轉換・台語發音](https://taigi.anatomind.com/convert/)
   - [台語發音・語音合成說明](tts.md)
   - [寫作檢查](https://taigi.anatomind.com/check/)
+  - [AI agent 台文檢查（Skill／MCP）](agent.md)
   - [檢定練習](https://taigi.anatomind.com/study/)
   - [詞彙查詢](https://taigi.anatomind.com/vocab/)
   - [文法筆記](https://taigi.anatomind.com/grammar/)

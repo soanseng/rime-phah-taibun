@@ -3,10 +3,10 @@
 // 工具：taigi_check（檢查，會使順紲套用建議）、taigi_convert（漢羅⇄羅馬字）。
 // 詞典頭一擺用著才載（約 1–2 秒），了後重複用。
 import { createInterface } from "node:readline";
-import { load, check, applyFixes, toRoman, toHan } from "./taigi.mjs";
+import { load, check, applyFixes, toRoman, toHan, STYLES } from "./taigi.mjs";
 
 const PROTOCOL = "2025-06-18";
-const CATS = ["spelling", "syllable", "hyphen", "hanji", "calque", "hoabun", "grammar", "legacy"];
+const CATS = ["style", "spelling", "syllable", "hyphen", "hanji", "calque", "hoabun", "grammar", "legacy"];
 
 const TOOLS = [
   {
@@ -19,8 +19,14 @@ const TOOLS = [
       type: "object",
       properties: {
         text: { type: "string", description: "要檢查的台文" },
-        mode: { type: "string", enum: ["moe", "lkk"], description: "用字標準：moe＝教育部推薦用字（預設）；lkk＝李江却漢羅" },
-        target: { type: "string", enum: ["tl", "poj"], description: "羅馬字統一做佗一套；省略＝照文中多數" },
+        style: {
+          type: "string",
+          enum: STYLES,
+          description: "使用者指定的寫法：hanji＝漢字為主、教育部推薦用字（預設）；hanlo＝漢羅混寫、LKK 用字；"
+            + "tl＝全羅台羅；poj＝全羅白話字（全羅會建議漢字改做羅馬字，分類 style）",
+        },
+        mode: { type: "string", enum: ["moe", "lkk"], description: "單獨指定用字標準，蓋過 style 的預設" },
+        target: { type: "string", enum: ["tl", "poj"], description: "單獨指定羅馬字系統；省略＝照文中多數（全羅照 style）" },
         markdown: { type: "boolean", description: "Markdown：略過程式碼、網址、HTML" },
         apply_fixes: { type: "boolean", description: "回傳套用建議了後的全文" },
         cats: { type: "array", items: { type: "string", enum: CATS }, description: "apply_fixes 干焦套用遮的分類" },
@@ -50,7 +56,7 @@ async function callTool(name, args = {}) {
   if (name === "taigi_check") {
     const c = await ctx();
     const { issues } = check(c, args.text, {
-      mode: args.mode ?? "moe", target: args.target ?? null, markdown: !!args.markdown,
+      style: args.style ?? "hanji", mode: args.mode, target: args.target, markdown: !!args.markdown,
     });
     const out = { count: issues.length, issues };
     if (args.apply_fixes) {

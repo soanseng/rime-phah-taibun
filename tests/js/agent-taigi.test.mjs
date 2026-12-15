@@ -2,14 +2,14 @@
 // 修正套用正確、單獨安裝時對網站鏡像（ETag 304）、MCP stdio 協定。
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import {
-  load, check, applyFixes, maskMarkdown, toRoman, toHan,
+  load, check, applyFixes, maskMarkdown, toRoman, toHan, bundle,
 } from "../../agent/taigi-check/scripts/taigi.mjs";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
@@ -33,6 +33,28 @@ test("Markdown：程式碼、網址、連結目標毋檢查，正文照檢查", 
   assert.deepEqual(issues.map((i) => [i.line, i.text]), [[4, "不"]]);
   assert.equal(maskMarkdown(md).length, md.length);
   assert.equal(maskMarkdown(md).split("\n").length, md.split("\n").length);
+});
+
+test("社群發文：網址、email、@帳號毋檢查，#hashtag 照檢查", () => {
+  const post = "你不會 @soanseng_tw a.b@mail.tw https://t.co/tsit8 #不會";
+  const { issues } = check(ctx, post);
+  assert.deepEqual(issues.map((i) => i.start), [1, post.indexOf("#不") + 1]);
+});
+
+test("寫法：全羅台羅／白話字共漢字段換做羅馬字，句首大寫、佮羅馬字中間補空白", () => {
+  const text = "我欲去食飯，你 beh 去無？";
+  const fixed = (style) => applyFixes(text, check(ctx, text, { style }).issues, ["style"]).text.normalize("NFC");
+  assert.equal(fixed("tl"), "Guá-beh khì tsia̍h-pn̄g，lí beh khì bô？".normalize("NFC"));
+  assert.equal(fixed("poj"), "Góa-beh khì chia̍h-pn̄g，lí beh khì bô？".normalize("NFC"));
+  // 全羅段內毋閣報用字建議（「要」整段換掉）
+  assert.ok(!check(ctx, "你要去", { style: "tl" }).issues.some((i) => i.cat === "hanji"));
+  assert.throws(() => check(ctx, "x", { style: "zh" }));
+});
+
+test("寫法：漢羅混寫用 LKK 用字，漢字為主用教育部", () => {
+  const hanlo = check(ctx, "我欲去", { style: "hanlo" }).issues;
+  assert.ok(hanlo.some((i) => i.text === "欲" && i.fix === "beh"));
+  assert.ok(!check(ctx, "我欲去").issues.some((i) => i.text === "欲"));
 });
 
 test("applyFixes 照分類套用，位置無走精", () => {
@@ -83,6 +105,19 @@ test("單獨安裝：對網站鏡像到快取，第二擺用 ETag 304", async ()
     if (prevCache === undefined) delete process.env.XDG_CACHE_HOME;
     else process.env.XDG_CACHE_HOME = prevCache;
   }
+});
+
+test("離線包：免網路、免 repo，用包內 site/ 檢查", async () => {
+  const out = join(mkdtempSync(join(tmpdir(), "taigi-bundle-")), "taigi-check");
+  await bundle(out, docs);
+  const env = { ...process.env, XDG_CACHE_HOME: join(out, "no-cache") };
+  delete env.TAIGI_ROOT;
+  const r = spawnSync(process.execPath, [join(out, "scripts/taigi.mjs"), "check", "--json"], {
+    input: "你不會", env, cwd: tmpdir(), encoding: "utf8",
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(JSON.parse(r.stdout)[0].fix, "毋");
+  assert.ok(!existsSync(join(out, "no-cache")), "離線包毋通去網路抓");
 });
 
 test("MCP stdio：initialize、tools/list、tools/call", async () => {

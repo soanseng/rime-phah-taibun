@@ -106,6 +106,33 @@ jobs:
           if-no-files-found: error
 
 
+  package-agent:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build and smoke-test the offline agent skill (taigi-check)
+        run: |
+          set -euo pipefail
+          node agent/taigi-check/scripts/taigi.mjs bundle dist/taigi-check
+          echo '你不會' | node dist/taigi-check/scripts/taigi.mjs check | grep -q '毋'
+          cd dist
+          zip -qr -9 taigi-check.zip taigi-check
+          sha256sum taigi-check.zip > taigi-check.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taigi-check
+          path: |
+            dist/taigi-check.zip
+            dist/taigi-check.zip.sha256
+          if-no-files-found: error
+
   package-windows:
     needs: verify
     runs-on: windows-latest
@@ -144,7 +171,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [package-source, package-android, package-windows]
+    needs: [package-source, package-android, package-agent, package-windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -165,6 +192,8 @@ jobs:
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip.sha256
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip.sha256
+            release-assets/taigi-check/taigi-check.zip
+            release-assets/taigi-check/taigi-check.zip.sha256
 
       - name: Generate SHA256SUMS for all release assets (PLAN 9-3J)
         run: |
@@ -174,8 +203,9 @@ jobs:
           cp release-assets/PhahTaiBun-source/PhahTaiBun-source.zip release-assets/flat/
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip release-assets/flat/
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip release-assets/flat/
+          cp release-assets/taigi-check/taigi-check.zip release-assets/flat/
           cd release-assets/flat
-          sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip > SHA256SUMS
+          sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip > SHA256SUMS
 
 
       - name: Attach SHA256SUMS to the release
@@ -194,7 +224,7 @@ jobs:
           set -euo pipefail
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
           mkdir dl && cd dl
-          for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip SHA256SUMS; do
+          for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip SHA256SUMS; do
             curl -fL --retry 5 --retry-delay 3 -O "${base}/${f}"
           done
           sha256sum -c SHA256SUMS

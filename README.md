@@ -180,20 +180,19 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 ## AI agent 台文檢查（Skill／MCP）
 
-予 Claude Code、Codex、Cursor 等 agent 檢查佮修正台文（Markdown、PPTX、AI 生成的內容）。規則佮[寫作檢查](https://taigi.anatomind.com/check/)仝一份：拼寫、音節、連字符、推薦用字（教育部／LKK）、華語直譯佮華語句式，閣有漢羅⇄羅馬字轉換。
+予 Claude、ChatGPT、Codex、Cursor、Gemini CLI 等 agent 檢查佮修正台文（Markdown、Word、簡報、社群發文、AI 生成的內容）。規則佮[寫作檢查](https://taigi.anatomind.com/check/)仝一份：拼寫、音節、連字符、推薦用字（教育部／LKK）、華語直譯佮華語句式，會使指定寫法（漢字為主、漢羅混寫、全羅台羅、全羅白話字），閣有漢羅⇄羅馬字轉換。
 
-愛有 Node 20.19+／22.12+ 抑是 Bun，無其他相依。干焦需要 [`agent/taigi-check/`](agent/taigi-check/) 這个資料夾：頭一擺執行會對網站下載規則佮詞典（約 10 MB，Cloudflare 靜態檔，免費），囥佇 `~/.cache/taigi-check/`，一工上濟更新一擺。
+逐个 agent 的裝法（Skill、MCP、網頁版用的離線包 `taigi-check.zip`）看[完整說明](docs/agent.md)。
+
+![taigi-check 一頁說明](docs/agent-card.png)
 
 ```bash
-# Skill（Claude Code；其他 agent 囥佇伊的 skills 資料夾）
+# Claude Code：Skill 抑是 MCP（愛有 Node 20.19+）
 cp -r agent/taigi-check ~/.claude/skills/taigi-check
-
-# MCP（工具 taigi_check、taigi_convert）
 claude mcp add taigi-check -- node ~/.claude/skills/taigi-check/scripts/mcp.mjs
-# 其他 client：{"command": "node", "args": ["<路徑>/taigi-check/scripts/mcp.mjs"]}
 
 # 直接用 CLI
-node agent/taigi-check/scripts/taigi.mjs check 文章.md
+node agent/taigi-check/scripts/taigi.mjs check 文章.md --style hanlo
 node agent/taigi-check/scripts/taigi.mjs fix 文章.md --cats spelling,hanji --write
 ```
 

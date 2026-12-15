@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nan-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>taigi-check 一頁說明</title>
+<!-- 一頁說明圖的原稿：scripts/build_agent_card.py 截圖做 docs/agent-card.png -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=JetBrains+Mono:wght@500&display=block">
+<style>
+  :root {
+    --ink: #1a1f1d;
+    --muted: #4f5954;
+    --line: #dfe5e1;
+    --alt: #f3f6f4;
+    --green: #0b6f55;
+    --green-dark: #084d3c;
+    --green-soft: #e3f1ec;
+    --red: #c23a26;
+    --red-soft: #fbe9e5;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px;
+    font-family: "Iansui", "Noto Sans TC", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 21px;
+    line-height: 1.55;
+  }
+  code, .mono { font-family: "JetBrains Mono", monospace; font-size: 0.82em; }
+  header {
+    background: var(--green);
+    color: #fff;
+    padding: 56px 64px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+  h1 { font-size: 60px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; }
+  header p { margin-top: 18px; font-size: 24px; color: #d9efe7; max-width: 34em; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 22px; color: #d9efe7; }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; }
+  main { padding: 48px 64px 8px; }
+  section + section { margin-top: 52px; }
+  h2 { font-size: 34px; font-weight: 400; color: var(--green-dark); margin-bottom: 18px; }
+  .demo {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 32px 24px;
+  }
+  .sentence { font-size: 40px; letter-spacing: 0.04em; }
+  .sentence mark {
+    background: var(--red-soft);
+    color: var(--red);
+    text-decoration: underline wavy var(--red) 2px;
+    text-underline-offset: 8px;
+    border-radius: 6px;
+    padding: 0 2px;
+  }
+  .fixes {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: 18px;
+    row-gap: 6px;
+    font-size: 21px;
+  }
+  .fixes .from { color: var(--red); }
+  .fixes .to { color: var(--green); }
+  .fixes .why { color: var(--muted); padding-right: 30px; }
+  .checks { margin-top: 18px; color: var(--muted); font-size: 19px; }
+  .cols { display: grid; grid-template-columns: 1fr 1.45fr; gap: 44px; }
+  .agents td:nth-child(-n+2) { white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 400; color: var(--muted); font-size: 17px; padding: 0 10px 8px 0; border-bottom: 2px solid var(--green); }
+  td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.ex { font-size: 20px; }
+  td.how { color: var(--muted); font-size: 18px; }
+  .tag {
+    display: inline-block;
+    font-size: 16px;
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    white-space: nowrap;
+  }
+  .say { display: grid; gap: 12px; }
+  .say p { font-size: 23px; }
+  .say p::before { content: "「"; color: var(--green); }
+  .say p::after { content: "」"; color: var(--green); }
+  .flow { margin-top: 16px; color: var(--muted); font-size: 19px; }
+  footer {
+    margin-top: 52px;
+    background: var(--alt);
+    padding: 28px 64px 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 48px;
+    font-size: 19px;
+  }
+  footer strong { font-weight: 400; color: var(--green-dark); }
+  footer .note { grid-column: 1 / -1; color: var(--muted); font-size: 16px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI 寫台文，<br>交出去進前先檢查</h1>
+    <p>taigi-check 予 Claude、ChatGPT、Codex、Cursor 等 agent 檢查佮修正台文：文章、Word、簡報、社群發文攏會使。</p>
+  </div>
+  <div class="brand"><img src="../../docs/assets/img/brand-88.webp" alt="">寫台文</div>
+</header>
+
+<main>
+  <section>
+    <h2>伊會揣出啥</h2>
+    <div class="demo">
+      <p class="sentence">我<mark>今天</mark><mark>要</mark>去學校，你<mark>不</mark>會<mark>嗎</mark>？</p>
+      <div class="fixes">
+        <span class="from">今天</span><span class="to">→ 今仔日</span><span class="why">華語句式</span>
+        <span class="from">要</span><span class="to">→ 欲</span><span class="why">推薦用字</span>
+        <span class="from">不</span><span class="to">→ 毋</span><span class="why">推薦用字</span>
+        <span class="from">嗎</span><span class="to">→ 敢…？／…無？</span><span class="why">華語句式</span>
+      </div>
+      <p class="checks">嘛檢查：台羅／白話字拼寫、音節、連字符、華語直譯、華語用字。網址、email、@帳號自動略過。</p>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>揀寫法</h2>
+      <table>
+        <tr><th>寫法</th><th>「我欲去食飯」</th></tr>
+        <tr><td>漢字為主 <code>hanji</code></td><td class="ex">我欲去食飯</td></tr>
+        <tr><td>漢羅混寫 <code>hanlo</code></td><td class="ex">我beh去食飯</td></tr>
+        <tr><td>全羅台羅 <code>tl</code></td><td class="ex">Guá-beh khì tsia̍h-pn̄g</td></tr>
+        <tr><td>全羅白話字 <code>poj</code></td><td class="ex">Góa-beh khì chia̍h-pn̄g</td></tr>
+      </table>
+      <p class="flow">漢字為主用教育部推薦用字；漢羅混寫用李江却（LKK）用字。</p>
+    </div>
+    <div>
+      <h2>揀你的 agent</h2>
+      <table class="agents">
+        <tr><th>Agent</th><th>裝法</th><th>囥佇</th></tr>
+        <tr><td>Claude Code</td><td><span class="tag">Skill</span> <span class="tag">MCP</span></td><td class="how"><code>~/.claude/skills/</code></td></tr>
+        <tr><td>Claude Desktop</td><td><span class="tag">MCP</span></td><td class="how">claude_desktop_config.json</td></tr>
+        <tr><td>claude.ai</td><td><span class="tag">離線包</span></td><td class="how">Customize → Skills</td></tr>
+        <tr><td>ChatGPT</td><td><span class="tag">離線包</span></td><td class="how">Plugins → Skills（Business 以上）</td></tr>
+        <tr><td>Codex</td><td><span class="tag">Skill</span> <span class="tag">MCP</span></td><td class="how"><code>~/.agents/skills/</code>、config.toml</td></tr>
+        <tr><td>Cursor・VS Code</td><td><span class="tag">MCP</span></td><td class="how">mcp.json</td></tr>
+        <tr><td>Gemini CLI</td><td><span class="tag">Skill</span> <span class="tag">MCP</span></td><td class="how"><code>~/.gemini/</code></td></tr>
+        <tr><td>Muse Code</td><td><span class="tag">Skill</span></td><td class="how"><code>.agents/skills/</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>按怎共 agent 講</h2>
+    <div class="say">
+      <p>這篇 Markdown 用 taigi-check 檢查，拼寫佮用字直接改，華語句式列予我看。</p>
+      <p>共 簡報.pptx 的台文檢查一擺，用漢羅混寫的標準。</p>
+      <p>幫我寫一篇台語 FB 發文，寫好先檢查才予我。</p>
+    </div>
+    <p class="flow">Agent 會提文字 → 檢查 → 拼寫、用字直接改 → 華語痕跡列予你決定 → 報告改幾條。</p>
+  </section>
+</main>
+
+<footer>
+  <div><strong>Skill／MCP</strong>　repo 的 <code>agent/taigi-check/</code><br>MCP：<code>node …/taigi-check/scripts/mcp.mjs</code></div>
+  <div><strong>離線包</strong>　GitHub Releases 的 <code>taigi-check.zip</code><br><strong>完整說明</strong>　taigi.anatomind.com/guide.html#/agent</div>
+  <p class="note">免費：檢查佇你家己的電腦跑，無經過伺服器。愛有 Node.js 20.19+。規則佮詞典佮網站寫作檢查仝一份，含非商用授權來源，限非商業用途。</p>
+</footer>
+</body>
+</html>
