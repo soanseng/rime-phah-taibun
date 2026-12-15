@@ -1,6 +1,8 @@
 // 漢→羅分詞評測：教典例句（漢字＋連字號台羅）做金標，量 segment() 的
 // 詞段 F1（起迄完全仝）佮預設讀音逐音節正確率（含調，輕聲音節無算）。
 // 執行：bun scripts/thak/segment-eval.mjs [kautian.csv]
+//       bun scripts/thak/segment-eval.mjs data/naer_gold.tsv   （國教院 held-out 句，漢字句<TAB>臺羅句；
+//       由 uv run python scripts/naer_typing_bench.py --input data/naer/apply-template.xlsx --gold-out data/naer_gold.tsv 產生）
 import { segment, isHan } from "../../docs/thak/js/dict.js?v=28";
 import { toNumeric, addImplicitTone } from "../../docs/thak/js/roman.js?v=26";
 import { readFileSync, readdirSync } from "node:fs";
@@ -106,11 +108,25 @@ export function loadGolds(path = defaultKautian()) {
   return golds;
 }
 
+// 國教院 TAT_MOE held-out 金標（原句毋入 repo，干焦佇 data/）
+export function loadTsvGolds(path) {
+  const golds = [];
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    const [han, tl] = line.split("\t");
+    if (!han || !tl) continue;
+    const g = goldOf(han, tl);
+    if (g) golds.push(g);
+  }
+  return golds;
+}
+
 if (import.meta.main) {
-  const golds = loadGolds(process.argv[2]);
+  const arg = process.argv[2];
+  const naer = arg?.endsWith(".tsv");
+  const golds = naer ? loadTsvGolds(arg) : loadGolds(arg);
   const r = evaluate(segment, golds);
   console.log(
-    `教典例句 ${r.sentences} 句：詞段 F1 ${(r.f1 * 100).toFixed(2)}%（P ${(r.P * 100).toFixed(2)} R ${(r.R * 100).toFixed(2)}），` +
+    `${naer ? "國教院 held-out" : "教典例句"} ${r.sentences} 句：詞段 F1 ${(r.f1 * 100).toFixed(2)}%（P ${(r.P * 100).toFixed(2)} R ${(r.R * 100).toFixed(2)}），` +
       `預設讀音逐音節 ${(r.reading * 100).toFixed(2)}%`,
   );
 }

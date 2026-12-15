@@ -1,0 +1,101 @@
+# ruff: noqa: RUF001, RUF002
+"""國教院打字基準的拍字鍵佮評分: 真引擎回歸 (test_real_rime_naer) 的基礎愛先正確。"""
+
+from scripts.extract_naer_freq import extract, is_holdout
+from scripts.naer_typing_bench import (
+    BenchRow,
+    bench_rows,
+    corpus_tsv_lines,
+    keys_poj,
+    keys_tl,
+    learning_off_patch,
+    rates,
+    reading_matches,
+    score,
+    segment_counts,
+    text_reading,
+)
+
+HEADER = ("naer_ID", "例句漢字", "例句臺羅")
+# H4、H7 是 held-out (ID 雜湊 % 10 == 0); A1 毋是
+ROWS = [
+    HEADER,
+    ("H4", "一个人，", "tsi̍t ê lâng,"),
+    ("H7", "轉--來食飯", "tńg--lâi tsia̍h-pn̄g"),
+    ("A1", "一个人", "tsi̍t ê lâng"),
+]
+
+
+def test_held_out_sentences_never_reach_the_statistics():
+    """基準句若入詞頻, 量著的是「背起來」毋是「拍會出來」。"""
+    assert is_holdout("H4") and is_holdout("H7") and not is_holdout("A1")
+    identity, _, _, used, total = extract(ROWS)
+    assert (used, total) == (1, 1)
+    assert identity[("人", "lang5")] == 1
+
+
+def test_bench_takes_only_held_out_aligned_sentences():
+    rows = bench_rows(ROWS)
+    assert {r.naer_id for r in rows} == {"H4", "H7"}
+    h7 = next(r for r in rows if r.naer_id == "H7")
+    assert h7.hanzi == "轉來食飯"
+    assert h7.syllables == ("tng2", "lai5", "tsiah8", "png7")
+    assert h7.light == (False, True, False, False)
+
+
+def test_toneless_keys_in_tl_and_in_poj_as_poj_users_type():
+    """POJ 用者: ch／chh、oa／oe、eng／ek; ⁿ 拍 nn、o͘ 拍 oo。"""
+    row = BenchRow("X", "", ("tsiann3", "tshue7", "ing1", "sik4", "oo1", "hue1"), (False,) * 6)
+    assert keys_tl(row) == "tsiann-tshue-ing-sik-oo-hue"
+    assert keys_poj(row) == "chiann-chhoe-eng-sek-oo-hoe"
+
+
+def test_reading_from_commit_checks_tones_except_light_tone():
+    row = BenchRow("X", "轉來食飯", ("tng2", "lai5", "tsiah8", "png7"), (False, True, False, False))
+    assert reading_matches(row, text_reading("Tńg--lâi tsia̍h-pn̄g."))
+    assert reading_matches(row, text_reading("tńg--lai tsia̍h-pn̄g"))  # 輕聲無比調
+    assert not reading_matches(row, text_reading("tńg--lâi tsiah-pn̄g"))  # tsiah4 ≠ tsiah8
+    assert not reading_matches(row, text_reading("tńg"))
+    assert not reading_matches(row, text_reading(""))
+
+
+def test_benchmark_schema_patch_turns_learning_off():
+    """逐句攏 commit; 學習若開, 後句的排序會受前句影響。"""
+    schema = "engine:\n  filters:\n    - lua_filter@*a\n    - lua_filter@*phah_taibun_learn\n    - uniquifier\n"
+    assert learning_off_patch(schema) == {
+        "patch": {"translator/enable_user_dict": False, "engine/filters": ["lua_filter@*a", "uniquifier"]}
+    }
+
+
+def test_score_reads_first_candidate_of_each_spelling():
+    rows = bench_rows(ROWS)
+    lines = corpus_tsv_lines(rows)
+    assert "H4#tl\t一个人\ttsit-e-lang" in lines and len(lines) == 4
+    states = {
+        "H4#tl": {"candidates": [{"text": "一个人", "comment": ""}], "commit": "Tsi̍t ê lâng"},
+        "H4#poj": {"candidates": [{"text": "一个人", "comment": ""}], "commit": "Tsi̍t ē lâng"},
+        "H7#tl": {"candidates": [{"text": "轉來食飯", "comment": ""}], "commit": "tńg--lâi tsia̍h-pn̄g"},
+    }
+    results = score(rows, states)
+    assert results["H4"] == {
+        "tl_han": True,
+        "tl_roman": True,
+        "tl_seg": [3, 3, 3],  # Tsi̍t ê lâng: 3 詞, 金標 3 詞全對
+        "poj_han": True,
+        "poj_roman": False,
+        "poj_seg": [3, 3, 3],
+    }
+    assert results["H7"]["tl_seg"] == [2, 2, 2]  # tńg--lâi │ tsia̍h-pn̄g
+    assert results["H7"]["poj_seg"] == [0, 0, 2]  # 無送出: 全錯
+
+
+def test_segmentation_f1_counts_word_spans():
+    """全羅 斷詞: 金標 一个 │ 人 (tsi̍t-ê lâng) 對 送出 tsi̍t ê lâng → 1/3 精確、1/2 召回。"""
+    row = BenchRow("X", "一个人", ("tsit8", "e5", "lang5"), (False,) * 3, (2, 1))
+    assert segment_counts(row, "Tsi̍t ê lâng") == (1, 3, 2)
+    assert segment_counts(row, "tsi̍t-ê lâng") == (2, 2, 2)
+    assert segment_counts(row, "tsi̍t-ê") == (0, 0, 2)
+    results = {
+        "X": {"tl_han": 1, "tl_roman": 1, "poj_han": 1, "poj_roman": 1, "tl_seg": [1, 3, 2], "poj_seg": [2, 2, 2]}
+    }
+    assert rates(results)["tl_seg"] == 0.4 and rates(results)["poj_seg"] == 1.0

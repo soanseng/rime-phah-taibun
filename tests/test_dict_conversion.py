@@ -29,6 +29,11 @@ class TestCleanHanloText:
     def test_preserves_meaningful_parenthetical_text(self):
         assert clean_hanlo_text("安卓\uff08Android\uff09") == "安卓\uff08Android\uff09"
 
+    def test_collapses_light_tone_marker_typos(self):
+        """台日大辭典 寒---人 (kuann5--lang5): 輕聲記號是兩个 -。"""
+        assert clean_hanlo_text("寒---人") == "寒--人"
+        assert clean_hanlo_text("攝----去") == "攝--去"
+
 
 class TestStripToneNumbers:
     """Remove trailing tone digits (1-9) from KipInput syllables."""

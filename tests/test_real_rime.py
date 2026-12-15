@@ -115,10 +115,12 @@ def _build_and_run(
     tmp_path_factory,
     *,
     smoke_args: tuple[str, ...] = (),
+    custom_patch: dict | None = None,
 ) -> dict[str, dict[str, object]]:
     """Compile the schemas + smoke binary in a fresh tmp user dir, run, parse.
 
     Extra `smoke_args` are appended after LUA_PLUGIN SHARED_DATA USER_DATA.
+    `custom_patch` is written as phah_taibun.custom.yaml before deployment.
     """
     compiler = shutil.which("g++")
     if compiler is None:
@@ -132,6 +134,10 @@ def _build_and_run(
             shutil.copy2(source, user_data / source.name)
     shutil.copytree(ROOT / "lua", user_data / "lua")
     shutil.copy2(ROOT / "rime.lua", user_data / "rime.lua")
+    if custom_patch is not None:
+        (user_data / "phah_taibun.custom.yaml").write_text(
+            json.dumps(custom_patch, ensure_ascii=False), encoding="utf-8"
+        )
     if (ROOT / "opencc").is_dir():
         shutil.copytree(ROOT / "opencc", user_data / "opencc")
 

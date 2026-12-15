@@ -85,6 +85,11 @@ rime-phah-taibun/
 │   ├── extract_kipsutian_sentences.py # 教典例句
 │   ├── extract_kok4hau7_freq.py   # 康軒教科書詞頻
 │   ├── extract_900leku_freq.py    # 900 例句詞頻
+│   ├── extract_naer_freq.py       # 國教院 TAT_MOE 整理文字檔：漢字句×臺羅句對齊 → 臺羅詞頻、單音節相連詞組、詞身份次數（ID 雜湊 1/10 held-out 毋入統計）
+│   ├── naer_typing_bench.py       # 國教院 held-out 打字基準（TL／POJ 免調連打：第一候選漢字、全羅讀音、全羅斷詞 F1）；--gold-out 匯出轉換頁 segment-eval 金標
+│   ├── build_naer_review.py       # 國教院詞條審核表 candidates（字典欠的讀音／新詞）＋ entries（apply 列 → build_all Step 3d）
+│   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply
+│   ├── build_homograph_hints.py   # 同字異音提示 homograph_hints.txt（文白＋例詞，例詞照語料用法排）
 │   ├── build_phrases.py           # bigram 詞組
 │   ├── build_lighttone_entries.py # 輕聲詞條
 │   ├── build_dictionary_supplement.py # 教育部輸入法詞庫增補
@@ -126,6 +131,7 @@ rime-phah-taibun/
 ├── install.sh / install_windows.ps1
 └── tests/                         # pytest（25 個測試檔＋conftest/rime_smoke.cpp）
     ├── test_real_rime.py          # ★ 真 librime 整合測試（無 librime 則 skip）
+    ├── test_real_rime_naer.py     # ★ 真 librime 國教院打字基準棘輪（tests/fixtures/naer_typing_baseline.json；無 data/naer 則 skip）
     ├── test_android_package.py    # ★ Trime 一鍵包內容＋真引擎部署 smoke（無 liur checkout／無系統 rime-data 則 skip）
     ├── test_web_playground.py     # 網頁試拍選詞（詞身份、語料優先、單字門檻）＋元件清單只引用有出貨的模組
     ├── test_browser_extension.py # ★ 瀏覽器擴充功能：套件靜態檢查（manifest/CSP/pack/zip）＋ -m e2e 真 Chromium 打字（uv run --with playwright；無 playwright/Chromium 則 skip）
@@ -235,6 +241,11 @@ uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   
 uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json、data/*_freq.tsv 與 data/orthography_pairs.tsv（推薦寫法入選，舊寫法綴入做較低候選）
 #   第一次加 --my-rime-dist <@libreservice/my-rime 0.10.9 的 dist/>（引擎檔 vendor 進 docs/try/）
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
+
+# === 國教院 TAT_MOE（data/naer/apply-template.xlsx，申請取得，毋入 repo）===
+uv run pytest tests/test_real_rime_naer.py -m real_rime -s   # TL／POJ 打字基準（約 20 分鐘；刣掉基線檔重起基）
+uv run python scripts/build_naer_review.py candidates --identity data/naer_identity.tsv --dict schema/phah_taibun.dict.yaml --review scripts/naer_lexicon_review.tsv
+uv run python scripts/naer_typing_bench.py --input data/naer/apply-template.xlsx --gold-out data/naer_gold.tsv && bun scripts/thak/segment-eval.mjs data/naer_gold.tsv
 
 # === 讀文章（docs/read/；教育部《讀文章蓋趣味》）===
 uv run python scripts/build_article_data.py     # 文章 JSON＋音檔（--skip-audio 干焦重建 JSON）；快取佇 data/article-cache/

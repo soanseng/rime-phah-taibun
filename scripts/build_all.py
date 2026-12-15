@@ -15,7 +15,7 @@ Orchestrates the full preprocessing pipeline:
    stale TSVs from a previous run.
 3b. Build and append Taigi input method dictionary supplement
 3c. Append curated reading variants
-3d. Parse + append MOE STTI terminology and placename entries
+3d. Parse + append MOE STTI terminology and placename entries (+ NAER-reviewed readings/words)
 4. Parse LKK rules → hanlo_rules.yaml
 4b. Parse light-tone rules → lighttone_rules.json
 4c. Parse MOE 700字 → moe700.yaml
@@ -456,6 +456,24 @@ def main(argv: list[str] | None = None) -> None:
         print(f"SKIP: article roman.json not found at {article_roman_json}")
 
     dict_yaml = out / "phah_taibun.dict.yaml"
+    # 國教院 TAT_MOE 審核表 apply 列 (欠的讀音、新詞) 做仝一个附加來源
+    naer_review = Path("scripts/naer_lexicon_review.tsv")
+    naer_lexicon_entries = data / "naer_lexicon_entries.tsv"
+    naer_reviewed = dict_rebuilt and naer_review.exists()
+    if naer_reviewed:
+        naer_reviewed = run_step(
+            "Collect reviewed NAER readings + new words",
+            [
+                python,
+                "scripts/build_naer_review.py",
+                "entries",
+                "--review",
+                str(naer_review),
+                "--output",
+                str(naer_lexicon_entries),
+            ],
+        )
+        steps_ok &= naer_reviewed
     if dict_rebuilt and dict_yaml.exists():
         moe_sources = []
         if stti_parsed and stti_entries.exists() and stti_entries.stat().st_size > 0:
@@ -464,6 +482,8 @@ def main(argv: list[str] | None = None) -> None:
             moe_sources.append((placename_entries, 700))
         if article_parsed and article_official_entries.exists() and article_official_entries.stat().st_size > 0:
             moe_sources.append((article_official_entries, 600))
+        if naer_reviewed and naer_lexicon_entries.exists() and naer_lexicon_entries.stat().st_size > 0:
+            moe_sources.append((naer_lexicon_entries, 600))
         if moe_sources:
             # Same duplicate-entry gate as the supplement: a (text, code)
             # row already in the dictionary must never be appended twice.
@@ -490,7 +510,7 @@ def main(argv: list[str] | None = None) -> None:
                             out_f.write(f"{han}\t{code}\t{weight}\n")
                             appended += 1
             print(
-                f"  Appended {appended} MOE terminology/placename/article-official"
+                f"  Appended {appended} MOE terminology/placename/article-official/NAER-reviewed"
                 f" entries ({skipped} duplicate rows skipped)"
             )
 

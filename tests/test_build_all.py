@@ -72,6 +72,8 @@ class FakeRunner:
             Path(_value_after(cmd, "--identity-output")).write_text("作用\ttsok4-iong7\t3\n", encoding="utf-8")
             Path(_value_after(cmd, "--freq-output")).write_text("tsok4-iong7\t3\n", encoding="utf-8")
             Path(_value_after(cmd, "--bigram-output")).write_text("予\thoo7\t我\tgua2\t9\n", encoding="utf-8")
+        if script == "build_naer_review.py" and freq:
+            Path(freq).write_text("naer\t雙語\tsiang1 gi2\t600\n", encoding="utf-8")
         if script == "extract_identity_freq.py" and freq:
             Path(freq).write_text("我\tgua2\t5\n", encoding="utf-8")
             Path(_value_after(cmd, "--bigram-output")).write_text("一\ttsit8\t種\ttsiong2\t7\n", encoding="utf-8")
@@ -214,6 +216,18 @@ class TestCorpusOrdering:
         assert args_after(phrases, "--identity-bigrams") == {"identity_bigrams.tsv", "naer_bigrams.tsv"}
         hints = runner.commands[runner.index_of("build_homograph_hints.py")]
         assert args_after(hints, "--identity-freq") == {"identity_freq.tsv", "naer_identity.tsv"}
+
+    def test_reviewed_naer_words_are_appended_to_dictionary(self, run_build, tmp_path):
+        """審核表 apply 的新詞 (雙語) 入主字典; 審核表無就無這步。"""
+        data = make_data_dir(tmp_path)
+        (tmp_path / "scripts").mkdir()
+        (tmp_path / "scripts" / "naer_lexicon_review.tsv").write_text(
+            "雙語\tsiang1 gi2\t新詞\t25\tapply\tx\n", encoding="utf-8"
+        )
+        out = tmp_path / "schema"
+        run_build(data, out)
+        lines = (out / "phah_taibun.dict.yaml").read_text(encoding="utf-8").splitlines()
+        assert [ln.split("\t")[:2] for ln in lines].count(["雙語", "siang1 gi2"]) == 1
 
     def test_late_corpora_extract_before_conversion(self, run_build, tmp_path):
         """nmtl/KipSutian extractors must precede convert_chhoetaigi."""

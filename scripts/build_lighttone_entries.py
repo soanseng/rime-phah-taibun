@@ -256,8 +256,10 @@ def collect_lighttone_words(freq_paths: list[Path]) -> dict[str, int]:
                 kip = parts[0].lower()
                 if "--" not in kip:
                     continue
-                # Skip entries that look malformed (trailing --, parentheses, etc.)
-                if kip.endswith("--") or "(" in kip:
+                # Skip entries that look malformed (trailing --, parentheses, etc.).
+                # Three or more hyphens are a corpus em dash (lang5----iau2 人——要),
+                # not a light-tone boundary.
+                if kip.endswith("--") or "(" in kip or "---" in kip:
                     continue
                 try:
                     count = int(parts[1])
@@ -329,7 +331,14 @@ def insert_lighttone_marker(hanlo: str, prefix_syllable_count: int) -> str:
     if pos == 0 and prefix_syllable_count > 0:
         return hanlo  # Could not find position; return unchanged
 
-    return hanlo[:pos] + "--" + hanlo[pos:]
+    rest = hanlo[pos:]
+    if rest.startswith("--"):
+        return hanlo  # already marked there
+    # The marker replaces a syllable separator (khí-lâi → khí--lâi), never
+    # stacks on it (khí---lâi: 133 shipped rows before this fix).
+    if rest[:1] in ("-", " "):
+        rest = rest[1:]
+    return hanlo[:pos] + "--" + rest
 
 
 def compute_lighttone_weight(count: int) -> int:

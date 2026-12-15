@@ -87,6 +87,8 @@ def clean_hanlo_text(text: str) -> str:
     """
     text = unicodedata.normalize("NFC", text)
     text = EDITORIAL_MARKER_RE.sub("", text)
+    # Light-tone marker typos upstream (台日大辭典 寒---人, kuann5--lang5)
+    text = re.sub(r"-{3,}", "--", text)
     return re.sub(r"[\t\r\n]+", "", text).strip()
 
 

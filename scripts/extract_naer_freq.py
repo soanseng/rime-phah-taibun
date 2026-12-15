@@ -20,6 +20,7 @@ Sentences whose syllable counts do not line up are dropped whole.
 """
 
 import argparse
+import hashlib
 import re
 import sys
 import unicodedata
@@ -37,6 +38,18 @@ except ModuleNotFoundError:
 
 _CJK = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]")
 _SYLLABLE_SPLIT = re.compile(r"-+")
+HOLDOUT_MOD = 10
+
+
+def is_holdout(naer_id: str) -> bool:
+    """~1/HOLDOUT_MOD of sentences, by ID hash, reserved for the typing benchmark.
+
+    They never reach the statistics, so scripts/naer_typing_bench.py measures
+    typing on sentences the dictionary weights have not seen.
+    """
+    return int(hashlib.sha1(naer_id.encode()).hexdigest(), 16) % HOLDOUT_MOD == 0
+
+
 _NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
@@ -170,7 +183,7 @@ def extract(rows) -> tuple[Counter, Counter, Counter, int, int]:
     bigrams: Counter = Counter()
     used = total = 0
     for i, row in enumerate(rows):
-        if i == 0 or len(row) < 3:
+        if i == 0 or len(row) < 3 or is_holdout(row[0]):
             continue
         total += 1
         aligned = _aligned_words(row[1], row[2])
