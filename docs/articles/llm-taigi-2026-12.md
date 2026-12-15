@@ -68,6 +68,6 @@ Agent 會用家己的智識作答，改分了後列出毋著的題目、教典�
 
 ## 資料
 
-- 逐題的題目、教典答案、逐个模型的答案佮分數：[llm-taigi-2026-12.json](https://taigi.anatomind.com/articles/data/llm-taigi-2026-12.json)
+- 逐題的題目、教典答案、逐个模型的答案佮分數：[llm-taigi-2026-12.json](https://taigi.anatomind.com/articles/llm-taigi-2026-12.json)
 - 改分的程式：[`agent/taigi-check/scripts/taigi.mjs`](https://github.com/soanseng/rime-phah-taibun/blob/main/agent/taigi-check/scripts/taigi.mjs) 的 `scoreQuiz`
 - 例句來源：教育部《臺灣台語常用詞辭典》（CC BY-ND 3.0 TW）
