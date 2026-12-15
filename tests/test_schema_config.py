@@ -254,3 +254,15 @@ def test_emoji_opencc_assets_are_vendored_with_attribution():
     attribution = "\n".join(p.read_text(encoding="utf-8") for p in (opencc.glob("*LICENSE*") or []) if p.is_file())
     assert "LESSER GENERAL PUBLIC LICENSE" in attribution
     assert "雪齋" in attribution or "rime-emoji" in attribution
+
+
+def test_rime_lua_registers_every_schema_lua_component():
+    """舊版 librime-lua 無 @* 語法: schema 用著的 Lua 模組攏愛佇 rime.lua 註冊做全域。"""
+    import re
+
+    rime_lua = Path("rime.lua").read_text(encoding="utf-8")
+    registered = set(re.findall(r'^(\w+)\s*=\s*require\("\1"\)', rime_lua, re.M))
+    used = set()
+    for schema in Path("schema").glob("phah_taibun*.schema.yaml"):
+        used |= set(re.findall(r"lua_\w+@\*(\w+)", schema.read_text(encoding="utf-8")))
+    assert used - registered == set()

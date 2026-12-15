@@ -92,6 +92,7 @@ def test_only_adjacent_single_syllable_words_pair_up():
         ("A", "予我烏lu-lu人", "hōo guá oo-lu-lu lâng"),
         ("B", "記佇--咧", "kì tī--leh"),
         ("C", "的重要性", "ê tiōng-iàu-sìng"),
+        ("D", "伊，我「好」", 'i, guá " hó "'),
     ]
     identity, words, bigrams, _, _ = extract(rows)
     assert bigrams == {(("予", "hoo7"), ("我", "gua2")): 1}

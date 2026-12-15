@@ -40,19 +40,31 @@ _SYLLABLE_SPLIT = re.compile(r"-+")
 _NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
-def _tl_tokens(tl_line: str) -> list[str]:
-    """TL words (numeric tones, light-tone `--` kept), punctuation dropped."""
-    tokens = []
+def _word_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "-\u207f" or bool(unicodedata.combining(ch))
+
+
+def _tl_tokens(tl_line: str) -> tuple[list[str], set[int]]:
+    """TL words (numeric tones, light-tone `--` kept) and punctuation breaks.
+
+    Punctuation is dropped from the words; ``breaks`` holds every index i
+    with punctuation between word i and word i + 1 (words on two sides of a comma are not a pair).
+    """
+    tokens: list[str] = []
+    breaks: set[int] = set()
     for raw in tl_line.split():
-        word = "".join(
-            ch
-            for ch in unicodedata.normalize("NFD", raw)
-            if ch.isalnum() or ch in "-\u207f" or unicodedata.combining(ch)
-        )
-        word = unicodedata.normalize("NFC", word).strip("-")
-        if word:
-            tokens.append(normalize_implicit_tone(unicode_tones_to_numeric(word)))
-    return tokens
+        decomposed = unicodedata.normalize("NFD", raw)
+        word = unicodedata.normalize("NFC", "".join(ch for ch in decomposed if _word_char(ch))).strip("-")
+        if not word:
+            if tokens:
+                breaks.add(len(tokens) - 1)
+            continue
+        if tokens and not _word_char(decomposed[0]):
+            breaks.add(len(tokens) - 1)
+        tokens.append(normalize_implicit_tone(unicode_tones_to_numeric(word)))
+        if not _word_char(decomposed[-1]):
+            breaks.add(len(tokens) - 1)
+    return tokens, breaks
 
 
 def _han_units(han_line: str) -> list[str | None] | None:
@@ -91,9 +103,13 @@ def align_sentence(han_line: str, tl_line: str) -> list[tuple[str, str]] | None:
 
 
 def _aligned_words(han_line: str, tl_line: str) -> list[tuple[str, str, int]] | None:
-    """(hanzi word, TL, TL word index) for words made only of hanzi."""
+    """(hanzi word, TL, phrase position) for words made only of hanzi.
+
+    Positions are consecutive within a punctuation-free stretch and jump by
+    2 across punctuation, so position adjacency means real adjacency.
+    """
     units = _han_units(han_line)
-    tokens = _tl_tokens(tl_line)
+    tokens, breaks = _tl_tokens(tl_line)
     if units is None or not tokens:
         return None
     counts = [len([s for s in _SYLLABLE_SPLIT.split(t) if s]) for t in tokens]
@@ -101,11 +117,13 @@ def _aligned_words(han_line: str, tl_line: str) -> list[tuple[str, str, int]] | 
         return None
     words = []
     pos = 0
+    slot = 0
     for index, (token, n) in enumerate(zip(tokens, counts, strict=True)):
         chunk = units[pos : pos + n]
         pos += n
         if all(c is not None for c in chunk):
-            words.append(("".join(chunk), token, index))
+            words.append(("".join(chunk), token, slot))
+        slot += 2 if index in breaks else 1
     return words
 
 
