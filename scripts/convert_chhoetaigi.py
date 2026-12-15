@@ -487,6 +487,8 @@ _HAN_ONLY_RE = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003ffff]+$")
 # rewrite that changes the word (e.g. 敆紃 ↛ 敆巡).
 OVERRIDES_PATH = Path(__file__).with_name("orthography_overrides.tsv")
 WEIGHT_OVERRIDES_PATH = Path(__file__).with_name("weight_overrides.tsv")
+# 文法虛詞組合 (V甲 程度補語、句尾 矣) 語料排袂著的選字, 人工審: Step 8b 確保有詞、權重袂低過。
+GRAMMAR_ENTRIES_PATH = Path(__file__).with_name("grammar_entries.tsv")
 
 
 def apply_weight_overrides(entries: list[dict], path: Path | None) -> int:
@@ -511,6 +513,38 @@ def apply_weight_overrides(entries: list[dict], path: Path | None) -> int:
         entry["weight"] = int(parts[2])
         applied += 1
     return applied
+
+
+def apply_grammar_entries(entries: list[dict], path: Path | None) -> int:
+    """Ensure curated `hanlo<TAB>rime_key<TAB>weight<TAB>basis` identities exist.
+
+    An existing (hanlo, rime_key) entry is raised to `weight` (never lowered);
+    a missing one is appended at `weight`. Runs at Step 8b, after phrase and
+    light-tone rows exist, so it can outrank derived rows too; weight 0 rows
+    rely on Step 9 (long-word invariant) for their final weight. Returns rows
+    that changed the entry list (raised or appended).
+    """
+    if path is None or not path.exists():
+        return 0
+    index = {(e["hanlo"], e["rime_key"]): e for e in entries}
+    changed = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) < 3 or not parts[2].isdigit():
+            raise ValueError(f"grammar_entries: bad row {line!r}")
+        hanlo, key, weight = parts[0], parts[1], int(parts[2])
+        entry = index.get((hanlo, key))
+        if entry is None:
+            entry = {"hanlo": hanlo, "rime_key": key, "weight": weight, "source": ""}
+            entries.append(entry)
+            index[(hanlo, key)] = entry
+            changed += 1
+        elif entry["weight"] < weight:
+            entry["weight"] = weight
+            changed += 1
+    return changed
 
 
 def learn_variant_char_maps(
@@ -854,6 +888,7 @@ def normalize_dict_file(
     identity_freq_paths: list[Path] | None = None,
     overrides_path: Path | None = OVERRIDES_PATH,
     pairs_out: Path | None = None,
+    grammar_entries_path: Path | None = GRAMMAR_ENTRIES_PATH,
 ) -> tuple[int, int, int]:
     """Apply orthography normalization to an assembled dict.yaml in place.
 
@@ -884,6 +919,7 @@ def normalize_dict_file(
             elif stripped:
                 header.append(stripped)
     entries = [{"hanlo": h, "rime_key": k, "weight": int(w), "source": ""} for h, k, w in rows]
+    apply_grammar_entries(entries, grammar_entries_path)
     char_maps, exact_pairs = learn_variant_char_maps(kipsutian_paths)
     overrides, deny = load_orthography_overrides(overrides_path)
     attested = load_attested_identities(identity_freq_paths)

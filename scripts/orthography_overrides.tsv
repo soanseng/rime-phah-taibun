@@ -2946,3 +2946,47 @@
 龍罩	ling5 tau3	龍晝	deny	映射 罩→晝 (tau3) 換字換義, 整个映射拒絕; 人工審
 龍袍	ling5 pau5	龍包	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
 龍袍	ling5 poo5	龍裒	deny	兩輪 AI 判無仝詞（第二輪信心 high；2026-12 high 全看：人工確認）
+一個	tsit8 e5	一个	apply	量詞 ê 教典寫「个」(一个); 文法筆記例句「一个爾爾」組句出「一個」(2026-12 文法語料打字測試)
+六個	lak8 e5	六个	apply	量詞 ê 教典寫「个」; 仝 一個→一个
+給伊	ka7 i1	共伊	apply	教典 共 kā 異用字「給」; 華語字。文法筆記例句「共伊交關」組句出「給伊」(2026-12 文法語料打字測試)
+無欲給	bo5 beh4 ka7	無欲共	apply	教典 共 kā 異用字「給」; 仝 給伊→共伊
+你感	li2 kam2	你敢	apply	疑問副詞 kám 教典寫「敢」(敢有), 感 是感覺; bigram 語料誤字。例句「你敢有食中晝頓」組句出「你感」
+看甲	khuann3 kah4	看佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+氣甲	khi3 kah4	氣佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+食甲	tsiah8 kah4	食佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+害甲	hai7 kah4	害佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+變甲	pian3 kah4	變佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+耍甲	sng2 kah4	耍佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+瞌甲	kheh4 kah4	瞌佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+疼甲	thiann3 kah4	疼佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+燒甲	sio1 kah4	燒佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+驚甲	kiann1 kah4	驚佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+講甲	kong2 kah4	講佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+缺甲	khueh4 kah4	缺佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+生甲	senn1 kah4	生佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+起甲	khi2 kah4	起佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+賣甲	be7 kah4	賣佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+笑甲	tshio3 kah4	笑佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+拍甲	phah4 kah4	拍佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+弄甲	lang7 kah4	弄佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+哭甲	khau3 kah4	哭佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+吵甲	tsha2 kah4	吵佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+做甲	tso3 kah4	做佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+逼甲	pik4 kah4	逼佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+聽甲	thiann1 kah4	聽佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+煎甲	tsian1 kah4	煎佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+枵甲	iau1 kah4	枵佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+摔甲	siak4 kah4	摔佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+少甲	tsio2 kah4	少佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+嚇甲	heh4 kah4	嚇佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+創甲	tshong3 kah4	創佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+染甲	ni2 kah4	染佮	deny	程度補語 V+kah 教典寫「甲」(例句 拖甲欲袂赴); 教典 佮 異用字 甲 是連詞義, 毋換; 見 grammar_entries.tsv
+食佮	tsiah8 kah4	食甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 食甲 有出現
+講佮	kong2 kah4	講甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 講甲 有出現
+做佮	tso3 kah4	做甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 做甲 有出現
+拍佮	phah4 kah4	拍甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 拍甲 有出現
+耍佮	sng2 kah4	耍甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 耍甲 有出現
+看佮	khuann3 kah4	看甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 看甲 有出現
+笑佮	tshio3 kah4	笑甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 笑甲 有出現
+驚佮	kiann1 kah4	驚甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 驚甲 有出現
+變佮	pian3 kah4	變甲	apply	bigram 片語 V+kah 揀著 佮 (連詞); 程度補語教典寫「甲」, identity 語料 變甲 有出現

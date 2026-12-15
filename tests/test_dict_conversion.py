@@ -967,6 +967,38 @@ class TestPojIntegrityGate:
             conv.convert_chhoetaigi([], [], tmp_path / "out.dict.yaml", kipsutian_paths=[csv])
 
 
+def test_grammar_entries_add_missing_and_only_raise(tmp_path):
+    """文法虛詞組合: 無的詞加入 (食甲), 有的詞權重提起來 (去矣 蓋過 去啊), 袂共較懸的降落去."""
+    from scripts.convert_chhoetaigi import apply_grammar_entries
+
+    entries = [
+        {"hanlo": "去矣", "rime_key": "khi3 ah4", "weight": 7799},
+        {"hanlo": "去啊", "rime_key": "khi3  ah4", "weight": 14595},
+        {"hanlo": "矣未", "rime_key": "ah4 bue7", "weight": 9500},
+    ]
+    rows = tmp_path / "g.tsv"
+    rows.write_text(
+        "# c\n去矣\tkhi3 ah4\t14700\tx\n矣未\tah4 bue7\t8900\tx\n食甲\ttsiah8 kah4\t0\tx\n", encoding="utf-8"
+    )
+    assert apply_grammar_entries(entries, rows) == 2
+    weights = {(e["hanlo"], e["rime_key"]): e["weight"] for e in entries}
+    assert weights[("去矣", "khi3 ah4")] > weights[("去啊", "khi3  ah4")]
+    assert weights[("矣未", "ah4 bue7")] == 9500
+    assert weights[("食甲", "tsiah8 kah4")] == 0
+
+    bad = tmp_path / "bad.tsv"
+    bad.write_text("食甲\ttsiah8 kah4\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="bad row"):
+        apply_grammar_entries(entries, bad)
+
+
+def test_shipped_grammar_entries_load():
+    from scripts.convert_chhoetaigi import GRAMMAR_ENTRIES_PATH, apply_grammar_entries
+
+    entries: list[dict] = []
+    assert apply_grammar_entries(entries, GRAMMAR_ENTRIES_PATH) == len(entries) > 0
+
+
 def test_weight_overrides_apply_and_reject_stale_rows(tmp_path):
     """Curated weights replace the computed one; a row for a missing entry fails loud."""
     from scripts.convert_chhoetaigi import apply_weight_overrides

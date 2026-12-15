@@ -1,0 +1,46 @@
+# 寫台文 grammar entries — 文法虛詞組合（語料排袂著的選字），人工審。
+# Read by scripts/convert_chhoetaigi.py (normalize_dict_file, build_all Step 8b).
+# Columns: hanlo<TAB>rime_key<TAB>weight<TAB>basis
+#   字典有這个 (hanlo, rime_key) → 權重提到 ≥ weight（袂降）；無 → 加新列。
+#   weight 0 = 干焦確保有這个詞，權重交予 Step 9 長詞不敗（整詞 ≥ 1.2×逐字和）。
+# 回歸測試：tests/test_real_rime.py GRAMMAR_WORD_EXPECTATIONS（文法筆記例句真引擎打字）。
+#
+# 完成貌句尾 --ah 教典寫「矣」：台華「去啊 khì--ah」14595 蓋過，轉去矣 組句出 轉去啊
+去矣	khi3 ah4	14700	完成貌 --ah 寫 矣（教典 去矣）；高過 台華 去啊 14595
+# 句尾問完成「…矣未？」(--ah--buē)：猶未 又唸 ah-buē 8889 蓋過，好勢矣未 組句出 好勢猶未
+矣未	ah4 bue7	8900	文法筆記 q-final「好勢--矣--未？」；高過 猶未 ah4 bue7 8889
+矣未	ah4 be7	7980	仝上，偏漳腔 bē；高過 猶未 ah4 be7 7973
+# V＋kah＋補語（程度／結果）寫「甲」；單字 佮 2488 > 甲 1597，無詞就組做「食佮」。
+# 選詞：identity_freq（教典寫法語料）V甲 出現 ≥2 擺的動詞／形容詞（地名 大甲、數量 五甲 除外）
+# 教典 佮 列 甲 做異用字（連詞義），自動換字會共 V甲 改做 V佮：orthography_overrides.tsv
+# 逐條 deny 這个換字，bigram 片語已經有的 V佮（食佮、看佮…）用 apply 改排 V甲 頭前。
+看甲	khuann3 kah4	0	語料 17 擺
+氣甲	khi3 kah4	0	語料 16 擺
+食甲	tsiah8 kah4	0	語料 11 擺；文法筆記 adj-redup「食甲喙箍紅紅」
+害甲	hai7 kah4	0	語料 9 擺
+變甲	pian3 kah4	0	語料 8 擺（字典干焦 pinn3）
+耍甲	sng2 kah4	0	語料 7 擺
+瞌甲	kheh4 kah4	0	語料 6 擺
+疼甲	thiann3 kah4	0	語料 5 擺
+燒甲	sio1 kah4	0	語料 5 擺
+驚甲	kiann1 kah4	0	語料 4 擺
+講甲	kong2 kah4	0	語料 4 擺
+缺甲	khueh4 kah4	0	語料 4 擺
+生甲	senn1 kah4	0	語料 4 擺
+起甲	khi2 kah4	0	語料 3 擺
+賣甲	be7 kah4	0	語料 3 擺
+笑甲	tshio3 kah4	0	語料 3 擺
+拍甲	phah4 kah4	0	語料 3 擺
+弄甲	lang7 kah4	0	語料 3 擺
+哭甲	khau3 kah4	0	語料 3 擺
+吵甲	tsha2 kah4	0	語料 3 擺
+做甲	tso3 kah4	0	語料 3 擺
+逼甲	pik4 kah4	0	語料 2 擺
+聽甲	thiann1 kah4	0	語料 2 擺
+煎甲	tsian1 kah4	0	語料 2 擺
+枵甲	iau1 kah4	0	語料 2 擺
+摔甲	siak4 kah4	0	語料 2 擺
+少甲	tsio2 kah4	0	語料 2 擺
+嚇甲	heh4 kah4	0	語料 2 擺
+創甲	tshong3 kah4	0	語料 2 擺
+染甲	ni2 kah4	0	教典例句「白白布染甲烏」(Pe̍h-pe̍h pòo ní kah oo)
