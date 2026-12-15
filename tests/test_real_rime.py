@@ -27,6 +27,8 @@ SENTENCE_BASELINE_JSON = ROOT / "tests" / "fixtures" / "sentence_baseline.json"
 WRITTEN_CORPUS_TSV = ROOT / "tests" / "fixtures" / "sentence_corpus_written.tsv"
 WRITTEN_BASELINE_JSON = ROOT / "tests" / "fixtures" / "sentence_written_baseline.json"
 SENTENCE_ROUNDTRIP_BASELINE_JSON = ROOT / "tests" / "fixtures" / "sentence_roundtrip_baseline.json"
+GRAMMAR_NOTES_JSON = ROOT / "docs" / "thak" / "data-public" / "grammar-notes.json"
+GRAMMAR_BASELINE_JSON = ROOT / "tests" / "fixtures" / "grammar_baseline.json"
 
 
 @dataclass(frozen=True)
@@ -599,6 +601,103 @@ def test_written_corpus_first_candidate_ratchet(real_rime_written):
     if improved:
         baseline.update(improved)
         WRITTEN_BASELINE_JSON.write_text(
+            json.dumps(baseline, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+
+
+# === 文法筆記例句 (docs/thak/data-public/grammar-notes.json) ===
+# 例句的台羅照「連打」拍入去 (輕聲 -- 當做 -, 無拍輕聲符), 看漢羅整句候選。
+_GRAMMAR_TL_PUNCT_RE = re.compile(r"[.,!?;:\"“”'‘’()（）「」…／/]")  # noqa: RUF001 - 全形標點是比對目標
+_GRAMMAR_HAN_PUNCT_RE = re.compile(r"[\s，。！？、；：,.!?「」『』（）()…]")  # noqa: RUF001 - 全形標點是比對目標
+_GRAMMAR_HAN_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]+")
+
+
+def _grammar_example_keys(tl: str) -> list[str]:
+    """例句台羅 → 逐音節數字調 (輕聲 -- 佮連字號攏是音節界)."""
+    plain = _GRAMMAR_TL_PUNCT_RE.sub(" ", _nfc(tl)).replace("--", "-")
+    return [syl for token in unicode_tl_to_numeric(plain).split() for syl in token.split("-") if syl]
+
+
+def _grammar_example_rows() -> dict[str, dict[str, str]]:
+    """{label: {hanzi, keys}}; 漢字欄有羅馬字抑是兩款寫法並列 (揣無/揣--無) 的毋是單句, 跳過."""
+    notes = json.loads(GRAMMAR_NOTES_JSON.read_text(encoding="utf-8"))["notes"]
+    rows: dict[str, dict[str, str]] = {}
+    for note in notes:
+        for index, example in enumerate(note.get("examples", [])):
+            hanzi = _GRAMMAR_HAN_PUNCT_RE.sub("", example["han"])
+            if not _GRAMMAR_HAN_RE.fullmatch(hanzi):
+                continue
+            keys = _grammar_example_keys(example["tl"])
+            rows[f"grammar_{note['id']}_{index}"] = {"hanzi": hanzi, "keys": "-".join(keys)}
+    return rows
+
+
+# 文法虛詞選字: 單獨拍 (帶調) 第一候選愛是教典/LKK 的寫法。
+GRAMMAR_WORD_EXPECTATIONS = {
+    # 共 kā = 對人/處置, 華語字「給」毋是台文 (教典 共 異用字 給)
+    "grammar_word_ka_i": ("共伊", "ka7-i1"),
+    "grammar_word_bo_beh_ka": ("無欲共", "bo5-beh4-ka7"),
+    # 量詞 ê 教典用「个」
+    "grammar_word_tsit_e": ("一个", "tsit8-e5"),
+    # V + kah + 補語 (程度/結果) 是「甲」, 連詞「佮」干焦佇名詞中間
+    "grammar_word_tsiah_kah": ("食甲", "tsiah8-kah4"),
+    "grammar_word_khuann_kah": ("看甲", "khuann3-kah4"),
+    "grammar_word_ni_kah": ("染甲", "ni2-kah4"),
+    # 完成貌句尾 --ah 是「矣」(啊 是感嘆)
+    "grammar_word_khi_ah": ("去矣", "khi3-ah4"),
+    "grammar_word_ah_bue": ("矣未", "ah4-bue7"),
+    # 疑問副詞 kám 教典寫「敢」(感 是感覺)
+    "grammar_word_li_kam": ("你敢", "li2-kam2"),
+}
+
+
+@pytest.fixture(scope="session")
+def real_rime_grammar(tmp_path_factory):
+    """Replays every grammar-note example sentence plus GRAMMAR_WORD_EXPECTATIONS."""
+    runtime = _find_runtime()
+    corpus = tmp_path_factory.mktemp("grammar-corpus") / "grammar.tsv"
+    lines = [f"{label}\t{row['hanzi']}\t{row['keys']}" for label, row in _grammar_example_rows().items()]
+    lines += [f"{label}\t{hanzi}\t{keys}" for label, (hanzi, keys) in GRAMMAR_WORD_EXPECTATIONS.items()]
+    corpus.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return _build_and_run(runtime, tmp_path_factory, smoke_args=(str(corpus),))
+
+
+@pytest.mark.parametrize("label", sorted(GRAMMAR_WORD_EXPECTATIONS))
+def test_grammar_function_word_first_candidate(real_rime_grammar, label):
+    expected, keys = GRAMMAR_WORD_EXPECTATIONS[label]
+    texts = [c["text"] for c in real_rime_grammar[label]["candidates"]]
+    assert texts[:1] == [expected], f"{keys}: {texts[:5]}"
+
+
+def test_grammar_note_examples_ratchet(real_rime_grammar):
+    """文法筆記例句整句 ratchet: 逐句上好名次只升不降 (0 = 第一頁無).
+
+    Baseline tests/fixtures/grammar_baseline.json 記逐句 best-known rank;
+    新例句 (筆記加句) 自動補入。刣掉 baseline 檔 = 重新量。
+    """
+    rows = _grammar_example_rows()
+    results: dict[str, dict[str, object]] = {}
+    for label, row in rows.items():
+        texts = [c["text"] for c in real_rime_grammar[label]["candidates"]]
+        rank = texts.index(row["hanzi"]) + 1 if row["hanzi"] in texts else 0
+        results[label] = {"rank": rank, "top3": rank in (1, 2, 3)}
+    baseline = json.loads(GRAMMAR_BASELINE_JSON.read_text(encoding="utf-8")) if GRAMMAR_BASELINE_JSON.exists() else {}
+    for label, base in baseline.items():
+        if base["rank"] > 0 and label in results:
+            got = results[label]["rank"]
+            assert got != 0 and got <= base["rank"], (
+                f"{label} {rows[label]['hanzi']} regressed: rank {got} (best-known {base['rank']})"
+            )
+    updated = {
+        label: res
+        for label, res in results.items()
+        if label not in baseline
+        or (res["rank"] > 0 and (baseline[label]["rank"] == 0 or res["rank"] < baseline[label]["rank"]))
+    }
+    if updated:
+        baseline.update(updated)
+        GRAMMAR_BASELINE_JSON.write_text(
             json.dumps(baseline, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )

@@ -278,6 +278,34 @@ def test_unknown_url_gets_a_real_404_page():
     assert head.h1 == 1
 
 
+def test_grammar_note_examples_are_wellformed_tl():
+    """文法筆記例句 (真引擎打字測試的語料): 台羅逐音節愛是合法臺羅
+    (kiaⁿ 是白話字鼻音符, 拍袂出來), 純漢字句的字數愛佮音節數對齊
+    (對袂齊 = 漢字抑是台羅寫重/寫漏)。"""
+    import json
+
+    from tests.test_real_rime import (
+        _GRAMMAR_HAN_PUNCT_RE,
+        _GRAMMAR_HAN_RE,
+        _TL_SYLLABLE_RE,
+        _grammar_example_keys,
+    )
+
+    notes = json.loads((ROOT / "docs/thak/data-public/grammar-notes.json").read_text(encoding="utf-8"))["notes"]
+    bad = []
+    for note in notes:
+        for example in note.get("examples", []):
+            keys = _grammar_example_keys(example["tl"])
+            malformed = [syl for syl in keys if not _TL_SYLLABLE_RE.fullmatch(syl)]
+            if malformed:
+                bad.append((note["id"], example["tl"], malformed))
+                continue
+            hanzi = _GRAMMAR_HAN_PUNCT_RE.sub("", example["han"])
+            if _GRAMMAR_HAN_RE.fullmatch(hanzi) and len(hanzi) != len(keys):
+                bad.append((note["id"], example["han"], f"{len(hanzi)} 字 vs {len(keys)} 音節"))
+    assert not bad, bad
+
+
 def test_grammar_notes_are_in_the_static_html():
     """文法筆記愛直接寫佇 HTML: 搜尋引擎免跑 JS 就讀會著, 頁面嘛免等 JSON 才有內容 (LCP)。
     HTML 愛佮 grammar-notes.json 仝步 (改 JSON 了後跑 scripts/build_grammar_page.py)。"""
