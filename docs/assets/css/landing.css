@@ -334,6 +334,33 @@ html.js .wl-row.inview .wl-fill {
   font-size: 1.08rem;
 }
 
+.typing-table mark {
+  background: #fbe9e5;
+  color: #a8301c;
+  text-decoration: underline wavy #a8301c 1.5px;
+  text-underline-offset: 0.3em;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.agent-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.agent-points {
+  margin: 1.2rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-muted);
+}
+
+.agent-points li + li {
+  margin-top: 0.55rem;
+}
+
+.agent-points strong {
+  color: var(--color-ink);
+}
+
 .telex-block {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -718,7 +745,8 @@ html.js .wl-row.inview .wl-fill {
 
   .split-grid,
   .reverse-grid,
-  .creator-grid {
+  .creator-grid,
+  .agent-grid {
     grid-template-columns: 1fr;
   }
 }

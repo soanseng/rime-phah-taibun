@@ -91,6 +91,12 @@
   .say p::before { content: "「"; color: var(--green); }
   .say p::after { content: "」"; color: var(--green); }
   .flow { margin-top: 16px; color: var(--muted); font-size: 19px; }
+  .quiz { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: start; }
+  .quiz .lead { font-size: 22px; }
+  .quiz .say { margin-top: 16px; }
+  .scores td.num, .scores th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: 14px; }
+  .scores tr.tool td { color: var(--muted); }
+  .scores td.low { color: var(--red); }
   footer {
     margin-top: 52px;
     background: var(--alt);
@@ -152,6 +158,29 @@
         <tr><td>Cursor・VS Code</td><td><span class="tag">MCP</span></td><td class="how">mcp.json</td></tr>
         <tr><td>Gemini CLI</td><td><span class="tag">Skill</span> <span class="tag">MCP</span></td><td class="how"><code>~/.gemini/</code></td></tr>
         <tr><td>Muse Code</td><td><span class="tag">Skill</span></td><td class="how"><code>.agents/skills/</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>用進前，先考 agent 的台語</h2>
+    <div class="quiz">
+      <div>
+        <p class="lead">對教典例句出題，考標音（漢字→台羅）佮羅馬字轉漢字。改分了後，講哪一種工作愛靠工具。</p>
+        <div class="say">
+          <p>用 taigi-check 考你的台語，報分數予我。</p>
+        </div>
+        <p class="flow">華語→台語的翻譯無評分：工具看袂出意思著毋著，會列答案佮教典參考答案，由你判斷。</p>
+      </div>
+      <table class="scores">
+        <tr><th>2026-12 實考（60 題）</th><th class="num">漢字→台羅</th><th class="num">台羅→漢字</th></tr>
+        <tr><td>Claude Opus 5.5</td><td class="num">98.1</td><td class="num">96.7</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td class="num">96.1</td><td class="num">98.4</td></tr>
+        <tr><td>Grok 4.7</td><td class="num">95.9</td><td class="num">93.5</td></tr>
+        <tr><td>GPT-6 Luna</td><td class="num low">86.2</td><td class="num low">83.7</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td class="num low">86.2</td><td class="num low">79.2</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td class="num low">87.1</td><td class="num low">71.1</td></tr>
+        <tr class="tool"><td>寫台文工具（無 AI）</td><td class="num">96.4</td><td class="num">88.6</td></tr>
       </table>
     </div>
   </section>

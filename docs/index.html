@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="assets/css/base.css?v=2" />
     <link rel="stylesheet" href="assets/css/layout.css?v=3" />
     <link rel="stylesheet" href="assets/css/components.css?v=2" />
-    <link rel="stylesheet" href="assets/css/landing.css?v=3" />
+    <link rel="stylesheet" href="assets/css/landing.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -197,7 +197,7 @@
           ><div class="nav-group"
             ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
             ><div class="nav-menu" id="nav-tools"
-              ><a href="try/">網頁試拍</a><a href="convert/">漢羅轉換・台語發音</a><a href="check/">寫作檢查</a><a href="vocab/">詞彙查詢</a><a href="grammar/">文法筆記</a></div
+              ><a href="try/">網頁試拍</a><a href="convert/">漢羅轉換・台語發音</a><a href="check/">寫作檢查</a><a href="guide.html#/agent">AI agent 台文檢查</a><a href="vocab/">詞彙查詢</a><a href="grammar/">文法筆記</a></div
             ></div
           ><div class="nav-group"
             ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
@@ -394,7 +394,7 @@
               一套詞典，拍、練、讀、查攏佇遮。<span class="pojo" lang="nan-Latn-tailo">Kang-kū</span>
             </h2>
             <p>
-              寫台文毋但是輸入法：仝一个網站閣有免安裝的網頁試拍、漢羅轉換佮台語發音（唸出來）、寫作檢查、詞彙查詢、文法筆記，佮準備台語檢定的練習工具。
+              寫台文毋但是輸入法：仝一个網站閣有免安裝的網頁試拍、漢羅轉換佮台語發音（唸出來）、寫作檢查、詞彙查詢、文法筆記、予 AI agent 用的台文檢查，佮準備台語檢定的練習工具。
               逐个功能攏用仝一套詞典佮轉換核心——你佇轉換頁看著的讀音，就是輸入法候選看著的讀音。
             </p>
           </div>
@@ -434,6 +434,47 @@
               <h3><a href="grammar/">文法筆記</a></h3>
               <p>本站整理的台語文法筆記，佮轉換頁的用字、文法提示連做伙。</p>
             </article>
+            <article class="feature-card">
+              <span class="marker marker-yellow">審</span>
+              <h3><a href="#agent">AI agent 台文檢查</a></h3>
+              <p>予 Claude、ChatGPT、Codex 等 AI 寫的台文，交出去進前先檢查、修正；嘛會當先考 AI 的台語。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section split-section" id="agent">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">AI agent 台文檢查</p>
+            <h2>
+              AI 會寫台文，毋過定定寫毋著。<span class="pojo" lang="nan-Latn-tailo">Kiám-tsa</span>
+            </h2>
+          </div>
+          <div class="split-grid agent-grid">
+            <div>
+              <p class="lead">
+                真濟人叫 ChatGPT、Claude 寫台語發文、簡報、教材。寫出來的台文看起來真成，內底煞定定有華語句式、毋是推薦用字，標音的聲調嘛會毋著。毋捌台文的人看袂出來，捌的人看一下就知。
+              </p>
+              <ul class="agent-points">
+                <li><strong>交出去進前先檢查。</strong>規則佮詞典佮本站的寫作檢查仝一份，AI 會逐條改，華語痕跡列予你決定。</li>
+                <li><strong>照你的寫法。</strong>漢字為主、漢羅混寫、全羅台羅、全羅白話字，你講，伊照彼套標準檢查。</li>
+                <li><strong>先考 AI 的台語。</strong>我考 6 个 AI 模型：標音上低 86%，一句十个音節就差不多一个毋著。考了才知影啥物愛靠工具。</li>
+                <li><strong>免費。</strong>檢查佇你家己的電腦跑，無經過伺服器、免帳號。Claude、ChatGPT、Codex、Cursor、Gemini CLI 攏會用得。</li>
+              </ul>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="guide.html#/agent">安裝佮使用說明</a>
+                <a class="btn btn-secondary" href="guide.html#/articles/llm-taigi-2026-12">AI 模型的台語考試</a>
+              </div>
+            </div>
+            <div class="typing-table" role="table" aria-label="AI 寫的台文佮檢查建議">
+              <div role="row">
+                <span role="columnheader">AI 寫的</span><span role="columnheader">檢查建議</span>
+              </div>
+              <div role="row"><span role="cell">我<mark>今天</mark>欲去學校</span><strong role="cell">今仔日</strong></div>
+              <div role="row"><span role="cell">我<mark>要</mark>去食飯</span><strong role="cell">欲</strong></div>
+              <div role="row"><span role="cell">你<mark>不</mark>會講台語</span><strong role="cell">毋</strong></div>
+              <div role="row"><span role="cell">你欲去<mark>嗎</mark>？</span><strong role="cell">敢欲去？／欲去無？</strong></div>
+            </div>
           </div>
         </div>
       </section>
