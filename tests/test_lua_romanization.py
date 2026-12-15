@@ -134,3 +134,105 @@ def test_tl_to_poj_converts_toned_ing_ik_and_capitals():
         )
     )
     assert out == "OK"
+
+
+def _sentence_script(wordlist: str, body: str) -> str:
+    """Load phah_taibun_data against a temp wordlist (rime_api user dir stub)."""
+    return (
+        textwrap.dedent(
+            r"""
+            local dir = os.tmpname()
+            os.remove(dir)
+            os.execute("mkdir -p " .. dir)
+            local f = assert(io.open(dir .. "/phah_taibun.wordlist", "w"))
+            f:write([==[WORDLIST]==])
+            f:close()
+            rime_api = { get_user_data_dir = function() return dir end,
+                         get_shared_data_dir = function() return nil end }
+            """
+        ).replace("WORDLIST", wordlist)
+        + PREAMBLE
+        + textwrap.dedent(body)
+    )
+
+
+SENTENCE_WORDLIST = (
+    "一\ttsit8|it4\n"
+    "个\te5\n"
+    "人\tlang5|jin5\n"
+    "食飯\ttsiah8 png7\n"
+    "轉\ttng2\n"
+    "來\tlai5\n"
+    "會\te7|hue7|e1\n"
+    "曉\thiau2\n"
+    "做\ttso3|tsue3\n"
+    "工課\tkhang1 khue3\n"
+    "日頭\tjit8 thau5\n"
+)
+
+
+def test_sentence_romanization_toneless_tl_gets_tones_and_word_hyphens():
+    """全羅免調連打: 送出愛有聲調佮詞內連字號 (毋是照抄拍的鍵)。
+
+    國教院打字基準 (test_real_rime_naer) 量著全羅讀音干焦約 6%:
+    「tsiah png」原本送出 tsiah png, 應該是 tsia̍h-pn̄g。
+    """
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("TL", data.format_sentence_romanization("一个人食飯", "tsit e lang tsiah png", false),
+               "tsi\u{030D}t e\u{0302} la\u{0302}ng tsia\u{030D}h-pn\u{0304}g")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_sentence_romanization_poj_typing_maps_to_dictionary_reading():
+    """POJ 用者拍 chit e lang chiah png: 認做 TL 讀音, 送出 POJ 字形。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("POJ", data.format_sentence_romanization("一个人食飯", "chit e lang chiah png", true),
+               "chi\u{030D}t e\u{0302} la\u{0302}ng chia\u{030D}h-pn\u{0304}g")
+            eq("POJ oe", data.format_sentence_romanization("做工課", "cho khang khoe", true),
+               "cho\u{0300} khang-kho\u{0300}e")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_sentence_romanization_typed_tone_and_fuzzy_initial():
+    """有拍調就照調揀讀音 (會 e7, e1); j, l 模糊音仝款認 (lit thau → 日頭)。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("tone typed", data.format_sentence_romanization("會曉", "e1 hiau", false), "e hia\u{0301}u")
+            eq("toneless picks first", data.format_sentence_romanization("會曉", "e hiau", false),
+               "e\u{0304} hia\u{0301}u")
+            eq("j/l", data.format_sentence_romanization("日頭", "lit thau", false), "ji\u{030D}t-tha\u{0302}u")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_sentence_romanization_unknown_syllable_keeps_typed_key():
+    """字典查無 (簡拼、詞表無收): 保留拍的鍵, 毋通吞掉音節。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("abbrev", data.format_sentence_romanization("一个人", "tsit e l", false), "tsi\u{030D}t e\u{0302} l")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"

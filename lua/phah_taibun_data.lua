@@ -665,11 +665,34 @@ function M.wordlist_codes(word)
   return line:match("\t(.+)$")
 end
 
+-- Typed key → spelling the dictionary syllable shares: mirrors the speller
+-- algebra (POJ ch/chh, eng/ek, oa/oe, ou; Telex z/zh; fuzzy j/l, nng/ng, h$).
+local function syllable_shape(letters)
+  local s = letters:lower()
+  s = s:gsub("^chh", "tsh"):gsub("^ch", "ts"):gsub("^zh", "tsh"):gsub("^z", "ts")
+  s = s:gsub("eng$", "ing"):gsub("ek$", "ik")
+  s = s:gsub("oa", "ua"):gsub("oe", "ue"):gsub("ou", "oo")
+  s = s:gsub("^j", "l"):gsub("nng", "ng"):gsub("h$", "")
+  return s
+end
+
+-- Does a typed token (TL/POJ/Telex, tone digit optional) spell a
+-- dictionary syllable ("tsiah8")? A typed tone must match.
+local function typed_matches(token, syl)
+  if token == syl then return true end
+  local t_base, t_tone = token:match("^([A-Za-z]+)([1-9]?)$")
+  local d_base, d_tone = syl:match("^([a-z]+)([1-9])$")
+  if not t_base or not d_base then return false end
+  if t_tone ~= "" and t_tone ~= d_tone then return false end
+  return syllable_shape(t_base) == syllable_shape(d_base)
+end
+
 -- Whole-sentence romanization segmented into dictionary words via the
 -- generated wordlist (rev/memory multi-syllable lookups are not
 -- functional on current librime-lua). Greedy longest Hanzi span whose
--- reading matches the typed syllables wins; single characters fall back
--- to per-syllable words.
+-- reading the typed syllables spell wins; readings are listed heaviest
+-- first, so toneless keys get the dictionary's leading tone. A character
+-- with no matching reading keeps the typed key.
 function M.format_sentence_romanization(text, preedit_raw, poj)
   if not text or text == "" or not preedit_raw or preedit_raw == "" then
     return nil
@@ -699,17 +722,18 @@ function M.format_sentence_romanization(text, preedit_raw, poj)
       if code and code ~= "" then
         local best = nil
         local best_n = 0
-        -- readings are "|"-separated; take the longest one matching here
+        -- readings are "|"-separated, heaviest first; take the longest
+        -- one the typed keys spell (first on ties)
         for reading in code:gmatch("[^|]+") do
           local csyl = {}
           for syl in reading:gmatch("%S+") do
             table.insert(csyl, syl)
           end
           local n = #csyl
-          if n >= 1 and i + n - 1 <= #tokens and n > best_n then
+          if n >= 1 and n == k and i + n - 1 <= #tokens and n > best_n then
             local eq = true
             for x = 1, n do
-              if csyl[x] ~= tokens[i + x - 1] then
+              if not typed_matches(tokens[i + x - 1], csyl[x]) then
                 eq = false
                 break
               end

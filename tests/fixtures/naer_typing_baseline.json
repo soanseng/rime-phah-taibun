@@ -5,11 +5,11 @@
  },
  "rates": {
   "poj_han": 0.1767,
-  "poj_roman": 0.0667,
-  "poj_seg": 0.2835,
+  "poj_roman": 0.2033,
+  "poj_seg": 0.3819,
   "tl_han": 0.1917,
-  "tl_roman": 0.065,
-  "tl_seg": 0.3109
+  "tl_roman": 0.225,
+  "tl_seg": 0.4384
  },
  "results": {
   "TA23_101129": {
@@ -17,14 +17,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    11,
+    6,
     7
    ]
   },
@@ -32,15 +32,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    1,
+    4,
     5
    ]
   },
@@ -48,15 +48,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    3,
+    6,
     7
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ]
   },
@@ -64,15 +64,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    12,
+    6,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    12,
+    6,
+    7,
     8
    ]
   },
@@ -97,14 +97,14 @@
    "poj_roman": false,
    "poj_seg": [
     6,
-    12,
+    9,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     6,
-    12,
+    9,
     9
    ]
   },
@@ -112,15 +112,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    15,
+    3,
+    8,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    15,
+    3,
+    8,
     11
    ]
   },
@@ -128,15 +128,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    2,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
@@ -144,15 +144,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    11,
+    3,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    11,
+    3,
+    5,
     5
    ]
   },
@@ -165,10 +165,10 @@
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    11,
+    6,
+    6,
     6
    ]
   },
@@ -192,15 +192,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    11,
+    3,
+    6,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    11,
+    3,
+    6,
     9
    ]
   },
@@ -209,14 +209,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    12,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    12,
+    6,
     7
    ]
   },
@@ -224,15 +224,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    13,
+    3,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    13,
+    3,
+    7,
     9
    ]
   },
@@ -241,30 +241,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    4,
     6
    ]
   },
   "TA23_104009": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
@@ -272,15 +272,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    1,
+    4,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    1,
+    4,
     8
    ]
   },
@@ -288,15 +288,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    2,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ]
   },
@@ -305,14 +305,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    3,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    3,
     5
    ]
   },
@@ -320,15 +320,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ]
   },
@@ -336,15 +336,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    7,
+    2,
+    6,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    7,
+    2,
+    6,
     5
    ]
   },
@@ -366,17 +366,17 @@
   },
   "TA23_105176": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ]
   },
@@ -384,63 +384,63 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     6,
-    13,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     6,
-    13,
     9
    ]
   },
   "TA23_105255": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    10,
+    3,
+    5,
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    10,
+    3,
+    5,
     4
    ]
   },
   "TA23_105296": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    3,
-    13,
+    6,
+    7,
     8
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    13,
+    6,
+    7,
     8
    ]
   },
   "TA23_105705": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    6,
+    2,
+    5,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    6,
+    2,
+    5,
     5
    ]
   },
@@ -449,14 +449,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    12,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    12,
+    5,
     7
    ]
   },
@@ -465,14 +465,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    5,
     4
    ]
   },
@@ -480,15 +480,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    15,
+    6,
+    11,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    15,
+    6,
+    11,
     10
    ]
   },
@@ -512,15 +512,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    2,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    3,
+    6,
     8
    ]
   },
@@ -542,33 +542,33 @@
   },
   "TA23_106233": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
-    10,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    10,
+    7,
     6
    ]
   },
   "TA23_106380": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    9,
+    2,
+    3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    9,
+    2,
+    3,
     4
    ]
   },
@@ -577,14 +577,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    7,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ]
   },
@@ -624,15 +624,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -657,14 +657,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -673,14 +673,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    8,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    8,
+    4,
     5
    ]
   },
@@ -688,15 +688,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    9,
+    0,
+    4,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    9,
+    0,
+    4,
     8
    ]
   },
@@ -705,30 +705,30 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    7,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
   "TA23_110536": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
-    8,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
-    8,
+    4,
     5
    ]
   },
@@ -736,31 +736,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    15,
+    6,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    15,
+    6,
+    7,
     8
    ]
   },
   "TA23_110942": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    5,
-    11,
+    2,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ]
   },
@@ -768,31 +768,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    10,
+    7,
+    9,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    10,
+    7,
+    9,
     8
    ]
   },
   "TA23_112224": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    3,
     5,
-    9,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    3,
     5,
-    9,
     7
    ]
   },
@@ -800,15 +800,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -817,14 +817,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    14,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    14,
+    6,
     8
    ]
   },
@@ -832,15 +832,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     6,
-    12,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     6,
-    12,
     9
    ]
   },
@@ -849,14 +849,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    7,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    7,
     11
    ]
   },
@@ -871,8 +871,8 @@
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    11,
+    3,
+    6,
     9
    ]
   },
@@ -880,15 +880,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ]
   },
@@ -897,14 +897,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    12,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    12,
+    6,
     6
    ]
   },
@@ -912,15 +912,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ]
   },
@@ -944,15 +944,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    6,
+    3,
+    3,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    6,
+    3,
+    3,
     3
    ]
   },
@@ -976,31 +976,31 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    1,
+    3,
     5
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    1,
+    3,
     5
    ]
   },
   "TA23_115977": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    10,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    10,
+    3,
+    4,
     5
    ]
   },
@@ -1013,10 +1013,10 @@
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    8,
+    2,
+    4,
     4
    ]
   },
@@ -1024,15 +1024,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    12,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    12,
+    5,
+    6,
     7
    ]
   },
@@ -1040,15 +1040,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    1,
     5,
-    9,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    1,
     5,
-    9,
     7
    ]
   },
@@ -1056,15 +1056,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    12,
+    6,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    12,
+    6,
+    6,
     6
    ]
   },
@@ -1072,15 +1072,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    8,
+    3,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    8,
+    3,
+    6,
     6
    ]
   },
@@ -1088,15 +1088,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ]
   },
@@ -1105,14 +1105,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -1136,15 +1136,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    9,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    9,
+    5,
+    5,
     5
    ]
   },
@@ -1168,15 +1168,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    6,
+    2,
+    4,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    7,
+    4,
     3
    ]
   },
@@ -1200,31 +1200,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    12,
+    5,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    12,
+    5,
+    7,
     7
    ]
   },
   "TA23_118454": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    10,
+    2,
+    5,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    10,
+    2,
+    5,
     7
    ]
   },
@@ -1233,14 +1233,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    12,
+    5,
+    7,
     9
    ]
   },
@@ -1249,14 +1249,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    4,
     5
    ]
   },
@@ -1272,7 +1272,7 @@
    "tl_roman": false,
    "tl_seg": [
     0,
-    6,
+    3,
     3
    ]
   },
@@ -1297,14 +1297,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    4,
+    6,
     6
    ]
   },
@@ -1328,15 +1328,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    8,
+    2,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -1344,15 +1344,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    6,
+    2,
+    4,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    6,
+    2,
+    4,
     3
    ]
   },
@@ -1360,15 +1360,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    1,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    1,
+    4,
     6
    ]
   },
@@ -1376,15 +1376,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    9,
-    9,
+    7,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    9,
-    9,
+    7,
+    8,
     9
    ]
   },
@@ -1392,15 +1392,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    14,
+    7,
+    9,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    14,
+    7,
+    9,
     10
    ]
   },
@@ -1408,15 +1408,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    9,
+    3,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ]
   },
@@ -1440,15 +1440,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    15,
+    5,
+    10,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    15,
+    3,
+    8,
     11
    ]
   },
@@ -1457,14 +1457,14 @@
    "poj_roman": false,
    "poj_seg": [
     5,
-    14,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     5,
-    14,
+    8,
     9
    ]
   },
@@ -1472,15 +1472,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    10,
+    2,
+    5,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    10,
+    2,
+    5,
     8
    ]
   },
@@ -1488,15 +1488,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    14,
+    2,
+    7,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    14,
+    2,
+    7,
     10
    ]
   },
@@ -1504,15 +1504,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    13,
+    4,
+    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    13,
+    4,
+    8,
     7
    ]
   },
@@ -1537,14 +1537,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    17,
+    10,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    16,
+    10,
     10
    ]
   },
@@ -1553,7 +1553,7 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    6,
+    3,
     4
    ],
    "tl_han": false,
@@ -1568,15 +1568,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ]
   },
@@ -1584,31 +1584,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    7,
+    0,
+    3,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    7,
+    2,
+    3,
     6
    ]
   },
   "TA23_124560": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    12,
+    6,
+    6,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    12,
+    6,
+    6,
     6
    ]
   },
@@ -1617,14 +1617,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    6,
     7
    ]
   },
@@ -1632,15 +1632,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    14,
+    5,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    14,
+    5,
+    7,
     8
    ]
   },
@@ -1649,7 +1649,7 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    6,
+    3,
     3
    ],
    "tl_han": true,
@@ -1664,15 +1664,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ]
   },
@@ -1680,15 +1680,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    4,
     6,
-    10,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    4,
     6,
-    10,
     8
    ]
   },
@@ -1696,15 +1696,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     4,
-    6,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     4,
-    6,
     5
    ]
   },
@@ -1729,14 +1729,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    8,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    13,
+    8,
+    8,
     8
    ]
   },
@@ -1760,15 +1760,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
@@ -1776,15 +1776,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    12,
+    3,
+    9,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    12,
+    3,
+    9,
     6
    ]
   },
@@ -1824,15 +1824,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    14,
+    5,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    14,
+    5,
+    7,
     8
    ]
   },
@@ -1840,15 +1840,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ]
   },
@@ -1856,15 +1856,15 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ]
   },
@@ -1886,17 +1886,17 @@
   },
   "TA23_128216": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    3,
-    9,
+    2,
+    4,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    9,
+    2,
+    4,
     6
    ]
   },
@@ -1904,15 +1904,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
@@ -1920,15 +1920,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    6,
+    1,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    1,
+    3,
     4
    ]
   },
@@ -1936,15 +1936,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
@@ -1952,15 +1952,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    9,
+    3,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    9,
+    3,
+    5,
     4
    ]
   },
@@ -2001,30 +2001,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    7,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    7,
+    5,
     4
    ]
   },
   "TA23_130401": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ]
   },
@@ -2032,15 +2032,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    11,
+    4,
+    6,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    11,
+    4,
+    6,
     5
    ]
   },
@@ -2048,15 +2048,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ]
   },
@@ -2065,14 +2065,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    9,
     14
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    15,
+    9,
     14
    ]
   },
@@ -2081,14 +2081,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    12,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    12,
+    6,
     8
    ]
   },
@@ -2096,31 +2096,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    4,
+    7,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    11,
+    7,
+    7,
     7
    ]
   },
   "TA23_131464": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -2144,15 +2144,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    11,
+    5,
+    7,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    11,
+    5,
+    7,
     6
    ]
   },
@@ -2160,15 +2160,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    8,
+    2,
+    6,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    8,
+    2,
+    6,
     4
    ]
   },
@@ -2176,15 +2176,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    6,
+    1,
+    5,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    6,
+    1,
+    5,
     3
    ]
   },
@@ -2192,15 +2192,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    16,
+    3,
+    10,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    16,
+    10,
     10
    ]
   },
@@ -2208,31 +2208,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    14,
+    5,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    14,
+    5,
+    7,
     7
    ]
   },
   "TA23_134387": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    9,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    9,
+    3,
+    4,
     5
    ]
   },
@@ -2248,7 +2248,7 @@
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    4,
     4
    ]
   },
@@ -2273,14 +2273,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    12,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    12,
+    7,
     8
    ]
   },
@@ -2288,15 +2288,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    7,
+    2,
+    5,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    7,
+    2,
+    5,
     3
    ]
   },
@@ -2320,15 +2320,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    11,
+    2,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    11,
+    3,
+    6,
     7
    ]
   },
@@ -2336,15 +2336,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    1,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    1,
     4,
-    8,
     6
    ]
   },
@@ -2353,14 +2353,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    8,
+    6,
+    6,
     6
    ]
   },
@@ -2368,15 +2368,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ]
   },
@@ -2384,15 +2384,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    14,
+    5,
+    8,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    14,
+    5,
+    8,
     8
    ]
   },
@@ -2433,14 +2433,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -2448,15 +2448,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    10,
-    10,
+    8,
+    9,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    10,
-    10,
+    8,
+    9,
     10
    ]
   },
@@ -2464,15 +2464,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    2,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    7,
     8
    ]
   },
@@ -2481,14 +2481,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    6,
     6
    ]
   },
@@ -2497,14 +2497,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    10,
+    2,
+    5,
     5
    ]
   },
@@ -2512,15 +2512,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    2,
+    9,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    2,
+    9,
     7
    ]
   },
@@ -2528,31 +2528,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
   "TA23_137738": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    10,
+    2,
+    5,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    10,
+    2,
+    5,
     7
    ]
   },
@@ -2577,7 +2577,7 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    10,
+    7,
     6
    ],
    "tl_han": false,
@@ -2593,14 +2593,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     1,
-    9,
+    6,
     4
    ]
   },
@@ -2625,14 +2625,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    5,
     7
    ]
   },
@@ -2640,15 +2640,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ]
   },
@@ -2656,15 +2656,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    6,
+    0,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    0,
+    3,
     4
    ]
   },
@@ -2672,31 +2672,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    1,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    0,
     4,
-    8,
     6
    ]
   },
   "TA23_138728": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -2768,15 +2768,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -2848,15 +2848,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    2,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    2,
+    5,
     6
    ]
   },
@@ -2896,47 +2896,47 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    11,
+    1,
+    5,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    11,
+    1,
+    5,
     9
    ]
   },
   "TA23_140168": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    3,
-    11,
+    2,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    2,
+    5,
     7
    ]
   },
   "TA23_140174": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    6,
+    0,
+    4,
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    6,
+    0,
+    4,
     4
    ]
   },
@@ -2945,30 +2945,30 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
   "TA23_140245": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ]
   },
@@ -2976,15 +2976,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    13,
+    6,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    13,
+    6,
+    7,
     8
    ]
   },
@@ -2993,30 +2993,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    11,
+    6,
     7
    ]
   },
   "TA23_141101": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -3025,46 +3025,46 @@
    "poj_roman": false,
    "poj_seg": [
     6,
-    10,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     6,
-    10,
+    7,
     8
    ]
   },
   "TA23_141149": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
   "TA23_141264": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ]
   },
@@ -3072,15 +3072,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    16,
+    8,
+    9,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    16,
+    6,
+    9,
     10
    ]
   },
@@ -3088,31 +3088,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    11,
+    4,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    11,
+    6,
+    6,
     6
    ]
   },
   "TA23_141448": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    12,
+    4,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    12,
+    4,
+    5,
     6
    ]
   },
@@ -3137,14 +3137,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    12,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    11,
+    7,
     7
    ]
   },
@@ -3185,14 +3185,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    13,
+    6,
+    8,
     10
    ]
   },
@@ -3201,14 +3201,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    8,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    8,
+    4,
     5
    ]
   },
@@ -3216,15 +3216,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    15,
+    2,
+    13,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    15,
+    2,
+    13,
     9
    ]
   },
@@ -3233,14 +3233,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     6,
-    14,
+    8,
     10
    ]
   },
@@ -3248,15 +3248,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    12,
+    3,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    7,
     8
    ]
   },
@@ -3264,31 +3264,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
   "TA23_145843": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    8,
+    3,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    8,
+    3,
+    5,
     5
    ]
   },
@@ -3312,15 +3312,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    0,
     3,
-    6,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    0,
     3,
-    6,
     4
    ]
   },
@@ -3328,15 +3328,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    5,
     6,
-    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    5,
     6,
-    8,
     7
    ]
   },
@@ -3344,47 +3344,47 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
   "TA23_146599": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
   "TA23_146623": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    16,
+    6,
+    8,
     10
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    16,
+    6,
+    8,
     10
    ]
   },
@@ -3409,14 +3409,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    11,
+    5,
     7
    ]
   },
@@ -3425,14 +3425,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -3454,17 +3454,17 @@
   },
   "TA23_146810": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    3,
-    16,
+    6,
+    7,
     9
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    16,
+    6,
+    7,
     9
    ]
   },
@@ -3472,15 +3472,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    13,
+    5,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    13,
+    5,
+    7,
     8
    ]
   },
@@ -3488,15 +3488,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ]
   },
@@ -3520,15 +3520,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    13,
+    5,
+    7,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ]
   },
@@ -3536,15 +3536,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
@@ -3569,14 +3569,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    5,
     6
    ]
   },
@@ -3584,15 +3584,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    13,
+    1,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    13,
+    2,
+    7,
     8
    ]
   },
@@ -3601,14 +3601,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -3616,15 +3616,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    6,
+    3,
+    5,
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    6,
+    4,
+    4,
     4
    ]
   },
@@ -3633,14 +3633,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    15,
+    8,
     10
    ]
   },
@@ -3649,7 +3649,7 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    6,
+    4,
     4
    ],
    "tl_han": false,
@@ -3680,15 +3680,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    13,
+    3,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    13,
+    3,
+    6,
     8
    ]
   },
@@ -3696,15 +3696,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ]
   },
@@ -3712,15 +3712,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    7,
+    3,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    7,
+    3,
+    5,
     7
    ]
   },
@@ -3728,31 +3728,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    8,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    8,
+    1,
+    4,
     5
    ]
   },
   "TA23_152094": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    3,
     4,
-    6,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    3,
     4,
-    6,
     5
    ]
   },
@@ -3774,17 +3774,17 @@
   },
   "TA23_152109": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ]
   },
@@ -3792,15 +3792,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    12,
+    4,
+    11,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    12,
+    4,
+    11,
     8
    ]
   },
@@ -3808,15 +3808,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    11,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    11,
+    5,
+    6,
     7
    ]
   },
@@ -3841,14 +3841,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    5,
     7
    ]
   },
@@ -3856,47 +3856,47 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    1,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    5,
     5
    ]
   },
   "TA23_154803": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
-    7,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
   "TA23_154805": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    2,
     5,
-    9,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    2,
     5,
-    9,
     7
    ]
   },
@@ -3904,15 +3904,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ]
   },
@@ -3920,15 +3920,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ]
   },
@@ -3936,15 +3936,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    10,
+    2,
+    6,
     8
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    7,
-    10,
+    4,
+    6,
     8
    ]
   },
@@ -3952,15 +3952,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    4,
+    6,
     8
    ]
   },
@@ -3969,14 +3969,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    6,
     8
    ]
   },
@@ -4001,14 +4001,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ]
   },
@@ -4016,15 +4016,15 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    9,
+    3,
+    5,
     5
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    9,
+    3,
+    5,
     5
    ]
   },
@@ -4033,14 +4033,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    5,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    5,
     8
    ]
   },
@@ -4049,14 +4049,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    6,
     6
    ]
   },
@@ -4103,8 +4103,8 @@
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    14,
+    6,
+    9,
     9
    ]
   },
@@ -4113,14 +4113,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    5,
     6
    ]
   },
@@ -4129,14 +4129,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ]
   },
@@ -4145,14 +4145,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    4,
+    6,
     6
    ]
   },
@@ -4209,14 +4209,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    5,
     5
    ]
   },
@@ -4225,14 +4225,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    7,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -4240,15 +4240,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ]
   },
@@ -4257,14 +4257,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -4272,15 +4272,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    11,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    11,
+    4,
+    5,
     6
    ]
   },
@@ -4304,15 +4304,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    7,
+    5,
+    5,
     5
    ]
   },
@@ -4321,14 +4321,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    9,
+    2,
+    5,
     6
    ]
   },
@@ -4336,15 +4336,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    5,
     6,
-    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    5,
     6,
-    8,
     7
    ]
   },
@@ -4400,15 +4400,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -4417,14 +4417,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    7,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    4,
+    4,
     4
    ]
   },
@@ -4432,31 +4432,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    7,
+    1,
+    4,
     3
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    7,
+    1,
+    4,
     3
    ]
   },
   "TA23_48846": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    12,
+    6,
+    6,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    12,
+    6,
+    6,
     6
    ]
   },
@@ -4478,33 +4478,33 @@
   },
   "TA23_50252": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
-    9,
+    5,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    9,
+    5,
     5
    ]
   },
   "TA23_50262": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    12,
+    4,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    12,
+    4,
+    5,
     6
    ]
   },
@@ -4512,31 +4512,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ]
   },
   "TA23_50396": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
@@ -4544,15 +4544,15 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ]
   },
@@ -4593,14 +4593,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    4,
     4
    ]
   },
@@ -4625,14 +4625,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -4657,14 +4657,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    12,
+    4,
+    7,
     8
    ]
   },
@@ -4686,17 +4686,17 @@
   },
   "TA23_51627": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ]
   },
@@ -4704,15 +4704,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    8,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    8,
+    1,
+    4,
     5
    ]
   },
@@ -4720,15 +4720,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    7,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    7,
+    7,
     7
    ]
   },
@@ -4736,15 +4736,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    3,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    3,
+    5,
     4
    ]
   },
@@ -4752,15 +4752,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    11,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    11,
+    5,
+    6,
     7
    ]
   },
@@ -4768,15 +4768,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    1,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    8,
+    1,
+    4,
     5
    ]
   },
@@ -4785,14 +4785,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    7,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -4840,7 +4840,7 @@
    "tl_roman": false,
    "tl_seg": [
     0,
-    12,
+    7,
     9
    ]
   },
@@ -4865,14 +4865,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    5,
     4
    ]
   },
@@ -4897,14 +4897,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    9,
+    0,
+    5,
     5
    ]
   },
@@ -4912,31 +4912,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    13,
+    3,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    13,
+    5,
+    7,
     7
    ]
   },
   "TA23_53005": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ]
   },
@@ -4961,14 +4961,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ]
   },
@@ -4992,31 +4992,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    16,
+    7,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    16,
+    7,
+    8,
     9
    ]
   },
   "TA23_53468": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     4,
-    8,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -5025,14 +5025,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    8,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -5040,15 +5040,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    9,
-    13,
+    2,
+    7,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    9,
-    13,
+    2,
+    7,
     11
    ]
   },
@@ -5056,15 +5056,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    13,
+    4,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    13,
+    4,
+    8,
     9
    ]
   },
@@ -5079,8 +5079,8 @@
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    16,
+    5,
+    9,
     10
    ]
   },
@@ -5089,14 +5089,14 @@
    "poj_roman": false,
    "poj_seg": [
     7,
-    15,
+    9,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     7,
-    15,
+    9,
     11
    ]
   },
@@ -5105,14 +5105,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    13,
+    4,
+    7,
     9
    ]
   },
@@ -5136,31 +5136,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ]
   },
   "TA23_54872": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ]
   },
@@ -5168,15 +5168,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    9,
+    0,
+    7,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    9,
+    0,
+    7,
     6
    ]
   },
@@ -5184,15 +5184,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ]
   },
@@ -5200,15 +5200,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    1,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    1,
+    5,
     7
    ]
   },
@@ -5217,14 +5217,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    7,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    7,
+    4,
     6
    ]
   },
@@ -5233,14 +5233,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    12,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    4,
+    5,
     6
    ]
   },
@@ -5262,33 +5262,33 @@
   },
   "TA23_55056": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ]
   },
   "TA23_55085": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -5296,15 +5296,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    8,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    8,
     6
    ]
   },
@@ -5328,15 +5328,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     5,
-    9,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     5,
-    9,
     7
    ]
   },
@@ -5344,15 +5344,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    14,
+    3,
+    6,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    14,
+    3,
+    6,
     9
    ]
   },
@@ -5365,10 +5365,10 @@
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    3,
+    5,
     4
    ]
   },
@@ -5377,14 +5377,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    9,
+    2,
+    4,
     4
    ]
   },
@@ -5409,30 +5409,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    7,
     8
    ]
   },
   "TA23_58331": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
-    13,
+    5,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    13,
+    8,
     8
    ]
   },
@@ -5472,31 +5472,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    8,
+    2,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    8,
+    2,
+    6,
     6
    ]
   },
   "TA23_58364": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -5521,14 +5521,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    11,
+    7,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    11,
+    7,
     6
    ]
   },
@@ -5552,15 +5552,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    13,
+    3,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    13,
+    4,
+    8,
     10
    ]
   },
@@ -5568,15 +5568,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    11,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    11,
+    4,
+    5,
     6
    ]
   },
@@ -5614,17 +5614,17 @@
   },
   "TA23_58431": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    1,
     2,
-    6,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    1,
     2,
-    6,
     4
    ]
   },
@@ -5632,15 +5632,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ]
   },
@@ -5664,47 +5664,47 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    12,
+    5,
+    6,
     7
    ]
   },
   "TA23_59770": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    6,
+    3,
+    3,
     3
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    6,
+    3,
+    3,
     3
    ]
   },
   "TA23_59771": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    10,
+    3,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    10,
+    3,
+    5,
     5
    ]
   },
@@ -5728,15 +5728,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    15,
+    5,
+    11,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    15,
+    5,
+    11,
     9
    ]
   },
@@ -5745,30 +5745,30 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
   "TA23_61829": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -5777,14 +5777,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    6,
     7
    ]
   },
@@ -5792,8 +5792,8 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    8,
-    12,
+    4,
+    7,
     10
    ],
    "tl_han": false,
@@ -5824,15 +5824,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    11,
+    3,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    11,
+    3,
+    6,
     7
    ]
   },
@@ -5854,17 +5854,17 @@
   },
   "TA23_62879": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -5888,15 +5888,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    8,
-    16,
+    3,
+    9,
     12
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    8,
-    16,
+    6,
+    9,
     12
    ]
   },
@@ -5904,15 +5904,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    4,
+    5,
     6
    ]
   },
@@ -5920,31 +5920,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    14,
+    4,
+    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    14,
+    4,
+    8,
     7
    ]
   },
   "TA23_63983": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    10,
+    4,
+    5,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    10,
+    4,
+    5,
     6
    ]
   },
@@ -5952,15 +5952,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    16,
+    5,
+    9,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    16,
+    5,
+    9,
     11
    ]
   },
@@ -5968,15 +5968,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    15,
+    7,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    15,
+    7,
+    8,
     9
    ]
   },
@@ -5985,14 +5985,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    11,
+    5,
     6
    ]
   },
@@ -6001,14 +6001,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    10,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     5,
-    13,
+    10,
     8
    ]
   },
@@ -6030,33 +6030,33 @@
   },
   "TA23_64055": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
   "TA23_65958": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -6064,15 +6064,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    6,
+    6,
     6
    ]
   },
@@ -6112,15 +6112,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    10,
+    2,
+    6,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    10,
+    2,
+    6,
     4
    ]
   },
@@ -6128,15 +6128,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    8,
-    8,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    8,
-    8,
+    4,
+    6,
     8
    ]
   },
@@ -6144,8 +6144,8 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    13,
+    6,
+    7,
     8
    ],
    "tl_han": false,
@@ -6160,15 +6160,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    15,
+    2,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    15,
+    2,
+    8,
     9
    ]
   },
@@ -6177,14 +6177,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    8,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    16,
+    2,
+    8,
     11
    ]
   },
@@ -6257,14 +6257,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    5,
     6
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    3,
-    10,
+    4,
+    5,
     6
    ]
   },
@@ -6272,15 +6272,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    4,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    4,
+    6,
     6
    ]
   },
@@ -6288,15 +6288,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    12,
+    2,
+    11,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    12,
+    2,
+    11,
     6
    ]
   },
@@ -6305,14 +6305,14 @@
    "poj_roman": false,
    "poj_seg": [
     1,
-    7,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    2,
+    4,
     4
    ]
   },
@@ -6336,15 +6336,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    1,
     5,
-    11,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    1,
     5,
-    11,
     8
    ]
   },
@@ -6353,14 +6353,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    12,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    12,
+    7,
     8
    ]
   },
@@ -6368,15 +6368,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    6,
+    1,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    1,
+    3,
     4
    ]
   },
@@ -6398,17 +6398,17 @@
   },
   "TA23_68661": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    8,
-    10,
+    1,
+    6,
     9
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    8,
-    10,
+    1,
+    6,
     9
    ]
   },
@@ -6416,15 +6416,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    6,
+    0,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    0,
+    4,
     4
    ]
   },
@@ -6464,15 +6464,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    13,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    13,
+    5,
+    6,
     7
    ]
   },
@@ -6496,15 +6496,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    9,
+    2,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    9,
+    2,
+    5,
     5
    ]
   },
@@ -6512,15 +6512,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    5,
+    6,
     7
    ]
   },
@@ -6558,33 +6558,33 @@
   },
   "TA23_70350": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    10,
+    5,
+    6,
     7
    ]
   },
   "TA23_70385": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    6,
+    1,
+    3,
     5
    ]
   },
@@ -6608,15 +6608,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    7,
+    1,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    7,
+    1,
+    4,
     4
    ]
   },
@@ -6624,31 +6624,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    12,
-    16,
+    1,
+    9,
     14
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    12,
-    16,
+    4,
+    9,
     14
    ]
   },
   "TA23_71874": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    2,
+    3,
     4
    ]
   },
@@ -6656,31 +6656,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    12,
+    2,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    12,
+    2,
+    7,
     8
    ]
   },
   "TA23_71935": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    10,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    10,
+    3,
+    4,
     5
    ]
   },
@@ -6689,14 +6689,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    7,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -6704,15 +6704,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    14,
+    4,
+    7,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    14,
+    4,
+    7,
     10
    ]
   },
@@ -6721,14 +6721,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    9,
+    3,
+    4,
     5
    ]
   },
@@ -6753,14 +6753,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    6,
+    3,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    6,
+    3,
     5
    ]
   },
@@ -6769,14 +6769,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -6785,14 +6785,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -6801,14 +6801,14 @@
    "poj_roman": false,
    "poj_seg": [
     5,
-    13,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     5,
-    13,
+    7,
     9
    ]
   },
@@ -6816,15 +6816,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    7,
+    2,
+    4,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    7,
+    2,
+    4,
     3
    ]
   },
@@ -6832,15 +6832,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    9,
-    11,
+    2,
+    6,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    9,
-    11,
+    2,
+    6,
     10
    ]
   },
@@ -6864,15 +6864,15 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    12,
+    5,
+    5,
     5
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    12,
+    5,
+    5,
     5
    ]
   },
@@ -6881,14 +6881,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    7,
     7
    ]
   },
@@ -6897,14 +6897,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    6,
+    1,
+    4,
     4
    ]
   },
@@ -6913,14 +6913,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    8,
+    3,
     5
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
     2,
-    8,
+    3,
     5
    ]
   },
@@ -6928,31 +6928,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    9,
+    2,
+    5,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    9,
+    2,
+    5,
     8
    ]
   },
   "TA23_74399": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    7,
+    3,
+    5,
     4
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    3,
+    5,
     4
    ]
   },
@@ -6960,15 +6960,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    9,
+    4,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    9,
+    4,
+    6,
     8
    ]
   },
@@ -6977,14 +6977,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    9,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    14,
+    9,
     7
    ]
   },
@@ -6993,14 +6993,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    6,
     6
    ]
   },
@@ -7008,31 +7008,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    14,
+    2,
+    7,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    14,
+    2,
+    7,
     10
    ]
   },
   "TA23_75491": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    3,
     6,
-    12,
     9
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    3,
     6,
-    12,
     9
    ]
   },
@@ -7041,14 +7041,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    6,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    10,
+    4,
+    6,
     5
    ]
   },
@@ -7056,15 +7056,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    15,
+    5,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    15,
+    5,
+    8,
     9
    ]
   },
@@ -7072,15 +7072,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    7,
+    1,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    7,
+    1,
+    4,
     4
    ]
   },
@@ -7089,14 +7089,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    6,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
-    10,
+    6,
     6
    ]
   },
@@ -7104,31 +7104,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     5,
-    11,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     5,
-    11,
     8
    ]
   },
   "TA23_76029": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    12,
+    7,
+    7,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    12,
+    7,
+    7,
     7
    ]
   },
@@ -7136,15 +7136,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    14,
+    4,
+    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    14,
+    4,
+    8,
     7
    ]
   },
@@ -7152,15 +7152,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    13,
+    6,
+    8,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    13,
+    6,
+    8,
     7
    ]
   },
@@ -7169,14 +7169,14 @@
    "poj_roman": false,
    "poj_seg": [
     3,
-    8,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    8,
+    1,
+    4,
     5
    ]
   },
@@ -7201,14 +7201,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    10,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    10,
+    6,
     6
    ]
   },
@@ -7232,31 +7232,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    2,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    2,
+    6,
     8
    ]
   },
   "TA23_78253": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    6,
-    6,
+    0,
+    1,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    6,
-    6,
+    0,
+    1,
     6
    ]
   },
@@ -7264,15 +7264,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    7,
+    2,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    7,
+    0,
+    4,
     6
    ]
   },
@@ -7280,31 +7280,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    1,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    1,
+    6,
     6
    ]
   },
   "TA23_78346": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    8,
+    1,
+    3,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    8,
+    1,
+    3,
     6
    ]
   },
@@ -7328,15 +7328,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    12,
+    5,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    12,
+    5,
+    7,
     7
    ]
   },
@@ -7345,14 +7345,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    10,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    10,
+    7,
     7
    ]
   },
@@ -7360,47 +7360,47 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    3,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    3,
+    6,
     8
    ]
   },
   "TA23_79426": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    11,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    11,
+    4,
+    4,
     4
    ]
   },
   "TA23_79427": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -7409,14 +7409,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    11,
+    7,
     8
    ]
   },
@@ -7424,15 +7424,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    15,
+    4,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    15,
+    4,
+    7,
     7
    ]
   },
@@ -7457,14 +7457,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    4,
     4
    ]
   },
@@ -7504,15 +7504,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    8,
+    1,
+    4,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    8,
+    1,
+    4,
     7
    ]
   },
@@ -7553,14 +7553,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
@@ -7584,15 +7584,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    16,
+    2,
+    9,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    16,
+    7,
+    9,
     10
    ]
   },
@@ -7616,15 +7616,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    2,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    9,
+    2,
+    4,
     6
    ]
   },
@@ -7632,15 +7632,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    11,
+    3,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    11,
+    3,
+    6,
     7
    ]
   },
@@ -7648,15 +7648,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ]
   },
@@ -7665,14 +7665,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    11,
+    10,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    10,
+    7,
     6
    ]
   },
@@ -7685,10 +7685,10 @@
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    3,
     5,
-    9,
     7
    ]
   },
@@ -7713,14 +7713,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    15,
+    7,
     8
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    15,
+    7,
     8
    ]
   },
@@ -7728,15 +7728,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     4,
-    9,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     4,
-    9,
     6
    ]
   },
@@ -7761,14 +7761,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    12,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    12,
+    6,
     8
    ]
   },
@@ -7777,14 +7777,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    12,
+    7,
+    8,
     9
    ]
   },
@@ -7792,15 +7792,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    9,
+    4,
+    5,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    5,
     6
    ]
   },
@@ -7822,17 +7822,17 @@
   },
   "TA23_82190": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    8,
+    2,
+    4,
     3
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    8,
+    2,
+    4,
     3
    ]
   },
@@ -7857,14 +7857,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    14,
+    8,
     9
    ]
   },
@@ -7888,8 +7888,8 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    13,
+    7,
+    7,
     7
    ],
    "tl_han": false,
@@ -7918,17 +7918,17 @@
   },
   "TA23_82899": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    15,
+    5,
+    7,
     9
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    15,
+    5,
+    7,
     9
    ]
   },
@@ -7937,14 +7937,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    6,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    6,
     6
    ]
   },
@@ -7953,30 +7953,30 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    10,
+    7,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    10,
+    7,
     6
    ]
   },
   "TA23_82931": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
+    1,
     3,
-    7,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
+    1,
     3,
-    7,
     5
    ]
   },
@@ -7984,15 +7984,15 @@
    "poj_han": true,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": true,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -8001,30 +8001,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    3,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    10,
+    3,
     6
    ]
   },
   "TA23_82976": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    11,
+    6,
+    6,
     6
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    11,
+    6,
+    6,
     6
    ]
   },
@@ -8032,31 +8032,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    12,
+    3,
+    7,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    12,
+    5,
+    7,
     6
    ]
   },
   "TA23_83005": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    7,
+    1,
+    4,
     3
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    7,
+    2,
+    4,
     3
    ]
   },
@@ -8064,15 +8064,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
@@ -8080,15 +8080,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    9,
+    3,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    9,
+    3,
+    4,
     5
    ]
   },
@@ -8096,31 +8096,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    1,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     3,
-    11,
+    6,
     7
    ]
   },
   "TA23_83083": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    10,
+    5,
+    5,
     5
    ]
   },
@@ -8129,14 +8129,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -8145,14 +8145,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    5,
     7
    ]
   },
@@ -8160,15 +8160,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    14,
+    5,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    14,
+    5,
+    7,
     8
    ]
   },
@@ -8177,23 +8177,23 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    6,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    6,
     8
    ]
   },
   "TA23_84319": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    6,
+    4,
+    4,
     4
    ],
    "tl_han": false,
@@ -8208,15 +8208,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    7,
-    13,
+    1,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    13,
+    1,
+    8,
     9
    ]
   },
@@ -8224,15 +8224,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    6,
+    2,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    6,
+    2,
+    5,
     5
    ]
   },
@@ -8257,30 +8257,30 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    13,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    13,
+    7,
     8
    ]
   },
   "TA23_84794": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
-    7,
+    5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
-    7,
+    5,
     5
    ]
   },
@@ -8288,31 +8288,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
   "TA23_84803": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ]
   },
@@ -8336,15 +8336,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -8352,15 +8352,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     5,
-    10,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     5,
-    10,
     7
    ]
   },
@@ -8368,15 +8368,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    16,
+    6,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    16,
+    6,
+    8,
     10
    ]
   },
@@ -8400,15 +8400,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    5,
-    11,
+    2,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    5,
-    11,
+    2,
+    6,
     7
    ]
   },
@@ -8417,14 +8417,14 @@
    "poj_roman": false,
    "poj_seg": [
     4,
-    12,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     4,
-    12,
+    7,
     8
    ]
   },
@@ -8432,15 +8432,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ]
   },
@@ -8448,15 +8448,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    15,
+    5,
+    7,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    15,
+    7,
+    7,
     7
    ]
   },
@@ -8464,15 +8464,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    6,
+    1,
+    4,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    6,
+    2,
+    4,
     3
    ]
   },
@@ -8481,14 +8481,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    9,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    14,
+    9,
     11
    ]
   },
@@ -8496,15 +8496,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    14,
+    3,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    14,
+    3,
+    7,
     9
    ]
   },
@@ -8512,15 +8512,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    8,
-    10,
+    3,
+    6,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    8,
-    10,
+    3,
+    6,
     9
    ]
   },
@@ -8528,15 +8528,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    14,
+    7,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    14,
+    7,
+    8,
     9
    ]
   },
@@ -8577,14 +8577,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    8,
+    4,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    4,
     6
    ]
   },
@@ -8592,15 +8592,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    4,
-    10,
+    3,
+    5,
     7
    ]
   },
@@ -8608,31 +8608,31 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    3,
     5,
-    9,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    3,
     5,
-    9,
     7
    ]
   },
   "TA23_89253": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    9,
+    3,
+    5,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    8,
+    5,
     4
    ]
   },
@@ -8640,15 +8640,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    12,
+    3,
+    10,
     6
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    12,
+    3,
+    10,
     6
    ]
   },
@@ -8656,15 +8656,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    10,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    10,
+    1,
+    4,
     5
    ]
   },
@@ -8688,15 +8688,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    6,
-    12,
+    3,
+    10,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    6,
-    12,
+    5,
+    10,
     9
    ]
   },
@@ -8705,14 +8705,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    16,
+    12,
     13
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    9,
     11,
-    15,
     13
    ]
   },
@@ -8720,15 +8720,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    14,
+    6,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    14,
+    6,
+    7,
     8
    ]
   },
@@ -8782,17 +8782,17 @@
   },
   "TA23_91676": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    14,
+    5,
+    6,
     7
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    14,
+    5,
+    6,
     7
    ]
   },
@@ -8801,14 +8801,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    10,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    9,
+    5,
+    5,
     5
    ]
   },
@@ -8817,14 +8817,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    15,
+    9,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    15,
+    9,
     9
    ]
   },
@@ -8897,14 +8897,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -8912,15 +8912,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
-    7,
+    4,
     5
    ]
   },
@@ -8928,15 +8928,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    7,
+    1,
+    4,
     5
    ]
   },
@@ -8945,14 +8945,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    14,
+    12,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    7,
-    13,
+    9,
+    11,
     10
    ]
   },
@@ -8961,14 +8961,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    16,
+    8,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    16,
+    8,
     11
    ]
   },
@@ -8993,14 +8993,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    7,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    7,
+    3,
     4
    ]
   },
@@ -9009,14 +9009,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    7,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    7,
     9
    ]
   },
@@ -9025,14 +9025,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    12,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    12,
+    7,
     8
    ]
   },
@@ -9041,14 +9041,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    7,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
-    6,
+    4,
     4
    ]
   },
@@ -9072,15 +9072,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    0,
-    7,
+    3,
+    3,
     3
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    0,
-    7,
+    3,
+    3,
     3
    ]
   },
@@ -9089,14 +9089,14 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    10,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    10,
+    5,
     5
    ]
   },
@@ -9150,17 +9150,17 @@
   },
   "TA23_95332": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    0,
-    7,
+    3,
+    3,
     3
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    0,
-    7,
+    3,
+    3,
     3
    ]
   },
@@ -9168,15 +9168,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    1,
-    8,
+    4,
+    4,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    1,
-    8,
+    4,
+    4,
     4
    ]
   },
@@ -9184,15 +9184,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    1,
     6,
-    11,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     6,
-    11,
     8
    ]
   },
@@ -9200,15 +9200,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    11,
+    5,
+    6,
     7
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    11,
+    5,
+    6,
     7
    ]
   },
@@ -9216,15 +9216,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    8,
-    14,
+    6,
+    9,
     11
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    8,
-    14,
+    6,
+    9,
     11
    ]
   },
@@ -9249,14 +9249,14 @@
    "poj_roman": false,
    "poj_seg": [
     5,
-    15,
+    8,
     10
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     5,
-    15,
+    8,
     10
    ]
   },
@@ -9280,15 +9280,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    3,
-    13,
+    5,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    3,
-    13,
+    5,
+    7,
     8
    ]
   },
@@ -9310,17 +9310,17 @@
   },
   "TA23_98287": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    13,
+    5,
+    7,
     7
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    13,
+    5,
+    7,
     7
    ]
   },
@@ -9345,30 +9345,30 @@
    "poj_roman": false,
    "poj_seg": [
     2,
-    6,
+    3,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     2,
-    6,
+    3,
     4
    ]
   },
   "TA23_98345": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    1,
-    7,
+    4,
+    4,
     4
    ]
   },
@@ -9384,7 +9384,7 @@
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -9393,30 +9393,30 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    9,
+    5,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    9,
+    5,
     9
    ]
   },
   "TA23_98522": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    2,
-    9,
+    3,
+    4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    2,
-    9,
+    3,
+    4,
     5
    ]
   },
@@ -9425,14 +9425,14 @@
    "poj_roman": false,
    "poj_seg": [
     0,
-    13,
+    7,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
     0,
-    13,
+    7,
     8
    ]
   },
@@ -9440,15 +9440,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    2,
     6,
-    11,
     8
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    2,
     6,
-    11,
     8
    ]
   },
@@ -9472,15 +9472,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    3,
+    4,
     5
    ]
   },
@@ -9504,15 +9504,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    2,
-    8,
+    5,
+    5,
     5
    ]
   },
@@ -9520,15 +9520,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
-    9,
-    9,
+    7,
+    8,
     9
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
-    9,
-    9,
+    7,
+    8,
     9
    ]
   },
@@ -9550,17 +9550,17 @@
   },
   "TA23_98996": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
-    5,
-    14,
+    3,
+    6,
     9
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
-    5,
-    14,
+    3,
+    6,
     9
    ]
   },
@@ -9568,15 +9568,15 @@
    "poj_han": false,
    "poj_roman": false,
    "poj_seg": [
+    0,
     3,
-    6,
     4
    ],
    "tl_han": false,
    "tl_roman": false,
    "tl_seg": [
+    0,
     3,
-    6,
     4
    ]
   },
