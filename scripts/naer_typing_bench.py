@@ -78,12 +78,15 @@ class BenchRow:
     words: tuple[int, ...] = ()  # syllables per corpus word (斷詞金標)
 
 
-def bench_rows(rows, limit: int = DEFAULT_LIMIT) -> list[BenchRow]:
-    """Held-out, all-hanzi sentences whose syllables align, in a stable order."""
+def bench_rows(rows, limit: int = DEFAULT_LIMIT) -> tuple[list[BenchRow], dict[str, int]]:
+    """Held-out, all-hanzi sentences whose syllables align, in a stable order,
+    plus coverage {held_out, eligible}: scores only speak for the eligible share."""
     picked: list[BenchRow] = []
+    held_out = 0
     for i, row in enumerate(rows):
         if i == 0 or len(row) < 3 or not is_holdout(row[0]):
             continue
+        held_out += 1
         units = _han_units(row[1])
         tokens, _ = _tl_tokens(row[2])
         if units is None or not tokens or any(u is None for u in units):
@@ -102,7 +105,7 @@ def bench_rows(rows, limit: int = DEFAULT_LIMIT) -> list[BenchRow]:
             continue
         picked.append(BenchRow(row[0], "".join(units), tuple(syllables), tuple(light), tuple(words)))  # type: ignore[arg-type]
     picked.sort(key=lambda r: _sort_key(r.naer_id))
-    return picked[:limit]
+    return picked[:limit], {"held_out": held_out, "eligible": len(picked)}
 
 
 def keys_tl(row: BenchRow) -> str:
@@ -160,10 +163,11 @@ def word_spans(text: str) -> tuple[int, ...]:
 
 def segment_counts(row: BenchRow, text: str) -> tuple[int, int, int]:
     """(matching word spans, predicted spans, gold spans); a commit whose
-    syllable count differs is all wrong (predicted spans = 0)."""
+    syllable count differs matches nothing, and its spans still count as
+    predicted (false positives)."""
     predicted = word_spans(text)
     if sum(predicted) != len(row.syllables):
-        return (0, 0, len(row.words))
+        return (0, len(predicted), len(row.words))
     gold = _spans(row.words)
     return (len(_spans(predicted) & gold), len(predicted), len(row.words))
 
@@ -228,7 +232,7 @@ def source_digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_bench(path: Path, limit: int = DEFAULT_LIMIT) -> list[BenchRow]:
+def load_bench(path: Path, limit: int = DEFAULT_LIMIT) -> tuple[list[BenchRow], dict[str, int]]:
     return bench_rows(read_xlsx_rows(path), limit)
 
 

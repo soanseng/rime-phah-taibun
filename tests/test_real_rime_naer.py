@@ -31,22 +31,31 @@ BASELINE_JSON = ROOT / "tests" / "fixtures" / "naer_typing_baseline.json"
 def naer_results(tmp_path_factory):
     if not NAER_XLSX.exists():
         pytest.skip(f"國教院語料無佇 {NAER_XLSX} (申請取得, 毋入 repo)")
-    rows = load_bench(NAER_XLSX)
+    rows, coverage = load_bench(NAER_XLSX)
     corpus = tmp_path_factory.mktemp("naer") / "naer_bench.tsv"
     corpus.write_text("\n".join(corpus_tsv_lines(rows)) + "\n", encoding="utf-8")
     patch = learning_off_patch((ROOT / "schema" / "phah_taibun.schema.yaml").read_text(encoding="utf-8"))
     states = _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(corpus),), custom_patch=patch)
-    return score(rows, states)
+    return score(rows, states), coverage
 
 
 def test_naer_typing_ratchet(naer_results):
+    naer_results, coverage = naer_results
     current = rates(naer_results)
-    print(f"\n國教院打字基準 {len(naer_results)} 句: {current}")
+    share = round(coverage["eligible"] / coverage["held_out"], 4)
+    covered = f"{coverage['eligible']}/{coverage['held_out']} held-out"
+    print(f"\n國教院打字基準 {len(naer_results)} 句 (覆蓋 {covered}): {current}")
     digest = source_digest(NAER_XLSX)
     if not BASELINE_JSON.exists():
         BASELINE_JSON.write_text(
             json.dumps(
-                {"source_sha256": digest, "rows": len(naer_results), "rates": current, "results": naer_results},
+                {
+                    "source_sha256": digest,
+                    "rows": len(naer_results),
+                    "coverage": coverage,
+                    "rates": current,
+                    "results": naer_results,
+                },
                 ensure_ascii=False,
                 indent=1,
                 sort_keys=True,
@@ -58,6 +67,8 @@ def test_naer_typing_ratchet(naer_results):
     baseline = json.loads(BASELINE_JSON.read_text(encoding="utf-8"))
     if baseline["source_sha256"] != digest:
         pytest.skip("data/naer 檔案佮基線無仝版 (刣掉基線檔重起基)")
+    base_cov = baseline["coverage"]
+    assert share >= round(base_cov["eligible"] / base_cov["held_out"], 4), f"覆蓋率降低: {coverage} < {base_cov}"
     assert set(baseline["results"]) == set(naer_results), "基準句變動: 抽樣規則抑語料改過"
     regressed = {k: (current[k], v) for k, v in baseline["rates"].items() if current[k] < v}
     flipped = {

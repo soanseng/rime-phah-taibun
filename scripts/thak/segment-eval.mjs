@@ -109,11 +109,14 @@ export function loadGolds(path = defaultKautian()) {
 }
 
 // 國教院 TAT_MOE held-out 金標（原句毋入 repo，干焦佇 data/）
+// 對袂齊的句毋評分；golds.total 記總句數，報表印覆蓋率
 export function loadTsvGolds(path) {
   const golds = [];
+  golds.total = 0;
   for (const line of readFileSync(path, "utf8").split("\n")) {
     const [han, tl] = line.split("\t");
     if (!han || !tl) continue;
+    golds.total++;
     const g = goldOf(han, tl);
     if (g) golds.push(g);
   }
@@ -126,7 +129,7 @@ if (import.meta.main) {
   const golds = naer ? loadTsvGolds(arg) : loadGolds(arg);
   const r = evaluate(segment, golds);
   console.log(
-    `${naer ? "國教院 held-out" : "教典例句"} ${r.sentences} 句：詞段 F1 ${(r.f1 * 100).toFixed(2)}%（P ${(r.P * 100).toFixed(2)} R ${(r.R * 100).toFixed(2)}），` +
+    `${naer ? "國教院 held-out" : "教典例句"} ${r.sentences}${golds.total ? `／${golds.total}` : ""} 句：詞段 F1 ${(r.f1 * 100).toFixed(2)}%（P ${(r.P * 100).toFixed(2)} R ${(r.R * 100).toFixed(2)}），` +
       `預設讀音逐音節 ${(r.reading * 100).toFixed(2)}%`,
   );
 }

@@ -35,12 +35,20 @@ def test_held_out_sentences_never_reach_the_statistics():
 
 
 def test_bench_takes_only_held_out_aligned_sentences():
-    rows = bench_rows(ROWS)
+    rows, coverage = bench_rows(ROWS)
     assert {r.naer_id for r in rows} == {"H4", "H7"}
+    assert coverage == {"held_out": 2, "eligible": 2}
     h7 = next(r for r in rows if r.naer_id == "H7")
     assert h7.hanzi == "轉來食飯"
     assert h7.syllables == ("tng2", "lai5", "tsiah8", "png7")
     assert h7.light == (False, True, False, False)
+
+
+def test_coverage_counts_held_out_sentences_the_bench_cannot_score():
+    """對袂齊的 held-out 句毋入評分, 但愛算入覆蓋率: 否則排掉難句分數反倒升。"""
+    rows, coverage = bench_rows([*ROWS, ("H16", "一个人", "tsi̍t ê"), ("H51", "123", "it-ji-sann")])
+    assert {r.naer_id for r in rows} == {"H4", "H7"}
+    assert coverage == {"held_out": 4, "eligible": 2}
 
 
 def test_toneless_keys_in_tl_and_in_poj_as_poj_users_type():
@@ -68,7 +76,7 @@ def test_benchmark_schema_patch_turns_learning_off():
 
 
 def test_score_reads_first_candidate_of_each_spelling():
-    rows = bench_rows(ROWS)
+    rows, _ = bench_rows(ROWS)
     lines = corpus_tsv_lines(rows)
     assert "H4#tl\t一个人\ttsit-e-lang" in lines and len(lines) == 4
     states = {
@@ -94,7 +102,10 @@ def test_segmentation_f1_counts_word_spans():
     row = BenchRow("X", "一个人", ("tsit8", "e5", "lang5"), (False,) * 3, (2, 1))
     assert segment_counts(row, "Tsi̍t ê lâng") == (1, 3, 2)
     assert segment_counts(row, "tsi̍t-ê lâng") == (2, 2, 2)
-    assert segment_counts(row, "tsi̍t-ê") == (0, 0, 2)
+    # 音節數無合: 無一个詞段算著, 送出的詞段猶原算預測 (精確度扣分)
+    assert segment_counts(row, "tsi̍t-ê") == (0, 1, 2)
+    assert segment_counts(row, "tsi̍t ê lâng ah") == (0, 4, 2)
+    assert segment_counts(row, "") == (0, 0, 2)
     results = {
         "X": {"tl_han": 1, "tl_roman": 1, "poj_han": 1, "poj_roman": 1, "tl_seg": [1, 3, 2], "poj_seg": [2, 2, 2]}
     }
