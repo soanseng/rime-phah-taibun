@@ -182,7 +182,7 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 予 Claude Code、Codex、Cursor 等 agent 檢查佮修正台文（Markdown、PPTX、AI 生成的內容）。規則佮[寫作檢查](https://taigi.anatomind.com/check/)仝一份：拼寫、音節、連字符、推薦用字（教育部／LKK）、華語直譯佮華語句式，閣有漢羅⇄羅馬字轉換。
 
-愛有 Node 18+ 抑是 Bun，無其他相依。干焦需要 [`agent/taigi-check/`](agent/taigi-check/) 這个資料夾：頭一擺執行會對網站下載規則佮詞典（約 10 MB，Cloudflare 靜態檔，免費），囥佇 `~/.cache/taigi-check/`，一工上濟更新一擺。
+愛有 Node 20.19+／22.12+ 抑是 Bun，無其他相依。干焦需要 [`agent/taigi-check/`](agent/taigi-check/) 這个資料夾：頭一擺執行會對網站下載規則佮詞典（約 10 MB，Cloudflare 靜態檔，免費），囥佇 `~/.cache/taigi-check/`，一工上濟更新一擺。
 
 ```bash
 # Skill（Claude Code；其他 agent 囥佇伊的 skills 資料夾）
