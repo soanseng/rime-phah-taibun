@@ -5,10 +5,10 @@
  },
  "rates": {
   "poj_han": 0.1767,
-  "poj_roman": 0.2033,
+  "poj_roman": 0.2133,
   "poj_seg": 0.3819,
   "tl_han": 0.1917,
-  "tl_roman": 0.225,
+  "tl_roman": 0.2383,
   "tl_seg": 0.4384
  },
  "results": {
@@ -1854,14 +1854,14 @@
   },
   "TA23_128078": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
     3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
     3,
@@ -2773,7 +2773,7 @@
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
     4,
@@ -4014,14 +4014,14 @@
   },
   "TA23_155611": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
     5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
     5,
@@ -4542,14 +4542,14 @@
   },
   "TA23_50404": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     2,
     3,
     4
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     2,
     3,
@@ -6725,7 +6725,7 @@
     5
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
     4,
@@ -6862,14 +6862,14 @@
   },
   "TA23_73675": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     5,
     5,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     5,
     5,
@@ -7982,14 +7982,14 @@
   },
   "TA23_82938": {
    "poj_han": true,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     3,
     4,
     5
    ],
    "tl_han": true,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     3,
     4,
@@ -9278,14 +9278,14 @@
   },
   "TA23_98258": {
    "poj_han": false,
-   "poj_roman": false,
+   "poj_roman": true,
    "poj_seg": [
     5,
     7,
     8
    ],
    "tl_han": false,
-   "tl_roman": false,
+   "tl_roman": true,
    "tl_seg": [
     5,
     7,
