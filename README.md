@@ -178,6 +178,25 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 | 華→台反查 | 有 | 無 | 無 |
 | 網頁工具 | 試拍、練習、聽寫、轉換、寫作檢查、詞彙、文法、檢定練習 | 無 | 無 |
 
+## AI agent 台文檢查（Skill／MCP）
+
+予 Claude Code、Codex、Cursor 等 agent 檢查佮修正台文（Markdown、PPTX、AI 生成的內容）。規則佮[寫作檢查](https://taigi.anatomind.com/check/)仝一份：拼寫、音節、連字符、推薦用字（教育部／LKK）、華語直譯佮華語句式，閣有漢羅⇄羅馬字轉換。
+
+愛有 Node 18+ 抑是 Bun，無其他相依。干焦需要 [`agent/taigi-check/`](agent/taigi-check/) 這个資料夾：頭一擺執行會對網站下載規則佮詞典（約 10 MB，Cloudflare 靜態檔，免費），囥佇 `~/.cache/taigi-check/`，一工上濟更新一擺。
+
+```bash
+# Skill（Claude Code；其他 agent 囥佇伊的 skills 資料夾）
+cp -r agent/taigi-check ~/.claude/skills/taigi-check
+
+# MCP（工具 taigi_check、taigi_convert）
+claude mcp add taigi-check -- node ~/.claude/skills/taigi-check/scripts/mcp.mjs
+# 其他 client：{"command": "node", "args": ["<路徑>/taigi-check/scripts/mcp.mjs"]}
+
+# 直接用 CLI
+node agent/taigi-check/scripts/taigi.mjs check 文章.md
+node agent/taigi-check/scripts/taigi.mjs fix 文章.md --cats spelling,hanji --write
+```
+
 ## 開發
 
 ```bash
@@ -201,6 +220,7 @@ lua/           Lua 擴充模組（20 個）
 opencc/        Emoji 詞語候選資料（rime-emoji）
 rime.lua       Lua 模組註冊（舊版 librime 相容）
 scripts/       資料處理腳本；scripts/thak/ 是網頁工具的資料管線
+agent/         AI agent 台文檢查（Skill＋MCP；用 docs/check 的規則）
 docs/          網站：首頁、try/ 試拍佮練習、convert/ vocab/ grammar/ 工具頁、使用說明
 tests/         pytest 測試（tests/js/ 是網頁練習的 node 測試）
 ```

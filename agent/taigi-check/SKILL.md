@@ -1,0 +1,50 @@
+---
+name: taigi-check
+description: 檢查佮修正台語文（台灣閩南語；漢羅、台羅 TL、白話字 POJ）——拼寫、音節、連字符、教育部推薦用字／LKK 用字、華語直譯佮華語句式，嘛會當漢羅⇄羅馬字轉換。Use when writing, proofreading, or fixing Taiwanese Hokkien (台語/台文/Tâi-gí/Taigi) in Markdown, PPTX, or generated text, or converting between Han-Lo and romanization.
+---
+
+# 台文檢查（寫台文 taigi-check）
+
+規則佮詞典佮 <https://taigi.anatomind.com/check/> 寫作檢查頁仝一份。
+工具是 `scripts/taigi.mjs`（Node 18+ 抑是 Bun；無外部相依）。
+頭一擺執行會對網站下載規則佮詞典（約 10 MB）到 `~/.cache/taigi-check/`，一工上濟更新一擺；`--refresh` 強制更新。
+
+## 指令
+
+```bash
+T=<this skill dir>/scripts/taigi.mjs
+node $T check FILE            # 列問題：FILE:行:欄 [分類] 說明 → 建議
+node $T check FILE --json     # JSON：line, col, start, end, cat, text, msg, fix?
+node $T fix FILE --cats spelling,hanji          # 輸出套用建議的全文（--write 寫回）
+echo '我欲去食飯' | node $T roman               # 漢羅 → 台羅＋白話字
+echo 'Guá beh khì tsia̍h-pn̄g' | node $T han     # 羅馬字 → 漢羅（實驗性）
+```
+
+選項：`--mode moe|lkk`（預設 moe＝教育部推薦用字；使用者講「LKK」、「李江却」、「漢羅台文」才用 lkk）、
+`--target tl|poj`（羅馬字統一；預設照文中多數）、`--md`（`.md` 自動：略過程式碼、網址、HTML）。
+
+分類（`cat`）：spelling 拼寫、syllable 音節、hyphen 連字符、hanji 用字、calque 華語直譯／輕聲、
+hoabun 華語用字、grammar 華語句式、legacy 舊式寫法（提醒，毋是錯）。
+
+## 做法
+
+1. **Markdown／純文字**：`check` 看清單 → 判斷 → 用 edit 逐條改，抑是 `fix --cats …` 套用。
+2. **PPTX**（愛有 `officecli`）：
+   - `officecli view deck.pptx text` 提文字（逐張投影片），寫入暫存檔或 stdin 予 `check`。
+   - 修改用 `officecli set deck.pptx '/slide[N]' --find '<原文>' --replace '<改好>'`：保留字型格式。
+     find 字串愛夠長、會當唯一對著（包含前後幾字），莫干焦一个字（「要」會共全張投影片的「要」攏換掉）。
+   - 改了後閣 `view text` ＋ `check` 一擺確認。
+3. **家己生成台文**：寫好先 `check`，修到無 spelling／syllable／hanji 問題才交出去。
+
+## 判斷原則
+
+- `spelling`、`hyphen`、`hanji` 的 `fix` 是機械替換，大部分會當直接採用；`legacy` 干焦提醒，毋免改。
+- `grammar`、`calque`、`hoabun` 是華語痕跡的提醒，有時陣有 `fix`，愛看上下文：引用、專有名詞、刁故意寫華語的，莫改。
+- `syllable` 會共英文詞（see、and、API）當做拍毋著的音節：英文、程式名、人名就略過。
+- 毋通家己改用字標準：使用者文件已經用 LKK 抑是全羅，就照伊的標準，`--mode`／`--target` 對齊。
+- `han` 轉出來的同音詞（例：si 是/時/死）愛檢查；`roman` 出現 `⟨字⟩` 表示詞典查無，愛人工標讀音。
+- 回報使用者：改幾條、略過啥物（佮理由）。
+
+## MCP
+
+仝款的功能嘛有 stdio MCP server：`node scripts/mcp.mjs`（工具 `taigi_check`、`taigi_convert`）。

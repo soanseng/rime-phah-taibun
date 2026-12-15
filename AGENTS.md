@@ -122,6 +122,9 @@ rime-phah-taibun/
 │   └── _redirects                 # Cloudflare 靜態資產轉址
 ├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）
 ├── extension/                     # 瀏覽器擴充功能原始碼（build_extension.py 打包）：content script 浮動候選框、engine-host（worker RPC）、controller、popup
+├── agent/taigi-check/             # AI agent 台文檢查：SKILL.md＋scripts/taigi.mjs（CLI／程式庫：check、fix、roman、han）＋scripts/mcp.mjs（stdio MCP，無相依）
+│                                   #   直接 import docs/check/check-core.js、docs/thak/js/dict.js；repo 外執行就對 taigi.anatomind.com 靜態檔鏡像（ETag，一工一擺；毋用 Worker，維持 Cloudflare 免費方案）
+│                                   #   改 check-core／dict.js 的 export 愛顧 agent 相容（tests/js/agent-taigi.test.mjs）
 ├── install.sh / install_windows.ps1
 └── tests/                         # pytest（25 個測試檔＋conftest/rime_smoke.cpp）
     ├── test_real_rime.py          # ★ 真 librime 整合測試（無 librime 則 skip）
