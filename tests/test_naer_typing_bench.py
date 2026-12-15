@@ -87,9 +87,11 @@ def test_score_reads_first_candidate_of_each_spelling():
     results = score(rows, states)
     assert results["H4"] == {
         "tl_han": True,
+        "tl_hanlo": True,
         "tl_roman": True,
         "tl_seg": [3, 3, 3],  # Tsi̍t ê lâng: 3 詞, 金標 3 詞全對
         "poj_han": True,
+        "poj_hanlo": True,
         "poj_roman": False,
         "poj_seg": [3, 3, 3],
     }
@@ -107,7 +109,16 @@ def test_segmentation_f1_counts_word_spans():
     assert segment_counts(row, "tsi̍t ê lâng ah") == (0, 4, 2)
     assert segment_counts(row, "") == (0, 0, 2)
     results = {
-        "X": {"tl_han": 1, "tl_roman": 1, "poj_han": 1, "poj_roman": 1, "tl_seg": [1, 3, 2], "poj_seg": [2, 2, 2]}
+        "X": {
+            "tl_han": 1,
+            "tl_hanlo": 1,
+            "tl_roman": 1,
+            "poj_han": 1,
+            "poj_hanlo": 1,
+            "poj_roman": 1,
+            "tl_seg": [1, 3, 2],
+            "poj_seg": [2, 2, 2],
+        }
     }
     assert rates(results)["tl_seg"] == 0.4 and rates(results)["poj_seg"] == 1.0
 
@@ -133,3 +144,26 @@ def test_hanlo_candidate_with_lkk_roman_word_counts_as_right():
     assert not same_hanlo("一拄著睏難", row)
     light = BenchRow("Y", "講矣", ("kong2", "ah4"), (False, True), (2,))
     assert same_hanlo("講--矣", light)  # 輕聲記號毋是另外一个詞
+
+
+def test_strict_hanzi_kept_beside_hanlo_compatibility():
+    """漢羅相容 (tú 讀音著) 另外報, 嚴格漢字 top-1 毋變: 同音錯字袂使予排序分數虛高。"""
+    rows, _ = bench_rows(ROWS)
+    states = {
+        "H4#tl": {"candidates": [{"text": "一个人", "comment": ""}], "commit": ""},
+        "H4#poj": {"candidates": [{"text": "tsi̍t个人", "comment": ""}], "commit": ""},
+    }
+    h4 = score(rows, states)["H4"]
+    assert (h4["tl_han"], h4["tl_hanlo"]) == (True, True)
+    assert (h4["poj_han"], h4["poj_hanlo"]) == (False, True)
+    assert "tl_hanlo" in rates(score(rows, states))
+
+
+def test_final_test_split_is_disjoint_from_the_dev_split():
+    """開發集 (棘輪、看錯誤調參) 佮最後測試集無重疊: 測試集分數才算泛化。"""
+    many = [HEADER] + [(f"H{i}", "一个人", "tsi̍t ê lâng") for i in range(2000)]
+    dev, cov = bench_rows(many, limit=5)
+    test, cov_t = bench_rows(many, limit=5, split="test")
+    assert len(dev) == len(test) == 5
+    assert not {r.naer_id for r in dev} & {r.naer_id for r in test}
+    assert cov == cov_t

@@ -243,7 +243,8 @@ uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 d
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
 
 # === 國教院 TAT_MOE（data/naer/apply-template.xlsx，申請取得，毋入 repo）===
-uv run pytest tests/test_real_rime_naer.py -m real_rime -s   # TL／POJ 打字基準（約 20 分鐘；刣掉基線檔重起基）
+uv run pytest tests/test_real_rime_naer.py -m real_rime -s   # TL／POJ 打字基準開發集棘輪（約 20 分鐘；刣掉基線檔重起基）
+NAER_FINAL_TEST=1 uv run pytest tests/test_real_rime_naer.py -m real_rime -s -k final   # 最後測試集：毋看錯誤、毋調參，干焦報分數
 uv run python scripts/build_naer_review.py candidates --identity data/naer_identity.tsv --dict schema/phah_taibun.dict.yaml --review scripts/naer_lexicon_review.tsv
 uv run python scripts/naer_typing_bench.py --input data/naer/apply-template.xlsx --gold-out data/naer_gold.tsv && bun scripts/thak/segment-eval.mjs data/naer_gold.tsv
 

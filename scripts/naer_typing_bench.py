@@ -79,9 +79,13 @@ class BenchRow:
     words: tuple[int, ...] = ()  # syllables per corpus word (斷詞金標)
 
 
-def bench_rows(rows, limit: int = DEFAULT_LIMIT) -> tuple[list[BenchRow], dict[str, int]]:
+def bench_rows(rows, limit: int = DEFAULT_LIMIT, split: str = "dev") -> tuple[list[BenchRow], dict[str, int]]:
     """Held-out, all-hanzi sentences whose syllables align, in a stable order,
-    plus coverage {held_out, eligible}: scores only speak for the eligible share."""
+    plus coverage {held_out, eligible}: scores only speak for the eligible share.
+
+    split "dev": the first `limit` (ratchet; failures get inspected and tuned
+    against). split "test": the next `limit`, disjoint and never inspected,
+    for a final generalization read."""
     picked: list[BenchRow] = []
     held_out = 0
     for i, row in enumerate(rows):
@@ -106,7 +110,8 @@ def bench_rows(rows, limit: int = DEFAULT_LIMIT) -> tuple[list[BenchRow], dict[s
             continue
         picked.append(BenchRow(row[0], "".join(units), tuple(syllables), tuple(light), tuple(words)))  # type: ignore[arg-type]
     picked.sort(key=lambda r: _sort_key(r.naer_id))
-    return picked[:limit], {"held_out": held_out, "eligible": len(picked)}
+    start = 0 if split == "dev" else limit
+    return picked[start : start + limit], {"held_out": held_out, "eligible": len(picked)}
 
 
 def keys_tl(row: BenchRow) -> str:
@@ -226,7 +231,11 @@ def score(rows: list[BenchRow], states: dict[str, dict]) -> dict[str, dict[str, 
         for spelling in ("tl", "poj"):
             state = states.get(f"{row.naer_id}#{spelling}", {})
             cands = state.get("candidates", [])
-            entry[f"{spelling}_han"] = bool(cands) and same_hanlo(cands[0]["text"], row)
+            top = cands[0]["text"] if cands else ""
+            # strict: the hanzi themselves; hanlo: an LKK roman word that
+            # spells the gold reading also counts (could hide a homophone)
+            entry[f"{spelling}_han"] = bool(cands) and same_hanzi(top, row.hanzi)
+            entry[f"{spelling}_hanlo"] = bool(cands) and same_hanlo(top, row)
             entry[f"{spelling}_roman"] = reading_matches(row, text_reading(state.get("commit", "")))
             entry[f"{spelling}_seg"] = list(segment_counts(row, state.get("commit", "")))
         results[row.naer_id] = entry
@@ -234,8 +243,8 @@ def score(rows: list[BenchRow], states: dict[str, dict]) -> dict[str, dict[str, 
 
 
 def rates(results: dict[str, dict]) -> dict[str, float]:
-    """Hit rates for *_han / *_roman; micro word-span F1 for *_seg (全羅 斷詞)."""
-    keys = ("tl_han", "tl_roman", "poj_han", "poj_roman")
+    """Hit rates for *_han / *_hanlo / *_roman; micro word-span F1 for *_seg (全羅 斷詞)."""
+    keys = ("tl_han", "tl_hanlo", "tl_roman", "poj_han", "poj_hanlo", "poj_roman")
     n = len(results) or 1
     out = {k: round(sum(r[k] for r in results.values()) / n, 4) for k in keys}
     for spelling in ("tl", "poj"):
@@ -265,8 +274,8 @@ def source_digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_bench(path: Path, limit: int = DEFAULT_LIMIT) -> tuple[list[BenchRow], dict[str, int]]:
-    return bench_rows(read_xlsx_rows(path), limit)
+def load_bench(path: Path, limit: int = DEFAULT_LIMIT, split: str = "dev") -> tuple[list[BenchRow], dict[str, int]]:
+    return bench_rows(read_xlsx_rows(path), limit, split)
 
 
 def held_out_pairs(rows) -> list[tuple[str, str]]:

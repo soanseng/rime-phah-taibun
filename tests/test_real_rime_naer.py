@@ -15,6 +15,7 @@ ID、對錯佮命中率。刣掉基線檔就會照這擺結果重起基。
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
 
@@ -27,16 +28,32 @@ NAER_XLSX = ROOT / "data" / "naer" / "apply-template.xlsx"
 BASELINE_JSON = ROOT / "tests" / "fixtures" / "naer_typing_baseline.json"
 
 
-@pytest.fixture(scope="module")
-def naer_results(tmp_path_factory):
+def _run_split(tmp_path_factory, split: str):
     if not NAER_XLSX.exists():
         pytest.skip(f"國教院語料無佇 {NAER_XLSX} (申請取得, 毋入 repo)")
-    rows, coverage = load_bench(NAER_XLSX)
-    corpus = tmp_path_factory.mktemp("naer") / "naer_bench.tsv"
+    rows, coverage = load_bench(NAER_XLSX, split=split)
+    corpus = tmp_path_factory.mktemp("naer") / f"naer_{split}.tsv"
     corpus.write_text("\n".join(corpus_tsv_lines(rows)) + "\n", encoding="utf-8")
     patch = learning_off_patch((ROOT / "schema" / "phah_taibun.schema.yaml").read_text(encoding="utf-8"))
     states = _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(corpus),), custom_patch=patch)
     return score(rows, states), coverage
+
+
+@pytest.fixture(scope="module")
+def naer_results(tmp_path_factory):
+    return _run_split(tmp_path_factory, "dev")
+
+
+@pytest.mark.skipif(not os.environ.get("NAER_FINAL_TEST"), reason="最後測試集干焦評估一擺: NAER_FINAL_TEST=1 才跑")
+def test_naer_final_test_split(tmp_path_factory):
+    """最後測試集 (bench_rows split="test"): 毋看錯誤、毋調參, 干焦報分數。
+
+    開發集 (棘輪) 的句已經用來揣錯誤、調排序, 分數毋是泛化; 這組才是。
+    """
+    results, coverage = _run_split(tmp_path_factory, "test")
+    covered = f"{coverage['eligible']}/{coverage['held_out']} held-out"
+    print(f"\n國教院最後測試集 {len(results)} 句 (覆蓋 {covered}): {rates(results)}")
+    assert results
 
 
 def test_naer_typing_ratchet(naer_results):
