@@ -68,8 +68,13 @@ class FakeRunner:
             Path(freq).write_text(FREQ_TSV, encoding="utf-8")
             if sentences:
                 Path(sentences).write_text(SENTENCE, encoding="utf-8")
+        if script == "extract_naer_freq.py":
+            Path(_value_after(cmd, "--identity-output")).write_text("作用\ttsok4-iong7\t3\n", encoding="utf-8")
+            Path(_value_after(cmd, "--freq-output")).write_text("tsok4-iong7\t3\n", encoding="utf-8")
+            Path(_value_after(cmd, "--bigram-output")).write_text("予\thoo7\t我\tgua2\t9\n", encoding="utf-8")
         if script == "extract_identity_freq.py" and freq:
             Path(freq).write_text("我\tgua2\t5\n", encoding="utf-8")
+            Path(_value_after(cmd, "--bigram-output")).write_text("一\ttsit8\t種\ttsiong2\t7\n", encoding="utf-8")
         if script == "convert_chhoetaigi.py" and freq:
             # --output of convert_chhoetaigi is the output *directory*;
             # the dictionary lands inside it.
@@ -83,13 +88,13 @@ class FakeRunner:
             if report:
                 Path(report).write_text("", encoding="utf-8")
         if script == "build_phrases.py" and freq:
-            Path(freq).write_text("食飯\ttsiah8 png7\t900\n", encoding="utf-8")
+            Path(freq).write_text("食飯\ttsiah8 png7\t900\n好矣\tho2 ah4\t616\n", encoding="utf-8")
         if script == "build_lighttone_entries.py" and freq:
             # 食飯 tsiah8␣␣png7 duplicates a core row's identity under the
             # double-space light-tone key at an absurd weight: the final
             # in-process invariant pass must cap it below the plain parent
             # (repro of the shipped inversion tng2␣␣lai5=7108 > tng2 lai5=3386).
-            Path(freq).write_text("阿\ta2\t300\n食飯\ttsiah8  png7\t9999\n", encoding="utf-8")
+            Path(freq).write_text("阿\ta2\t300\n食飯\ttsiah8  png7\t9999\n好矣\tho2 ah4\t505\n", encoding="utf-8")
         if script == "parse_lkk_rules.py" and freq:
             Path(freq).write_text("rules: {}\n", encoding="utf-8")
         if script == "parse_lighttone.py" and freq:
@@ -103,9 +108,7 @@ class FakeRunner:
         if script == "parse_stti.py" and freq:
             Path(freq).write_text("110\t110\tit4 it4 khong3\n", encoding="utf-8")
         if script == "parse_placenames.py" and freq:
-            Path(freq).write_text(
-                "左營\t左營\ttso2 iann5\t700\n新地名\t新地名\tsin1 tua7\t650\n", encoding="utf-8"
-            )
+            Path(freq).write_text("左營\t左營\ttso2 iann5\t700\n新地名\t新地名\tsin1 tua7\t650\n", encoding="utf-8")
         return SimpleNamespace(returncode=0)
 
     def index_of(self, script_name: str) -> int:
@@ -115,7 +118,9 @@ class FakeRunner:
         raise AssertionError(f"{script_name} was never invoked")
 
 
-def make_data_dir(root: Path, *, with_chhoetaigi: bool = True, with_lighttone: bool = True) -> Path:
+def make_data_dir(
+    root: Path, *, with_chhoetaigi: bool = True, with_lighttone: bool = True, with_naer: bool = False
+) -> Path:
     """Create a data/ tree whose every pipeline input exists as a marker."""
     data = root / "data"
     (data / "icorpus_ka1_han3-ji7" / "語料").mkdir(parents=True)
@@ -140,6 +145,9 @@ def make_data_dir(root: Path, *, with_chhoetaigi: bool = True, with_lighttone: b
         lt.mkdir(parents=True)
         (lt / "全部輕聲詞.csv").write_text("詞,音\n", encoding="utf-8")
     (data / "700iongji.csv").write_text("字,音\n", encoding="utf-8")
+    if with_naer:
+        (data / "naer").mkdir()
+        (data / "naer" / "apply-template.xlsx").write_bytes(b"")
     (data / "Taigi-Input-method-dictionary-supplement").mkdir()
     return data
 
@@ -183,6 +191,29 @@ class TestCorpusOrdering:
             "nmtl_freq.tsv",
             "kipsutian_sent_freq.tsv",
         }
+
+    def test_naer_corpus_feeds_tl_weights_phrases_and_hints(self, run_build, tmp_path):
+        """國教院例句: TL 詞頻入權重、相連詞身份入詞組; 詞身份次數干焦排提示例詞。
+
+        詞身份次數若入權重, 語料細, 無出現的同音字會予降 (圳 輸 俊) — 真引擎實測退步。
+        """
+        data = make_data_dir(tmp_path, with_naer=True)
+        runner = run_build(data, tmp_path / "schema")
+
+        def args_after(cmd, flag):
+            rest = cmd[cmd.index(flag) + 1 :]
+            end = next((i for i, a in enumerate(rest) if a.startswith("--")), len(rest))
+            return {Path(a).name for a in rest[:end]}
+
+        convert_i = runner.index_of("convert_chhoetaigi.py")
+        assert runner.index_of("extract_naer_freq.py") < convert_i
+        convert = runner.commands[convert_i]
+        assert "naer_freq.tsv" in args_after(convert, "--corpus-freq")
+        assert args_after(convert, "--identity-freq") == {"identity_freq.tsv"}
+        phrases = runner.commands[runner.index_of("build_phrases.py")]
+        assert args_after(phrases, "--identity-bigrams") == {"identity_bigrams.tsv", "naer_bigrams.tsv"}
+        hints = runner.commands[runner.index_of("build_homograph_hints.py")]
+        assert args_after(hints, "--identity-freq") == {"identity_freq.tsv", "naer_identity.tsv"}
 
     def test_late_corpora_extract_before_conversion(self, run_build, tmp_path):
         """nmtl/KipSutian extractors must precede convert_chhoetaigi."""
@@ -277,9 +308,7 @@ class TestMoeSourcesAppend:
         assert "新詞\tsin1 su5\t700\n" in dict_text  # supplement path untouched
 
         hoabun_cmd = runner.commands[runner.index_of("build_hoabun_map.py")]
-        extras = {
-            Path(hoabun_cmd[i + 1]).name for i, arg in enumerate(hoabun_cmd) if arg == "--extra-tsv"
-        }
+        extras = {Path(hoabun_cmd[i + 1]).name for i, arg in enumerate(hoabun_cmd) if arg == "--extra-tsv"}
         assert extras == {"stti_entries.tsv", "placename_entries.tsv"}
 
     def test_failed_parse_leaves_stale_tsv_unconsumed(self, run_build, tmp_path):
@@ -355,3 +384,12 @@ class TestLighttoneCap:
         lt = [ln for ln in lines if ln.split("\t")[:2] == ["食飯", "tsiah8  png7"]]
         assert max(parents) == 1536, "core parent row must survive the pipeline"
         assert lt == ["食飯\ttsiah8  png7\t1436"], "LT row must sit at parent-100 after Step 9"
+
+    def test_identity_mined_by_both_phrases_and_light_tone_is_appended_once(self, run_build, tmp_path):
+        """好矣 ho2 ah4: 詞組佮輕聲兩步攏對仝一本字典挖出來, 袂使重複 (validate 會擋 release)。"""
+        data = make_data_dir(tmp_path)
+        out = tmp_path / "schema"
+        run_build(data, out)
+
+        lines = (out / "phah_taibun.dict.yaml").read_text(encoding="utf-8").splitlines()
+        assert [ln.split("\t")[:2] for ln in lines].count(["好矣", "ho2 ah4"]) == 1

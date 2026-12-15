@@ -18,5 +18,6 @@ patch:
   - lua_filter@*phah_taibun_synonym
   - lua_filter@*phah_taibun_learn
   - lua_filter@*phah_taibun_long_word
+  - lua_filter@*phah_taibun_homograph
   - lua_filter@*phah_taibun_origin
   - uniquifier

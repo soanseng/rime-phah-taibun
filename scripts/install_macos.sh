@@ -680,6 +680,7 @@ SCHEMA_FILES=(
     "lighttone_rules.json"
     "moe700.yaml"
     "hoabun_map.txt"
+    "homograph_hints.txt"
     "phah_taibun.wordlist"
 )
 

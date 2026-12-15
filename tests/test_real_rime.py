@@ -224,6 +224,20 @@ def real_rime_written(tmp_path_factory):
     return _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(WRITTEN_CORPUS_TSV),))
 
 
+def test_homograph_candidate_names_its_other_reading(real_rime_states):
+    """拍 tsoh 干焦看會著 作 [tsoh]; 提示愛講出 作 閣有 tsok (工作、作者) 這个音。"""
+
+    def comment_of(label, text):
+        cands = real_rime_states[label]["candidates"]
+        return unicodedata.normalize("NFC", next(c["comment"] for c in cands if c["text"] == text))
+
+    assert "白" in comment_of("homograph_tsoh", "作")
+    assert "另 tsok" in comment_of("homograph_tsoh", "作")
+    assert "另 tiōng" in comment_of("homograph_tang", "重")
+    # 單一讀音的字無加註解
+    assert "另" not in comment_of("homograph_tang", "銅")
+
+
 def test_backtick_opens_symbol_menu(real_rime_states):
     state = real_rime_states["backtick"]
     assert state["count"] > 0

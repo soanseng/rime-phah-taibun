@@ -224,6 +224,14 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "backtick");
   api->clear_composition(session);
 
+  // 同字異音提示: single hanzi name their other readings (作 tsoh → 另 tsok).
+  for (const char* probe : {"tsoh", "tang"}) {
+    api->simulate_key_sequence(session, probe);
+    print_state(api, session, (std::string("homograph_") + probe).c_str());
+    api->clear_composition(session);
+  }
+  api->clear_composition(session);
+
   // 注音反查 (華→台): ~ + ㄔ (standard layout 't') surfaces Mandarin chars
   // annotated with Taiwanese readings. Space (NOT Tab — that only confirms
   // the Mandarin segment) hits phah_taibun_commit's reverse feed-back: the

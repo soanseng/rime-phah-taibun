@@ -155,6 +155,7 @@ PHAH_SCHEMA_FILES = [
     "phah_taibun.dict.yaml",
     "hanlo_rules.yaml",
     "hoabun_map.txt",
+    "homograph_hints.txt",
     "lighttone_rules.json",
     "moe700.yaml",
     "phah_taibun.wordlist",

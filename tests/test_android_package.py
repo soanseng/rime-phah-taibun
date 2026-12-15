@@ -30,6 +30,7 @@ REQUIRED_PHAH = [
     "phah_taibun.dict.yaml",
     "hanlo_rules.yaml",
     "hoabun_map.txt",
+    "homograph_hints.txt",
     "lighttone_rules.json",
     "moe700.yaml",
     "phah_taibun.wordlist",
@@ -109,7 +110,7 @@ def test_phah_only_overlay_carries_core_and_reverse_deps(tmp_path: Path) -> None
     for name in [*REQUIRED_PHAH, *REQUIRED_REVERSE, INSTALL_NAME, "rime.lua", "default.custom.yaml"]:
         assert name in names, f"缺少 {name}"
 
-    assert len(list((tree / "lua").glob("phah_taibun_*.lua"))) == 20
+    assert len(list((tree / "lua").glob("phah_taibun_*.lua"))) == 21
     assert not list((tree / "lua").glob("liu_*.lua"))
 
     rime_lua = (tree / "rime.lua").read_text(encoding="utf-8")

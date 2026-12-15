@@ -362,7 +362,7 @@ class TestHeuristicIdentityCoexistence:
             sentence_paths=[sent],
             output_path=out,
             min_count=5,
-            identity_bigrams_path=big,
+            identity_bigrams_paths=[big],
         )
         lines = out.read_text(encoding="utf-8").splitlines()
         keys = [tuple(row.split("\t")[:2]) for row in lines]

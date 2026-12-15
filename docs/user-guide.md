@@ -858,7 +858,7 @@ Step 3: 選字輸出
 
 ### 輕聲候選來源
 
-1. **字典內建**：29,000+ 筆輕聲詞條，從 6 個語料庫自動擷取，涵蓋常見的輕聲搭配
+1. **字典內建**：29,000+ 筆輕聲詞條，從 7 個語料庫自動擷取，涵蓋常見的輕聲搭配
 2. **即時產生**：根據 111 條輕聲規則（教育部資料），動態為候選詞加上輕聲變體
 
 ---
@@ -1163,7 +1163,7 @@ Step 4: 選「掠」→ 輸出
 | **Emoji** | 內建詞語附加候選＋分類瀏覽（`` `e ``；含 🇹🇼） | 無 | 有 |
 | **英文候選** | 未內建；按 `Ctrl+Space` 切至英文模式 | 無 | 無 |
 | **輕聲辨識** | **29K 詞條 + 即時產生** | 無 | 無 |
-| **自訂擴充** | Lua 模組(20 個) | 無 | 無 |
+| **自訂擴充** | Lua 模組(21 個) | 無 | 無 |
 
 ### 寫台文的核心差異
 
@@ -1356,7 +1356,7 @@ uv run python scripts/build_all.py
 ```
 
 **建置流程重點**：
-1. 從 6 個語料庫提取詞頻（iCorpus、Ungian、康軒課本、900例句、NMTL 文學、KipSutian）
+1. 從 7 個語料庫提取詞頻（iCorpus、Ungian、康軒課本、900例句、NMTL 文學、KipSutian、國教院 TAT_MOE 整理文字檔）
 2. 合併 ChhoeTaigi 4 本辭典 CSV 與教育部 KipSutian 詞目，保留原始漢字/漢羅候選，另補 TL/POJ 全羅候選，再加上語料庫頻率加權
 3. 納入建中的教育部臺灣台語輸入法詞庫增補檔
 4. 解析 LKK 漢羅規則、輕聲規則、教育部推薦700字
@@ -1481,6 +1481,7 @@ cat ~/Library/Rime/rime.lua | grep phah_taibun
 | [iCorpus](https://github.com/Taiwanese-Corpus/icorpus_ka1_han3-ji7) | 新聞語料詞頻 |
 | [Ungian 2009](https://github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin) | 文學語料詞頻 |
 | [康軒課本](https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2) | 國小台語課本詞頻 |
+| [國教院 TAT_MOE 整理文字檔](https://tggl.naer.edu.tw) | 例句詞身份頻率、同字異音提示（Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education.） |
 | [常用900例句](https://github.com/Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3) | 日常高頻詞彙 |
 | [NMTL 文學作品](https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt) | 台語文學語料 |
 | [教育部臺灣台語推薦用字700字詞](https://mhi.moe.edu.tw/resource/TSMhiResource-000933/) | 推薦用字標記（◆ 漢字） |
@@ -1503,6 +1504,7 @@ cat ~/Library/Rime/rime.lua | grep phah_taibun
 - [教育部臺灣台語常用詞辭典](https://sutian.moe.edu.tw/) — 主字典、注音反查讀音與例句語料資料
 - [楊允言教授](http://ip194097.ntcu.edu.tw/Ungian/) — 台語文學語料庫
 - [Taiwanese-Corpus](https://github.com/Taiwanese-Corpus) — 多語料庫資料
+- [國家教育研究院 台語語料（TAT_MOE）](https://tggl.naer.edu.tw) — 教育部閩南語語音語料庫建置計畫（計畫主持人：廖元甫教授）。Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)
 - [意傳科技 i3thuan5](https://github.com/i3thuan5) — 臺灣言語工具
 
 ---

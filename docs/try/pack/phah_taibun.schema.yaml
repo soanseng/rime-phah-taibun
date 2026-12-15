@@ -4,7 +4,7 @@
 schema:
   schema_id: phah_taibun
   name: "寫台文(台)"
-  version: "0.12.0"
+  version: "0.20.0"
   author:
     - "寫台文開發團隊"
   dependencies:
@@ -75,6 +75,7 @@ engine:
     - lua_filter@*phah_taibun_synonym
     - lua_filter@*phah_taibun_learn
     - lua_filter@*phah_taibun_long_word
+    - lua_filter@*phah_taibun_homograph
     - reverse_lookup_filter@phah_taibun_reverse_lookup
     - lua_filter@*phah_taibun_reverse_format
     - simplifier@emoji_conversion

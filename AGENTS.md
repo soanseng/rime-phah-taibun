@@ -48,7 +48,7 @@ rime-phah-taibun/
 │   ├── moe700.yaml                   # 教育部 700 推薦用字
 │   └── default.custom.yaml           # 預設配置（含 switcher/save_options）
 │
-├── lua/                          # 20 個 Lua 模組（一功能一檔）
+├── lua/                          # 21 個 Lua 模組（一功能一檔）
 │   ├── phah_taibun_filter.lua        # 核心：拼音註解 + 輸出模式 + 漢羅轉換
 │   ├── phah_taibun_input.lua         # 輸入前處理 processor
 │   ├── phah_taibun_commit.lua        # 送出 processor
@@ -67,6 +67,7 @@ rime-phah-taibun/
 │   ├── phah_taibun_help.lua          # 按鍵說明 ,,
 │   ├── phah_taibun_date.lua          # 台語日期 ,,
 │   ├── phah_taibun_toneless.lua     # 無調整詞優先（0.8.0）
+│   ├── phah_taibun_homograph.lua     # 同字異音提示：同頁仝字多音補「文白·例詞」（homograph_hints.txt）
 │   └── phah_taibun_telex.lua         # Telex 解析
 │
 ├── opencc/                       # Emoji 詞語候選資料（rime-emoji，含 LGPL-3.0 授權）
@@ -153,6 +154,7 @@ rime-phah-taibun/
 | 台日大辭典 | ChhoeTaigi/ChhoeTaigiDatabase | CC BY-NC-SA 3.0（非商用） |
 | 甘字典 | ChhoeTaigi/ChhoeTaigiDatabase（KamJitian.csv） | CC BY-NC-SA |
 | iCorpus 臺華平行新聞語料 | Taiwanese-Corpus/icorpus_ka1_han3-ji7 | CC BY 4.0（README 明載） |
+| 國教院 TAT_MOE「整理文字檔」（data/naer/apply-template.xlsx，26K 例句漢字＋臺羅） | 申請取得 https://tggl.naer.edu.tw ；教育部閩南語語音語料庫建置計畫，計畫主持人廖元甫教授 | 依申請條款**必須標示出處**：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)；論文 Taiwanese Across Taiwan Corpus And Its Applications。原檔不進 repo，僅出貨衍生詞頻／提示 |
 | NMTL 台語文學 2,169 篇 | Taiwanese-Corpus/nmtl_2006_dadwt | 待確認 |
 | 楊允言詞頻 (2009) | Taiwanese-Corpus/Ungian_2009_KIPsupin | 專案維護者確認可用，含網頁試拍字典選詞（2026-10-07）；需註明出處 |
 | LKK 用字表 | 李江却基金會 Google Sheets | 已確認可用，需註明出處 |

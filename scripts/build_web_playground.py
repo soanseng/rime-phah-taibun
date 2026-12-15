@@ -57,7 +57,12 @@ WORD_LIMIT = 45000
 SINGLE_MIN = 500
 
 SCHEMAS = ["phah_taibun", "phah_taibun_telex"]
-SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + ["hanlo_rules.yaml", "lighttone_rules.json", "moe700.yaml"]
+SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + [
+    "hanlo_rules.yaml",
+    "lighttone_rules.json",
+    "moe700.yaml",
+    "homograph_hints.txt",
+]
 # 網頁版無資料的元件: 注音反查(terra_pinyin)、emoji(opencc)、造詞(使用者 custom_phrase)
 WEB_DROP = {
     "reverse_lookup_translator",

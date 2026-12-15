@@ -37,6 +37,7 @@ SOFTWARE.
 | hanlo_rules.yaml | LKK 李江却基金會用字表 | 待確認 |
 | icorpus_freq.tsv | iCorpus 臺華平行語料 (CC BY 4.0) | CC BY 4.0 |
 | ungian_freq.tsv | 楊允言詞頻 (待確認) | 待確認 |
+| （併入主字典權重）國教院整理文字檔例句詞身份頻率（`scripts/extract_naer_freq.py`；僅出貨統計次數與衍生的 `homograph_hints.txt` 不含原句） | 教育部閩南語語音語料庫建置計畫成果（計畫主持人：廖元甫教授），國家教育研究院「國教院整理文字檔」。引用：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications | 依申請條款標示出處；原始檔不隨專案散布 |
 | （Android 一鍵包內附）terra_pinyin.dict.yaml | rime/rime-terra-pinyin | LGPL-3.0 |
 | （Android 一鍵包內附）bopomofo*.schema.yaml、zhuyin.yaml | rime/rime-bopomofo | LGPL-3.0 |
 | opencc/emoji.json、emoji_word.txt、emoji_category.txt（Emoji 候選） | rime/rime-emoji | LGPL-3.0 |

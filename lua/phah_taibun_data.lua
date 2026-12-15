@@ -499,6 +499,44 @@ function M.hoabun_to_tl(word)
 end
 
 -- ============================================================
+-- Homograph hints (homograph_hints.txt: hanzi<TAB>numeric TL<TAB>文白<TAB>例詞)
+-- ============================================================
+local _homograph_hints = nil
+
+-- Returns { ["作"] = { {code="tsoh4", tag="白", ex="種作、作田"}, {code="tsok4", ...} } },
+-- readings in file order (strongest first); empty table when the data file
+-- is missing (the homograph filter then passes through).
+function M.get_homograph_hints()
+  if _homograph_hints then
+    return _homograph_hints
+  end
+  _homograph_hints = {}
+  local dirs = {}
+  if rime_api then
+    local user_dir = rime_api.get_user_data_dir()
+    if user_dir then table.insert(dirs, user_dir) end
+    local shared_dir = rime_api.get_shared_data_dir()
+    if shared_dir then table.insert(dirs, shared_dir) end
+  end
+  for _, dir in ipairs(dirs) do
+    local f = io.open(dir .. "/homograph_hints.txt", "r")
+    if f then
+      for line in f:lines() do
+        local han, code, tag, ex = line:match("^([^\t]+)\t([^\t]+)\t([^\t]*)\t([^\t]*)$")
+        if han then
+          local list = _homograph_hints[han] or {}
+          list[#list + 1] = { code = code, tag = tag, ex = ex }
+          _homograph_hints[han] = list
+        end
+      end
+      f:close()
+      break
+    end
+  end
+  return _homograph_hints
+end
+
+-- ============================================================
 -- Shared commit utilities
 -- ============================================================
 

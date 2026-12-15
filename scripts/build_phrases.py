@@ -244,7 +244,7 @@ def build_phrases_from_files(
     sentence_paths: list[Path],
     output_path: Path,
     min_count: int = 5,
-    identity_bigrams_path: Path | None = None,
+    identity_bigrams_paths: list[Path] | None = None,
 ) -> int:
     """End-to-end phrase building from dict and sentence files.
 
@@ -293,14 +293,18 @@ def build_phrases_from_files(
     # exact word identity, and their keys shield the heuristic path from
     # emitting a duplicate (text, key) row (fatal duplicate-entry gate).
     identity_entries: list[dict] = []
-    if identity_bigrams_path and Path(identity_bigrams_path).is_file():
-        identity_bigrams: Counter = Counter()
-        for line in Path(identity_bigrams_path).read_text(encoding="utf-8").splitlines():
+    # Counts of one pair add up across parallel corpora (iCorpus, 國教院 TAT_MOE).
+    identity_bigrams: Counter = Counter()
+    for path in identity_bigrams_paths or []:
+        if not Path(path).is_file():
+            continue
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
             cols = line.split("\t")
             if len(cols) != 5:
                 continue
             h1, t1, h2, t2, n = cols
             identity_bigrams[((h1, t1), (h2, t2))] += int(n)
+    if identity_bigrams:
         identity_entries = generate_identity_phrase_entries(identity_bigrams, existing_keys, min_count=min_count)
 
     # Extract bigrams and generate heuristic entries (ambiguous codes skipped)
@@ -327,8 +331,9 @@ def main():
     parser.add_argument(
         "--identity-bigrams",
         type=Path,
-        default=None,
-        help="identity_bigrams.tsv from extract_identity_freq --bigram-output",
+        nargs="*",
+        default=[],
+        help="identity bigram TSVs (extract_identity_freq / extract_naer_freq --bigram-output)",
     )
     args = parser.parse_args()
 
@@ -337,7 +342,7 @@ def main():
         sentence_paths=args.sentences,
         output_path=args.output,
         min_count=args.min_count,
-        identity_bigrams_path=args.identity_bigrams,
+        identity_bigrams_paths=args.identity_bigrams,
     )
     print(f"Generated {count} phrase entries → {args.output}", file=sys.stderr)
 

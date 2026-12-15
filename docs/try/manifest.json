@@ -1,15 +1,17 @@
 {
- "version": "7069dfa58c36220c",
+ "version": "287d4b33822e2b24",
  "dir": "pack",
  "files": [
   "default.yaml",
   "hanlo_rules.yaml",
+  "homograph_hints.txt",
   "lighttone_rules.json",
   "lua/phah_taibun_commit.lua",
   "lua/phah_taibun_data.lua",
   "lua/phah_taibun_date.lua",
   "lua/phah_taibun_filter.lua",
   "lua/phah_taibun_help.lua",
+  "lua/phah_taibun_homograph.lua",
   "lua/phah_taibun_input.lua",
   "lua/phah_taibun_learn.lua",
   "lua/phah_taibun_lighttone.lua",
