@@ -30,6 +30,7 @@ HEADER = """# 國教院 TAT_MOE 詞條審核表 — scripts/build_naer_review.py
 #   類型 讀音：字典有這个詞、無這个讀音（講法／腔口）；新詞：字典無這个詞
 #   決定 apply：build_all Step 3d 加入主字典（權重 600）；deny：毋加；pending：未審
 #   依據「AI 建議 …」是模型先分的參考，決定猶原 pending；人審了後改決定佮依據
+#   apply 列攏愛有辭典佐證（教典、台華線頂、iTaigi、台日大辭典有收仝款漢字＋讀音），依據欄寫出處
 # 次數 = 國教院整理文字檔（held-out 基準句以外）的出現次數。
 """
 
