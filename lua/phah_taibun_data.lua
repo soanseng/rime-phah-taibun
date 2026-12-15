@@ -707,8 +707,9 @@ function M.format_sentence_romanization(text, preedit_raw, poj)
   if not text or text == "" or not preedit_raw or preedit_raw == "" then
     return nil
   end
+  -- syllables: the preedit keeps the typed separators (space, ' and -)
   local tokens = {}
-  for t in preedit_raw:gmatch("%S+") do
+  for t in preedit_raw:gmatch("[^%s'%-]+") do
     table.insert(tokens, t)
   end
   if #tokens < 2 then return nil end

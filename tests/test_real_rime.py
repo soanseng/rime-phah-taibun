@@ -230,6 +230,18 @@ def real_rime_written(tmp_path_factory):
     return _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(WRITTEN_CORPUS_TSV),))
 
 
+def test_hyphen_separates_syllables_while_menu_is_open(real_rime_states):
+    """`-` 是文件講的音節分隔 (user-guide): 拍 to-an-ne 愛照 to│an│ne 切。
+
+    default preset 的 paging_with_minus_equal 佇有選單時共 `-` 送做 Page_Up,
+    分隔符號就無去矣: to-an-ne 變 toanne, 切做 toann e (單个)。
+    國教院免調連打基準 (test_real_rime_naer) 就是按呢大部份句子拍毋著。
+    """
+    state = real_rime_states["hyphen_delimiter"]
+    assert state["preedit"] == "to-an-ne", state["preedit"]
+    assert state["candidates"][0]["text"] == "就按呢", state["candidates"][:3]
+
+
 def test_homograph_candidate_names_its_other_reading(real_rime_states):
     """拍 tsoh 干焦看會著 作 [tsoh]; 提示愛講出 作 閣有 tsok (工作、作者) 這个音。"""
 
@@ -994,7 +1006,7 @@ def test_toneless_run_segments_on_complete_syllables(real_rime_states):
     連字號只是提示, sia-tai-bun 嘛愛仝款。"""
     for label, preedit, top in (
         ("main_seg_siataibun", "sia tai bun", "寫台文"),
-        ("main_seg_sia-tai-bun", "sia tai bun", "寫台文"),
+        ("main_seg_sia-tai-bun", "sia-tai-bun", "寫台文"),  # 拍的連字號留佇 preedit
         ("main_seg_guabehsia", "gua beh sia", "我欲寫"),
         ("main_seg_ianbun", "ian bun", None),
         ("main_seg_siasimi", "sia si mi", None),

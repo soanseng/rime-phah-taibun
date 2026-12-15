@@ -256,3 +256,20 @@ def test_sentence_romanization_exact_spelling_beats_fuzzy_heavier_reading():
         )
     )
     assert out == "OK"
+
+
+def test_sentence_romanization_hyphenated_preedit():
+    """preedit 會保留拍的分隔 (tsit-e-lang tsiah-png、tsit'e): `-` `'` 佮空白仝款切音節。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("hyphens", data.format_sentence_romanization("一个人食飯", "tsit-e-lang-tsiah-png", false),
+               "tsi\u{030D}t e\u{0302} la\u{0302}ng tsia\u{030D}h-pn\u{0304}g")
+            eq("mixed", data.format_sentence_romanization("一个人食飯", "tsit'e lang-tsiah png", false),
+               "tsi\u{030D}t e\u{0302} la\u{0302}ng tsia\u{030D}h-pn\u{0304}g")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"

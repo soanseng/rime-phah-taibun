@@ -224,6 +224,12 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "backtick");
   api->clear_composition(session);
 
+  // `-` 是音節分隔: 有選單時袂使予 default preset 當做 Page_Up 食去
+  // (to-an-ne 會變 toanne → toann e「單个」)。
+  api->simulate_key_sequence(session, "to-an-ne");
+  print_state(api, session, "hyphen_delimiter");
+  api->clear_composition(session);
+
   // 同字異音提示: single hanzi name their other readings (作 tsoh → 另 tsok).
   for (const char* probe : {"tsoh", "tang"}) {
     api->simulate_key_sequence(session, probe);
