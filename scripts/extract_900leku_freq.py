@@ -103,9 +103,9 @@ def _convert_syllable(syllable: str) -> str:
     # NFC compose back
     base = unicodedata.normalize("NFC", "".join(chars))
 
-    # If no diacritic found, assume tone 1
+    # No diacritic: checked syllables (-p/-t/-k/-h) are tone 4, others tone 1
     if not tone:
-        tone = "1"
+        tone = "4" if base[-1:] in ("p", "t", "k", "h") else "1"
 
     return prefix + base + tone + suffix
 
