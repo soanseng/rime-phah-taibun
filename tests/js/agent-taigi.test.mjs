@@ -83,19 +83,25 @@ test("能力小考：仝 seed 仝題目，題目無洩漏答案", () => {
   assert.notDeepEqual(makeQuiz(ctx, { n: 3, seed: "u" }).items, a.items);
 });
 
-test("能力小考改分：教典答案滿分，照抄華語、無調抑是漏答扣分", () => {
+test("能力小考改分：教典答案滿分，無調抑是漏答扣分；華語→台語毋評分", () => {
   const { quiz_id: id } = makeQuiz(ctx, { n: 10, seed: "score" });
   const items = scoreQuiz(ctx, id, {}).items;
   const pick = (f) => Object.fromEntries(items.map((i) => [i.id, f(i)]));
   const gold = scoreQuiz(ctx, id, pick((i) => i.gold));
   assert.equal(gold.tasks.han2tl.score, 1);
   assert.equal(gold.tasks.tl2han.score, 1);
-  assert.ok(gold.tasks.hoa2tai.score >= 0.95, `教典原句毋通算做華語：${gold.tasks.hoa2tai.score}`);
+  assert.equal(gold.overall, 1);
   assert.deepEqual(gold.advice, []);
 
+  // 華語→台語：規則看袂出語意，無關的台語句嘛無華語痕跡，所以毋通算分、毋通影響總分。
+  const unrelated = scoreQuiz(ctx, id, pick((i) => (i.task === "hoa2tai" ? "我欲去食飯。" : i.gold)));
+  assert.equal(unrelated.tasks.hoa2tai.scored, false);
+  assert.ok(!("score" in unrelated.tasks.hoa2tai));
+  assert.equal(unrelated.overall, 1);
+  assert.match(unrelated.review, /無自動評分/);
   const echo = scoreQuiz(ctx, id, pick((i) => (i.task === "hoa2tai" ? i.prompt : i.gold)));
-  assert.ok(echo.tasks.hoa2tai.score < gold.tasks.hoa2tai.score - 0.3, "照抄華語愛揣出華語痕跡");
-  assert.ok(echo.advice.some((a) => a.includes("check")));
+  assert.ok(echo.tasks.hoa2tai.traces > gold.tasks.hoa2tai.traces, "照抄華語愛列出華語痕跡提示");
+  assert.ok(echo.items.find((i) => i.id === "h1").gold, "逐題愛附參考答案予人判讀");
 
   const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const noTone = scoreQuiz(ctx, id, pick((i) => (i.task === "han2tl" ? bare(i.gold) : i.gold)));

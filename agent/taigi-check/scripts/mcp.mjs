@@ -66,7 +66,8 @@ const TOOLS = [
   },
   {
     name: "taigi_quiz_score",
-    description: "台語能力小考改分：回傳三種題的分數（0–1）、逐題教典答案佮建議（哪一種工作愛靠工具）。",
+    description: "台語能力小考改分：漢字→台羅、台羅→漢字的分數（0–1）佮總分、逐題教典答案、建議（哪一種工作愛靠工具）。"
+      + "華語→台語無評分（review 欄）：共答案佮參考答案列予使用者判斷，毋通講翻譯可信。",
     inputSchema: {
       type: "object",
       properties: {

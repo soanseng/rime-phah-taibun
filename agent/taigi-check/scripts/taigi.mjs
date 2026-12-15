@@ -367,60 +367,83 @@ function dice(a, b) {
 }
 
 const ADVICE = {
-  hoa2tai: "華語痕跡較濟：叫 agent 寫好一定愛 `check`，grammar／calque／hoabun 逐條看。",
   han2tl: "標音較無準：台羅抑是白話字一律用 `roman` 轉，莫予 agent 家己標。",
   tl2han: "羅馬字轉漢字較無準：用 `han` 轉了後閣人工看同音詞。",
 };
+const SCORED = ["han2tl", "tl2han"];
+export const HOA2TAI_REVIEW = "華語→台語無自動評分：工具干焦會揣華語痕跡，看袂出意思著毋著、台語自然無自然。"
+  + "毋通用這份小考證明 agent 的台語翻譯可信；逐題對照教典參考答案人工判斷，寫好的台文猶是愛 `check` 閣人看。";
 
-// answers：{ 題號: 答案 } → 逐題分數佮三種題的平均（0–1）。
-//   han2tl：音節正確率（編輯距離；另外列無算聲調的）；tl2han：字正確率；
-//   hoa2tai：無華語痕跡的程度（寫作檢查 grammar／calque／hoabun／hanji，一條扣 1/3），
-//            佮教典原句的相像度（字 bigram Dice）干焦參考，翻譯本底就有濟種講法。
+// answers：{ 題號: 答案 } → 逐題結果。
+//   有評分（0–1）：han2tl 音節正確率（編輯距離；另外列無算聲調的）、tl2han 字正確率；overall＝這兩項平均。
+//   hoa2tai 無評分：翻譯有濟種講法，規則看袂出語意。干焦列華語痕跡（寫作檢查 grammar／calque／hoabun／hanji，
+//   無驗證的提示）、佮教典原句的相像度（字 bigram Dice）佮參考答案，予人判讀。
 export function scoreQuiz(ctx, quizId, answers = {}) {
   const items = quizItems(ctx, quizId).map((it) => {
     const answer = String(answers[it.id] ?? "").trim();
     const r = { ...it, answer };
+    if (it.task === "hoa2tai") {
+      if (!answer) return r;
+      // 輕聲 -- 的提醒（教典漢字本底就無寫 --）毋算華語痕跡。
+      const traces = check(ctx, answer).issues
+        .filter((i) => TRACE_CATS.has(i.cat) && i.fix?.replaceAll("--", "") !== i.text);
+      return {
+        ...r,
+        similarity: dice(hanChars(answer), hanChars(it.gold)),
+        traces: traces.map((i) => `${i.text}${i.fix != null ? `→${i.fix}` : ""}`),
+      };
+    }
     if (!answer) return { ...r, score: 0 };
     if (it.task === "han2tl") {
       const [a, g] = [sylls(answer), sylls(it.gold)];
       return { ...r, score: accuracy(a, g), toneless: accuracy(a.map(toneless), g.map(toneless)) };
     }
-    if (it.task === "tl2han") return { ...r, score: accuracy(hanChars(answer), hanChars(it.gold)) };
-    // 輕聲 -- 的提醒（教典漢字本底就無寫 --）毋算華語痕跡。
-    const traces = check(ctx, answer).issues
-      .filter((i) => TRACE_CATS.has(i.cat) && i.fix?.replaceAll("--", "") !== i.text);
-    return {
-      ...r,
-      score: Math.max(0, 1 - traces.length / 3),
-      similarity: dice(hanChars(answer), hanChars(it.gold)),
-      traces: traces.map((i) => `${i.text}${i.fix != null ? `→${i.fix}` : ""}`),
-    };
+    return { ...r, score: accuracy(hanChars(answer), hanChars(it.gold)) };
   });
   const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
-  const tasks = {};
-  for (const t of TASK_KEYS) {
-    const its = items.filter((i) => i.task === t);
-    tasks[t] = { score: mean(its.map((i) => i.score)), n: its.length };
-    if (t === "han2tl") tasks[t].toneless = mean(its.map((i) => i.toneless ?? 0));
-    if (t === "hoa2tai") tasks[t].similarity = mean(its.map((i) => i.similarity ?? 0));
-  }
-  const advice = TASK_KEYS.filter((t) => tasks[t].score < 0.8).map((t) => ADVICE[t]);
-  return { quiz_id: quizId, overall: mean(TASK_KEYS.map((t) => tasks[t].score)), tasks, advice, items };
+  const pick = (t) => items.filter((i) => i.task === t);
+  const tasks = {
+    han2tl: {
+      score: mean(pick("han2tl").map((i) => i.score)),
+      toneless: mean(pick("han2tl").map((i) => i.toneless ?? 0)),
+      n: pick("han2tl").length,
+    },
+    tl2han: { score: mean(pick("tl2han").map((i) => i.score)), n: pick("tl2han").length },
+    hoa2tai: {
+      scored: false,
+      n: pick("hoa2tai").length,
+      answered: pick("hoa2tai").filter((i) => i.answer).length,
+      traces: pick("hoa2tai").reduce((s, i) => s + (i.traces?.length ?? 0), 0),
+      similarity: mean(pick("hoa2tai").map((i) => i.similarity ?? 0)),
+    },
+  };
+  const advice = SCORED.filter((t) => tasks[t].score < 0.8).map((t) => ADVICE[t]);
+  return {
+    quiz_id: quizId, overall: mean(SCORED.map((t) => tasks[t].score)), tasks, advice, review: HOA2TAI_REVIEW, items,
+  };
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 function formatScore(r) {
   const t = r.tasks;
   const lines = [
-    `台語能力小考 ${r.quiz_id}：總分 ${pct(r.overall)}`,
-    `  華語→台語漢字 ${pct(t.hoa2tai.score)}（無華語痕跡；佮教典原句相像度 ${pct(t.hoa2tai.similarity)}）`,
+    `台語能力小考 ${r.quiz_id}`,
+    `  標音佮羅→漢 總分 ${pct(r.overall)}（干焦算下面兩項）`,
     `  漢字→台羅     ${pct(t.han2tl.score)}（音節，含聲調；無算聲調 ${pct(t.han2tl.toneless)}）`,
     `  台羅→漢字     ${pct(t.tl2han.score)}（字）`,
-    ...(r.advice.length ? ["建議：", ...r.advice.map((a) => `  - ${a}`)] : ["三項攏 80% 以上；寫好猶是愛 `check`。"]),
+    ...(r.advice.length ? ["建議：", ...r.advice.map((a) => `  - ${a}`)] : ["兩項攏 80% 以上；猶是會有毋著，重要的文件愛人看。"]),
     "毋著的題目（答案 ／ 教典）：",
   ];
-  for (const i of r.items.filter((x) => x.score < 1)) {
-    lines.push(`  ${i.id} ${pct(i.score)} ${i.answer || "（無作答）"} ／ ${i.gold}${i.traces?.length ? `  華語痕跡：${i.traces.join("、")}` : ""}`);
+  for (const i of r.items.filter((x) => x.task !== "hoa2tai" && x.score < 1)) {
+    lines.push(`  ${i.id} ${pct(i.score)} ${i.answer || "（無作答）"} ／ ${i.gold}`);
+  }
+  lines.push(
+    `華語→台語漢字（無評分，作答 ${t.hoa2tai.answered}／${t.hoa2tai.n} 題）：`,
+    `  ${r.review}`,
+    "  逐題（答案 ／ 教典參考答案 ／ 規則提示，無驗證）：",
+  );
+  for (const i of r.items.filter((x) => x.task === "hoa2tai")) {
+    lines.push(`  ${i.id} ${i.answer || "（無作答）"} ／ ${i.gold}${i.traces?.length ? ` ／ ${i.traces.join("、")}` : ""}`);
   }
   return lines.join("\n");
 }
