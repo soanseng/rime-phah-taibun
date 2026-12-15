@@ -61,8 +61,11 @@ function M.func(input, env)
     local slot
     if cand.type == "sentence" then
       -- 錨必須是「真組字句」: 輕聲變體（文字含 --）複製母詞的 type 與
-      -- preedit, 本身不是引擎斷詞結論, 不得作為位移邊界。
-      if not anchor_floor and not cand.text:find("--", 1, true) then
+      -- preedit, 本身不是引擎斷詞結論, 不得作為位移邊界。變體帶
+      -- [讀音] 註解; 引擎整句無註解, 就算用著輕聲詞條 (呢被--伊) 嘛是錨。
+      local is_variant = cand.text:find("--", 1, true)
+        and (cand.comment or ""):find("[", 1, true)
+      if not anchor_floor and not is_variant then
         anchor_floor = order
       end
       slot = order

@@ -230,6 +230,11 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "hyphen_delimiter");
   api->clear_composition(session);
 
+  // 整句用著輕聲詞條 (舉講--矣) 嘛愛排頭一个, 毋通予 filter 壓落去。
+  api->simulate_key_sequence(session, "ku-kong-ah");
+  print_state(api, session, "sentence_with_lighttone_word");
+  api->clear_composition(session);
+
   // 同字異音提示: single hanzi name their other readings (作 tsoh → 另 tsok).
   for (const char* probe : {"tsoh", "tang"}) {
     api->simulate_key_sequence(session, probe);

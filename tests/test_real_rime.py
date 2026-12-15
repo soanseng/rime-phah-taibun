@@ -242,6 +242,17 @@ def test_hyphen_separates_syllables_while_menu_is_open(real_rime_states):
     assert state["candidates"][0]["text"] == "就按呢", state["candidates"][:3]
 
 
+def test_sentence_using_lighttone_word_stays_first(real_rime_states):
+    """引擎整句用著輕聲詞條 (X--Y) 時, 頭一个候選猶原是蓋規个輸入的整句。
+
+    lighttone 曾共伊當做無母詞的變體壓到第 17 位, recommend 嘛毋共伊當錨:
+    ku-kong-ah 頭一个變 舅公 (干焦前兩音節), 全羅送出賰 kū-kong。
+    """
+    state = real_rime_states["sentence_with_lighttone_word"]
+    top = state["candidates"][0]["text"]
+    assert len(top.replace("--", "")) == 3, [c["text"] for c in state["candidates"][:5]]
+
+
 def test_homograph_candidate_names_its_other_reading(real_rime_states):
     """拍 tsoh 干焦看會著 作 [tsoh]; 提示愛講出 作 閣有 tsok (工作、作者) 這个音。"""
 
