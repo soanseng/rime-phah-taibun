@@ -110,3 +110,26 @@ def test_segmentation_f1_counts_word_spans():
         "X": {"tl_han": 1, "tl_roman": 1, "poj_han": 1, "poj_roman": 1, "tl_seg": [1, 3, 2], "poj_seg": [2, 2, 2]}
     }
     assert rates(results)["tl_seg"] == 0.4 and rates(results)["poj_seg"] == 1.0
+
+
+def test_hanlo_candidate_with_lkk_roman_word_counts_as_right():
+    """漢羅模式照 LKK 用字會共某寡詞寫羅馬字 (拄 → tú): 讀音著就算漢字選著。
+
+    干焦比漢字的話, 「申請的過程一tú著困難」會算毋著, 量著的就毋是選字。
+    """
+    from scripts.naer_typing_bench import same_hanlo
+
+    row = BenchRow(
+        "X",
+        "一拄著困難",
+        ("tsit8", "tu2", "tioh8", "khun3", "lan5"),
+        (False,) * 5,
+        (1, 1, 1, 2),
+    )
+    assert same_hanlo("一拄著困難", row)
+    assert same_hanlo("一tú著困難", row)
+    assert not same_hanlo("一tù著困難", row)  # tu3 ≠ tu2
+    assert not same_hanlo("一tú著困", row)
+    assert not same_hanlo("一拄著睏難", row)
+    light = BenchRow("Y", "講矣", ("kong2", "ah4"), (False, True), (2,))
+    assert same_hanlo("講--矣", light)  # 輕聲記號毋是另外一个詞

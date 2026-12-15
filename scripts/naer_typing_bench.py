@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -176,6 +177,38 @@ def same_hanzi(a: str, b: str) -> bool:
     return a.replace("臺", "台") == b.replace("臺", "台")
 
 
+_ROMAN_LETTERS = r"[A-Za-z\u00C0-\u024F\u0300-\u036f\u0358\u207f]+"
+_ROMAN_RUN = re.compile(rf"{_ROMAN_LETTERS}(?:-+{_ROMAN_LETTERS})*")
+
+
+def same_hanlo(text: str, row: BenchRow) -> bool:
+    """漢羅 candidate vs the gold sentence: hanzi must match; an LKK roman
+    word (一tú著) must spell the gold syllables, tones included (light-tone
+    syllables compare without tone). The light-tone marker (講--矣) is
+    notation, not a different word."""
+    text = unicodedata.normalize("NFC", text).replace("--", "")
+    pos = 0
+    i = 0
+    while i < len(text):
+        run = _ROMAN_RUN.match(text, i)
+        if run:
+            got = text_reading(run.group())
+            if got is None:
+                return False
+            n = len(got[0])
+            gold = BenchRow(row.naer_id, "", row.syllables[pos : pos + n], row.light[pos : pos + n])
+            if n == 0 or pos + n > len(row.syllables) or not reading_matches(gold, got):
+                return False
+            pos += n
+            i = run.end()
+            continue
+        if pos >= len(row.hanzi) or not same_hanzi(text[i], row.hanzi[pos]):
+            return False
+        pos += 1
+        i += 1
+    return pos == len(row.syllables)
+
+
 def corpus_tsv_lines(rows: list[BenchRow]) -> list[str]:
     """rime_smoke corpus rows: page-1 menu dump, then a 全羅 commit of the same keys."""
     lines = []
@@ -193,7 +226,7 @@ def score(rows: list[BenchRow], states: dict[str, dict]) -> dict[str, dict[str, 
         for spelling in ("tl", "poj"):
             state = states.get(f"{row.naer_id}#{spelling}", {})
             cands = state.get("candidates", [])
-            entry[f"{spelling}_han"] = bool(cands) and same_hanzi(cands[0]["text"], row.hanzi)
+            entry[f"{spelling}_han"] = bool(cands) and same_hanlo(cands[0]["text"], row)
             entry[f"{spelling}_roman"] = reading_matches(row, text_reading(state.get("commit", "")))
             entry[f"{spelling}_seg"] = list(segment_counts(row, state.get("commit", "")))
         results[row.naer_id] = entry
