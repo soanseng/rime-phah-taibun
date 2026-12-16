@@ -44,7 +44,7 @@ globalThis.PhahKeys = {
   isPrintable,
   shouldIntercept,
   SELECT_PROMPT: /〔選字[^〕]*〕/,
-  SELECT_KEYS: 'asdfghjkl;',
+  SELECT_KEYS: '1234567890',
   UNHANDLED: 3, // api.cpp: COMMITTED, ACCEPTED, REJECTED, UNHANDLED
 };
 })();

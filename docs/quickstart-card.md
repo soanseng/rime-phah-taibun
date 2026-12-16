@@ -95,8 +95,12 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 | 按鍵 | 用途 |
 |------|------|
 | `Space` | 確認目前候選 |
-| `Tab` | 有候選時進入 asdf 選字；打拼音時跳下一音節 |
-| `a s d f g h j k l ;` | Tab 選字模式中的第 1-10 候選 |
+| `Tab` | 有候選時進入選字模式；打拼音時跳下一音節 |
+| `1`–`9`、`0`（或 `a s d f g h j k l ;`） | Tab 選字模式中的第 1-10 候選 |
+| 聲調後再按數字 | 直接選字：`tsiah8` 後按 `2` ＝第 2 個候選（Telex 的 `taid` 也算） |
+| `Shift`（單按） | 切換台文／英文（`Shift+字母` 仍是大寫） |
+| `Ctrl+Shift+P` / `L` / `M` | 組字中切 TL/POJ、漢羅/全羅、自動/手動漢羅 |
+| `Enter` | 送出照打的羅馬字（帶調號）；`Space` 才送候選 |
 | `F4` / `` Ctrl+` `` | 開 Rime 方案選單：寫台文(台)／寫台文(Telex)，漢羅/全羅、TL/POJ（選過就會記住） |
 | `Ctrl+Space` | 台文/英文模式 |
 | `Shift+字母` | 打大寫字母，不切英文模式 |
@@ -110,7 +114,7 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 | `vvh` | 在候選區顯示按鍵說明 |
 | `vvjit` | 台語日期 |
 
-> 寫台文的數字鍵專心用來打聲調；選字請按 `Tab` 後用 `asdfghjkl;`。這和教育部輸入法以數字選字的習慣不同。
+> 數字鍵平常打聲調。選字有兩種：按 `Tab` 後按數字（或 `asdfghjkl;`），或聲調打好後直接按數字（`tsiah8` 後按 `2`）。沒打聲調時，數字仍是聲調。
 
 ---
 
@@ -134,10 +138,10 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 ### 想選單字
 
-先打詞，按 `Tab` 進選字模式，用 `asdf` 挑字；`[` `]` 只用來翻頁：
+先打詞，按 `Tab` 進選字模式，按數字挑字；`[` `]` 只用來翻頁：
 
 ```text
-tsiah png → Tab → asdf 挑「食」（要翻頁用 [ ]）
+tsiah png → Tab → 按候選前的數字挑「食」（要翻頁用 [ ]）
 ```
 
 ---

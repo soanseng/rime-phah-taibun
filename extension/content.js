@@ -242,7 +242,7 @@ function render(r) {
   const t = document.createElement('span'); t.textContent = strip(r.tail);
   els.preedit.replaceChildren(h, b, t);
   els.mode.textContent = selecting ? '選字模式' : '候選';
-  els.tip.textContent = selecting ? '按候選頭前的鍵揀字，Esc 退出' : '空白鍵送出反白，Tab 揀別个';
+  els.tip.textContent = selecting ? '按候選頭前的數字揀字，Esc 退出' : '空白鍵送出反白，Tab 後按數字揀別个';
   const page = r.page ?? 0;
   els.pgno.textContent = `第 ${page + 1} 頁`;
   els.prev.disabled = page === 0;

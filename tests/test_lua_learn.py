@@ -453,7 +453,7 @@ def test_commit_processor_observes_committed_candidates():
     punct = window("Handle punctuation while composing", "kNoop for all other keys")
     assert "observe(" in punct, "全羅 punctuation commit must observe"
 
-    ret = window("Return commits the sound the user typed", "以下只在全羅模式下攔截")
+    ret = window("Return (all modes) commits the sound", "以下只在全羅模式下攔截")
     assert "observe(" not in ret, "the Return path must not observe"
 
 

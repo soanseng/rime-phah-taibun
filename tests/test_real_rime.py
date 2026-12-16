@@ -1302,3 +1302,76 @@ def test_bracket_pages_dictionary_menu_from_first_page(real_rime_states):
     assert "commit" not in real_rime_states["dict_menu_p2"], "paging must not commit"
     assert p1 == back, back[:2]
     assert "uan" in real_rime_states["dict_menu_p2"]["preedit"]  # composition survives
+
+
+# --- UX: 切換, 送字, 送詞 (UX-ANALYSIS.md) ---------------------------------
+
+
+def _texts(state):
+    return [candidate["text"] for candidate in state["candidates"]]
+
+
+def test_semicolon_is_punctuation_not_the_tenth_candidate(real_rime_states):
+    """`;` used to be select key 10: with a full menu li2ho2 + semicolon sent the tenth candidate."""
+    menu = real_rime_states["ux_li2ho2"]
+    assert menu["count"] == 10, menu
+    assert real_rime_states["ux_semicolon"]["commit"] == "你好\uff1b"
+
+
+def test_punctuation_after_partial_selection_keeps_the_rest_of_the_input(real_rime_states):
+    """Down onto 食 (covers only tsiah8) then punctuation: both syllables go out.
+
+    The paging bindings used to swallow `,`; the punctuator used to commit only
+    the highlighted partial candidate and drop png7.
+    """
+    assert real_rime_states["ux_partial_comma"]["commit"] == "食飯\uff0c"
+    assert real_rime_states["ux_partial_period"]["commit"] == "食飯。"
+
+
+def test_digit_after_a_finished_tone_selects_that_candidate(real_rime_states):
+    menu = _texts(real_rime_states["ux_digit_menu"])
+    assert real_rime_states["ux_digit_after_tone"]["commit"] == menu[1]
+    # no tone typed yet: the digit is still a tone
+    assert real_rime_states["ux_digit_is_tone"]["preedit"] == "tai2"
+
+
+def test_tab_then_digit_selects_that_candidate(real_rime_states):
+    menu = _texts(real_rime_states["ux_tab_digit_menu"])
+    assert real_rime_states["ux_tab_digit"]["commit"] == menu[1]
+
+
+def test_enter_commits_typed_romanization_in_han_lo_mode(real_rime_states):
+    commit = unicodedata.normalize("NFC", real_rime_states["ux_enter_roman"]["commit"])
+    assert commit.lower() == "tâi-uân"
+
+
+def test_emoji_candidates_follow_the_first_word_candidates(real_rime_states):
+    texts = _texts(real_rime_states["ux_li2ho2"])
+    assert texts[:3] == ["你好", "你", "子"], texts
+    assert any(text and ord(text[0]) >= 0x1F000 for text in texts[3:]), texts
+
+
+def test_romanization_candidates_follow_the_active_spelling_system(real_rime_states):
+    tl = _texts(real_rime_states["ux_roman_tl"])
+    assert "guá" in tl and "góa" not in tl, tl
+    poj = real_rime_states["ux_roman_poj"]["candidates"]
+    assert "góa" in [c["text"] for c in poj], poj
+    assert not [c for c in poj if c["text"] == "guá" and "原文" not in c["comment"]], poj
+
+
+def test_ctrl_shift_p_switches_to_poj_while_composing(real_rime_states):
+    assert "góa" in _texts(real_rime_states["ux_ctrl_shift_p"])
+
+
+def test_lone_shift_toggles_ascii_mode_but_shift_letter_does_not(real_rime_states):
+    assert real_rime_states["ux_shift_tap"]["commit"] == "1"
+    assert real_rime_states["ux_shift_capital"]["commit"] == "0"
+
+
+def test_ctrl_backspace_deletes_a_whole_syllable(real_rime_states):
+    assert real_rime_states["ux_ctrl_backspace"]["preedit"] == "gua beh khi tai"
+
+
+def test_telex_digit_after_tone_key_selects(real_rime_states):
+    menu = _texts(real_rime_states["ux_telex_digit_menu"])
+    assert real_rime_states["ux_telex_digit"]["commit"] == menu[0]

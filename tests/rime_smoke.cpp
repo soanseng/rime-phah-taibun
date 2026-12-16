@@ -37,8 +37,31 @@ void print_state(RimeApi* api, RimeSessionId session, const char* label) {
   api->free_context(&context);
 }
 
+
+// Print the pending commit (if any) as `COMMIT<TAB>label<TAB>text`, then
+// leave the commit buffer empty.
+void print_commit(RimeApi* api, RimeSessionId session, const char* label) {
+  RIME_STRUCT(RimeCommit, commit);
+  if (api->get_commit(session, &commit)) {
+    std::cout << "COMMIT\t" << label << '\t' << sanitize(commit.text) << '\n';
+    api->free_commit(&commit);
+  } else {
+    std::cout << "COMMIT\t" << label << "\t\n";
+  }
+}
+
+void drain_commit(RimeApi* api, RimeSessionId session) {
+  RIME_STRUCT(RimeCommit, commit);
+  if (api->get_commit(session, &commit)) api->free_commit(&commit);
+}
+
+constexpr int kShiftMask = 1 << 0;
+constexpr int kControlMask = 1 << 2;
+constexpr int kReleaseMask = 1 << 30;
+
 // Press the select key for the first menu candidate whose text equals
-// `wanted` (alternative_select_keys = "asdfghjkl;"). Returns false when the
+// `wanted` (Tab selection mode: home-row aliases asdfghjkl; of the 1-9,0
+// menu labels). Returns false when the
 // candidate is absent, so scenarios fail loudly instead of picking the wrong
 // word when toneless ordering shifts.
 bool select_candidate_by_text(RimeApi* api, RimeSessionId session, const char* wanted) {
@@ -1078,6 +1101,102 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
   api->simulate_key_sequence(session, "uan-lim");
   print_state(api, session, "tl_yuanlin");
+  api->clear_composition(session);
+
+  // === UX 修正 (UX-ANALYSIS) ===
+  // B1: ';' 毋是選字鍵——候選滿 10 个時 li2ho2 + ; 愛送「你好；」, 毋是第 10 个「李；」
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "li2ho2");
+  print_state(api, session, "ux_li2ho2");
+  api->simulate_key_sequence(session, ";");
+  print_commit(api, session, "ux_semicolon");
+  api->clear_composition(session);
+
+  // B3/B4: 方向鍵選到第 2 个候選 (只涵蓋「食」) 才拍標點, 標點袂使食掉, 後壁的輸入嘛袂使無去
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah8-png7");
+  api->process_key(session, 0xFF54, 0);  // Down
+  api->simulate_key_sequence(session, ",");
+  print_commit(api, session, "ux_partial_comma");
+  api->clear_composition(session);
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah8-png7");
+  api->process_key(session, 0xFF54, 0);
+  api->simulate_key_sequence(session, ".");
+  print_commit(api, session, "ux_partial_period");
+  api->clear_composition(session);
+
+  // U1: 聲調拍好才拍數字＝選字; 無聲調的數字猶是聲調; Tab 後數字＝選字
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah8");
+  print_state(api, session, "ux_digit_menu");
+  api->simulate_key_sequence(session, "2");
+  print_commit(api, session, "ux_digit_after_tone");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "tai2");
+  print_state(api, session, "ux_digit_is_tone");
+  api->clear_composition(session);
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah");
+  print_state(api, session, "ux_tab_digit_menu");
+  api->process_key(session, 0xFF09, 0);  // Tab
+  api->simulate_key_sequence(session, "2");
+  print_commit(api, session, "ux_tab_digit");
+  api->clear_composition(session);
+
+  // U3: Enter 送出帶調號的羅馬字 (漢羅嘛仝款)
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tai5-uan5");
+  api->process_key(session, 0xFF0D, 0);  // Return
+  print_commit(api, session, "ux_enter_roman");
+  api->clear_composition(session);
+
+  // U2: emoji 排佇前 3 个非 emoji 候選後壁; TL 模式無 POJ 寫法 góa, POJ 模式無 TL 寫法 guá
+  api->simulate_key_sequence(session, "gua2");
+  print_state(api, session, "ux_roman_tl");
+  api->clear_composition(session);
+  api->set_option(session, "poj_mode", true);
+  api->simulate_key_sequence(session, "gua2");
+  print_state(api, session, "ux_roman_poj");
+  api->clear_composition(session);
+  api->set_option(session, "poj_mode", false);
+
+  // U4: Ctrl+Shift+P 組字中切 POJ, 候選馬上換
+  api->simulate_key_sequence(session, "gua2");
+  api->process_key(session, 'P', kShiftMask | kControlMask);
+  print_state(api, session, "ux_ctrl_shift_p");
+  api->process_key(session, 'P', kShiftMask | kControlMask);
+  api->clear_composition(session);
+  // U4: 單按 Shift 切台文/ABC; Shift+字母 (大寫) 袂切
+  drain_commit(api, session);
+  api->process_key(session, 0xFFE1, 0);
+  api->process_key(session, 0xFFE1, kReleaseMask);
+  std::cout << "COMMIT\tux_shift_tap\t" << (api->get_option(session, "ascii_mode") ? "1" : "0") << '\n';
+  api->process_key(session, 0xFFE1, 0);
+  api->process_key(session, 0xFFE1, kReleaseMask);
+  api->process_key(session, 0xFFE1, 0);
+  api->process_key(session, 'A', kShiftMask);
+  api->process_key(session, 0xFFE1, kReleaseMask);
+  std::cout << "COMMIT\tux_shift_capital\t" << (api->get_option(session, "ascii_mode") ? "1" : "0") << '\n';
+  api->clear_composition(session);
+
+  // P3: Ctrl+BackSpace 刪一个音節
+  api->simulate_key_sequence(session, "guabehkhitaipak");
+  api->process_key(session, 0xFF08, kControlMask);
+  print_state(api, session, "ux_ctrl_backspace");
+  api->clear_composition(session);
+
+  // Telex: taid 已經是 tai5, 再按數字＝選字
+  if (!api->select_schema(session, "phah_taibun_telex")) {
+    std::cerr << "cannot select phah_taibun_telex\n";
+    api->finalize();
+    return 1;
+  }
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "taid");
+  print_state(api, session, "ux_telex_digit_menu");
+  api->simulate_key_sequence(session, "1");
+  print_commit(api, session, "ux_telex_digit");
   api->clear_composition(session);
   api->destroy_session(session);
   api->finalize();
