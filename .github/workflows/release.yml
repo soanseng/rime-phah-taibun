@@ -79,7 +79,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            librime-bin librime-plugin-lua rime-prelude \
+            librime-bin librime-plugin-lua librime-plugin-octagram rime-prelude \
             rime-data-bopomofo rime-data-terra-pinyin
 
       - name: Fetch the boshiamy (rime-liur-arch) checkout, pinned for reproducibility

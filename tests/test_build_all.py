@@ -217,6 +217,18 @@ class TestCorpusOrdering:
         hints = runner.commands[runner.index_of("build_homograph_hints.py")]
         assert args_after(hints, "--identity-freq") == {"identity_freq.tsv", "naer_identity.tsv"}
 
+    def test_grammar_is_built_from_the_final_dictionary(self, run_build, tmp_path):
+        """octagram 搭配表愛用最後的字典 (正規化了) 的寫法, 毋是語料原本的寫法。"""
+        data = make_data_dir(tmp_path)
+        out = tmp_path / "schema"
+        runner = run_build(data, out)
+        grammar_i = runner.index_of("build_grammar.py")
+        assert grammar_i > runner.index_of("convert_chhoetaigi.py")
+        cmd = runner.commands[grammar_i]
+        assert cmd[cmd.index("--dict") + 1] == str(out / "phah_taibun.dict.yaml")
+        assert cmd[cmd.index("--orthography") + 1] == str(data / "orthography_pairs.tsv")
+        assert cmd[cmd.index("--output") + 1] == str(out / "phah_taibun.gram")
+
     def test_reviewed_naer_words_are_appended_to_dictionary(self, run_build, tmp_path):
         """審核表 apply 的新詞 (雙語) 入主字典; 審核表無就無這步。"""
         data = make_data_dir(tmp_path)

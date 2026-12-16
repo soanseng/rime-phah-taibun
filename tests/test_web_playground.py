@@ -160,3 +160,13 @@ def test_bundle_files_are_not_gitignored():
         ["git", "check-ignore", "--no-index", *paths], cwd=ROOT, capture_output=True, text=True, check=False
     )
     assert result.stdout.split() == []
+
+
+def test_bundle_ships_the_grammar_each_schema_composes_with():
+    """方案的 grammar/language 指向的 .gram 無出貨, 引擎恬恬仔退做無搭配表組句。"""
+    import json
+
+    shipped = set(json.loads((ROOT / "docs" / "try" / "manifest.json").read_text(encoding="utf-8"))["files"])
+    for schema in SCHEMAS:
+        language = yaml.safe_load((ROOT / "schema" / f"{schema}.schema.yaml").read_text(encoding="utf-8"))["grammar"]
+        assert f"{language['language']}.gram" in shipped, schema

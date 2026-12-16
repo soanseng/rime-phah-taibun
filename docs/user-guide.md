@@ -79,6 +79,17 @@ cd rime-phah-taibun
 
 腳本會自動偵測 fcitx5-rime 或 ibus-rime，下載方案檔案、Lua 模組、芫荽字體，並觸發 Rime 重新部署。
 
+連打組句會看前後文（[組句搭配表](research.md)），這需要 librime-octagram 外掛。Windows（小狼毫）、macOS（鼠鬚管）、Android（Trime）攏內建，毋免另外裝。Linux 揣無外掛的時，安裝腳本會問欲安裝無，你干焦愛輸入 sudo 密碼：
+
+| 發行版 | 安裝腳本執行的指令 |
+|---|---|
+| Debian、Ubuntu、Linux Mint | `sudo apt-get install -y librime-plugin-octagram` |
+| Fedora | `sudo dnf install -y librime-octagram` |
+| Arch、Manjaro | `sudo pacman -S --needed librime`（官方 librime 已內建，揣無代表版本傷舊） |
+| openSUSE、Void 等 | 猶無套件，干焦提示；欲用愛家己編譯 [librime-octagram](https://github.com/lotem/librime-octagram) |
+
+無外掛輸入法照常會使，干焦組句無看前後文。fcitx5 使用者裝好了後愛重開 fcitx5（`fcitx5 -r -d`）抑是重新登入。
+
 ### 更新寫台文
 
 - **Windows 安裝包**：到 [GitHub Releases](https://github.com/soanseng/rime-phah-taibun/releases) 下載最新版 `PhahTaiBunSetup.exe` 覆蓋安裝。

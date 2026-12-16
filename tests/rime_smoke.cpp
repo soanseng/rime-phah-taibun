@@ -1,4 +1,5 @@
 #include <dlfcn.h>
+#include <cstdlib>
 
 #include <fstream>
 #include <iostream>
@@ -187,8 +188,18 @@ int main(int argc, char* argv[]) {
     return 2;
   }
 
+  // librime-octagram (組句搭配表): the schema's grammar/language needs it.
+  void* octagram = nullptr;
+  if (const char* path = getenv("RIME_OCTAGRAM_PLUGIN")) {
+    octagram = dlopen(path, RTLD_NOW | RTLD_GLOBAL);
+    if (!octagram) {
+      std::cerr << "cannot load librime-octagram: " << dlerror() << '\n';
+      return 2;
+    }
+  }
+
   RimeApi* api = rime_get_api();
-  const char* modules[] = {"default", "lua", nullptr};
+  const char* modules[] = {"default", "lua", octagram ? "octagram" : nullptr, nullptr};
   RIME_STRUCT(RimeTraits, traits);
   const std::string build_dir = std::string(argv[3]) + "/build";
   traits.shared_data_dir = argv[2];

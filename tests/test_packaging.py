@@ -1,3 +1,4 @@
+import os
 import re
 import shutil
 import subprocess
@@ -575,3 +576,76 @@ def test_readme_documents_boshiamy_install_option():
     readme = read("README.md")
 
     assert "嘸蝦米" in readme
+
+
+def _run_octagram_check(
+    tmp_path, *, interactive: bool, answer: str = "", plugin: bool = False, manager: str = "apt-get"
+):
+    """Run installer_ensure_octagram; stub package manager and sudo record their arguments.
+
+    PATH holds only the stubs plus bash, so the host's real apt-get/dnf never answer.
+    """
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "calls.log"
+    for name in (manager, "sudo"):
+        stub = bin_dir / name
+        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\nexit 0\n')
+        stub.chmod(0o755)
+    (bin_dir / "bash").symlink_to(shutil.which("bash"))
+    plugin_path = tmp_path / "librime-octagram.so"
+    if plugin:
+        plugin_path.write_text("")
+    script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
+    start = script.index("installer_ensure_octagram() {")
+    body = script[start : script.index("\n}\n", start) + 3]
+    harness = (
+        'YELLOW=""; GREEN=""; NC=""\n'
+        f"OCTAGRAM_PLUGIN_GLOBS={plugin_path}\n"
+        f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
+        "OCTAGRAM_JUST_INSTALLED=false\n"
+        f"{body}installer_ensure_octagram\necho JUST=$OCTAGRAM_JUST_INSTALLED\n"
+    )
+    env = {**os.environ, "PATH": str(bin_dir)}
+    out = subprocess.run(
+        [str(bin_dir / "bash"), "-c", harness], input=answer, capture_output=True, text=True, env=env, check=True
+    )
+    calls = log.read_text().splitlines() if log.exists() else []
+    return out.stdout, calls
+
+
+def test_linux_installer_offers_sudo_install_of_missing_octagram_plugin(tmp_path):
+    """揣無 octagram: 互動模式問一聲, Enter 就用 sudo 裝 (使用者干焦輸入密碼)。"""
+    out, calls = _run_octagram_check(tmp_path, interactive=True, answer="\n")
+    assert calls == ["sudo apt-get install -y librime-plugin-octagram"], calls
+    assert "JUST=true" in out
+
+
+def test_linux_installer_uses_each_distro_package_for_octagram(tmp_path):
+    """Fedora 套件名無仝; Arch 的 librime 內建; openSUSE 無套件就毋好亂執行 sudo。"""
+    expected = {
+        "dnf": ["sudo dnf install -y librime-octagram"],
+        "pacman": ["sudo pacman -S --needed librime"],
+        "zypper": [],
+    }
+    for manager, calls_expected in expected.items():
+        (tmp_path / manager).mkdir()
+        out, calls = _run_octagram_check(tmp_path / manager, interactive=True, answer="\n", manager=manager)
+        assert calls == calls_expected, (manager, calls, out)
+    assert "openSUSE" in out
+
+
+def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path):
+    """管線/CI 干焦印指令; 回答 n 就略過; 外掛已經有就恬恬。"""
+    cases = {"pipe": {"interactive": False}, "no": {"interactive": True, "answer": "n\n"}}
+    cases["has"] = {"interactive": True, "plugin": True}
+    results = {}
+    for name, kwargs in cases.items():
+        (tmp_path / name).mkdir()
+        results[name] = _run_octagram_check(tmp_path / name, **kwargs)
+    out, calls = results["pipe"]
+    assert calls == [] and "sudo apt-get install -y librime-plugin-octagram" in out
+    out, calls = results["no"]
+    assert calls == [] and "JUST=false" in out
+    out, calls = results["has"]
+    assert calls == [] and "揣無" not in out

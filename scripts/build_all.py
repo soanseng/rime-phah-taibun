@@ -724,6 +724,24 @@ def main(argv: list[str] | None = None) -> None:
         if hint_identity:
             hints_cmd.extend(["--identity-freq", *map(str, hint_identity)])
         steps_ok &= run_step("Build homograph hints (homograph_hints.txt)", hints_cmd)
+    # Step 11a2: Octagram collocations (組句看前後文) from aligned corpora,
+    # spelled the way the final dictionary spells each reading.
+    if dict_rebuilt and dict_yaml.exists():
+        steps_ok &= run_step(
+            "Build octagram grammar (phah_taibun.gram)",
+            [
+                python,
+                "scripts/build_grammar.py",
+                "--data-dir",
+                str(data),
+                "--dict",
+                str(dict_yaml),
+                "--orthography",
+                str(data / "orthography_pairs.tsv"),
+                "--output",
+                str(out / "phah_taibun.gram"),
+            ],
+        )
     # Step 11b: Snapshot the dictionary key set for release diffing (PLAN 9-2H)
     if dict_rebuilt and dict_yaml.exists():
         try:

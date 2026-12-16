@@ -159,6 +159,7 @@ PHAH_SCHEMA_FILES = [
     "lighttone_rules.json",
     "moe700.yaml",
     "phah_taibun.wordlist",
+    "phah_taibun.gram",
 ]
 
 PHAH_OPENCC_FILES = [

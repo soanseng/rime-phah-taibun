@@ -1,6 +1,8 @@
 # default.yaml - 網頁試打版 (scripts/build_web_playground.py 產生): My RIME 內建 default.yaml 改 schema_list
 ascii_composer:
   good_old_caps_lock: true
+  inline_keypad: false
+  inline_uppercase: false
   switch_key:
     Caps_Lock: clear
     Control_L: noop
@@ -8,7 +10,7 @@ ascii_composer:
     Eisu_toggle: clear
     Shift_L: inline_ascii
     Shift_R: commit_text
-config_version: 0.4
+config_version: 0.5
 key_binder:
   bindings:
   - accept: Control+p
@@ -52,15 +54,6 @@ key_binder:
     when: composing
   - accept: Control+v
     send: Page_Down
-    when: composing
-  - accept: ISO_Left_Tab
-    send: Shift+Left
-    when: composing
-  - accept: Shift+Tab
-    send: Shift+Left
-    when: composing
-  - accept: Tab
-    send: Shift+Right
     when: composing
   - accept: minus
     send: Page_Up
@@ -313,6 +306,26 @@ recognizer:
 schema_list:
 - schema: phah_taibun
 - schema: phah_taibun_telex
+selector:
+  bindings:
+    ISO_Left_Tab: previous_candidate
+    Shift+Tab: previous_candidate
+    Tab: next_candidate
+  linear:
+    bindings:
+      ISO_Left_Tab: previous_candidate
+      Shift+Tab: previous_candidate
+      Tab: next_candidate
+  vertical:
+    bindings:
+      ISO_Left_Tab: previous_candidate
+      Shift+Tab: previous_candidate
+      Tab: next_candidate
+    linear:
+      bindings:
+        ISO_Left_Tab: previous_candidate
+        Shift+Tab: previous_candidate
+        Tab: next_candidate
 switcher:
   abbreviate_options: true
   caption: 〔方案選單〕

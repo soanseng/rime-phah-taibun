@@ -37,6 +37,7 @@ class RimeRuntime:
     shared_data_dir: Path
     lua_plugin: Path
     deployer: Path
+    octagram_plugin: Path | None = None
 
 
 # ~ 注音反查 needs the bopomofo_tw closure (see schema reverse_lookup:).
@@ -80,6 +81,8 @@ def _find_runtime() -> RimeRuntime:
         plugin_candidates += sorted((prefix / "lib").glob("rime-plugins/librime-lua.so"))
         shared_data_dir = Path(os.environ.get("RIME_SHARED_DATA_DIR", prefix / "share/rime-data"))
         deployer = Path(deployer_override) if deployer_override else prefix / "bin/rime_deployer"
+        octagram_candidates = sorted((prefix / "lib").glob("*/rime-plugins/librime-octagram.so"))
+        octagram_candidates += sorted((prefix / "lib").glob("rime-plugins/librime-octagram.so"))
         if library_candidates and plugin_candidates and shared_data_dir.is_dir() and deployer.exists():
             return RimeRuntime(
                 prefix=prefix,
@@ -88,6 +91,7 @@ def _find_runtime() -> RimeRuntime:
                 shared_data_dir=shared_data_dir,
                 lua_plugin=plugin_candidates[0],
                 deployer=deployer,
+                octagram_plugin=octagram_candidates[0] if octagram_candidates else None,
             )
 
     _require_or_skip(
@@ -125,6 +129,10 @@ def _build_and_run(
     compiler = shutil.which("g++")
     if compiler is None:
         _require_or_skip("real Rime smoke test needs g++")
+    if runtime.octagram_plugin is None:
+        # Shipped schemas compose sentences with phah_taibun.gram; without the
+        # plugin the engine would silently rank differently from users' installs.
+        _require_or_skip("real Rime smoke test needs librime-octagram (Debian: librime-plugin-octagram)")
 
     work = tmp_path_factory.mktemp("real-rime")
     user_data = work / "user"
@@ -152,6 +160,7 @@ def _build_and_run(
     build_dir = user_data / "build"
     build_dir.mkdir()
     env = os.environ.copy()
+    env["RIME_OCTAGRAM_PLUGIN"] = str(runtime.octagram_plugin)
     env["LD_LIBRARY_PATH"] = os.pathsep.join(
         filter(None, (str(runtime.library_dir), str(runtime.lua_plugin.parent), env.get("LD_LIBRARY_PATH")))
     )
@@ -236,10 +245,11 @@ def test_hyphen_separates_syllables_while_menu_is_open(real_rime_states):
     default preset 的 paging_with_minus_equal 佇有選單時共 `-` 送做 Page_Up,
     分隔符號就無去矣: to-an-ne 變 toanne, 切做 toann e (單个)。
     國教院免調連打基準 (test_real_rime_naer) 就是按呢大部份句子拍毋著。
+    第一候選愛是 to-an-ne 三音節的詞; 就按呢 tō、都按呢 to 由搭配表揀 (2026-12 起)。
     """
     state = real_rime_states["hyphen_delimiter"]
     assert state["preedit"] == "to-an-ne", state["preedit"]
-    assert state["candidates"][0]["text"] == "就按呢", state["candidates"][:3]
+    assert state["candidates"][0]["text"] in {"就按呢", "都按呢"}, state["candidates"][:3]
 
 
 def test_sentence_using_lighttone_word_stays_first(real_rime_states):
@@ -540,6 +550,17 @@ def test_liantua_example_sentence_in_top3(real_rime_corpus):
     assert expected in top3, top3
 
 
+def test_octagram_context_picks_the_homophone_the_sentence_needs(real_rime_corpus):
+    """暗時 am3-si5 / 暗示 am3-si7 免調仝款拍 am-si; 字典權重 暗示 較懸。
+
+    phah_taibun.gram 有「日暗時」「我暗時」的搭配, 組句才揀 暗時
+    (無 octagram 或 max_homophones=1 攏會出 今仔日暗示)。
+    """
+    for label, expected in (("grammar_amsi_1", "今仔日暗時"), ("grammar_amsi_2", "我暗時才轉來")):
+        top = real_rime_corpus[label]["candidates"][0]["text"]
+        assert top == expected, (label, real_rime_corpus[label]["candidates"][:3])
+
+
 def test_liantua_corpus_batch_hit_rate(real_rime_corpus):
     """Article sentences: ≥70% of the eligible ones must have the exact Hanzi text in top-3.
 
@@ -615,6 +636,9 @@ def test_written_corpus_first_candidate_ratchet(real_rime_written):
     the failure classes (missing 書面 vocab, same-code ranking losses,
     runtime light-tone variants) are the targets of the written-track
     improvement work; this ratchet guards that they only get better.
+
+    2026-12 re-baseline (owner-accepted, 組句搭配表 A 設定): dopa_p4s2 rank 1→0 —
+    語料的「主張長期」予「張長期」有搭配, 腦中 nau2-tiong1 予 腦張 贏。
     """
     rows = _read_written_corpus()
     results: dict[str, dict[str, object]] = {}
@@ -1014,17 +1038,19 @@ def test_telex_full_syllable_beats_weak_split(real_rime_states):
 def test_toneless_run_segments_on_complete_syllables(real_rime_states):
     """無調連打愛照完整音節切 (2026-11 使用者回報 siataibun → 視野台文):
     sia 本身是合法音節, 毋通予簡拼 s|ia 抑是較短音節 si|a 切碎。
-    連字號只是提示, sia-tai-bun 嘛愛仝款。"""
+    連字號只是提示, sia-tai-bun 嘛愛仝款。
+    siasimi 後半 si|mi 抑 sim|i 攏是完整音節, 由搭配表揀 (2026-12 起): 干焦釘 sia 完整。"""
     for label, preedit, top in (
         ("main_seg_siataibun", "sia tai bun", "寫台文"),
         ("main_seg_sia-tai-bun", "sia-tai-bun", "寫台文"),  # 拍的連字號留佇 preedit
         ("main_seg_guabehsia", "gua beh sia", "我欲寫"),
         ("main_seg_ianbun", "ian bun", None),
-        ("main_seg_siasimi", "sia si mi", None),
+        ("main_seg_siasimi", ("sia si mi", "sia sim i"), None),
         ("telex_siataibun", "sia tai bun", "寫台文"),
     ):
         state = real_rime_states[label]
-        assert state["preedit"] == preedit, (label, state["preedit"])
+        allowed = preedit if isinstance(preedit, tuple) else (preedit,)
+        assert state["preedit"] in allowed, (label, state["preedit"])
         if top:
             assert state["candidates"][0]["text"] == top, (label, [c["text"] for c in state["candidates"][:5]])
 

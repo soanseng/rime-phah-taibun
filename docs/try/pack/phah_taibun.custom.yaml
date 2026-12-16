@@ -1,4 +1,4 @@
-# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件
+# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細
 patch:
   engine/translators:
   - echo_translator
@@ -21,3 +21,5 @@ patch:
   - lua_filter@*phah_taibun_homograph
   - lua_filter@*phah_taibun_origin
   - uniquifier
+  translator/max_homophones: 3
+  grammar/rear_penalty: -8

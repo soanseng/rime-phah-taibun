@@ -134,8 +134,20 @@ translator:
   enable_encoder: false
   enable_sentence: true
   spelling_hints: 5
+  # 組句看前後文（grammar 搭配表）：同一个無調拼音的同音詞（暗時/暗示）攏提來比。
+  # 預設 1 干焦用權重上懸的詞，搭配表就無機會揀別个。
+  max_homophones: 7
   comment_format:
     - "xform/^(.*)$/ [$1]/"
+
+# 組句搭配表（librime-octagram）：phah_taibun.gram 由 scripts/build_grammar.py 對
+# 漢字＋羅馬字對齊的語料統計（iCorpus、國教院、教典例句、課本、NMTL、楊允言…）。
+# 組句接一个詞時，查「前文尾 1–3 字＋這个詞」，語料捌出現就加 ln(次數)。
+# 無 octagram 外掛的平台照常會使，干焦組句無看前後文。
+# collocation_penalty -4（預設 -12）：國教院開發集 600 句調出來的。
+grammar:
+  language: phah_taibun
+  collocation_penalty: -4
 
 reverse_lookup:
   dictionary: terra_pinyin

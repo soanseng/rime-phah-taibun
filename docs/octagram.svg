@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">組句搭配表按怎揀著「暗時」</title>
+  <desc id="d">拍 kin-a-jit-am-si。干焦看詞頻，權重較懸的「暗示」贏，出「今仔日暗示」。加上搭配表，「日暗時」佇語料出現過 18 擺，組句加分，出「今仔日暗時」。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .word { font-size: 22px; font-weight: 600; }
+    .lane { font-size: 15px; font-weight: 700; }
+    .note { font-size: 14px; }
+    .out { font-size: 24px; font-weight: 700; }
+  </style>
+
+  <!-- input -->
+  <text x="40" y="52" class="note muted">拍</text>
+  <rect x="66" y="26" width="236" height="40" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+  <text x="84" y="53" class="mono" font-size="19">kin-a-jit-am-si</text>
+  <text x="324" y="52" class="note muted">免拍調：am-si 有「暗示 àm-sī」佮「暗時 àm-sî」</text>
+
+  <!-- lane A: frequency only -->
+  <text x="40" y="122" class="lane muted">干焦看詞頻</text>
+  <rect x="40" y="138" width="112" height="52" rx="10" fill="#ffffff" stroke="#c9d0cb"/>
+  <text x="96" y="172" text-anchor="middle" class="word">今仔日</text>
+  <path d="M158 164 H190" stroke="#9aa49f" stroke-width="2"/>
+  <path d="M186 158 L194 164 L186 170" fill="none" stroke="#9aa49f" stroke-width="2"/>
+  <rect x="198" y="138" width="88" height="52" rx="10" fill="#ffffff" stroke="#c9d0cb"/>
+  <text x="242" y="172" text-anchor="middle" class="word">暗示</text>
+  <text x="304" y="160" class="note muted">字典權重 暗示 18,495 ＞ 暗時 11,144</text>
+  <text x="304" y="182" class="note muted">頭前寫啥物無影響</text>
+  <text x="640" y="174" class="out muted">今仔日暗示</text>
+  <!-- cross -->
+  <circle cx="842" cy="165" r="15" fill="#fbe9e6"/>
+  <path d="M836 159 L848 171 M848 159 L836 171" stroke="#d7442e" stroke-width="2.6" stroke-linecap="round"/>
+
+  <line x1="40" y1="226" x2="840" y2="226" stroke="#e3e7e4"/>
+
+  <!-- lane B: with collocations -->
+  <text x="40" y="268" class="lane" fill="#0b6f55">加搭配表（octagram）</text>
+  <rect x="40" y="284" width="112" height="52" rx="10" fill="#ffffff" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="96" y="318" text-anchor="middle" class="word">今仔日</text>
+  <path d="M158 310 H190" stroke="#0b6f55" stroke-width="2"/>
+  <path d="M186 304 L194 310 L186 316" fill="none" stroke="#0b6f55" stroke-width="2"/>
+  <rect x="198" y="284" width="88" height="52" rx="10" fill="#e7f3ee" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="242" y="318" text-anchor="middle" class="word">暗時</text>
+  <!-- collocation bracket: 日 + 暗時 -->
+  <path d="M120 346 V356 H276 V346" fill="none" stroke="#0b6f55" stroke-width="2"/>
+  <text x="198" y="384" text-anchor="middle" class="note" fill="#084d3c" font-weight="700">「日暗時」</text>
+  <text x="304" y="306" class="note">前文尾字＋這个詞，語料出現 18 擺</text>
+  <text x="304" y="328" class="note">捌出現的搭配加分，出現愈濟加愈濟</text>
+  <text x="640" y="320" class="out" fill="#084d3c">今仔日暗時</text>
+  <!-- check -->
+  <circle cx="842" cy="311" r="15" fill="#e7f3ee"/>
+  <path d="M835 311 L840 316 L850 305" fill="none" stroke="#0b6f55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
