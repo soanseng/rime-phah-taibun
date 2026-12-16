@@ -12,7 +12,7 @@
 # 鍵盤/面板定義與 trime.custom.yaml 相同（兩主題各自自帶 preset_keys，
 # 引用的上游鍵名兩邊皆有）。
 patch:
-  config_version: "3.0-ptaibun8"
+  config_version: "3.0-ptaibun9"
   name: 寫台文·精簡
 
   # 候選＋註解字型：芫荽（見 trime.custom.yaml）
@@ -35,8 +35,8 @@ patch:
   preset_keys/BackSpace/label: "←"
   preset_keys/BackToPreviousSyllable/label: 刪音節
 
-  # 中文鍵面＝方案名（「中文」在台文輸入法裡誤導）
-  preset_keys/Mode_switch/states: [台文, 西文]
+  # 台文鍵盤專用的中英鍵（鍵面＝方案名）；共用的 Mode_switch 不動（其他方案也在用）
+  preset_keys/Taigi_Mode: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [台文, 西文]}
 
   preset_keys/Taigi_Tab: {label: 選字, send: Tab}
   preset_keys/Taigi_Roman: {label: 羅, send: backslash}
@@ -53,7 +53,7 @@ patch:
     name: 寫台文
     ascii_mode: 0
     width: 10
-    height: 44
+    height: 48
     lock: false
     keys:
     - {click: Taigi_Tab, width: 20}
@@ -105,7 +105,7 @@ patch:
     - {click: 'n', long_click: '"'}
     - {click: 'm', long_click: "'"}
     - {click: BackSpace, swipe_left: BackToPreviousSyllable, swipe_up: Escape, width: 15}
-    - {click: Mode_switch, long_click: Taigi_Panel, width: 15}
+    - {click: Taigi_Mode, long_click: Taigi_Panel, width: 15}
     - {click: Keyboard_symbols, long_click: Keyboard_number}
     - {click: ',', long_click: '<'}
     - {click: space, width: 30}
@@ -151,7 +151,7 @@ patch:
     - {click: 'n', long_click: '"'}
     - {click: 'm', long_click: "'"}
     - {click: BackSpace, swipe_left: BackToPreviousSyllable, swipe_up: Escape, width: 15}
-    - {click: Mode_switch, long_click: Taigi_Panel, width: 15}
+    - {click: Taigi_Mode, long_click: Taigi_Panel, width: 15}
     - {click: Keyboard_symbols, long_click: Keyboard_number}
     - {click: ',', long_click: '<'}
     - {click: space, width: 30}

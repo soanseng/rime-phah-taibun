@@ -35,7 +35,7 @@ patch:
   # ── 主題版本：bump 此值才會觸發 Trime 重新部署主題（升級路徑必備） ──
   # 主版本愛維持主題格式 3.0（Trime ≥3.3.13 比較 major.minor，較新會報 CONFIG_VERSION_UNSUPPORTED），
   # 干焦改 -ptaibunN 尾綴。
-  config_version: "3.0-ptaibun8"
+  config_version: "3.0-ptaibun9"
 
   # ── 候選註解（拼音）：對齊桌面版「漢字＋拼音」雙欄 ──
   style/comment_position: right
@@ -54,8 +54,9 @@ patch:
   preset_keys/BackSpace/label: "←"
 
   # ── 寫台文專用鍵（行為定義在 lua/ 與 schema key_binder） ──
-  # 中文鍵面＝方案名（「中文」在台文輸入法裡誤導）
-  preset_keys/Mode_switch/states: [台文, 西文]
+  # 台文鍵盤專用的中英鍵（鍵面＝方案名）。不改共用的 Mode_switch：
+  # 嘸蝦米／注音等其他方案同一主題也在用它，鍵面要維持「中文」。
+  preset_keys/Taigi_Mode: {toggle: ascii_mode, send: SWITCH_CHARSET, states: [台文, 西文]}
   preset_keys/BackToPreviousSyllable/label: 刪音節 #桌面 Ctrl+Backspace；退格鍵左滑也是
 
   preset_keys/Taigi_Tab: {label: 選字, send: Tab} #桌面 Tab: 進選字模式，再點數字列 1-9/0 選候選
@@ -75,7 +76,7 @@ patch:
     name: 寫台文
     ascii_mode: 0
     width: 10
-    height: 44
+    height: 48
     lock: false
     keys:
     - {click: Taigi_Tab, width: 20}
@@ -181,7 +182,7 @@ patch:
     - click: Shift_L
     - click: Keyboard_symbols
       long_click: Keyboard_number
-    - click: Mode_switch
+    - click: Taigi_Mode
       long_click: Taigi_Panel
     - click: space
       width: 30
@@ -286,7 +287,7 @@ patch:
     - click: Shift_L
     - click: Keyboard_symbols
       long_click: Keyboard_number
-    - click: Mode_switch
+    - click: Taigi_Mode
       long_click: Taigi_Panel
     - click: space
       width: 30

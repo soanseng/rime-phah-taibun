@@ -286,12 +286,18 @@ def test_trime_patch_defines_schema_keyboards_and_panel(tmp_path: Path) -> None:
         "上游 qwerty/default 鍵盤必須零改動 (其他方案共用)"
     )
     assert patch["config_version"] != "3.0", "主題 config_version 須 bump 才會觸發重部署"
+    tong = yaml.safe_load(
+        (REPO / "packaging" / "android" / "tongwenfeng.trime.custom.yaml").read_text(encoding="utf-8")
+    )
+    assert tong["patch"]["config_version"] == patch["config_version"], "兩個主題同步 bump"
+    # 版面改了才 bump: 上一版 (面板一列八鍵、Mode_switch 改鍵面) 是 ptaibun8, 已安裝的主題靠版本號判斷要不要重部署
+    assert patch["config_version"] != "3.0-ptaibun8", "鍵盤版面已改, config_version 須高於上一版 ptaibun8"
 
     for kb in ("phah_taibun", "phah_taibun_telex"):
         keys = patch[f"preset_keyboards/{kb}"]["keys"]
         assert len(keys) == 47, f"{kb} 應為上游 40 鍵版面含數字列 (47 keys)"
         assert any(k.get("click") == "1" for k in keys), f"{kb} 需數字列"
-        mode = [k for k in keys if k.get("click") == "Mode_switch"]
+        mode = [k for k in keys if k.get("click") == "Taigi_Mode"]
         assert mode and mode[0]["long_click"] == "Taigi_Panel", f"{kb} 中文鍵長按應開寫台文面板"
 
     panel = patch["preset_keyboards/taigi_panel"]["keys"]
@@ -650,7 +656,13 @@ def test_baked_themes_share_taigi_touch_ux(tmp_path: Path) -> None:
         keys_defined = theme["preset_keys"]
         boards = _taigi_keyboards(theme)
 
-        assert keys_defined["Mode_switch"]["states"] == ["台文", "西文"], name
+        assert keys_defined["Taigi_Mode"]["states"] == ["台文", "西文"], name
+        assert (keys_defined["Taigi_Mode"]["toggle"], keys_defined["Taigi_Mode"]["send"]) == (
+            "ascii_mode",
+            "SWITCH_CHARSET",
+        ), name
+        # 共用的 Mode_switch 不得改鍵面: 嘸蝦米/注音方案在同一主題也用它
+        assert keys_defined["Mode_switch"]["states"] == ["中文", "西文"], f"{name} Mode_switch 必須維持上游"
         assert keys_defined["BackToPreviousSyllable"]["send"] == "Control+BackSpace", "桌面 Ctrl+Backspace 對應鍵"
         assert keys_defined["BackToPreviousSyllable"]["label"] == "刪音節", name
         assert keys_defined["Taigi_Return"]["send"] == "Return" and keys_defined["Taigi_Return"]["label"] == "羅馬字"
