@@ -300,12 +300,14 @@ def test_trime_patch_defines_schema_keyboards_and_panel(tmp_path: Path) -> None:
         "Taigi_Roman",
         "Page_Up",
         "Page_Down",
+        "BackToPreviousSyllable",
         "Taigi_Poj",
         "Taigi_Hanlo",
+        "Taigi_Manual",
         "Taigi_Menu",
         "Taigi_Back",
-    ], "面板=選字/羅/上頁/下頁/TL-POJ/漢全羅/方案選單/返回"
-    assert sum(k["width"] for k in panel) == 100, "面板寬度和須為 100 (自成一列)"
+    ], "面板=選字/羅/上頁/下頁/刪音節 + TL-POJ/漢全羅/手動漢羅/方案選單/返回"
+    assert [sum(k["width"] for k in panel[i : i + 5]) for i in (0, 5)] == [100, 100], "面板兩列各五鍵、每列寬度和 100"
     assert patch["preset_keys/BackSpace/label"] == "←", "退格鍵面=倒退箭頭"
 
 
@@ -629,3 +631,50 @@ def test_fluency_variant_keeps_continuous_composition() -> None:
     assert "express_editor" not in processors, "phah_taibun_fluency 不應是 express_editor — 那就與主案重複"
     fluency = yaml.safe_load((REPO / "schema" / "phah_taibun_fluency.schema.yaml").read_text(encoding="utf-8"))
     assert fluency["__include"].startswith("phah_taibun.schema.yaml"), "變體必須繼承主案(其餘設定不重複)"
+
+
+def _taigi_keyboards(theme: dict) -> dict[str, dict]:
+    boards = theme["preset_keyboards"]
+    return {name: boards[name] for name in ("phah_taibun", "phah_taibun_telex", "taigi_panel")}
+
+
+def test_baked_themes_share_taigi_touch_ux(tmp_path: Path) -> None:
+    """兩個主題 (預設數字列 / 標準 26 鍵) 的手機 UX 一致: 退格左滑刪音節、組字中 Enter 標明送羅馬字、
+    中文鍵面是「台文」、面板含手動漢羅切換; 引用到的鍵名都真的有定義 (拼錯的鍵名 Trime 會靜靜當成普通字元)."""
+    sys.path.insert(0, str(SCRIPTS))
+    import build_trime_package as btp
+
+    btp._bake_trime_themes(tmp_path)
+    for name in ("trime.yaml", "tongwenfeng.trime.yaml"):
+        theme = yaml.safe_load((tmp_path / name).read_text(encoding="utf-8"))
+        keys_defined = theme["preset_keys"]
+        boards = _taigi_keyboards(theme)
+
+        assert keys_defined["Mode_switch"]["states"] == ["台文", "西文"], name
+        assert keys_defined["BackToPreviousSyllable"]["send"] == "Control+BackSpace", "桌面 Ctrl+Backspace 對應鍵"
+        assert keys_defined["BackToPreviousSyllable"]["label"] == "刪音節", name
+        assert keys_defined["Taigi_Return"]["send"] == "Return" and keys_defined["Taigi_Return"]["label"] == "羅馬字"
+        manual = keys_defined["Taigi_Manual"]
+        assert (manual["toggle"], manual["send"]) == ("hanlo_manual", "SWITCH_CHARSET"), name
+        assert manual["states"] == ["自動漢羅", "手動漢羅"], name
+
+        for kb in ("phah_taibun", "phah_taibun_telex"):
+            keys = boards[kb]["keys"]
+            backspace = next(k for k in keys if k.get("click") == "BackSpace")
+            assert backspace["swipe_left"] == "BackToPreviousSyllable", f"{name}/{kb} 退格左滑=刪音節"
+            enter = next(k for k in keys if k.get("click") == "Return")
+            assert enter["composing"] == "Taigi_Return", f"{name}/{kb} 組字中 Enter 鍵面=羅馬字"
+        # 其他方案共用的 Return1 不得被改 (嘸蝦米/注音的 Enter 語意不同)
+        assert keys_defined["Return1"]["send"] == "Return"
+        assert keys_defined["Return1"]["label"] != "羅馬字"
+
+        referenced = set()
+        for board in boards.values():
+            for key in board["keys"]:
+                referenced |= {
+                    v for k, v in key.items() if k in ("click", "long_click", "composing") and isinstance(v, str)
+                }
+                referenced |= {v for k, v in key.items() if k.startswith("swipe_") and isinstance(v, str)}
+        custom = {v for v in referenced if v.startswith("Taigi_") or v == "BackToPreviousSyllable"}
+        assert custom, name
+        assert custom <= set(keys_defined), f"{name} 引用了未定義的鍵: {custom - set(keys_defined)}"
