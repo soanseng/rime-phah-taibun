@@ -2,4 +2,7 @@
 # Read by scripts/convert_chhoetaigi.py (normalize_dict_file, build_all Step 8b).
 # Columns: hanlo<TAB>rime_key<TAB>weight<TAB>basis
 # 該列 (hanlo, rime_key) 必須存在於字典，否則 build 失敗（防舊列悶佇遮）。
+# 權重 0 = 提掉這个詞身份（仝字別个讀音留咧）。
+一的	tsit8 e5	0	語料 bigram 斷片（唯一的、第一的），毋是詞；搭配表照字面算 一的＋爾爾，一个爾爾 組句出「一的爾爾」
+的	teh4	0	甘字典讀音（教典無收，teh 寫 咧）；搭配表照字面算「早的」，共這个讀音推贏 咧，伊較早咧作田 組句出「伊較早的做田」
 矣	ah4	2800	完成貌句尾助詞 --ah（教典 矣）；語料讀音無標輕聲，identity 無計著，煞輸 啊 1320／押 2415，來矣、食飽矣 組句出「來啊」

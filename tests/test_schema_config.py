@@ -254,3 +254,30 @@ def test_emoji_opencc_assets_are_vendored_with_attribution():
     attribution = "\n".join(p.read_text(encoding="utf-8") for p in (opencc.glob("*LICENSE*") or []) if p.is_file())
     assert "LESSER GENERAL PUBLIC LICENSE" in attribution
     assert "雪齋" in attribution or "rime-emoji" in attribution
+
+
+def test_rime_lua_registers_every_schema_lua_component():
+    """舊版 librime-lua 無 @* 語法: schema 用著的 Lua 模組攏愛佇 rime.lua 註冊做全域。"""
+    import re
+
+    rime_lua = Path("rime.lua").read_text(encoding="utf-8")
+    registered = set(re.findall(r'^(\w+)\s*=\s*require\("\1"\)', rime_lua, re.M))
+    used = set()
+    for schema in Path("schema").glob("phah_taibun*.schema.yaml"):
+        used |= set(re.findall(r"lua_\w+@\*(\w+)", schema.read_text(encoding="utf-8")))
+    assert used - registered == set()
+
+
+def test_sentence_composition_uses_the_shipped_octagram_grammar():
+    """組句看前後文: grammar/language 指向出貨的 phah_taibun.gram, 同音詞攏愛予搭配表比。
+
+    max_homophones 預設 1: 仝一个無調拼音干焦用權重上懸的詞組句, 搭配表
+    (今仔日 + 暗時) 根本無機會比 — 真引擎實測 暗示 贏 暗時 (國教院開發集
+    第一候選漢字 17% → 33% 是兩个設定做伙才有)。
+    """
+    gram = Path("schema/phah_taibun.gram").read_bytes()
+    assert gram.startswith(b"Rime::Grammar/1.0")
+    for name in ("phah_taibun", "phah_taibun_telex"):
+        schema = yaml.safe_load(Path(f"schema/{name}.schema.yaml").read_text(encoding="utf-8"))
+        assert schema["grammar"]["language"] == "phah_taibun", name
+        assert schema["translator"]["max_homophones"] > 1, name

@@ -35,7 +35,7 @@ Android 11+ 多數檔案總管進不去 `Android/data`，請用電腦 USB／MTP�
 ```
 rime/
 ├── phah_taibun.schema.yaml   phah_taibun_telex.schema.yaml
-├── phah_taibun.dict.yaml     phah_taibun.wordlist
+├── phah_taibun.dict.yaml     phah_taibun.wordlist    phah_taibun.gram
 ├── hanlo_rules.yaml          hoabun_map.txt
 ├── lighttone_rules.json     moe700.yaml
 ├── bopomofo.schema.yaml      bopomofo_tw.schema.yaml  zhuyin.yaml

@@ -387,7 +387,9 @@ function M.func(input, env)
 
   for cand in input:iter() do
     local text = cand.text
-    if is_variant_text(text) then
+    -- 引擎組的整句 (type sentence) 用著輕聲詞條 (呢被--伊) 嘛是整句,
+    -- 無母詞通等: 照原位 yield, 若無會予 PATIENCE 壓去第 17 位以後。
+    if is_variant_text(text) and cand.type ~= "sentence" then
       local slot = seen_slots[parent_key(cand)]
       if slot then
         if not slot[text] then

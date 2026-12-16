@@ -632,7 +632,9 @@ SCHEMA_FILES=(
     "lighttone_rules.json"
     "moe700.yaml"
     "hoabun_map.txt"
+    "homograph_hints.txt"
     "phah_taibun.wordlist"
+    "phah_taibun.gram"
 )
 
 for file in "${SCHEMA_FILES[@]}"; do
@@ -644,6 +646,54 @@ for file in "${SCHEMA_FILES[@]}"; do
         echo -e "  ${RED}[miss]${NC} $file（不存在：$src）"
     fi
 done
+
+# phah_taibun.gram（組句搭配表）需要 librime-octagram 外掛；無外掛照常會使，干焦組句無看前後文。
+# 揣無就問欲安裝無（輸入 sudo 密碼）；非互動（管線、CI）干焦印指令。
+OCTAGRAM_PLUGIN_GLOBS="${OCTAGRAM_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-octagram.so /usr/lib/*/rime-plugins/librime-octagram.so /usr/lib64/rime-plugins/librime-octagram.so /usr/local/lib/rime-plugins/librime-octagram.so}"
+installer_ensure_octagram() {
+    local plugin
+    for plugin in $OCTAGRAM_PLUGIN_GLOBS; do
+        [ -f "$plugin" ] && return 0
+    done
+    # 各發行版的套件（2026-12 查證）：Debian/Ubuntu/Mint 分出 librime-plugin-octagram；
+    # Fedora 分出 librime-octagram；Arch/Manjaro 的 librime 本身就內建；
+    # openSUSE、Void 等猶無打包 octagram。
+    local -a cmd=()
+    if command -v apt-get >/dev/null 2>&1; then
+        cmd=(sudo apt-get install -y librime-plugin-octagram)
+    elif command -v dnf >/dev/null 2>&1; then
+        cmd=(sudo dnf install -y librime-octagram)
+    elif command -v pacman >/dev/null 2>&1; then
+        # 揣無代表 librime 傷舊，更新 librime 就有
+        cmd=(sudo pacman -S --needed librime)
+    fi
+    echo -e "  ${YELLOW}[提示]${NC} 揣無 librime-octagram 外掛：組句袂看前後文（輸入法照常會使）"
+    if [ "${#cmd[@]}" -eq 0 ]; then
+        echo "         這个發行版猶無 octagram 套件（openSUSE、Void…）；欲用愛家己編譯 lotem/librime-octagram"
+        return 0
+    fi
+    if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
+        echo "         安裝指令：${cmd[*]}"
+        return 0
+    fi
+    printf '         欲安裝無？會執行「%s」，需要輸入 sudo 密碼 (Y/n)：' "${cmd[*]}"
+    local answer=""
+    read -r answer || true
+    case "$answer" in
+        [nN]*)
+            echo "         略過；後擺欲裝：${cmd[*]}"
+            return 0
+            ;;
+    esac
+    if "${cmd[@]}"; then
+        OCTAGRAM_JUST_INSTALLED=true
+        echo -e "  ${GREEN}[ok]${NC} librime-octagram 已安裝"
+    else
+        echo -e "  ${YELLOW}[提示]${NC} 安裝無成功；輸入法照常會使，後擺欲裝：${cmd[*]}"
+    fi
+}
+OCTAGRAM_JUST_INSTALLED=false
+installer_ensure_octagram
 
 
 # OpenCC 資料（Emoji，rime-emoji LGPL-3.0）到 opencc/ 子目錄
@@ -936,6 +986,10 @@ elif [ "$RIME_FRAMEWORK" = "ibus" ]; then
         exit 1
     fi
     echo -e "${GREEN}已重新部署 ibus-rime${NC}"
+fi
+if [ "$OCTAGRAM_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
+    # 外掛佇輸入法程序開始的時載入；fcitx5-remote -r 干焦重讀設定
+    echo -e "${YELLOW}librime-octagram 是新裝的：請重開 fcitx5（fcitx5 -r -d）抑是重新登入，組句搭配表才會生效${NC}"
 fi
 
 # ============================================================

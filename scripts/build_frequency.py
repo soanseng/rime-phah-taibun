@@ -319,7 +319,8 @@ def enforce_lighttone_cap(entries: list[dict]) -> int:
     the raise pass above can lift a LT row over parent-100; this pass is
     the single authority for "a parent outranks its light-tone variant".
 
-    Parent lookup is per-identity — (hanlo, collapsed key): two texts may
+    Parent lookup is per-identity — (hanlo without the ``--`` marker,
+    collapsed key): 被--伊 hoo7␣␣i1 is capped by 被伊 hoo7 i1. Two texts may
     share a collapsed code, and each LT row is capped by its own text's
     parent, never by a code-max across texts. Rows without a same-text
     parent stay unchanged (corpus LT words whose plain form is absent).
@@ -340,7 +341,7 @@ def enforce_lighttone_cap(entries: list[dict]) -> int:
     for entry in entries:
         if "  " not in entry["rime_key"]:
             continue
-        parent = parents.get((entry["hanlo"], " ".join(entry["rime_key"].split())))
+        parent = parents.get((entry["hanlo"].replace("--", ""), " ".join(entry["rime_key"].split())))
         if parent is None:
             continue
         new_weight = max(_LT_CAP_FLOOR, min(entry["weight"], parent - _LT_CAP_MARGIN))

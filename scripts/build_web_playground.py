@@ -42,8 +42,10 @@ from pathlib import Path
 import yaml
 
 try:
+    from scripts.build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
     from scripts.build_wordlist import generate_wordlist
 except ModuleNotFoundError:
+    from build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
     from build_wordlist import generate_wordlist
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +59,12 @@ WORD_LIMIT = 45000
 SINGLE_MIN = 500
 
 SCHEMAS = ["phah_taibun", "phah_taibun_telex"]
-SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + ["hanlo_rules.yaml", "lighttone_rules.json", "moe700.yaml"]
+SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + [
+    "hanlo_rules.yaml",
+    "lighttone_rules.json",
+    "moe700.yaml",
+    "homograph_hints.txt",
+]
 # 網頁版無資料的元件: 注音反查(terra_pinyin)、emoji(opencc)、造詞(使用者 custom_phrase)
 WEB_DROP = {
     "reverse_lookup_translator",
@@ -70,6 +77,10 @@ WEB_DROP = {
 LUA_EXCLUDE = {"phah_taibun_emoji_menu.lua", "phah_taibun_reverse_format.lua"}
 
 ENGINE_FILES = ["rime.js", "rime.wasm", "rime.data", "worker.js"]
+# 網頁版搭配表較細 (使用者 2026-12-16 決定): 出現 ≥2 擺才收、同音詞比 3 个、句尾證據較重。
+# 桌面版 13 MB / 國教院開發集 36%; 網頁版約 3.7 MB / 約 29% (150 句)。
+WEB_GRAMMAR_MIN_COUNT = 2
+WEB_GRAMMAR_PATCH = {"translator/max_homophones": 3, "grammar/rear_penalty": -8}
 MY_RIME_CDN = re.compile(r"https://cdn\.jsdelivr\.net/npm/@libreservice/my-rime@[^/]+/dist/")
 
 
@@ -171,7 +182,8 @@ def web_custom_yaml(schema_text: str) -> str:
     """<schema>.custom.yaml: the schema's translators/filters minus WEB_DROP."""
     engine = yaml.safe_load(schema_text)["engine"]
     patch = {f"engine/{kind}": [c for c in engine[kind] if c not in WEB_DROP] for kind in ("translators", "filters")}
-    head = "# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件\n"
+    patch.update(WEB_GRAMMAR_PATCH)
+    head = "# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細\n"
     return head + yaml.safe_dump({"patch": patch}, allow_unicode=True, sort_keys=False)
 
 
@@ -219,6 +231,7 @@ def build(
     my_rime_dist: Path | None,
     corpus_freq: tuple[Path, Path],
     orthography_pairs: Path,
+    grammar_data: Path,
 ) -> list[str]:
     out.mkdir(parents=True, exist_ok=True)
     if my_rime_dist is not None:
@@ -253,6 +266,11 @@ def build(
             f.write(f"{text}\t{reading}\t{weight}\n")
     # 全羅整句分詞 (phah_taibun_data.wordlist_codes): 對網頁字典產生, 詞界與候選一致
     generate_wordlist(data / "phah_taibun.dict.yaml", data / "phah_taibun.wordlist")
+    # 搭配表照網頁字典的詞統計: 網頁字典無的詞, 搭配嘛無路用
+    respell = Respeller.from_files(data / "phah_taibun.dict.yaml", orthography_pairs)
+    keys = grammar_keys(corpus_runs(REPO_ROOT, grammar_data, respell, {}))
+    kept = portable_keys({key: n for key, n in keys.items() if n >= WEB_GRAMMAR_MIN_COUNT})
+    (data / "phah_taibun.gram").write_bytes(gram_image(kept))
 
     files = sorted(str(p.relative_to(data)) for p in data.rglob("*") if p.is_file())
     # version = 全部資料內容雜湊: 前端比對 IndexedDB 快取, 字典/Lua 一改就重新部署
@@ -278,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     for path in (*corpus_freq, orthography_pairs):
         if not path.is_file():
             raise SystemExit(f"錯誤, 找不到 {path} (先跑 scripts/build_all.py)")
-    files = build(args.output, args.public_dict, args.my_rime_dist, corpus_freq, orthography_pairs)
+    files = build(args.output, args.public_dict, args.my_rime_dist, corpus_freq, orthography_pairs, args.data_dir)
     size = sum((args.output / PACK_DIR / f).stat().st_size for f in files)
     print(f"{args.output}: {len(files)} data files, {size // 1024} KiB")
     return 0

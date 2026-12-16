@@ -680,7 +680,9 @@ SCHEMA_FILES=(
     "lighttone_rules.json"
     "moe700.yaml"
     "hoabun_map.txt"
+    "homograph_hints.txt"
     "phah_taibun.wordlist"
+    "phah_taibun.gram"
 )
 
 for file in "${SCHEMA_FILES[@]}"; do

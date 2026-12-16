@@ -138,6 +138,15 @@ class TestUnicodeTlToNumeric:
 class TestInsertLighttoneMarker:
     """Insert -- into hanzi string at correct position."""
 
+    def test_marker_replaces_roman_hyphen(self):
+        """khí-lâi → khí--lâi; 毋是 khí---lâi (HEAD 字典曾有 133 筆)。"""
+        assert insert_lighttone_marker("khí-lâi", 1) == "khí--lâi"
+        assert insert_lighttone_marker("lo̍h-khì", 1) == "lo̍h--khì"
+
+    def test_marker_replaces_separator_after_hanzi_and_skips_marked(self):
+        assert insert_lighttone_marker("寒-人", 1) == "寒--人"
+        assert insert_lighttone_marker("攝--去", 1) == "攝--去"
+
     @pytest.mark.parametrize(
         "hanlo, prefix_count, expected",
         [
@@ -299,6 +308,13 @@ class TestCollectLighttoneWords:
         freq_file.write_text("tsa-poo1--\t3\n")
         result = collect_lighttone_words([freq_file])
         assert len(result) == 0
+
+    def test_skip_em_dash_runs(self, tmp_path):
+        """三个以上的 - 是語料的破折號 (人——要), 毋是輕聲: 曾生出 寒---人、lo̍h---lâi 這款詞條。"""
+        freq_file = tmp_path / "freq.tsv"
+        freq_file.write_text("lang5----iau2\t2\nbeh---khou5-ak8\t2\ntng2--lai5\t5\n")
+        result = collect_lighttone_words([freq_file])
+        assert result == {"tng2--lai5": 5}
 
     def test_skip_malformed_parentheses(self, tmp_path):
         freq_file = tmp_path / "freq.tsv"

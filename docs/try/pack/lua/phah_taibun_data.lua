@@ -499,6 +499,44 @@ function M.hoabun_to_tl(word)
 end
 
 -- ============================================================
+-- Homograph hints (homograph_hints.txt: hanzi<TAB>numeric TL<TAB>文白<TAB>例詞)
+-- ============================================================
+local _homograph_hints = nil
+
+-- Returns { ["作"] = { {code="tsoh4", tag="白", ex="種作、作田"}, {code="tsok4", ...} } },
+-- readings in file order (strongest first); empty table when the data file
+-- is missing (the homograph filter then passes through).
+function M.get_homograph_hints()
+  if _homograph_hints then
+    return _homograph_hints
+  end
+  _homograph_hints = {}
+  local dirs = {}
+  if rime_api then
+    local user_dir = rime_api.get_user_data_dir()
+    if user_dir then table.insert(dirs, user_dir) end
+    local shared_dir = rime_api.get_shared_data_dir()
+    if shared_dir then table.insert(dirs, shared_dir) end
+  end
+  for _, dir in ipairs(dirs) do
+    local f = io.open(dir .. "/homograph_hints.txt", "r")
+    if f then
+      for line in f:lines() do
+        local han, code, tag, ex = line:match("^([^\t]+)\t([^\t]+)\t([^\t]*)\t([^\t]*)$")
+        if han then
+          local list = _homograph_hints[han] or {}
+          list[#list + 1] = { code = code, tag = tag, ex = ex }
+          _homograph_hints[han] = list
+        end
+      end
+      f:close()
+      break
+    end
+  end
+  return _homograph_hints
+end
+
+-- ============================================================
 -- Shared commit utilities
 -- ============================================================
 
@@ -627,17 +665,51 @@ function M.wordlist_codes(word)
   return line:match("\t(.+)$")
 end
 
+-- Typed key → TL spelling: mirrors the speller algebra's spelling
+-- systems (POJ ch/chh, eng/ek, oa/oe, ou; Telex z/zh).
+local function tl_spelling(letters)
+  local s = letters:lower()
+  s = s:gsub("^chh", "tsh"):gsub("^ch", "ts"):gsub("^zh", "tsh"):gsub("^z", "ts")
+  s = s:gsub("eng$", "ing"):gsub("ek$", "ik")
+  s = s:gsub("oa", "ua"):gsub("oe", "ue"):gsub("ou", "oo")
+  return s
+end
+
+-- The speller's fuzzy folds (j/l, nng/ng, dropped final h).
+local function fuzzy_shape(s)
+  return (s:gsub("^j", "l"):gsub("nng", "ng"):gsub("h$", ""))
+end
+
+-- How well a typed token (TL/POJ/Telex, tone digit optional) spells a
+-- dictionary syllable ("tsiah8"): 2 = same spelling, 1 = only through a
+-- fuzzy fold, 0 = no. A typed tone must match.
+local function typed_match_level(token, syl)
+  if token == syl then return 2 end
+  local t_base, t_tone = token:match("^([A-Za-z]+)([1-9]?)$")
+  local d_base, d_tone = syl:match("^([a-z]+)([1-9])$")
+  if not t_base or not d_base then return 0 end
+  if t_tone ~= "" and t_tone ~= d_tone then return 0 end
+  local typed = tl_spelling(t_base)
+  if typed == d_base then return 2 end
+  if fuzzy_shape(typed) == fuzzy_shape(d_base) then return 1 end
+  return 0
+end
+
 -- Whole-sentence romanization segmented into dictionary words via the
 -- generated wordlist (rev/memory multi-syllable lookups are not
 -- functional on current librime-lua). Greedy longest Hanzi span whose
--- reading matches the typed syllables wins; single characters fall back
--- to per-syllable words.
+-- reading the typed syllables spell wins. Within a span a reading spelled
+-- exactly as typed beats one reached only through a fuzzy fold (li → lī,
+-- not a heavier jī); among equals the heaviest (listed first) wins, so
+-- toneless keys get the dictionary's leading tone. A character with no
+-- matching reading keeps the typed key.
 function M.format_sentence_romanization(text, preedit_raw, poj)
   if not text or text == "" or not preedit_raw or preedit_raw == "" then
     return nil
   end
+  -- syllables: the preedit keeps the typed separators (space, ' and -)
   local tokens = {}
-  for t in preedit_raw:gmatch("%S+") do
+  for t in preedit_raw:gmatch("[^%s'%-]+") do
     table.insert(tokens, t)
   end
   if #tokens < 2 then return nil end
@@ -661,24 +733,26 @@ function M.format_sentence_romanization(text, preedit_raw, poj)
       if code and code ~= "" then
         local best = nil
         local best_n = 0
-        -- readings are "|"-separated; take the longest one matching here
+        local best_level = 0
+        -- readings are "|"-separated, heaviest first; the first exact
+        -- spelling wins, else the first fuzzy one
         for reading in code:gmatch("[^|]+") do
           local csyl = {}
           for syl in reading:gmatch("%S+") do
             table.insert(csyl, syl)
           end
           local n = #csyl
-          if n >= 1 and i + n - 1 <= #tokens and n > best_n then
-            local eq = true
+          if n == k and i + n - 1 <= #tokens then
+            local level = 2
             for x = 1, n do
-              if csyl[x] ~= tokens[i + x - 1] then
-                eq = false
-                break
-              end
+              level = math.min(level, typed_match_level(tokens[i + x - 1], csyl[x]))
+              if level == 0 then break end
             end
-            if eq then
+            if level > best_level then
               best = table.concat(csyl, " ")
               best_n = n
+              best_level = level
+              if level == 2 then break end
             end
           end
         end

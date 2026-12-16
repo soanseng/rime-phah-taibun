@@ -2,7 +2,7 @@
 """寫台文瀏覽器擴充功能(Chrome MV3 + Firefox MV2)一鍵打包。
 
 依賴 docs/try/(scripts/build_web_playground.py 的產出):
-- 引擎 rime.js / rime.wasm / rime.data / worker.js + LICENSE-my-rime.txt
+- 引擎 rime.js / rime.wasm / rime.data / worker.js + LICENSE-my-rime.txt、LICENSE-librime-octagram.txt
 - pack manifest(docs/try/manifest.json) -> 包內改名 pack-manifest.json(避免佮擴充功能 manifest 相硩)
 - pack/(方案, 字典, Lua, 規則)
 
@@ -23,7 +23,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "extension"
 TRY_DIR = REPO_ROOT / "docs" / "try"
-ENGINE_FILES = ["rime.js", "rime.wasm", "rime.data", "worker.js", "LICENSE-my-rime.txt"]
+ENGINE_FILES = ["rime.js", "rime.wasm", "rime.data", "worker.js", "LICENSE-my-rime.txt", "LICENSE-librime-octagram.txt"]
 TARGETS = {
     "chrome": {"exclude": {"background.html"}},
     "firefox": {"exclude": {"offscreen.html", "offscreen-bridge.js"}},

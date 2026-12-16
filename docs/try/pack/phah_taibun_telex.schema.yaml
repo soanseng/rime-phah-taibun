@@ -78,6 +78,7 @@ engine:
     - lua_filter@*phah_taibun_synonym
     - lua_filter@*phah_taibun_learn
     - lua_filter@*phah_taibun_long_word
+    - lua_filter@*phah_taibun_homograph
     - reverse_lookup_filter@phah_taibun_reverse_lookup
     - lua_filter@*phah_taibun_reverse_format
     - simplifier@emoji_conversion
@@ -133,8 +134,20 @@ translator:
   enable_encoder: false
   enable_sentence: true
   spelling_hints: 5
+  # 組句看前後文（grammar 搭配表）：同一个無調拼音的同音詞（暗時/暗示）攏提來比。
+  # 預設 1 干焦用權重上懸的詞，搭配表就無機會揀別个。
+  max_homophones: 7
   comment_format:
     - "xform/^(.*)$/ [$1]/"
+
+# 組句搭配表（librime-octagram）：phah_taibun.gram 由 scripts/build_grammar.py 對
+# 漢字＋羅馬字對齊的語料統計（iCorpus、國教院、教典例句、課本、NMTL、楊允言…）。
+# 組句接一个詞時，查「前文尾 1–3 字＋這个詞」，語料捌出現就加 ln(次數)。
+# 無 octagram 外掛的平台照常會使，干焦組句無看前後文。
+# collocation_penalty -4（預設 -12）：國教院開發集 600 句調出來的。
+grammar:
+  language: phah_taibun
+  collocation_penalty: -4
 
 reverse_lookup:
   dictionary: terra_pinyin
@@ -243,9 +256,12 @@ key_binder:
     # 逐字標點（移植 rime-liur）：選單開啟時 `,` `.` 維持標點鍵，不翻頁。
     # 預設 preset（paging_with_comma_period）在 has_menu 時把 period 送出
     # Page_Down、在 paging 時把 comma 送出 Page_Up；以同名 send 中和之，
-    # 翻頁改用 [ ] - = PageUp PageDown。
+    # 翻頁改用 [ ] = PageUp PageDown。
     - { when: has_menu, accept: period, send: period }
     - { when: has_menu, accept: comma, send: comma }
+    # `-` 是音節分隔（`--` 輕聲）：預設 preset（paging_with_minus_equal）佇
+    # has_menu 共 `-` 送做 Page_Up，分隔就無去（to-an-ne 變 toanne → 單个）。
+    - { when: has_menu, accept: minus, send: minus }
 
 recognizer:
   import_preset: default

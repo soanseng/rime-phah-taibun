@@ -1,0 +1,521 @@
+# 國教院 TAT_MOE 詞條審核表 — scripts/build_naer_review.py 產生候選，決定由人審。
+# 欄位：漢字<TAB>讀音<TAB>類型<TAB>次數<TAB>決定<TAB>依據
+#   類型 讀音：字典有這个詞、無這个讀音（講法／腔口）；新詞：字典無這个詞
+#   決定 apply：build_all Step 3d 加入主字典（權重 600）；deny：毋加；pending：未審
+#   依據「AI 建議 …」是模型先分的參考，決定猶原 pending；人審了後改決定佮依據
+#   apply 列攏愛有辭典佐證（教典、台華線頂、iTaigi、台日大辭典有收仝款漢字＋讀音），依據欄寫出處
+# 次數 = 國教院整理文字檔（held-out 基準句以外）的出現次數。
+雙語	siang1 gi2	新詞	25	pending	AI 建議 apply：獨立詞
+袂少	be7 tsio2	新詞	24	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+是毋是	si7 m7 si7	新詞	22	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+爸爸	pa2 pah4	新詞	21	pending	AI 建議 apply：口語稱呼變體
+阿芬	a1 hun1	新詞	21	pending	AI 建議 deny：私人人名
+爸爸	pa1 pa1	新詞	19	pending	AI 建議 apply：常用稱呼
+遮个	tsia1 e5	新詞	18	pending	AI 建議 deny：指示詞加量詞
+奧會	o3 hue7	新詞	17	pending	AI 建議 apply：專有名詞
+真正是	tsin1 tsiann3 si7	新詞	17	pending	AI 建議 deny：句子片段；辭典有收：iTaigi
+全世界	tsuan5 se3 kai3	新詞	16	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+幾个	kui2 e5	新詞	15	pending	AI 建議 deny：數詞加量詞；辭典有收：iTaigi
+阿美	a1 bi2	新詞	15	pending	AI 建議 deny：私人人名
+一款	tsit8 khuan2	新詞	14	pending	AI 建議 deny：數詞加量詞
+想袂到	siunn7 be7 kau3	新詞	14	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+有一工	u7 tsit8 kang1	新詞	13	pending	AI 建議 apply：固定講法
+遐濟	hiah4 tse7	新詞	13	pending	AI 建議 apply：常用詞
+阿妹	a1 mue7	新詞	13	pending	AI 建議 deny：私人人名
+二二八	ji7 ji7 pat4	新詞	12	apply	辭典佐證：iTaigi（AI 建議 apply：歷史事件）
+十箍	tsap8 khoo1	新詞	12	pending	AI 建議 deny：數詞加量詞；辭典有收：iTaigi
+蓋成	kai3 sing5	新詞	12	apply	辭典佐證：iTaigi（AI 建議 apply：固定副詞）
+阿豬	a1 ti1	新詞	12	pending	AI 建議 deny：私人人名
+一般人	it4 puann1 lang5	新詞	11	pending	AI 建議 apply：固定講法
+無仝款	bo5 kang5 khuan2	新詞	11	pending	AI 建議 apply：固定講法
+這本	tsit4 pun2	新詞	11	pending	AI 建議 deny：指示詞加量詞
+阿琴	a1 khim5	新詞	11	pending	AI 建議 deny：私人人名
+阿雪	a1 suat4	新詞	11	pending	AI 建議 deny：私人人名
+台積電	tai5 tsik4 tian7	新詞	10	apply	辭典佐證：iTaigi（AI 建議 apply：機構名）
+彼間	hit4 king1	新詞	10	pending	AI 建議 deny：指示詞加量詞
+荷仁豆	hoo1 lin1 tau7	新詞	10	pending	AI 建議 apply：植物名
+這件	tsit4 kiann7	新詞	10	pending	AI 建議 deny：指示詞加量詞
+事實上	su7 sit8 siong7	新詞	9	pending	AI 建議 apply：固定講法
+寫做	sia2 tso3	新詞	9	pending	AI 建議 deny：自由組合
+族語	tsok8 gi2	新詞	9	pending	AI 建議 apply：獨立詞
+柺仔	kuai2 a2	新詞	9	pending	AI 建議 apply：獨立詞
+生活中	sing1 uah8 tiong1	新詞	9	pending	AI 建議 deny：自由組合
+病主法	penn7 tsu2 huat4	新詞	9	pending	AI 建議 apply：法律簡稱
+發展法	huat4 tian2 huat4	新詞	9	pending	AI 建議 deny：片段非完整法名
+若毋是	na7 m7 si7	新詞	9	pending	AI 建議 apply：固定連詞
+規欉	kui1 tsang5	新詞	9	pending	AI 建議 deny：自由組合
+一段	tsit8 tuann7	新詞	8	pending	AI 建議 deny：數詞加量詞
+公投案	kong1 tau5 an3	新詞	8	pending	AI 建議 apply：公投相關固定詞
+冠君	kuan1 kun1	新詞	8	pending	AI 建議 deny：私人人名
+十歲	tsap8 hue3	新詞	8	pending	AI 建議 deny：數詞加量詞組合
+南島	lam5 to2	新詞	8	pending	AI 建議 apply：南島語族專有名詞
+啟瑞	khe2 sui7	新詞	8	pending	AI 建議 deny：私人人名
+大肚王	tua7 too7 ong5	新詞	8	pending	AI 建議 apply：大肚王國歷史專名
+耳空邊	hinn7 khang1 pinn1	新詞	8	pending	AI 建議 apply：固定講法
+阿桃	a1 tho5	新詞	8	pending	AI 建議 deny：語料角色名
+阿生	a1 sing1	新詞	8	pending	AI 建議 deny：語料角色名
+龍洞	long1 tong7	新詞	8	pending	AI 建議 deny：龍聲調標錯
+一斤	tsit8 kin1	新詞	7	pending	AI 建議 deny：數詞加量詞
+兩工	nng7 kang1	新詞	7	pending	AI 建議 deny：數詞加量詞
+分做	hun1 tso3	新詞	7	pending	AI 建議 apply：常用動詞組
+囡仔時代	gin2 a2 si5 tai7	新詞	7	pending	AI 建議 apply：固定講法
+恬恬仔	tiam7 tiam7 a2	新詞	7	pending	AI 建議 apply：常用副詞
+政治人物	tsing3 ti7 jin5 but8	新詞	7	apply	辭典佐證：iTaigi（AI 建議 apply：常用名詞）
+母愛	bu2 ai3	新詞	7	pending	AI 建議 apply：獨立名詞
+爸母話	pe7 bu2 ue7	新詞	7	pending	AI 建議 apply：母語的固定講法
+蔥仔頭	tshang1 a2 thau5	新詞	7	pending	AI 建議 apply：獨立名詞
+行出	kiann5 tshut4	新詞	7	pending	AI 建議 apply：常用動補詞
+課綱	kho3 kong1	新詞	7	pending	AI 建議 apply：教育專有名詞
+越南人	uat8 lam5 lang5	新詞	7	pending	AI 建議 apply：族群名詞
+越頭症	uat8 thau5 tsing3	新詞	7	pending	AI 建議 deny：疑轉寫錯誤
+重要性	tiong7 iau3 sing3	新詞	7	pending	AI 建議 apply：常用名詞
+阿女	a1 lu2	新詞	7	pending	AI 建議 deny：語料角色名
+雙跤	siang1 kha1	新詞	7	pending	AI 建議 apply：常用固定講法
+主體性	tsu2 the2 sing3	新詞	6	pending	AI 建議 apply：常用名詞
+傷濟	siunn1 tse7	新詞	6	pending	AI 建議 apply：常用固定講法
+千瓦	tshian1 ua2	新詞	6	pending	AI 建議 apply：單位名詞
+國際觀	kok4 tse3 kuan1	新詞	6	apply	辭典佐證：iTaigi（AI 建議 apply：常用名詞）
+想看覓	siunn7 khuann3 mai7	新詞	6	pending	AI 建議 deny：想聲調標錯；辭典有收：iTaigi
+慾貪	iok8 tham1	新詞	6	pending	AI 建議 apply：固定詞
+拍開	phah4 khui1	新詞	6	pending	AI 建議 apply：常用動詞
+暢甲	thiong3 kah4	新詞	6	pending	AI 建議 deny：句子片段
+有問題	u7 bun7 te5	新詞	6	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+末期	buat8 ki5	新詞	6	pending	AI 建議 apply：獨立名詞
+棑仔	pai5 a2	新詞	6	pending	AI 建議 apply：獨立名詞
+江却	kang1 khioh4	新詞	6	pending	AI 建議 deny：疑人名或轉寫錯
+清德	tshing1 tik4	新詞	6	pending	AI 建議 deny：人名
+無可能	bo5 kho2 ling5	新詞	6	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+考牢	kho2 tiau5	新詞	6	pending	AI 建議 apply：考試考上，固定講法
+過程中	kue3 ting5 tiong1	新詞	6	pending	AI 建議 apply：常用固定講法
+阿德	a1 tik4	新詞	6	pending	AI 建議 deny：私人人名
+阿拉伯	a1 la2 pik4	新詞	6	pending	AI 建議 apply：專有名詞地名
+阿竹	a1 tik4	新詞	6	pending	AI 建議 deny：私人人名
+面仔	bin7 a2	新詞	6	pending	AI 建議 deny：自由組合，意思無清
+馬馬	ma2 ma2	新詞	6	pending	AI 建議 apply：馬馬虎虎，固定講法
+點外	tiam2 gua7	新詞	6	pending	AI 建議 deny：句子片段
+一時間	tsit8 si5 kan1	新詞	5	pending	AI 建議 apply：固定講法
+一部份	tsit8 poo7 hun7	新詞	5	pending	AI 建議 apply：固定講法
+一開始	tsit8 khai1 si2	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+世界上	se3 kai3 siong7	新詞	5	pending	AI 建議 apply：固定講法
+予醫生看	hoo7 i1 sing1 khuann3	新詞	5	pending	AI 建議 deny：句子片段
+事工	su7 kang1	新詞	5	pending	AI 建議 apply：教會用語，有獨立意義
+傱去	tsong5 khi3	新詞	5	pending	AI 建議 deny：動詞加趨向，自由組合
+分著	pun1 tioh8	新詞	5	pending	AI 建議 deny：自由組合
+化做	hua3 tso3	新詞	5	pending	AI 建議 apply：固定講法
+吱吱叫	ki1 ki1 kio3	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：狀聲固定講法）
+啖糝會	tam7 sam2 hue7	新詞	5	pending	AI 建議 deny：句子片段
+囡仔時	gin2 a2 si5	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：囡仔時代，固定講法）
+國體法	kok4 the2 huat4	新詞	5	pending	AI 建議 apply：法律專有名詞
+大大細細	tua7 tua7 se3 se3	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：固定疊詞講法）
+彼台	hit4 tai5	新詞	5	pending	AI 建議 deny：指示詞加量詞
+徙去	sua2 khi3	新詞	5	pending	AI 建議 deny：動詞加趨向，自由組合
+復振	hok8 tsin2	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：復興振作，有獨立意義）
+捎無	sa1 bo5	新詞	5	pending	AI 建議 apply：捎無摠，固定講法
+揣有	tshue7 u7	新詞	5	pending	AI 建議 deny：聲調有誤，自由組合
+教囝	ka3 kiann2	新詞	5	pending	AI 建議 apply：固定講法
+月世界	gueh8 se3 kai3	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：專有地名）
+樂生院	lok8 sing1 inn7	新詞	5	pending	AI 建議 apply：專有機構名
+樹仔跤	tshiu7 a2 kha1	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：常用處所詞）
+母愛	bo2 ai3	新詞	5	pending	AI 建議 apply：有獨立意義
+母語日	bo2 gi2 jit8	新詞	5	pending	AI 建議 apply：專有名詞
+游泳衫	iu5 ing2 sann1	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：有獨立意義）
+猶閣有	iah4 koh4 u7	新詞	5	pending	AI 建議 apply：常用固定講法
+獵豹	lah8 pa3	新詞	5	pending	AI 建議 apply：動物名
+生起	sing1 khi2	新詞	5	pending	AI 建議 deny：自由組合
+用字	iong7 ji7	新詞	5	pending	AI 建議 apply：有獨立意義
+田邊	tshan5 pinn1	新詞	5	pending	AI 建議 apply：處所詞，固定講法
+腹肚內	pak4 too2 lai7	新詞	5	pending	AI 建議 apply：常用處所詞
+英九	ing1 kiu2	新詞	5	pending	AI 建議 deny：人名片段
+荷仁豆	ho5 lin5 tau7	新詞	5	pending	AI 建議 apply：蔬菜名，固定詞
+袂記	be7 ki3	新詞	5	pending	AI 建議 deny：片段，應為袂記得
+讀冊會	thak8 tsheh4 hue7	新詞	5	pending	AI 建議 apply：組織名稱
+起起落落	khi2 khi2 loh8 loh8	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+車內	tshia1 lai7	新詞	5	pending	AI 建議 apply：常用方位詞
+這逝	tsit4 tsua7	新詞	5	pending	AI 建議 deny：指示詞加量詞
+釣客	tio3 kheh4	新詞	5	pending	AI 建議 apply：獨立名詞
+阿彬	a1 pin1	新詞	5	pending	AI 建議 deny：私人人名
+阿明	a1 bing5	新詞	5	pending	AI 建議 deny：私人人名；辭典有收：iTaigi
+阿華	a1 hua5	新詞	5	pending	AI 建議 deny：私人人名
+阿鵲	a1 tshiok4	新詞	5	pending	AI 建議 deny：私人人名
+頓著	tng3 tioh8	新詞	5	pending	AI 建議 deny：動補自由組合
+頷頸仔	am7 kun2 a2	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：身體部位名詞）
+馬來西亞	ma2 lai5 se1 a1	新詞	5	apply	辭典佐證：iTaigi（AI 建議 apply：國名專有名詞）
+一片天	tsit8 phinn3 thinn1	新詞	4	pending	AI 建議 apply：固定講法
+上尾仔	siong7 bue2 a2	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：常用副詞）
+二五	ji7 goo7	新詞	4	pending	AI 建議 deny：數字組合
+人面冊	lang5 bin7 tsheh4	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：臉書專有名詞）
+介石	kai3 sik8	新詞	4	pending	AI 建議 deny：人名片段
+僫得	oh4 tit4	新詞	4	pending	AI 建議 apply：常用詞
+兇兇狂狂	hiong1 hiong1 kong5 kong5	新詞	4	pending	AI 建議 apply：固定疊詞
+出社會	tshut4 sia7 hue7	新詞	4	pending	AI 建議 apply：固定講法
+勞團	lo5 thuan5	新詞	4	pending	AI 建議 apply：勞工團體簡稱
+北京話	pak4 kiann1 ue7	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：語言名稱）
+厝前	tshu3 tsing5	新詞	4	pending	AI 建議 apply：常用方位詞
+原住民語	guan5 tsu7 bin5 gi2	新詞	4	pending	AI 建議 apply：語言名稱
+囥入去	khng3 jip8 khi3	新詞	4	pending	AI 建議 deny：動詞趨向自由組合
+國校仔	kok4 hau7 a2	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：固定稱呼）
+國民學校	kok4 bin5 hak8 hau7	新詞	4	pending	AI 建議 apply：機構名稱
+大榕	tua7 tshing5	新詞	4	pending	AI 建議 deny：讀音漢字對袂起來
+媽祖魚	ma2 tsoo2 hi5	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：動物名稱）
+少年時	siau3 lian5 si5	新詞	4	pending	AI 建議 apply：固定講法
+幾若十	kui2 na7 tsap8	新詞	4	pending	AI 建議 apply：固定數量講法
+弱勢者	jiok8 se3 tsia2	新詞	4	pending	AI 建議 apply：獨立名詞
+後禮拜	au7 le2 pai3	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：時間詞）
+徙來	sua2 lai5	新詞	4	pending	AI 建議 deny：動詞趨向自由組合
+悠哉	iu1 tsai1	新詞	4	pending	AI 建議 apply：獨立形容詞
+情人節	tsing5 jin5 tseh4	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：節日名稱）
+挵著	long3 tioh8	新詞	4	pending	AI 建議 deny：動補自由組合；辭典有收：iTaigi
+擔仔位	tann3 a2 ui7	新詞	4	pending	AI 建議 apply：攤位固定講法
+文學史	bun5 hak8 su2	新詞	4	pending	AI 建議 apply：專有名詞
+文學獎	bun5 hak8 tsiong2	新詞	4	pending	AI 建議 apply：專有名詞
+日治	jit8 ti7	新詞	4	pending	AI 建議 apply：歷史時期名
+有當時	u7 tang1 si5	新詞	4	pending	AI 建議 apply：固定講法
+有道理	u7 to7 li2	新詞	4	pending	AI 建議 apply：固定講法
+柴厝	tsha5 tshu3	新詞	4	pending	AI 建議 apply：獨立名詞
+榮廷	ing5 ting5	新詞	4	pending	AI 建議 deny：私人人名
+樹皮布	tshiu7 phue5 poo3	新詞	4	pending	AI 建議 apply：獨立名詞
+正蕊	tsiann3 lui2	新詞	4	pending	AI 建議 apply：形容詞固定講法
+毋好食	m7 ho2 tsiah8	新詞	4	pending	AI 建議 apply：固定講法
+毒蠍	tok8 giat4	新詞	4	pending	AI 建議 apply：動物名詞
+活泉社	uah8 tsuan5 sia7	新詞	4	pending	AI 建議 apply：專有名詞
+淺淺	tshian2 tshian2	新詞	4	pending	AI 建議 apply：疊詞固定講法
+清氣溜溜	tshing1 khi3 liu1 liu1	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：固定疊詞）
+漢羅	han3 lo5	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：書寫系統名）
+無問題	bo5 bun7 te5	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+照顧著	tsiau3 koo3 tioh8	新詞	4	pending	AI 建議 deny：動詞加補語片段
+爸爸	pah4 pah4	新詞	4	pending	AI 建議 apply：常用稱呼
+瑪喜樂	ma2 hi2 lok8	新詞	4	pending	AI 建議 apply：專有名詞
+留落	lau5 loh8	新詞	4	pending	AI 建議 apply：留落來常用詞
+番薯仔	han1 tsi5 a2	新詞	4	pending	AI 建議 apply：獨立名詞
+白話音	peh8 ue7 im1	新詞	4	pending	AI 建議 apply：語言學名詞
+真是	tsin1 si7	新詞	4	pending	AI 建議 apply：固定講法
+眠床頂	bin5 tshng5 ting2	新詞	4	pending	AI 建議 apply：常用處所詞
+笑笑	tshio3 tshio3	新詞	4	pending	AI 建議 apply：疊詞固定講法
+篤加	tok4 ka1	新詞	4	pending	AI 建議 apply：地名專有名詞
+經國	king1 kok4	新詞	4	pending	AI 建議 deny：人名片段
+綠黨	lik8 tong2	新詞	4	pending	AI 建議 apply：政黨名
+羅漢跤	lo5 han3 kha1	新詞	4	pending	AI 建議 apply：固定名詞
+老厝	lau7 tshu3	新詞	4	pending	AI 建議 apply：獨立名詞
+聯誼會	lian5 gi5 hue7	新詞	4	pending	AI 建議 apply：機構名詞
+袂牢	be7 tiau5	新詞	4	pending	AI 建議 apply：固定講法
+西瓜皮	si1 kue1 phue5	新詞	4	pending	AI 建議 apply：獨立名詞
+記持中	ki3 ti5 tiong1	新詞	4	pending	AI 建議 deny：自由組合片段
+講這	kong2 tse1	新詞	4	pending	AI 建議 deny：句子片段
+踏跤	tah8 kha1	新詞	4	pending	AI 建議 apply：獨立詞
+踢著	that4 tioh8	新詞	4	pending	AI 建議 deny：動補自由組合
+車來	tshia1 lai5	新詞	4	pending	AI 建議 deny：句子片段
+載去	tsai3 khi3	新詞	4	pending	AI 建議 deny：動趨自由組合
+逐改	tak8 kai2	新詞	4	pending	AI 建議 apply：固定講法，逐擺
+都市倯	too1 tshi7 song5	新詞	4	apply	辭典佐證：iTaigi（AI 建議 apply：固定詞，都市土氣）
+鐵網仔	thih4 bang7 a2	新詞	4	pending	AI 建議 apply：名詞，鐵絲網
+阿南	a1 lam5	新詞	4	pending	AI 建議 deny：私人人名
+阿清	a1 tshing1	新詞	4	pending	AI 建議 deny：私人人名
+雄雄狂狂	hiong5 hiong5 kong5 kong5	新詞	4	pending	AI 建議 apply：固定疊詞講法
+領綱	nia2 kong1	新詞	4	pending	AI 建議 apply：教育專有名詞
+食好	tsiah8 ho2	新詞	4	pending	AI 建議 deny：自由組合片段
+鶯歌鳥	ing1 ko1 tsiau2	新詞	4	pending	AI 建議 apply：鳥名，固定名詞
+點外鐘	tiam2 gua7 tsing1	新詞	4	pending	AI 建議 apply：固定講法
+一个仔	tsit8 e5 a2	新詞	3	pending	AI 建議 deny：數量片段
+一大陣	tsit8 tua7 tin7	新詞	3	pending	AI 建議 apply：固定講法，一大群
+一杯	tsit8 pue1	新詞	3	pending	AI 建議 deny：數詞加量詞
+一領衫	tsit8 nia2 sann1	新詞	3	pending	AI 建議 deny：自由組合片段
+七一	tshit4 it4	新詞	3	pending	AI 建議 deny：數字片段
+乖乖仔	kuai1 kuai1 a2	新詞	3	pending	AI 建議 apply：固定副詞講法
+九二一	kiu2 ji7 it4	新詞	3	pending	AI 建議 apply：事件專有名詞
+二三	ji7 sann1	新詞	3	pending	AI 建議 deny：數字片段
+介石	kai3 tsioh8	新詞	3	pending	AI 建議 deny：人名片段
+供養	kiong1 iong2	新詞	3	pending	AI 建議 deny：養讀音疑誤
+倒蕊	to3 lui2	新詞	3	pending	AI 建議 deny：疑轉寫錯誤
+做一伙	tso3 tsit8 hue2	新詞	3	pending	AI 建議 apply：固定講法，做伙
+做過	tso3 kue3	新詞	3	pending	AI 建議 deny：自由組合片段
+全校	tsuan5 hau7	新詞	3	pending	AI 建議 apply：有獨立意義
+兩點鐘	nng7 tiam2 tsing1	新詞	3	pending	AI 建議 deny：數詞加量詞
+公務人員	kong1 bu7 lin5 uan5	新詞	3	pending	AI 建議 apply：固定名詞
+六跤	lak8 kha1	新詞	3	pending	AI 建議 deny：數詞加名詞片段
+分鐘內	hun1 tsing1 lai7	新詞	3	pending	AI 建議 deny：句子片段
+切做	tshiat4 tso3	新詞	3	pending	AI 建議 deny：自由組合
+列做	liat8 tso3	新詞	3	pending	AI 建議 deny：自由組合
+南島語族	lam5 to2 gi2 tsok8	新詞	3	pending	AI 建議 apply：專有名詞
+印尼人	in3 ni5 lang5	新詞	3	pending	AI 建議 apply：族群名詞
+印象中	in3 siong7 tiong1	新詞	3	pending	AI 建議 apply：固定講法
+厝仔	tshu3 a2	新詞	3	pending	AI 建議 apply：名詞，小厝
+反出	ping2 tshut4	新詞	3	pending	AI 建議 deny：讀音漢字對袂起
+受難者	siu7 lan7 tsia2	新詞	3	pending	AI 建議 apply：固定名詞
+台聯	tai5 lian5	新詞	3	pending	AI 建議 apply：政黨專有名詞
+啊無	ah4 bo5	新詞	3	pending	AI 建議 apply：口語連詞
+嗄嗄叫	sa3 sa3 kio3	新詞	3	pending	AI 建議 apply：擬聲固定講法
+嘿嘿	heh4 heh4	新詞	3	pending	AI 建議 apply：擬聲詞
+囝孫仔	kiann2 sun1 a2	新詞	3	pending	AI 建議 apply：固定講法
+國際上	kok4 tse3 siong7	新詞	3	pending	AI 建議 apply：常用固定詞
+園仔內	hng5 a2 lai7	新詞	3	pending	AI 建議 deny：名詞＋方位自由組合
+執政者	tsip4 tsing3 tsia2	新詞	3	pending	AI 建議 apply：獨立名詞
+塗跤兜	thoo5 kha1 tau1	新詞	3	pending	AI 建議 apply：固定講法
+大水溝	tua7 tsui2 kau1	新詞	3	pending	AI 建議 apply：獨立名詞
+大跤	tua7 kha1	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：獨立詞）
+失智	sit4 ti3	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：常用新詞）
+姑娘仔	koo1 niu5 a2	新詞	3	pending	AI 建議 apply：固定講法
+學生仔	hak8 sing1 a2	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+實際上	sit8 tse3 siong7	新詞	3	pending	AI 建議 apply：常用固定詞
+寫作會	sia2 tsok4 hue7	新詞	3	pending	AI 建議 deny：機構名片段
+少年兄	siau3 lian5 hiann1	新詞	3	pending	AI 建議 apply：固定稱呼
+就算講	tio7 sng3 kong2	新詞	3	pending	AI 建議 apply：固定連接詞
+屎桮	sai2 pue1	新詞	3	pending	AI 建議 apply：獨立名詞
+工作者	kang1 tsok4 tsia2	新詞	3	pending	AI 建議 apply：獨立名詞
+幾个仔	kui2 e5 a2	新詞	3	pending	AI 建議 deny：數詞量詞組合
+幾百	kui2 pah4	新詞	3	pending	AI 建議 deny：數詞組合
+彼一工	hit4 tsit8 kang1	新詞	3	pending	AI 建議 deny：指示詞量詞組合
+情形下	tsing5 hing5 ha7	新詞	3	pending	AI 建議 deny：句子片段
+想袂到	siunn7 bue7 kau3	新詞	3	pending	AI 建議 apply：固定講法
+想袂曉	siunn7 be7 hiau2	新詞	3	pending	AI 建議 apply：固定講法
+懸過	kuan5 kue3	新詞	3	pending	AI 建議 deny：自由組合
+手裡	tshiu2 li2	新詞	3	pending	AI 建議 apply：獨立詞
+手記	tshiu2 ki3	新詞	3	pending	AI 建議 apply：獨立名詞
+托育	thok4 iok8	新詞	3	pending	AI 建議 apply：獨立詞
+拄過	tu2 kue3	新詞	3	pending	AI 建議 deny：自由組合
+持續	tshi5 siok8	新詞	3	pending	AI 建議 apply：獨立詞
+掔著	khian1 tioh8	新詞	3	pending	AI 建議 deny：動補自由組合
+接過	tsiap4 kue3	新詞	3	pending	AI 建議 deny：自由組合
+推樣	thui1 iunn7	新詞	3	pending	AI 建議 deny：疑似轉寫錯誤
+提拉米蘇	theh8 la1 bi2 soo3	新詞	3	pending	AI 建議 apply：外來語專名
+搬演	puann1 ian2	新詞	3	pending	AI 建議 apply：獨立詞
+收入戶	siu1 jip8 hoo7	新詞	3	pending	AI 建議 deny：低收入戶片段
+文言音	bun5 gian5 im1	新詞	3	pending	AI 建議 apply：專門術語
+文類	bun5 lui7	新詞	3	pending	AI 建議 apply：專門術語
+普通時	phoo2 thong1 si5	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+有意思	u7 i3 su3	新詞	3	pending	AI 建議 apply：固定講法
+查某囝賊	tsa1 boo2 kiann2 tshat8	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：俗語固定講法）
+柴樹仔	tsha5 tshiu7 a2	新詞	3	pending	AI 建議 apply：獨立名詞
+核廢料	hik8 hui3 liau7	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：環境專有名詞）
+椅仔頂	i2 a2 ting2	新詞	3	pending	AI 建議 deny：自由組合片段
+樹跤	tshiu7 kha1	新詞	3	pending	AI 建議 apply：固定方位詞
+櫼入去	tsinn1 jip8 khi3	新詞	3	pending	AI 建議 deny：動補自由組合
+正光	tsing3 kong1	新詞	3	pending	AI 建議 deny：疑似人名
+正常人	tsing3 siong5 lang5	新詞	3	pending	AI 建議 apply：常用詞
+母語日	bo2 gi2 lit8	新詞	3	pending	AI 建議 apply：專有名詞
+毓秀	iok8 siu3	新詞	3	pending	AI 建議 deny：私人人名
+水中	tsui2 tiong1	新詞	3	pending	AI 建議 deny：文讀片段非獨立詞
+浮出	phu5 tshut4	新詞	3	pending	AI 建議 deny：動補自由組合
+海芋仔	hai2 oo7 a2	新詞	3	pending	AI 建議 apply：植物名
+減碳	kiam2 thuann3	新詞	3	pending	AI 建議 apply：環保常用詞
+滴著	tih4 tioh8	新詞	3	pending	AI 建議 deny：動補自由組合
+為文	ui5 bun5	新詞	3	pending	AI 建議 deny：句子片段
+無代誌	bo5 tai7 tsi3	新詞	3	pending	AI 建議 apply：固定講法
+無地	bo5 te3	新詞	3	pending	AI 建議 deny：讀音標記可疑
+無正常	bo5 tsing3 siong5	新詞	3	pending	AI 建議 apply：固定講法
+煮湯	tsu2 thng1	新詞	3	pending	AI 建議 deny：動賓自由組合
+燈管	ting1 kong2	新詞	3	pending	AI 建議 apply：獨立名詞
+獨尊	tok8 tsun1	新詞	3	pending	AI 建議 apply：固定詞語
+甘仔轄	kam1 a2 hat4	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：鳥名）
+甜甜	tinn1 tinn1	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：常用疊詞）
+白海豬	peh8 hai2 ti1	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：動物名）
+相機	siong3 ki1	新詞	3	pending	AI 建議 apply：獨立名詞
+睿麒	jue7 ki5	新詞	3	pending	AI 建議 deny：私人人名
+知恩報本	ti1 un1 po3 pun2	新詞	3	pending	AI 建議 apply：成語
+社大	sia7 tai7	新詞	3	pending	AI 建議 apply：機構簡稱
+社會上	sia7 hue7 siong7	新詞	3	pending	AI 建議 apply：常用固定講法
+禮拜六	le2 pai3 lak8	新詞	3	pending	AI 建議 apply：固定詞
+第一遍	te7 it4 pian3	新詞	3	pending	AI 建議 deny：序數量詞組合
+筆會	pit4 hue7	新詞	3	pending	AI 建議 apply：機構名
+精牲仔	tsing1 sinn1 a2	新詞	3	pending	AI 建議 apply：獨立名詞
+細隻	se3 tsiah4	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：常用形容詞）
+統派	thong2 phai3	新詞	3	pending	AI 建議 apply：政治名詞
+翕著	hip4 tioh8	新詞	3	pending	AI 建議 deny：動補自由組合
+致著	ti3 tioh8	新詞	3	pending	AI 建議 apply：固定講法（得病）
+臺灣史	tai5 uan5 su2	新詞	3	pending	AI 建議 apply：專有名詞
+若按呢	na7 an2 ne1	新詞	3	pending	AI 建議 apply：固定連詞講法
+草蓆仔	tshau2 tshioh8 a2	新詞	3	pending	AI 建議 apply：獨立名詞
+荷蘭文	ho5 lan5 bun5	新詞	3	pending	AI 建議 apply：語言名
+藍海夢	na5 hai2 bang7	新詞	3	pending	AI 建議 apply：專有名詞
+蘇花	soo1 hua1	新詞	3	pending	AI 建議 apply：地名蘇花
+袂少	bue7 tsio2	新詞	3	pending	AI 建議 apply：固定講法
+袂振袂動	be7 tin2 be7 tang7	新詞	3	pending	AI 建議 apply：固定講法
+補償金	poo2 siong5 kim1	新詞	3	pending	AI 建議 apply：獨立詞
+規家伙	kui1 ke1 hue2	新詞	3	pending	AI 建議 apply：固定講法
+規粒	kui1 liap8	新詞	3	pending	AI 建議 deny：規＋量詞組合
+親情朋友	tshin1 tsiann5 ping5 iu2	新詞	3	pending	AI 建議 apply：固定講法
+講煞	kong2 suah4	新詞	3	pending	AI 建議 deny：動補自由組合；辭典有收：iTaigi
+講看	kong2 khuann3	新詞	3	pending	AI 建議 deny：自由組合
+讀做	thak8 tso3	新詞	3	pending	AI 建議 deny：自由組合
+負責任	hu7 tsik4 jim5	新詞	3	pending	AI 建議 apply：獨立詞
+越方	uat8 hong1	新詞	3	pending	AI 建議 apply：獨立詞
+跍踮	khu5 tiam3	新詞	3	pending	AI 建議 deny：句子片段
+這張	tsit4 tiunn1	新詞	3	pending	AI 建議 deny：指示詞＋量詞
+運動者	un7 tong7 tsia2	新詞	3	pending	AI 建議 apply：獨立詞
+阿吉仔	a1 kiat4 a2	新詞	3	pending	AI 建議 deny：私人人名
+阿本仔	a1 pun2 a2	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：指日本人俗稱）
+阿琪	a1 ki5	新詞	3	pending	AI 建議 deny：私人人名
+阿興	a1 hing1	新詞	3	pending	AI 建議 deny：私人人名
+阿花	a1 hue1	新詞	3	pending	AI 建議 deny：私人人名
+預防射	i7 hong5 sia7	新詞	3	pending	AI 建議 deny：詞不完整；辭典有收：iTaigi
+頭犁犁	thau5 le5 le5	新詞	3	apply	辭典佐證：iTaigi（AI 建議 apply：固定講法）
+飛來	pue1 lai5	新詞	3	pending	AI 建議 deny：自由組合
+高師大	ko1 su1 tai7	新詞	3	pending	AI 建議 apply：機構簡稱
+鬥做	tau3 tso3	新詞	3	pending	AI 建議 deny：自由組合
+魔術社	moo5 sut8 sia7	新詞	3	pending	AI 建議 apply：社團名稱
+𬦰懸	peh4 kuan5	新詞	3	pending	AI 建議 deny：自由組合
+就是	tioh8 si7	讀音	99	pending	AI 建議 apply：口語變體
+就是	toh8 si7	讀音	37	pending	AI 建議 apply：口語合音
+愈來愈	lu2 lai5 lu2	讀音	31	pending	AI 建議 apply：j/l腔口
+較濟	khah4 tse3	讀音	25	pending	AI 建議 deny：聲調錯標
+十年	tsap8 ni5	讀音	24	pending	AI 建議 apply：白話音
+就愛	tioh8 ai3	讀音	18	pending	AI 建議 apply：口語變體
+二	gi7	讀音	16	pending	AI 建議 apply：j/g腔口
+漢字	han3 gi7	讀音	16	pending	AI 建議 apply：j/g腔口
+足	tsok4	讀音	16	pending	AI 建議 apply：口語變體
+初五	tshe1 goo7	讀音	14	apply	辭典佐證：台日大辭典（AI 建議 apply：腔口變體）
+彼種	hit4 tsiong3	讀音	14	pending	AI 建議 deny：聲調錯標
+若欲	na2 beh4	讀音	14	pending	AI 建議 apply：口語變體
+改做	kai2 tso3	讀音	13	pending	AI 建議 apply：文讀講法
+環境	huan5 king2	讀音	13	pending	AI 建議 apply：常見讀音變體
+毋過	m7 ku2	讀音	12	pending	AI 建議 apply：口語變體
+若有	na2 u7	讀音	12	pending	AI 建議 deny：ná應寫哪，別詞
+袂著	be7 tioh8	讀音	12	pending	AI 建議 apply：腔口變體
+兩人	nng7 lang5	讀音	11	pending	AI 建議 apply：白讀講法
+推捒	thui1 sak4	讀音	11	pending	AI 建議 apply：腔口變體
+著愛	toh8 ai3	讀音	11	pending	AI 建議 apply：口語弱化
+佇咧	ti7 teh4	讀音	10	pending	AI 建議 apply：口語變體
+你	lir2	讀音	10	pending	AI 建議 apply：泉腔ir
+啊若	a1 na2	讀音	10	pending	AI 建議 deny：聲調不合
+墓粿	bong7 kue2	讀音	10	apply	辭典佐證：台日大辭典（AI 建議 apply：腔口變體）
+一遍	tsit8 pian3	讀音	9	apply	辭典佐證：iTaigi（AI 建議 apply：白讀講法）
+佇	tih4	讀音	9	pending	AI 建議 deny：疑為咧，寫法不合
+初三	tshe1 sann1	讀音	9	apply	辭典佐證：台日大辭典（AI 建議 apply：腔口變體）
+就算	tio7 sng3	讀音	9	pending	AI 建議 apply：口語變體
+為啥物	ui7 siann2 mih4	讀音	9	pending	AI 建議 apply：口語變體
+牛喙籠	gu5 tshui3 long5	讀音	9	pending	AI 建議 apply：讀音變體
+猶有	ia2 u7	讀音	9	pending	AI 建議 apply：口語變體
+你	lu2	讀音	8	apply	辭典佐證：台日大辭典（AI 建議 apply：腔口變體）
+做工課	tso3 khang1 khue3	讀音	8	apply	辭典佐證：iTaigi（AI 建議 apply：腔口變體）
+就按呢	tio7 an2 ne1	讀音	8	pending	AI 建議 apply：口語變體
+懸懸	kuan5 kuan5	讀音	8	pending	AI 建議 apply：常用正讀
+攝護腺	liap4 hoo7 san3	讀音	8	pending	AI 建議 apply：口語變體
+欲	berh4	讀音	8	pending	AI 建議 apply：泉腔er
+佇	tir7	讀音	7	pending	AI 建議 apply：泉腔ir
+去	khir3	讀音	7	apply	辭典佐證：台日大辭典（AI 建議 apply：泉腔ir）
+大條	tua7 tiau5	讀音	7	pending	AI 建議 apply：讀音變體
+根據	kin1 ku3	讀音	7	pending	AI 建議 apply：腔口變體
+爾	nia5	讀音	7	pending	AI 建議 apply：口語句尾讀法
+一代	tsit8 tai7	讀音	6	pending	AI 建議 apply：白讀講法
+使命感	su2 bing7 kam2	讀音	6	pending	AI 建議 apply：讀音變體
+啥物	sann2 mih4	讀音	6	pending	AI 建議 apply：口語合音
+姊妹仔	tsi2 mue7 a2	讀音	6	pending	AI 建議 apply：腔口變體
+家己	kai1 ki7	讀音	6	pending	AI 建議 apply：口語變體
+干焦	kan2 na2	讀音	6	pending	AI 建議 apply：常見口語
+想	sionn7	讀音	6	apply	辭典佐證：iTaigi／台日大辭典（AI 建議 apply：泉腔ionn）
+想欲	siunn7 berh4	讀音	6	pending	AI 建議 apply：泉腔er
+白話字	peh8 ue7 gi7	讀音	6	pending	AI 建議 apply：漳泉j/g
+真	tsiann5	讀音	6	pending	AI 建議 deny：應寫誠
+研究	ian2 kiu3	讀音	6	pending	AI 建議 apply：研 ian2 口語常見
+總綱	tsong2 kong1	讀音	6	pending	AI 建議 apply：綱 kong 文讀變體
+羅馬字	loo5 ma2 ji7	讀音	6	pending	AI 建議 apply：羅 loo 口語變體
+變甲	pian3 kah4	讀音	6	pending	AI 建議 apply：變 pian 文讀變體
+金花	kim1 hua1	讀音	6	pending	AI 建議 apply：花 hua 文讀
+鋸	kir3	讀音	6	apply	辭典佐證：台日大辭典（AI 建議 apply：泉腔 ir）
+二十	gi7 tsap8	讀音	5	pending	AI 建議 apply：二 gī 腔口
+佮	ham7	讀音	5	pending	AI 建議 deny：應寫「和」
+佮	ka7	讀音	5	pending	AI 建議 apply：佮 kā 口語弱化
+信心	sin3 sin1	讀音	5	pending	AI 建議 apply：心 sin 同化音
+初九	tshe1 kau2	讀音	5	apply	辭典佐證：台日大辭典（AI 建議 apply：初 tshe 腔口）
+台灣	tai5 uan1	讀音	5	pending	AI 建議 deny：聲調錯標
+咱	lian2	讀音	5	pending	AI 建議 deny：讀音可疑
+官方	kuan1 hong1	讀音	5	pending	AI 建議 apply：官 kuan 文讀
+就算	tioh8 sng3	讀音	5	pending	AI 建議 apply：就 tio̍h 口語
+心肝底	sim1 kuann1 te2	讀音	5	apply	辭典佐證：iTaigi（AI 建議 apply：底 té 腔口）
+感覺	kan2 kak4	讀音	5	pending	AI 建議 apply：感 kán 同化音
+插管	tshah4 kong2	讀音	5	apply	辭典佐證：iTaigi（AI 建議 apply：口語講法）
+是啦	si7 lah4	讀音	5	pending	AI 建議 apply：語助詞變體
+樂生	lok8 sing1	讀音	5	pending	AI 建議 apply：樂生 lo̍k 地名讀法
+母語	boo2 gi2	讀音	5	pending	AI 建議 apply：母 bóo 變體
+紅毛塗	ang5 moo5 thoo5	讀音	5	pending	AI 建議 apply：毛 môo 變體
+臺語	tai5 i2	讀音	5	pending	AI 建議 deny：疑轉寫錯誤
+訪問	hong2 mng7	讀音	5	pending	AI 建議 apply：問 mn̄g 白讀
+身軀邊	sing1 khu1 pinn1	讀音	5	pending	AI 建議 apply：同化音
+都	long2	讀音	5	pending	AI 建議 deny：應寫「攏」
+一个	tsit8 leh4	讀音	4	pending	AI 建議 apply：个 leh 弱化
+一兼二顧	it4 kiam1 gi7 koo3	讀音	4	pending	AI 建議 apply：二 gī 腔口
+一大片	tsit8 tua7 phian3	讀音	4	pending	AI 建議 apply：片 phiàn 文讀
+佇咧	tih4 leh4	讀音	4	pending	AI 建議 apply：口語變體
+做伊	tso3 i7	讀音	4	pending	AI 建議 apply：伊 輕聲變調
+初二	tshe1 ji7	讀音	4	apply	辭典佐證：台日大辭典（AI 建議 apply：初 tshe 腔口）
+初二	tshe1 li7	讀音	4	pending	AI 建議 apply：腔口變體
+初十	tshe1 tsap8	讀音	4	apply	辭典佐證：台日大辭典（AI 建議 apply：初 tshe 腔口）
+和	kah4	讀音	4	pending	AI 建議 deny：應寫「佮」
+啥	sannh4	讀音	4	pending	AI 建議 apply：啥 口語變體
+太平洋	thai3 phing5 iunn5	讀音	4	pending	AI 建議 deny：平 phing 誤標
+寡人	kua2 jin5	讀音	4	pending	AI 建議 apply：寡 kuá 讀法
+彼个	hit4 leh4	讀音	4	pending	AI 建議 apply：个 leh 弱化
+想講	sionn7 kong2	讀音	4	pending	AI 建議 apply：想 sionn 腔口
+按呢生	an2 ne1 sinn1	讀音	4	apply	辭典佐證：iTaigi（AI 建議 apply：ne/sinn 腔口組合）
+推捒	tshui1 sak4	讀音	4	pending	AI 建議 apply：推 tshui 文讀變體
+提來	the5 lai5	讀音	4	pending	AI 建議 apply：提 the5 口語講法
+日本	lit8 pun2	讀音	4	pending	AI 建議 apply：j/l 腔口
+石	tsio7	讀音	4	pending	AI 建議 deny：聲調入聲標錯
+細細	se3 se3	讀音	4	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/e 腔口）
+網路	bang2 loo7	讀音	4	pending	AI 建議 apply：網 bang2 常見讀法
+羅馬字	lo5 ma2 gi7	讀音	4	pending	AI 建議 apply：j/g 腔口
+老先生	lau2 sian1 sinn1	讀音	4	pending	AI 建議 apply：老 lau2 文讀變體
+號做	kio3 tso3	讀音	4	pending	AI 建議 deny：kio3 應寫叫做
+豪	hoo5	讀音	4	apply	辭典佐證：台日大辭典（AI 建議 apply：o/oo 腔口）
+近近	kin7 kin7	讀音	4	pending	AI 建議 apply：un/in 腔口
+鋸仔	kir3 a2	讀音	4	apply	辭典佐證：台日大辭典（AI 建議 apply：泉腔 ir）
+院長	inn7 tionn2	讀音	4	pending	AI 建議 apply：iunn/ionn 腔口
+鳥鼠仔	niau2 tshi2 a2	讀音	4	apply	辭典佐證：iTaigi（AI 建議 apply：u/i 腔口）
+一身	tsit8 sian1	讀音	3	pending	AI 建議 deny：sian 應寫一仙
+不而過	put4 ji5 koo3	讀音	3	pending	AI 建議 apply：o/oo 腔口
+也	ma7	讀音	3	pending	AI 建議 deny：ma7 應寫嘛
+五花十色	goo7 hue1 tsap8 sik4	讀音	3	pending	AI 建議 apply：五 goo7 口語讀法
+佇	tu7	讀音	3	pending	AI 建議 apply：佇 tu7 腔口
+作者	tso2 tsia2	讀音	3	pending	AI 建議 deny：作 tso2 讀音有誤
+佮	koh4	讀音	3	pending	AI 建議 deny：koh 是閣非佮
+假意	ka2 i3	讀音	3	pending	AI 建議 apply：e/a 腔口
+做事	tso3 su7	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/o 腔口）
+做成	tso3 tsiann5	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/o 腔口）
+做袂到	tso3 be7 kau3	讀音	3	pending	AI 建議 apply：ue/o 腔口
+像	tshionn7	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：iunn/ionn 腔口）
+兩	ji7	讀音	3	pending	AI 建議 deny：ji7 是二非兩
+初八	tshe1 peh4	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/e 腔口）
+初六	tshe1 lak8	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/e 腔口）
+初四	tshe1 si3	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：ue/e 腔口）
+咧	lih4	讀音	3	pending	AI 建議 apply：咧 口語變體
+咯	kok4	讀音	3	pending	AI 建議 deny：kok4 應寫閣
+員林	guan5 lim5	讀音	3	pending	AI 建議 apply：員 guan 腔口
+學期	hak8 khi5	讀音	3	pending	AI 建議 apply：期 khi5 常見讀法
+就	to1	讀音	3	pending	AI 建議 deny：聲調亂標
+就愛	toh8 ai3	讀音	3	pending	AI 建議 apply：就 toh 口語
+就按呢	to7 an2 ne1	讀音	3	pending	AI 建議 apply：就 to7 口語
+就算	to7 sng3	讀音	3	pending	AI 建議 apply：就 to7 口語
+強欲	giong7 beh4	讀音	3	pending	AI 建議 apply：k/g 口語變體
+心底	sim1 te2	讀音	3	pending	AI 建議 apply：漳腔 te 變體
+必	pik4	讀音	3	pending	AI 建議 deny：必讀 pik 疑誤轉
+想欲	sionn7 beh4	讀音	3	pending	AI 建議 apply：泉腔 ionn 變體
+抱著	pho7 tioh8	讀音	3	pending	AI 建議 apply：抱 phō 口語講法
+期待	ki5 tai7	讀音	3	pending	AI 建議 apply：待讀 tāi 常見講法
+木屐	bak8 kia7	讀音	3	pending	AI 建議 apply：屐 kiā 腔口變體
+果菜	ko2 tshai3	讀音	3	apply	辭典佐證：iTaigi（AI 建議 apply：果 kó 文讀變體）
+殺人犯	sat4 lin5 huan7	讀音	3	pending	AI 建議 apply：j/l 腔口變體
+永遠	iong2 uan2	讀音	3	pending	AI 建議 apply：永 íong 常見讀法
+無細膩	bo5 se3 li7	讀音	3	pending	AI 建議 apply：se/li 腔口組合
+現場	hian7 tionn5	讀音	3	pending	AI 建議 apply：泉腔 ionn 變體
+甲午	kah4 ngoo2	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：午 ngóo 讀法變體）
+真	tsin3	讀音	3	pending	AI 建議 deny：聲調標錯
+真心	tsin1 sin1	讀音	3	pending	AI 建議 apply：心 sin 口語變體
+細粒	se3 liap8	讀音	3	pending	AI 建議 apply：漳腔 se 變體
+羅馬字	loo5 ma2 li7	讀音	3	pending	AI 建議 apply：羅 lôo 讀法變體
+聲音	siann1 in1	讀音	3	pending	AI 建議 apply：音 in 口語變體
+自我	tsu7 gua2	讀音	3	pending	AI 建議 apply：我 guá 口語讀法
+若像	na2 tshionn7	讀音	3	pending	AI 建議 apply：泉腔 ionn 變體
+號	hoo7	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：號 hōo 腔口變體）
+規片	kui1 phian3	讀音	3	pending	AI 建議 deny：片讀音對袂起來
+誠	tsin1	讀音	3	pending	AI 建議 deny：應寫真，漢字無合
+講做	kong2 tsue3	讀音	3	pending	AI 建議 apply：做 tsuè 腔口變體
+讀者	thak8 tsia2	讀音	3	pending	AI 建議 apply：讀 tha̍k 口語講法
+變做	pinn3 tso3	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：做 tsò 腔口組合）
+變成	pian3 tsiann5	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：文白混讀常見）
+這陣	tsit4 tin7	讀音	3	pending	AI 建議 deny：tsit-tin 應寫這陣仔別詞
+過日	kue3 lit8	讀音	3	pending	AI 建議 apply：腔口組合變體
+過路	kue3 loo7	讀音	3	apply	辭典佐證：台日大辭典（AI 建議 apply：泉腔 kue 變體）
+遮爾	hiah4 ni7	讀音	3	pending	AI 建議 deny：hiah 是遐爾，字無合
+都	tio7	讀音	3	pending	AI 建議 deny：tio 是就，字無合
+醫師	i1 sing1	讀音	3	pending	AI 建議 deny：讀音無合，疑誤轉
+閣	kah4	讀音	3	pending	AI 建議 deny：kah 應寫佮
+關心	kuan1 sin1	讀音	3	pending	AI 建議 apply：心 sin 口語變體

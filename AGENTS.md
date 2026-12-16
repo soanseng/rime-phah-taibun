@@ -42,13 +42,14 @@ rime-phah-taibun/
 │   ├── phah_taibun.schema.yaml       # 主方案（漢羅、全羅、TL/POJ 切換）
 │   ├── phah_taibun_telex.schema.yaml # Telex 調鍵方案（共用主字典）
 │   ├── phah_taibun.dict.yaml         # 主字典（~220K 詞條）
+│   ├── phah_taibun.gram              # 組句搭配表（librime-octagram；build_grammar.py 產生，二進位，免手改）
 │   ├── hanlo_rules.yaml              # LKK 漢羅分類表
 │   ├── hoabun_map.txt                # 華語對照（反查顯示用）
 │   ├── lighttone_rules.json          # 輕聲規則（111 條）
 │   ├── moe700.yaml                   # 教育部 700 推薦用字
 │   └── default.custom.yaml           # 預設配置（含 switcher/save_options）
 │
-├── lua/                          # 20 個 Lua 模組（一功能一檔）
+├── lua/                          # 21 個 Lua 模組（一功能一檔）
 │   ├── phah_taibun_filter.lua        # 核心：拼音註解 + 輸出模式 + 漢羅轉換
 │   ├── phah_taibun_input.lua         # 輸入前處理 processor
 │   ├── phah_taibun_commit.lua        # 送出 processor
@@ -67,6 +68,7 @@ rime-phah-taibun/
 │   ├── phah_taibun_help.lua          # 按鍵說明 ,,
 │   ├── phah_taibun_date.lua          # 台語日期 ,,
 │   ├── phah_taibun_toneless.lua     # 無調整詞優先（0.8.0）
+│   ├── phah_taibun_homograph.lua     # 同字異音提示：同頁仝字多音補「文白·例詞」（homograph_hints.txt）
 │   └── phah_taibun_telex.lua         # Telex 解析
 │
 ├── opencc/                       # Emoji 詞語候選資料（rime-emoji，含 LGPL-3.0 授權）
@@ -84,6 +86,12 @@ rime-phah-taibun/
 │   ├── extract_kipsutian_sentences.py # 教典例句
 │   ├── extract_kok4hau7_freq.py   # 康軒教科書詞頻
 │   ├── extract_900leku_freq.py    # 900 例句詞頻
+│   ├── extract_naer_freq.py       # 國教院 TAT_MOE 整理文字檔：漢字句×臺羅句對齊 → 臺羅詞頻、單音節相連詞組、詞身份次數（ID 雜湊 1/10 held-out 毋入統計）
+│   ├── naer_typing_bench.py       # 國教院 held-out 打字基準（TL／POJ 免調連打：第一候選漢字、全羅讀音、全羅斷詞 F1）；--gold-out 匯出轉換頁 segment-eval 金標
+│   ├── build_naer_review.py       # 國教院詞條審核表 candidates（字典欠的讀音／新詞）＋ entries（apply 列 → build_all Step 3d）
+│   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply
+│   ├── build_homograph_hints.py   # 同字異音提示 homograph_hints.txt（文白＋例詞，例詞照語料用法排）
+│   ├── build_grammar.py           # ★ 組句搭配表 phah_taibun.gram：漢字＋羅馬字對齊語料（iCorpus、國教院訓練部分、教典例句、課本、900 例句、NMTL、楊允言、pojbh、讀文章）照字典寫法統計詞交界 ≤4 字的搭配；dartsclone 寫 Rime::Grammar/1.0（佮官方 build_grammar 位元組相仝）；build_all Step 11a2
 │   ├── build_phrases.py           # bigram 詞組
 │   ├── build_lighttone_entries.py # 輕聲詞條
 │   ├── build_dictionary_supplement.py # 教育部輸入法詞庫增補
@@ -95,7 +103,7 @@ rime-phah-taibun/
 │   ├── validate_dict.py           # 字典品質檢查
 │   ├── download_resources.sh      # 18+ 外部資源下載
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
-│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex
+│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、≥2 擺、max_homophones 3、rear_penalty -8；使用者 2026-12-16 決定）
 │   ├── build_extension.py        # ★ 瀏覽器擴充功能打包：讀 docs/try/ 產出 → dist/extension/{chrome,firefox}/＋商店 zip（Chrome MV3 offscreen／Firefox MV2 background page）
 │   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public（public 輸出自動接 build-lexfix＋build-runi；讀 data/orthography_pairs.tsv 標推薦寫法 p；≥2 字詞補教典主詞目讀音附佇後壁，漢→羅預設讀音毋變）、regress-r2h.mjs 回歸
 │   ├── build_study_data.py        # 檢定練習：教育部推薦用字700 異用字 → docs/study/data/iongji.json（用字選擇、寫作檢查）
@@ -120,7 +128,7 @@ rime-phah-taibun/
 │   ├── tts/                       # 語音模型（build_tts_model.py 產生）：manifest.json＋parts/ 含雜湊切塊（Cloudflare 單檔上限 25 MiB；_headers 永久快取）
 │   ├── thak/                      # 工具共用 JS/CSS/data-public（2026-10 由 soanseng/thak-tai-bun subtree 併入；舊 /thak/ 由 _redirects 301 去 /convert/）
 │   └── _redirects                 # Cloudflare 靜態資產轉址
-├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）
+├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9＋librime-octagram 的 Dockerfile；官方 npm 版無 octagram）
 ├── extension/                     # 瀏覽器擴充功能原始碼（build_extension.py 打包）：content script 浮動候選框、engine-host（worker RPC）、controller、popup
 ├── agent/taigi-check/             # AI agent 台文檢查：SKILL.md＋scripts/taigi.mjs（CLI／程式庫：check、fix、roman、han、quiz、bundle；--style hanji|hanlo|tl|poj）＋scripts/mcp.mjs（stdio MCP，無相依）
 │                                   #   直接 import docs/check/check-core.js、docs/thak/js/dict.js；資料來源順序：包內 site/（離線包，release.yml 打 taigi-check.zip）→ repo docs/ → taigi.anatomind.com 靜態檔鏡像（ETag，一工一擺；毋用 Worker，維持 Cloudflare 免費方案）
@@ -130,6 +138,7 @@ rime-phah-taibun/
 ├── install.sh / install_windows.ps1
 └── tests/                         # pytest（25 個測試檔＋conftest/rime_smoke.cpp）
     ├── test_real_rime.py          # ★ 真 librime 整合測試（無 librime 則 skip）
+    ├── test_real_rime_naer.py     # ★ 真 librime 國教院打字基準棘輪（tests/fixtures/naer_typing_baseline.json；無 data/naer 則 skip）
     ├── test_android_package.py    # ★ Trime 一鍵包內容＋真引擎部署 smoke（無 liur checkout／無系統 rime-data 則 skip）
     ├── test_web_playground.py     # 網頁試拍選詞（詞身份、語料優先、單字門檻）＋元件清單只引用有出貨的模組
     ├── test_browser_extension.py # ★ 瀏覽器擴充功能：套件靜態檢查（manifest/CSP/pack/zip）＋ -m e2e 真 Chromium 打字（uv run --with playwright；無 playwright/Chromium 則 skip）
@@ -158,7 +167,10 @@ rime-phah-taibun/
 | 台日大辭典 | ChhoeTaigi/ChhoeTaigiDatabase | CC BY-NC-SA 3.0（非商用） |
 | 甘字典 | ChhoeTaigi/ChhoeTaigiDatabase（KamJitian.csv） | CC BY-NC-SA |
 | iCorpus 臺華平行新聞語料 | Taiwanese-Corpus/icorpus_ka1_han3-ji7 | CC BY 4.0（README 明載） |
-| NMTL 台語文學 2,169 篇 | Taiwanese-Corpus/nmtl_2006_dadwt | 待確認 |
+| 國教院 TAT_MOE「整理文字檔」（data/naer/apply-template.xlsx，26K 例句漢字＋臺羅） | 申請取得 https://tggl.naer.edu.tw ；教育部閩南語語音語料庫建置計畫，計畫主持人廖元甫教授 | 依申請條款**必須標示出處**：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)；論文 Taiwanese Across Taiwan Corpus And Its Applications。原檔不進 repo，僅出貨衍生詞頻／提示 |
+| NMTL 台語文學 2,169 篇 | Taiwanese-Corpus/nmtl_2006_dadwt | 專案維護者確認可用（2026-12-16）；組句搭配表統計用 |
+|白話字文獻館（pojbh）|Taiwanese-Corpus/Khin-hoan_2010_pojbh|專案維護者確認可用（2026-12-16）；組句搭配表統計用|
+|國校仔課本（康軒、真平、巧兒、安可、翰林）|Taiwanese-Corpus/kok4hau7-kho3pun2|專案維護者確認可用（2026-12-16）；詞頻（康軒）＋組句搭配表|
 | 楊允言詞頻 (2009) | Taiwanese-Corpus/Ungian_2009_KIPsupin | 專案維護者確認可用，含網頁試拍字典選詞（2026-10-07）；需註明出處 |
 | LKK 用字表 | 李江却基金會 Google Sheets | 已確認可用，需註明出處 |
 | rime-liur Lua 模組 | ryanwuson/rime-liur | 已確認可使用，需註明出處（PLAN §8） |
@@ -236,8 +248,14 @@ uv run ruff format scripts/ tests/     # format
 # === 網頁工具（改字典後照順序重跑再 commit）===
 uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
 uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json、data/*_freq.tsv 與 data/orthography_pairs.tsv（推薦寫法入選，舊寫法綴入做較低候選）
-#   第一次加 --my-rime-dist <@libreservice/my-rime 0.10.9 的 dist/>（引擎檔 vendor 進 docs/try/）
+#   換引擎才加 --my-rime-dist <dist/>（引擎檔 vendor 進 docs/try/）：rime.js/wasm/data 用 packaging/web-engine/Dockerfile 編（含 octagram），worker.js 用 npm @libreservice/my-rime@0.10.9 原版
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
+
+# === 國教院 TAT_MOE（data/naer/apply-template.xlsx，申請取得，毋入 repo）===
+uv run pytest tests/test_real_rime_naer.py -m real_rime -s   # TL／POJ 打字基準開發集棘輪（約 20 分鐘；刣掉基線檔重起基）
+NAER_FINAL_TEST=1 uv run pytest tests/test_real_rime_naer.py -m real_rime -s -k final   # 最後測試集：毋看錯誤、毋調參，干焦報分數
+uv run python scripts/build_naer_review.py candidates --identity data/naer_identity.tsv --dict schema/phah_taibun.dict.yaml --review scripts/naer_lexicon_review.tsv
+uv run python scripts/naer_typing_bench.py --input data/naer/apply-template.xlsx --gold-out data/naer_gold.tsv && bun scripts/thak/segment-eval.mjs data/naer_gold.tsv
 
 # === 讀文章（docs/read/；教育部《讀文章蓋趣味》）===
 uv run python scripts/build_article_data.py     # 文章 JSON＋音檔（--skip-audio 干焦重建 JSON）；快取佇 data/article-cache/
@@ -281,6 +299,7 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 - `hanlo_rules.yaml` 等規則檔由 Lua 初始化時載入記憶體。
 - 台語一字多音（文白讀）：白讀優先，文讀次要候選。
 - librime 的 `script_translator` 對「查無整詞、≥2 音節」一律自動組句（與 `enable_sentence` 旗標無關；1.6.0–1.13.1 原始碼驗證，見 tests/test_schema_config.py）；逐音節選字行為由 `tests/test_real_rime.py` 以真引擎釘住。
+- 組句搭配表（`grammar:` + `translator/max_homophones: 7`）需要 librime-octagram 外掛：Linux 套件 `librime-plugin-octagram`、Trime 內建；無外掛照常會使，干焦組句無看前後文。真引擎測試（rime_smoke）載入外掛，揣無外掛就 skip。`max_homophones` 預設 1 會予搭配表無同音詞通比，袂使拿掉。
 - 輸出模式（TL/POJ、漢羅/全羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`）。
 
 ## 改進計畫

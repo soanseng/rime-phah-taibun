@@ -12,8 +12,8 @@
     "top3": true
   },
   "grammar_comp-after_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_comp-after_1": {
     "rank": 0,
@@ -44,8 +44,8 @@
     "top3": false
   },
   "grammar_directional_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_directional_3": {
     "rank": 1,
@@ -84,20 +84,20 @@
     "top3": true
   },
   "grammar_gi-mun-ku_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_gi-mun-ku_1": {
     "rank": 1,
     "top3": true
   },
   "grammar_guan-lan-in_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_guan-lan-in_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_guan-lan-in_2": {
     "rank": 0,
@@ -116,8 +116,8 @@
     "top3": false
   },
   "grammar_hoo_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_hoo_1": {
     "rank": 1,
@@ -160,8 +160,8 @@
     "top3": false
   },
   "grammar_khah-compare_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_khah-compare_1": {
     "rank": 1,
@@ -196,36 +196,36 @@
     "top3": true
   },
   "grammar_locative-sandhi_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_mood-ooh_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_mood-ooh_1": {
     "rank": 1,
     "top3": true
   },
   "grammar_mood-ooh_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_na-to-lu-lu_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_na-to-lu-lu_1": {
     "rank": 1,
     "top3": true
   },
   "grammar_na-to-lu-lu_2": {
-    "rank": 1,
-    "top3": true
-  },
-  "grammar_na-to-lu-lu_3": {
     "rank": 0,
     "top3": false
+  },
+  "grammar_na-to-lu-lu_3": {
+    "rank": 1,
+    "top3": true
   },
   "grammar_numerals_0": {
     "rank": 0,
@@ -252,20 +252,20 @@
     "top3": false
   },
   "grammar_proverbs_3": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_q-final_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_q-final_1": {
     "rank": 1,
     "top3": true
   },
   "grammar_q-final_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_tng-teh_0": {
     "rank": 1,
@@ -276,8 +276,8 @@
     "top3": true
   },
   "grammar_tng-teh_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_topic-first_0": {
     "rank": 0,
@@ -288,8 +288,8 @@
     "top3": true
   },
   "grammar_trial_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_trial_1": {
     "rank": 1,
@@ -304,12 +304,12 @@
     "top3": true
   },
   "grammar_win-lose_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_win-lose_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_win-lose_2": {
     "rank": 0,

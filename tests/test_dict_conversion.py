@@ -29,6 +29,11 @@ class TestCleanHanloText:
     def test_preserves_meaningful_parenthetical_text(self):
         assert clean_hanlo_text("安卓\uff08Android\uff09") == "安卓\uff08Android\uff09"
 
+    def test_collapses_light_tone_marker_typos(self):
+        """台日大辭典 寒---人 (kuann5--lang5): 輕聲記號是兩个 -。"""
+        assert clean_hanlo_text("寒---人") == "寒--人"
+        assert clean_hanlo_text("攝----去") == "攝--去"
+
 
 class TestStripToneNumbers:
     """Remove trailing tone digits (1-9) from KipInput syllables."""
@@ -1013,3 +1018,39 @@ def test_weight_overrides_apply_and_reject_stale_rows(tmp_path):
     stale.write_text("矣\tah9\t2800\t舊列\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no dictionary entry"):
         apply_weight_overrides(entries, stale)
+
+
+def test_weight_override_zero_removes_only_that_reading(tmp_path):
+    """權重 0 = 提掉這个詞身份: 甘字典「的 teh」予搭配表推贏「咧」(早的 字面捷出現)。
+
+    仝字別个讀音 (的 ê) 愛留: 詞身份 = 漢字 + 讀音。
+    """
+    from scripts.convert_chhoetaigi import apply_weight_overrides, remove_overridden_entries
+
+    entries = [
+        {"hanlo": "的", "rime_key": "teh4", "weight": 200},
+        {"hanlo": "的", "rime_key": "e5", "weight": 3424},
+        {"hanlo": "咧", "rime_key": "teh4", "weight": 2155},
+    ]
+    rows = tmp_path / "w.tsv"
+    rows.write_text("的\tteh4\t0\t甘字典讀音\n一的\ttsit8 e5\t0\t斷片\n", encoding="utf-8")
+    # convert 時 bigram 詞組 (一的) 猶未加入: 提掉的列愛等 Step 8b 才檢查。
+    assert apply_weight_overrides(entries, rows) == 0
+    entries.append({"hanlo": "一的", "rime_key": "tsit8 e5", "weight": 900})
+    assert remove_overridden_entries(entries, rows) == 2
+    assert [(e["hanlo"], e["rime_key"]) for e in entries] == [("的", "e5"), ("咧", "teh4")]
+    with pytest.raises(ValueError, match="no dictionary entry"):
+        remove_overridden_entries(entries, rows)
+
+
+def test_normalize_dict_cli_removes_weight_zero_rows(tmp_path):
+    """build_all Step 8b (--normalize-dict) 是 bigram 詞組加入了後唯一提掉的時機。"""
+    from scripts.convert_chhoetaigi import main
+
+    dict_file = tmp_path / "d.dict.yaml"
+    dict_file.write_text("---\nname: t\n...\n一个\ttsit8 e5\t16341\n一的\ttsit8 e5\t900\n", encoding="utf-8")
+    rows = tmp_path / "w.tsv"
+    rows.write_text("一的\ttsit8 e5\t0\t斷片\n", encoding="utf-8")
+    main(["--normalize-dict", str(dict_file), "--weight-overrides", str(rows)])
+    body = dict_file.read_text(encoding="utf-8")
+    assert "一个\ttsit8 e5\t16341" in body and "一的" not in body

@@ -1449,6 +1449,86 @@ def test_lighttone_parentless_variant_is_demoted_to_end():
     assert run_lua(script).splitlines() == ["予人", "予--人", "俾--人"]
 
 
+def test_lighttone_engine_sentence_with_lighttone_word_is_not_held():
+    """引擎組的整句若用著輕聲詞條 (呢被--伊), 照原位 yield, 毋通當做無母詞的變體壓落去。
+
+    國教院打字基準實測: ne-hoo-i、ku-kong-ah 的整句候選予人等 16 个候選
+    才放出, 頭一个變做 舅公 (干焦前半), 全羅送出嘛賰前半。
+    """
+    script = textwrap.dedent(
+        r"""
+        package.path = "lua/?.lua;" .. package.path
+        package.loaded["phah_taibun_data"] = {}
+        rime_api = {
+          get_user_data_dir = function() return "tests/fixtures" end,
+          get_shared_data_dir = function() return "tests/fixtures" end,
+        }
+        function Candidate(type, start, end_pos, text, comment)
+          return { type = type, start = start, _end = end_pos, text = text,
+                   comment = comment, quality = 0 }
+        end
+        local yielded = {}
+        function yield(cand) table.insert(yielded, cand) end
+
+        local filter = require("phah_taibun_lighttone")
+        filter.init({})
+        local items = {
+          Candidate("sentence", 0, 8, "舉講--矣", ""),
+          Candidate("phrase", 0, 6, "舅公", " [ku7 kong1]"),
+          Candidate("phrase", 0, 6, "莒光", " [ku2 kong1]"),
+        }
+        local pos = 0
+        local input = { iter = function()
+          return function() pos = pos + 1; return items[pos] end
+        end }
+        filter.func(input, {})
+        for _, cand in ipairs(yielded) do print(cand.text) end
+        """
+    )
+    assert run_lua(script).splitlines()[0] == "舉講--矣"
+
+
+def test_recommend_engine_sentence_with_lighttone_word_is_the_anchor():
+    """引擎整句 (comment 空) 就算文字有 --, 嘛是錨: ◆ 短詞袂使越過。
+
+    -- 變體 (lighttone 產生, comment 有 [讀音]) 毋是錨, 見
+    test_recommend_lighttone_variant_is_not_the_sentence_anchor。
+    """
+    script = textwrap.dedent(
+        r"""
+        package.path = "lua/?.lua;" .. package.path
+        function Candidate(type, start, end_pos, text, comment)
+          return { type = type, start = start, _end = end_pos, text = text,
+                   comment = comment, quality = 0 }
+        end
+        local yielded = {}
+        function yield(cand) table.insert(yielded, cand) end
+        package.loaded["phah_taibun_data"] = {
+          check_lkk_recommend = function(text) return text == "躡", false end,
+          check_moe700 = function() return false end,
+        }
+        local filter = require("phah_taibun_recommend")
+        local env = { name_space = "", engine = { schema = { config = {
+          get_bool = function() return true end } } } }
+        filter.init(env)
+        local items = {
+          Candidate("sentence", 0, 8, "呢被--伊", ""),
+          Candidate("table", 0, 2, "呢", " [ne1]"),
+          Candidate("table", 0, 2, "躡", " [neh4]"),
+        }
+        local pos = 0
+        local input = { iter = function()
+          return function() pos = pos + 1; return items[pos] end
+        end }
+        filter.func(input, env)
+        for _, cand in ipairs(yielded) do print(cand.text) end
+        """
+    )
+    lines = run_lua(script).splitlines()
+    assert lines[0] == "呢被--伊", lines
+    assert lines[1].startswith("躡"), lines
+
+
 def test_recommend_badge_cannot_cross_beyond_nudge_window():
     """有界位移的邊界: 徽章候選最多前進 NUDGE 格。
 
@@ -1577,7 +1657,8 @@ def test_recommend_streaming_order_matches_full_sort_reference():
             local nudge = 0
             local t = c.text
             if c.type == "sentence" then
-              if not anchor and not t:find("--", 1, true) then anchor = order end
+              local variant = t:find("--", 1, true) and c.comment:find("[", 1, true)
+              if not anchor and not variant then anchor = order end
               all[#all + 1] = { t = t, slot = order, order = order }
             else
               if c.comment:find("[", 1, true) and not t:find("--", 1, true) then

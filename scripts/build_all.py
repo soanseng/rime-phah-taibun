@@ -8,13 +8,14 @@ Orchestrates the full preprocessing pipeline:
 2c. Extract word frequencies + sentences from 900例句
 2d. Extract nmtl literary corpus sentences + frequencies
 2e. Extract KipSutian example sentences
+2f. Extract TL frequencies, identity pairs + counts from NAER example sentences
 3. Convert ChhoeTaigi CSVs → Rime dict.yaml (with corpus frequency boost).
    All corpus extraction runs BEFORE this step so a single fresh run
    carries every corpus into the dictionary weights — no dependency on
    stale TSVs from a previous run.
 3b. Build and append Taigi input method dictionary supplement
 3c. Append curated reading variants
-3d. Parse + append MOE STTI terminology and placename entries
+3d. Parse + append MOE STTI terminology and placename entries (+ NAER-reviewed readings/words)
 4. Parse LKK rules → hanlo_rules.yaml
 4b. Parse light-tone rules → lighttone_rules.json
 4c. Parse MOE 700字 → moe700.yaml
@@ -24,7 +25,7 @@ Orchestrates the full preprocessing pipeline:
 8. Build bigram phrases from all corpora + append
 9. Enforce long-word-first weight invariant
 10. Re-validate dictionary (final artifact, with known-keys gate)
-11. Generate wordlist + word-key snapshot
+11. Generate wordlist + homograph hints + word-key snapshot
 
 Usage:
     uv run python scripts/build_all.py
@@ -82,6 +83,10 @@ def main(argv: list[str] | None = None) -> None:
     kok4hau7_sentences = data / "kok4hau7_sentences.txt"
     leku900_freq = data / "900leku_freq.tsv"
     leku900_sentences = data / "900leku_sentences.txt"
+    naer_xlsx = data / "naer" / "apply-template.xlsx"
+    naer_identity = data / "naer_identity.tsv"
+    naer_freq = data / "naer_freq.tsv"
+    naer_bigrams = data / "naer_bigrams.tsv"
     supplement_dir = data / "Taigi-Input-method-dictionary-supplement"
     supplement_entries = data / "dictionary_supplement_entries.tsv"
     supplement_report = data / "dictionary_supplement_report.tsv"
@@ -211,6 +216,33 @@ def main(argv: list[str] | None = None) -> None:
     else:
         print(f"SKIP: 900例句 not found at {leku900_json}")
 
+    # Step 2f: NAER (國教院 TAT_MOE) example sentences, hanzi + TL pairs.
+    # The TL word counts join the corpus boost and the adjacent identity
+    # pairs join phrase mining. The identity counts stay out of the weight
+    # stage: a code with any identity data demotes its unseen homophones
+    # (compute_weights), and 149K tokens are too sparse for that — 圳 lost to
+    # 俊 under tsun3 and phrase picks lost their margin (sentence ratchet
+    # 0.7 → 0.6, 11 article words gone; real-librime run 2026-12-15). They
+    # rank the homograph hint examples instead.
+    if naer_xlsx.exists():
+        steps_ok &= run_step(
+            "Extract NAER per-identity frequencies",
+            [
+                python,
+                "scripts/extract_naer_freq.py",
+                "--input",
+                str(naer_xlsx),
+                "--identity-output",
+                str(naer_identity),
+                "--freq-output",
+                str(naer_freq),
+                "--bigram-output",
+                str(naer_bigrams),
+            ],
+        )
+    else:
+        print(f"SKIP: NAER workbook not found at {naer_xlsx}")
+
     # KipSutian CSV is nested: public/<date>/bunji/kautian.csv
     kipsutian_base = data / "KipSutianDataMirror" / "public"
     kipsutian_csv = None
@@ -275,6 +307,7 @@ def main(argv: list[str] | None = None) -> None:
                 ungian_freq,
                 kok4hau7_freq,
                 leku900_freq,
+                naer_freq,
                 nmtl_freq,
                 kipsutian_sent_freq,
             ]
@@ -423,6 +456,24 @@ def main(argv: list[str] | None = None) -> None:
         print(f"SKIP: article roman.json not found at {article_roman_json}")
 
     dict_yaml = out / "phah_taibun.dict.yaml"
+    # 國教院 TAT_MOE 審核表 apply 列 (欠的讀音、新詞) 做仝一个附加來源
+    naer_review = Path("scripts/naer_lexicon_review.tsv")
+    naer_lexicon_entries = data / "naer_lexicon_entries.tsv"
+    naer_reviewed = dict_rebuilt and naer_review.exists()
+    if naer_reviewed:
+        naer_reviewed = run_step(
+            "Collect reviewed NAER readings + new words",
+            [
+                python,
+                "scripts/build_naer_review.py",
+                "entries",
+                "--review",
+                str(naer_review),
+                "--output",
+                str(naer_lexicon_entries),
+            ],
+        )
+        steps_ok &= naer_reviewed
     if dict_rebuilt and dict_yaml.exists():
         moe_sources = []
         if stti_parsed and stti_entries.exists() and stti_entries.stat().st_size > 0:
@@ -431,6 +482,8 @@ def main(argv: list[str] | None = None) -> None:
             moe_sources.append((placename_entries, 700))
         if article_parsed and article_official_entries.exists() and article_official_entries.stat().st_size > 0:
             moe_sources.append((article_official_entries, 600))
+        if naer_reviewed and naer_lexicon_entries.exists() and naer_lexicon_entries.stat().st_size > 0:
+            moe_sources.append((naer_lexicon_entries, 600))
         if moe_sources:
             # Same duplicate-entry gate as the supplement: a (text, code)
             # row already in the dictionary must never be appended twice.
@@ -457,7 +510,7 @@ def main(argv: list[str] | None = None) -> None:
                             out_f.write(f"{han}\t{code}\t{weight}\n")
                             appended += 1
             print(
-                f"  Appended {appended} MOE terminology/placename/article-official"
+                f"  Appended {appended} MOE terminology/placename/article-official/NAER-reviewed"
                 f" entries ({skipped} duplicate rows skipped)"
             )
 
@@ -542,6 +595,7 @@ def main(argv: list[str] | None = None) -> None:
             ungian_freq,
             kok4hau7_freq,
             leku900_freq,
+            naer_freq,
             nmtl_freq,
             kipsutian_sent_freq,
         ]
@@ -584,18 +638,25 @@ def main(argv: list[str] | None = None) -> None:
             + [str(f) for f in sentence_files]
             + ["--output", str(phrase_output), "--min-count", "5"]
         )
-        if identity_bigrams.exists():
-            phrase_cmd.extend(["--identity-bigrams", str(identity_bigrams)])
+        bigram_files = [f for f in (identity_bigrams, naer_bigrams) if f.exists()]
+        if bigram_files:
+            phrase_cmd.extend(["--identity-bigrams", *map(str, bigram_files)])
         steps_ok &= run_step("Build bigram phrases from all corpora", phrase_cmd)
         # Append new phrases to dict.yaml
         if phrase_output.exists() and phrase_output.stat().st_size > 0:
             with open(dict_yaml, "a", encoding="utf-8") as out_f, open(phrase_output, encoding="utf-8") as in_f:
                 out_f.write(in_f.read())
             print(f"  Appended phrases from {phrase_output}")
-        # Append new light-tone entries to dict.yaml
+        # Append new light-tone entries to dict.yaml. Phrases and light-tone
+        # rows are both mined against the pre-append dictionary, so the same
+        # identity can come out of both (好矣 ho2 ah4): the phrase row wins.
         if lighttone_output.exists() and lighttone_output.stat().st_size > 0:
+            appended = set()
+            if phrase_output.exists():
+                with open(phrase_output, encoding="utf-8") as f:
+                    appended = {tuple(line.split("\t")[:2]) for line in f}
             with open(dict_yaml, "a", encoding="utf-8") as out_f, open(lighttone_output, encoding="utf-8") as in_f:
-                out_f.write(in_f.read())
+                out_f.writelines(line for line in in_f if tuple(line.split("\t")[:2]) not in appended)
             print(f"  Appended light-tone entries from {lighttone_output}")
 
     # Step 8b: Orthography normalization (recommended spellings first).
@@ -609,6 +670,7 @@ def main(argv: list[str] | None = None) -> None:
         if identity_freq.exists():
             normalize_cmd.extend(["--identity-freq", str(identity_freq)])
         normalize_cmd.extend(["--pairs-out", str(data / "orthography_pairs.tsv")])
+        normalize_cmd.extend(["--weight-overrides", "scripts/weight_overrides.tsv"])
         steps_ok &= run_step("Normalize orthography (教典 recommended spellings)", normalize_cmd)
 
     # Step 9: Enforce long-word-first weight invariant (PLAN section 9-1A)
@@ -644,6 +706,41 @@ def main(argv: list[str] | None = None) -> None:
                 str(dict_yaml),
                 "--output",
                 str(out / "phah_taibun.wordlist"),
+            ],
+        )
+    # Step 11a: Homograph hints (同字異音: 文白 + 例詞) for the candidate window
+    if dict_rebuilt and dict_yaml.exists():
+        hints_cmd = [
+            python,
+            "scripts/build_homograph_hints.py",
+            "--dict",
+            str(dict_yaml),
+            "--output",
+            str(out / "homograph_hints.txt"),
+        ]
+        wenbai_csv = next(chhoetaigi_dir.rglob("ChhoeTaigi_KauiokpooTaigiSutian.csv"), None)
+        if wenbai_csv:
+            hints_cmd.extend(["--wenbai-csv", str(wenbai_csv)])
+        hint_identity = [f for f in (identity_freq, naer_identity) if f.exists()]
+        if hint_identity:
+            hints_cmd.extend(["--identity-freq", *map(str, hint_identity)])
+        steps_ok &= run_step("Build homograph hints (homograph_hints.txt)", hints_cmd)
+    # Step 11a2: Octagram collocations (組句看前後文) from aligned corpora,
+    # spelled the way the final dictionary spells each reading.
+    if dict_rebuilt and dict_yaml.exists():
+        steps_ok &= run_step(
+            "Build octagram grammar (phah_taibun.gram)",
+            [
+                python,
+                "scripts/build_grammar.py",
+                "--data-dir",
+                str(data),
+                "--dict",
+                str(dict_yaml),
+                "--orthography",
+                str(data / "orthography_pairs.tsv"),
+                "--output",
+                str(out / "phah_taibun.gram"),
             ],
         )
     # Step 11b: Snapshot the dictionary key set for release diffing (PLAN 9-2H)

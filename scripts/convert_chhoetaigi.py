@@ -87,6 +87,8 @@ def clean_hanlo_text(text: str) -> str:
     """
     text = unicodedata.normalize("NFC", text)
     text = EDITORIAL_MARKER_RE.sub("", text)
+    # Light-tone marker typos upstream (台日大辭典 寒---人, kuann5--lang5)
+    text = re.sub(r"-{3,}", "--", text)
     return re.sub(r"[\t\r\n]+", "", text).strip()
 
 
@@ -495,24 +497,50 @@ def apply_weight_overrides(entries: list[dict], path: Path | None) -> int:
     """Set curated weights from `hanlo<TAB>rime_key<TAB>weight<TAB>basis` rows.
 
     Every row must hit an existing (hanlo, rime_key) entry: a stale row fails
-    the build instead of silently doing nothing. Returns rows applied.
+    the build instead of silently doing nothing. Weight 0 rows (removals) are
+    skipped here: phrases are appended later, so `remove_overridden_entries`
+    enforces them at Step 8b. Returns rows applied.
     """
-    if path is None or not path.exists():
-        return 0
-    index = {(e["hanlo"], e["rime_key"]): e for e in entries}
     applied = 0
+    index = {(e["hanlo"], e["rime_key"]): e for e in entries}
+    for hanlo, key, weight in _weight_override_rows(path):
+        if weight == 0:
+            continue
+        entry = index.get((hanlo, key))
+        if entry is None:
+            raise ValueError(f"weight_overrides: no dictionary entry {hanlo}\t{key}")
+        entry["weight"] = weight
+        applied += 1
+    return applied
+
+
+def remove_overridden_entries(entries: list[dict], path: Path | None) -> int:
+    """Drop identities whose weight_overrides row says 0 (other readings stay).
+
+    Runs on the assembled dictionary (Step 8b), after phrase and light-tone
+    rows exist; a row matching nothing fails the build. Returns rows removed.
+    """
+    removals = {(hanlo, key) for hanlo, key, weight in _weight_override_rows(path) if weight == 0}
+    present = {(e["hanlo"], e["rime_key"]) for e in entries}
+    missing = removals - present
+    if missing:
+        raise ValueError(f"weight_overrides: no dictionary entry {sorted(missing)}")
+    entries[:] = [e for e in entries if (e["hanlo"], e["rime_key"]) not in removals]
+    return len(removals)
+
+
+def _weight_override_rows(path: Path | None) -> list[tuple[str, str, int]]:
+    if path is None or not path.exists():
+        return []
+    rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         parts = line.split("\t")
         if len(parts) < 3:
             raise ValueError(f"weight_overrides: bad row {line!r}")
-        entry = index.get((parts[0], parts[1]))
-        if entry is None:
-            raise ValueError(f"weight_overrides: no dictionary entry {parts[0]}\t{parts[1]}")
-        entry["weight"] = int(parts[2])
-        applied += 1
-    return applied
+        rows.append((parts[0], parts[1], int(parts[2])))
+    return rows
 
 
 def apply_grammar_entries(entries: list[dict], path: Path | None) -> int:
@@ -889,6 +917,7 @@ def normalize_dict_file(
     overrides_path: Path | None = OVERRIDES_PATH,
     pairs_out: Path | None = None,
     grammar_entries_path: Path | None = GRAMMAR_ENTRIES_PATH,
+    weight_overrides_path: Path | None = None,
 ) -> tuple[int, int, int]:
     """Apply orthography normalization to an assembled dict.yaml in place.
 
@@ -919,6 +948,7 @@ def normalize_dict_file(
             elif stripped:
                 header.append(stripped)
     entries = [{"hanlo": h, "rime_key": k, "weight": int(w), "source": ""} for h, k, w in rows]
+    remove_overridden_entries(entries, weight_overrides_path)
     apply_grammar_entries(entries, grammar_entries_path)
     char_maps, exact_pairs = learn_variant_char_maps(kipsutian_paths)
     overrides, deny = load_orthography_overrides(overrides_path)
@@ -985,7 +1015,8 @@ def main(argv: list[str] | None = None) -> None:
         "--weight-overrides",
         type=Path,
         default=None,
-        help="Curated hanlo\\tkey\\tweight TSV (scripts/weight_overrides.tsv), applied after weighting",
+        help="Curated hanlo\\tkey\\tweight TSV (scripts/weight_overrides.tsv): weights after weighting; "
+        "weight 0 rows are removed by --normalize-dict",
     )
     args = parser.parse_args(argv)
 
@@ -995,6 +1026,7 @@ def main(argv: list[str] | None = None) -> None:
             args.kipsutian_csv,
             args.identity_freq,
             pairs_out=args.pairs_out,
+            weight_overrides_path=args.weight_overrides,
         )
         print(f"Orthography: {added} recommended spellings added, {reranked} re-ranked, {guarded} corpus-guarded")
         return

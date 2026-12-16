@@ -367,6 +367,24 @@ class TestEnforceDictFileInvariant:
         assert lines[8] == "傳來\ttng2  lai5\t1300"  # own-text parent 1400 - 100
         assert raised == 0
 
+    def test_lighttone_row_with_marker_text_capped_by_plain_parent(self, tmp_path):
+        """字典的輕聲列文字有 -- (被--伊): 母詞是收掉 -- 的仝字 (被伊)。
+
+        早前用原文字揣母詞, 被--伊 揣無 被伊 就無 cap; 長詞 raise 閣共伊
+        撐到 15642, 比 予伊 (10127) 較重, 整句組字 hoo-i 就出 被--伊。
+        """
+        dict_path = tmp_path / "test.dict.yaml"
+        dict_path.write_text(
+            "---\nname: test\n...\n"
+            "予\thoo7\t2796\n伊\ti1\t3884\n"
+            "予伊\thoo7 i1\t10127\n被伊\thoo7 i1\t8016\n"
+            "被--伊\thoo7  i1\t15642\n",
+            encoding="utf-8",
+        )
+        enforce_dict_file_invariant(dict_path)
+        lines = dict_path.read_text(encoding="utf-8").splitlines()
+        assert lines[7] == "被--伊\thoo7  i1\t7916"  # 被伊 8016 - 100
+
     def test_lighttone_only_change_rewrites_file(self, tmp_path):
         """A cap-only pass (nothing raised) must still rewrite the dict."""
         dict_path = tmp_path / "test.dict.yaml"

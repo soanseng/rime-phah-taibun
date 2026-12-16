@@ -1,4 +1,5 @@
 #include <dlfcn.h>
+#include <cstdlib>
 
 #include <fstream>
 #include <iostream>
@@ -187,8 +188,18 @@ int main(int argc, char* argv[]) {
     return 2;
   }
 
+  // librime-octagram (組句搭配表): the schema's grammar/language needs it.
+  void* octagram = nullptr;
+  if (const char* path = getenv("RIME_OCTAGRAM_PLUGIN")) {
+    octagram = dlopen(path, RTLD_NOW | RTLD_GLOBAL);
+    if (!octagram) {
+      std::cerr << "cannot load librime-octagram: " << dlerror() << '\n';
+      return 2;
+    }
+  }
+
   RimeApi* api = rime_get_api();
-  const char* modules[] = {"default", "lua", nullptr};
+  const char* modules[] = {"default", "lua", octagram ? "octagram" : nullptr, nullptr};
   RIME_STRUCT(RimeTraits, traits);
   const std::string build_dir = std::string(argv[3]) + "/build";
   traits.shared_data_dir = argv[2];
@@ -222,6 +233,25 @@ int main(int argc, char* argv[]) {
 
   api->simulate_key_sequence(session, "`");
   print_state(api, session, "backtick");
+  api->clear_composition(session);
+
+  // `-` 是音節分隔: 有選單時袂使予 default preset 當做 Page_Up 食去
+  // (to-an-ne 會變 toanne → toann e「單个」)。
+  api->simulate_key_sequence(session, "to-an-ne");
+  print_state(api, session, "hyphen_delimiter");
+  api->clear_composition(session);
+
+  // 整句用著輕聲詞條 (舉講--矣) 嘛愛排頭一个, 毋通予 filter 壓落去。
+  api->simulate_key_sequence(session, "ku-kong-ah");
+  print_state(api, session, "sentence_with_lighttone_word");
+  api->clear_composition(session);
+
+  // 同字異音提示: single hanzi name their other readings (作 tsoh → 另 tsok).
+  for (const char* probe : {"tsoh", "tang"}) {
+    api->simulate_key_sequence(session, probe);
+    print_state(api, session, (std::string("homograph_") + probe).c_str());
+    api->clear_composition(session);
+  }
   api->clear_composition(session);
 
   // 注音反查 (華→台): ~ + ㄔ (standard layout 't') surfaces Mandarin chars
