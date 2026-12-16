@@ -69,6 +69,7 @@ engine:
   filters:
     - lua_filter@*phah_taibun_lighttone
     - lua_filter@*phah_taibun_toneless
+    - lua_filter@*phah_taibun_roman_mode
     - lua_filter@*phah_taibun_filter
     - lua_filter@*phah_taibun_lookup
     - lua_filter@*phah_taibun_recommend
@@ -78,6 +79,7 @@ engine:
     - reverse_lookup_filter@phah_taibun_reverse_lookup
     - lua_filter@*phah_taibun_reverse_format
     - simplifier@emoji_conversion
+    - lua_filter@*phah_taibun_emoji_slot
     - lua_filter@*phah_taibun_origin
     - uniquifier
 
@@ -158,7 +160,10 @@ custom_phrase:
 
 menu:
   page_size: 10
-  alternative_select_keys: "asdfghjkl;"
+  # 標籤＝數字鍵；數字平常打聲調，選字用 Tab 後按數字（或 asdf 別名），
+  # 或「聲調打好後再按數字」（lua/phah_taibun_input.lua）。`;` 不當選字鍵，
+  # 否則候選滿 10 個時 `;` 會誤選第 10 個（李；）。
+  alternative_select_keys: "1234567890"
 
 punctuator:
   # 完整定義（非 import_preset）：librime 1.13 對 import_preset + 本地
@@ -249,8 +254,12 @@ key_binder:
     # 預設 preset（paging_with_comma_period）在 has_menu 時把 period 送出
     # Page_Down、在 paging 時把 comma 送出 Page_Up；以同名 send 中和之，
     # 翻頁改用 [ ] - = PageUp PageDown。
+    # paging 狀態（方向鍵選到第 2 個以後）preset 另有 comma→Page_Up，
+    # 一併中和，否則逗號被吃掉。
     - { when: has_menu, accept: period, send: period }
     - { when: has_menu, accept: comma, send: comma }
+    - { when: paging, accept: period, send: period }
+    - { when: paging, accept: comma, send: comma }
 
 recognizer:
   import_preset: default
@@ -259,6 +268,10 @@ recognizer:
     symbols: "^`(e[1-9]?|[0-9]{0,2})`?$"   # ` 開啟目錄; `NN 直達分類 (尾端 ` 容錯)
     wildcard: "^[a-z]*\\?[a-z0-9]*$"
     phrase: "^;[a-z0-9]*$"
+
+# 單按 Shift 切 台文/ABC（false 關閉）；Ctrl+Shift+P/L/M 組字中切 POJ／全羅／手動漢羅
+phah_taibun_input:
+  shift_toggle: true
 
 phah_taibun_long_word:
   count: 2
@@ -269,6 +282,10 @@ phah_taibun_recommend:
 
 phah_taibun_origin:
   enabled: true
+
+# Emoji 候選排在前 N 個非 emoji 候選之後（原本緊接原詞，占掉第 2、4 位）
+phah_taibun_emoji_slot:
+  after: 3
 
 # Emoji 候選（rime-emoji, LGPL-3.0；資料在 opencc/，F4 選單可開關）
 emoji_conversion:

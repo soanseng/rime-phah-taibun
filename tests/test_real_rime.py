@@ -1360,7 +1360,10 @@ def test_romanization_candidates_follow_the_active_spelling_system(real_rime_sta
 
 
 def test_ctrl_shift_p_switches_to_poj_while_composing(real_rime_states):
-    assert "góa" in _texts(real_rime_states["ux_ctrl_shift_p"])
+    """The open menu is re-translated: only the POJ spelling stays (TL guá would linger if not)."""
+    candidates = real_rime_states["ux_ctrl_shift_p"]["candidates"]
+    assert "góa" in [c["text"] for c in candidates], candidates
+    assert not [c for c in candidates if c["text"] == "guá" and "原文" not in c["comment"]], candidates
 
 
 def test_lone_shift_toggles_ascii_mode_but_shift_letter_does_not(real_rime_states):

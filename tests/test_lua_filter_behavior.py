@@ -2055,3 +2055,50 @@ def test_symbols_menu_includes_halfwidth_bracket_pairs():
 
     texts = set(run_lua(script).splitlines())
     assert {"()", "[]", "{}", "<>", "、", "「」", "《》"} <= texts
+
+
+def _roman_mode_script(poj: bool) -> str:
+    return textwrap.dedent(
+        rf"""
+        package.path = "lua/?.lua;" .. package.path
+        function Candidate(type, start, end_pos, text, comment)
+          return {{ type=type, start=start, _end=end_pos, text=text, comment=comment }}
+        end
+        local out = {{}}
+        function yield(c) table.insert(out, c.text) end
+        local filter = require("phah_taibun_roman_mode")
+        local env = {{ engine = {{ context = {{
+          get_option = function(_, name) return name == "poj_mode" and {str(poj).lower()} end,
+        }} }} }}
+        -- dictionary stores precomposed letters; reading is the numeric TL code
+        local cands = {{
+          {{ "戶",                 " [hoo7]" }},
+          {{ "h\u{{14D}}o",          " [hoo7]" }},        -- TL  hōo
+          {{ "h\u{{14D}}\u{{358}}",  " [hoo7]" }},        -- POJ hō͘
+          {{ "gu\u{{E1}}",           " [gua2]" }},        -- TL  guá
+          {{ "g\u{{F3}}a",           " [gua2]" }},        -- POJ góa
+          {{ "l\u{{ED}}",            " [li2]" }},         -- same in both systems
+        }}
+        local i = 0
+        local input = {{ iter = function()
+          return function()
+            i = i + 1
+            local c = cands[i]
+            return c and Candidate("table", 0, 3, c[1], c[2]) or nil
+          end
+        end }}
+        filter.func(input, env)
+        print(table.concat(out, ","))
+        """
+    )
+
+
+def test_roman_mode_keeps_only_the_tl_spelling_in_tl_mode():
+    """oo (TL) vs o͘ (POJ) is the orthographic mark the filter must tell apart."""
+    out = run_lua(_roman_mode_script(poj=False)).strip()
+    assert out == "戶,h\u014do,gu\u00e1,l\u00ed"
+
+
+def test_roman_mode_keeps_only_the_poj_spelling_in_poj_mode():
+    out = run_lua(_roman_mode_script(poj=True)).strip()
+    assert out == "戶,h\u014d\u0358,g\u00f3a,l\u00ed"

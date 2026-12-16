@@ -1,5 +1,5 @@
 {
- "version": "8db5c6a3f8cf77f8",
+ "version": "9e402584cd576920",
  "dir": "pack",
  "files": [
   "default.yaml",
@@ -8,6 +8,7 @@
   "lua/phah_taibun_commit.lua",
   "lua/phah_taibun_data.lua",
   "lua/phah_taibun_date.lua",
+  "lua/phah_taibun_emoji_slot.lua",
   "lua/phah_taibun_filter.lua",
   "lua/phah_taibun_help.lua",
   "lua/phah_taibun_input.lua",
@@ -18,6 +19,7 @@
   "lua/phah_taibun_origin.lua",
   "lua/phah_taibun_phrase.lua",
   "lua/phah_taibun_recommend.lua",
+  "lua/phah_taibun_roman_mode.lua",
   "lua/phah_taibun_symbols.lua",
   "lua/phah_taibun_synonym.lua",
   "lua/phah_taibun_telex.lua",

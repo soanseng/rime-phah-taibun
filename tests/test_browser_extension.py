@@ -205,5 +205,40 @@ for (const id of ['t', 'ce']) {
             assert hl2, "contenteditable 應該有反白候選"
             page.keyboard.press(" ")
             page.wait_for_function("v => document.getElementById('ce').textContent === v", arg=hl2, timeout=10_000)
+            # 聲調拍好才拍數字=選第 2 个候選; Tab 後數字仝款 (引擎 Lua 愛佮擴充套件打包的 pack 仝版)
+            # 面板是 closed shadow DOM, 干焦 data-phah-hl (反白候選) 看會著: 用 Down 揣第 2 个候選字
+            stable = "#phah-taibun-panel[data-phah-hl]:not([data-phah-hl='']):not([data-phah-pending])"
+
+            def second_candidate() -> str:
+                first = page.get_attribute("#phah-taibun-panel", "data-phah-hl")
+                page.keyboard.press("ArrowDown")
+                page.wait_for_function(
+                    "f => document.getElementById('phah-taibun-panel').getAttribute('data-phah-hl') !== f",
+                    arg=first,
+                    timeout=10_000,
+                )
+                got = page.get_attribute("#phah-taibun-panel", "data-phah-hl")
+                page.keyboard.press("ArrowUp")
+                page.wait_for_function(
+                    "f => document.getElementById('phah-taibun-panel').getAttribute('data-phah-hl') === f",
+                    arg=first,
+                    timeout=10_000,
+                )
+                return got
+
+            page.focus("#t")
+            page.fill("#t", "")
+            page.keyboard.type("tsiah8")
+            page.wait_for_selector(stable, timeout=30_000)
+            second = second_candidate()
+            page.keyboard.press("2")
+            page.wait_for_function("v => document.getElementById('t').value === v", arg=second, timeout=10_000)
+            page.fill("#t", "")
+            page.keyboard.type("tsiah")
+            page.wait_for_selector(stable, timeout=30_000)
+            second = second_candidate()
+            page.keyboard.press("Tab")
+            page.keyboard.press("2")
+            page.wait_for_function("v => document.getElementById('t').value === v", arg=second, timeout=10_000)
         finally:
             context.close()
