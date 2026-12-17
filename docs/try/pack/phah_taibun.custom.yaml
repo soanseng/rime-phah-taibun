@@ -12,6 +12,7 @@ patch:
   engine/filters:
   - lua_filter@*phah_taibun_lighttone
   - lua_filter@*phah_taibun_toneless
+  - lua_filter@*phah_taibun_roman_mode
   - lua_filter@*phah_taibun_filter
   - lua_filter@*phah_taibun_lookup
   - lua_filter@*phah_taibun_recommend
@@ -19,6 +20,7 @@ patch:
   - lua_filter@*phah_taibun_learn
   - lua_filter@*phah_taibun_long_word
   - lua_filter@*phah_taibun_homograph
+  - lua_filter@*phah_taibun_emoji_slot
   - lua_filter@*phah_taibun_origin
   - uniquifier
   translator/max_homophones: 3

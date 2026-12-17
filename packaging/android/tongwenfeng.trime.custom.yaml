@@ -12,7 +12,7 @@
 # 鍵盤/面板定義與 trime.custom.yaml 相同（兩主題各自自帶 preset_keys，
 # 引用的上游鍵名兩邊皆有）。
 patch:
-  config_version: "3.0-ptaibun8"
+  config_version: "3.0-ptaibun9"
   name: 寫台文·精簡
 
   # 候選＋註解字型：芫荽（見 trime.custom.yaml）
@@ -33,11 +33,18 @@ patch:
   preset_keys/Page_Down/label: 下頁
 
   preset_keys/BackSpace/label: "←"
+  preset_keys/BackToPreviousSyllable/label: 刪音節
+
+  # 台文鍵盤專用的中英鍵（鍵面＝方案名）；共用的 Mode_switch 不動（其他方案也在用）
+  preset_keys/Taigi_Mode: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [台文, 西文]}
 
   preset_keys/Taigi_Tab: {label: 選字, send: Tab}
   preset_keys/Taigi_Roman: {label: 羅, send: backslash}
   preset_keys/Taigi_Poj: {label: TL/POJ, send: SWITCH_CHARSET, toggle: poj_mode, states: [TL, POJ]}
   preset_keys/Taigi_Hanlo: {label: 漢/全, send: SWITCH_CHARSET, toggle: full_romanization, states: [漢羅, 全羅]}
+  preset_keys/Taigi_Manual: {label: 手動漢羅, send: SWITCH_CHARSET, toggle: hanlo_manual, states: [自動漢羅, 手動漢羅]}
+  # 組字中的 Enter：送出照打的羅馬字（帶調號）；鍵面照實標示
+  preset_keys/Taigi_Return: {label: 羅馬字, preview: '↩', functional: false, send: Return}
   preset_keys/Taigi_Menu: {label: 方案, send: MENU}
   preset_keys/Taigi_Back: {label: 返回, send: Eisu_toggle, select: .default}
   preset_keys/Taigi_Panel: {label: 台文, send: Eisu_toggle, select: taigi_panel}
@@ -46,17 +53,19 @@ patch:
     name: 寫台文
     ascii_mode: 0
     width: 10
-    height: 44
+    height: 48
     lock: false
     keys:
-    - {click: Taigi_Tab, width: 14}
-    - {click: Taigi_Roman, width: 10}
-    - {click: Page_Up, width: 12}
-    - {click: Page_Down, width: 12}
-    - {click: Taigi_Poj, width: 16}
-    - {click: Taigi_Hanlo, width: 16}
-    - {click: Taigi_Menu, width: 10}
-    - {click: Taigi_Back, width: 10}
+    - {click: Taigi_Tab, width: 20}
+    - {click: Taigi_Roman, width: 20}
+    - {click: Page_Up, width: 20}
+    - {click: Page_Down, width: 20}
+    - {click: BackToPreviousSyllable, width: 20}
+    - {click: Taigi_Poj, width: 20}
+    - {click: Taigi_Hanlo, width: 20}
+    - {click: Taigi_Manual, width: 20}
+    - {click: Taigi_Menu, width: 20}
+    - {click: Taigi_Back, width: 20}
 
   preset_keyboards/phah_taibun:
     name: 寫台文26鍵
@@ -95,14 +104,14 @@ patch:
     - {click: 'b', long_click: Time, swipe_up: Date}
     - {click: 'n', long_click: '"'}
     - {click: 'm', long_click: "'"}
-    - {click: BackSpace, swipe_left: Escape, width: 15}
-    - {click: Mode_switch, long_click: Taigi_Panel, width: 15}
+    - {click: BackSpace, swipe_left: BackToPreviousSyllable, swipe_up: Escape, width: 15}
+    - {click: Taigi_Mode, long_click: Taigi_Panel, width: 15}
     - {click: Keyboard_symbols, long_click: Keyboard_number}
     - {click: ',', long_click: '<'}
     - {click: space, width: 30}
     - {click: '.', long_click: '>'}
     - {click: '/', long_click: '?'}
-    - {click: Return, composing: Return1, long_click: CommitComment, width: 15}
+    - {click: Return, composing: Taigi_Return, long_click: CommitComment, width: 15}
 
   preset_keyboards/phah_taibun_telex:
     name: 寫台文Telex26鍵
@@ -141,11 +150,11 @@ patch:
     - {click: 'b', long_click: Time, swipe_up: Date}
     - {click: 'n', long_click: '"'}
     - {click: 'm', long_click: "'"}
-    - {click: BackSpace, swipe_left: Escape, width: 15}
-    - {click: Mode_switch, long_click: Taigi_Panel, width: 15}
+    - {click: BackSpace, swipe_left: BackToPreviousSyllable, swipe_up: Escape, width: 15}
+    - {click: Taigi_Mode, long_click: Taigi_Panel, width: 15}
     - {click: Keyboard_symbols, long_click: Keyboard_number}
     - {click: ',', long_click: '<'}
     - {click: space, width: 30}
     - {click: '.', long_click: '>'}
     - {click: '/', long_click: '?'}
-    - {click: Return, composing: Return1, long_click: CommitComment, width: 15}
+    - {click: Return, composing: Taigi_Return, long_click: CommitComment, width: 15}

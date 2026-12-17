@@ -24,6 +24,13 @@ if lok and lmod then
   learn_mod = lmod
 end
 
+-- Candidate commit logic shared with the Tab selection mode (phah_taibun_input).
+local input_mod = nil
+local iok, imod = pcall(require, "phah_taibun_input")
+if iok and imod and imod.commit_candidate then
+  input_mod = imod
+end
+
 local function observe(cand)
   if learn_mod and learn_mod.observe then
     learn_mod.observe(cand)
@@ -52,6 +59,15 @@ local PUNCT_MAP = {
   [0x7d] = "}",   -- right brace (instead of 』)
   [0x3c] = "<",   -- less-than (instead of 《)
   [0x3e] = ">",   -- greater-than (instead of 》)
+}
+
+-- Punctuation keys that auto-commit while composing. With a partial
+-- candidate highlighted (arrow keys / Tab selection), Rime's punctuator
+-- would commit only that candidate and drop the rest of the input.
+local PARTIAL_PUNCT = {
+  [0x2c] = true, [0x2e] = true, [0x21] = true, [0x3a] = true, [0x3b] = true,
+  [0x28] = true, [0x29] = true, [0x2f] = true, [0x5f] = true, [0x3c] = true,
+  [0x3e] = true, [0x22] = true,
 }
 
 local SENTENCE_ENDERS = { ["."] = true, ["!"] = true, ["?"] = true }
@@ -431,6 +447,32 @@ function M.func(key, env)
   end
 
   -- ============================================================
+  -- 部分選取後按標點：先逐段確認剩下的輸入（各段取首選），整句上屏後
+  -- 再重送標點鍵，避免標點把後面的輸入吃掉。
+  -- ============================================================
+  if input_mod and PARTIAL_PUNCT[kc] and context:has_menu()
+     and not key:repr():find("Control+", 1, true)
+     and not input:match("^[~`;]") and not input:find("?", 1, true)
+     and not input:match("^vv") then
+    local cand = context:get_selected_candidate()
+    if cand and cand._end and cand._end < #input then
+      local guard = 0
+      while context:is_composing() and guard < 32 do
+        guard = guard + 1
+        local c = context:get_selected_candidate()
+        if not c then break end
+        observe(c)
+        input_mod.commit_candidate(env.engine, state, c)
+      end
+      if not context:is_composing() then
+        env.engine:process_key(key)
+        return 1  -- kAccepted
+      end
+      return 2
+    end
+  end
+
+  -- ============================================================
   -- TRACK last committed character for homophone (all modes)
   -- Store before full_roman check so it works in 漢羅 mode too
   -- ============================================================
@@ -457,13 +499,15 @@ function M.func(key, env)
 
   local full_roman = context:get_option("full_romanization")
 
-  -- In romanization modes, Return commits the sound the user typed instead of
-  -- forcing a dictionary candidate. This keeps hyphen and light-tone input usable.
-  -- The composition preedit keeps syllable spacing (context.input can arrive
-  -- concatenated without separators), and the result is segmented into words.
-  if full_roman and key:repr() == "Return"
-     and input ~= "" and not input:match("^~") and not input:find("?", 1, true)
-     and not input:match("^;") then
+  -- Return (all modes) commits the sound the user typed, with tone marks,
+  -- instead of forcing a dictionary candidate: a quick way to write one
+  -- romanized word in 漢羅 text, and it keeps hyphen and light-tone input
+  -- usable. Space still commits the highlighted candidate. The composition
+  -- preedit keeps syllable spacing (context.input can arrive concatenated
+  -- without separators), and the result is segmented into words.
+  if key:repr() == "Return"
+     and input ~= "" and not input:match("^[~`;]") and not input:find("?", 1, true)
+     and not input:match("^vv") then
     local preedit = context:get_script_text()
     if preedit == "" then
       preedit = input

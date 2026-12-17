@@ -72,6 +72,7 @@ engine:
   filters:
     - lua_filter@*phah_taibun_lighttone
     - lua_filter@*phah_taibun_toneless
+    - lua_filter@*phah_taibun_roman_mode
     - lua_filter@*phah_taibun_filter
     - lua_filter@*phah_taibun_lookup
     - lua_filter@*phah_taibun_recommend
@@ -82,6 +83,7 @@ engine:
     - reverse_lookup_filter@phah_taibun_reverse_lookup
     - lua_filter@*phah_taibun_reverse_format
     - simplifier@emoji_conversion
+    - lua_filter@*phah_taibun_emoji_slot
     - lua_filter@*phah_taibun_origin
     - uniquifier
 
@@ -166,7 +168,8 @@ custom_phrase:
 
 menu:
   page_size: 10
-  alternative_select_keys: "asdfghjkl;"
+  # 標籤＝數字鍵：聲調打好後（含 Telex 的 taid）再按數字即選字（lua/phah_taibun_input.lua）。
+  alternative_select_keys: "1234567890"
 
 punctuator:
   # 完整定義（非 import_preset）：librime 1.13 對 import_preset + 本地
@@ -262,6 +265,8 @@ key_binder:
     # `-` 是音節分隔（`--` 輕聲）：預設 preset（paging_with_minus_equal）佇
     # has_menu 共 `-` 送做 Page_Up，分隔就無去（to-an-ne 變 toanne → 單个）。
     - { when: has_menu, accept: minus, send: minus }
+    - { when: paging, accept: period, send: period }
+    - { when: paging, accept: comma, send: comma }
 
 recognizer:
   import_preset: default
@@ -270,6 +275,9 @@ recognizer:
     symbols: "^`(e[1-9]?|[0-9]{0,2})`?$"   # ` 開啟目錄; `NN 直達分類 (尾端 ` 容錯)
     wildcard: "^[a-z]*\\?[a-z0-9]*$"
     phrase: "^;[a-z0-9]*$"
+
+phah_taibun_input:
+  shift_toggle: true
 
 phah_taibun_long_word:
   count: 2
@@ -280,6 +288,9 @@ phah_taibun_recommend:
 
 phah_taibun_origin:
   enabled: true
+
+phah_taibun_emoji_slot:
+  after: 3
 
 # Emoji 候選（rime-emoji, LGPL-3.0；資料在 opencc/，F4 選單可開關）
 emoji_conversion:
@@ -298,8 +309,8 @@ phah_taibun_reverse_lookup:
 editor:
   bindings:
     space: confirm
-    Return: commit_raw_input
-    Control+Return: commit_script_text
+    Return: commit_composition
+    Control+Return: commit_raw_input
     BackSpace: revert
     Control+BackSpace: back_syllable
     Escape: cancel

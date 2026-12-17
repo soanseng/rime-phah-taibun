@@ -11,7 +11,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/soanseng/rime-phah-taibun?style=flat-square&label=release)](https://github.com/soanseng/rime-phah-taibun/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Dict Entries](https://img.shields.io/badge/dict-211K%20entries-green?style=flat-square)](#)
-[![Lua Modules](https://img.shields.io/badge/lua-21%20modules-orange?style=flat-square)](#)
+[![Lua Modules](https://img.shields.io/badge/lua-23%20modules-orange?style=flat-square)](#)
 [![Corpora](https://img.shields.io/badge/corpora-6%20sources-purple?style=flat-square)](#)
 [![Website](https://img.shields.io/badge/web-taigi.anatomind.com-blue?style=flat-square)](https://taigi.anatomind.com/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-lightgrey?style=flat-square)](#安裝)
@@ -84,7 +84,7 @@ tai uan                →  臺灣 / 台灣
 | 鍵 | 功能 |
 |----|------|
 | `Space` | 確認候選 |
-| `Tab` | 候選出來時進入 asdf 揀字；拍字中跳下一个音節 |
+| `Tab` | 候選出來時進入揀字模式，按候選頭前的數字（1-9、0）揀；拍字中跳下一个音節 |
 | `F4` / `` Ctrl+` `` | 開 Rime 方案選單，切漢羅/全羅、TL/POJ、自動/手動漢羅 |
 | `Ctrl+Space` | 台文／英文模式 |
 | `~` | 注音反查：用注音拍華語，轉做台語候選 |
@@ -138,7 +138,11 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 | 鍵 | 功能 | 說明 |
 |----|------|------|
 | `Ctrl+Space` | 台文/英文切換 | 英文候選未內建；按 `Ctrl+Space` 切去英文模式 |
-| `Tab` | 揀字模式／跳音節 | 有候選：asdf 揀字（數字鍵留予聲調）；無：跳下一个音節 |
+| `Tab` | 揀字模式／跳音節 | 有候選：按數字 1-9、0（亦會當用 asdf）揀字；無：跳下一个音節 |
+| 聲調後的數字 | 直接揀字 | 聲調拍好才拍數字（`tsiah8` 後拍 `2`）＝揀第 2 个候選；無聲調的數字猶是聲調 |
+| `Shift`（單按） | 台文/英文切換 | `Shift+字母` 是大寫，袂切換 |
+| `Ctrl+Shift+P`／`L`／`M` | 組字中切 TL/POJ、漢羅/全羅、自動/手動漢羅 | 候選馬上換 |
+| `Enter` | 送出照拍的羅馬字（帶調號） | `Space` 才是送候選 |
 | `Shift+字母` | 大寫 | 毋免切英文模式 |
 | `F4` | 方案選單 | 漢羅TL/漢羅POJ/全羅TL/全羅POJ、自動/手動漢羅 |
 | `~` | 注音反查 | 注音拍華語→台語候選 |
@@ -215,7 +219,7 @@ python3 -m http.server 8000 --directory docs   # 網站本機預覽
 
 ```
 schema/        Rime 方案（主方案、Telex、主字典、LKK 漢羅規則、輕聲規則、教育部 700 字）
-lua/           Lua 擴充模組（21 個）
+lua/           Lua 擴充模組（23 個）
 opencc/        Emoji 詞語候選資料（rime-emoji）
 rime.lua       Lua 模組註冊（舊版 librime 相容）
 scripts/       資料處理腳本；scripts/thak/ 是網頁工具的資料管線
@@ -311,7 +315,7 @@ tai uan                →  臺灣 / 台灣
 | 按鍵 | 用途 |
 |------|------|
 | `Space` | 確認候選 |
-| `Tab` | 候選出現時進入 asdf 選字；打字中跳下一音節 |
+| `Tab` | 候選出現時進入選字模式，按候選前的數字（1-9、0）選字；打字中跳下一音節 |
 | `F4` / `` Ctrl+` `` | 開 Rime 方案選單，切換漢羅/全羅、TL/POJ、自動/手動漢羅 |
 | `Ctrl+Space` | 台文／英文模式（英文候選未內建；按 `Ctrl+Space` 切至英文模式） |
 | `~` | 注音反查華語，再轉台語候選 |
@@ -353,7 +357,7 @@ tai uan                →  臺灣 / 台灣
 ### 疑難排解
 
 - **找不到「寫台文」方案**：確認系統輸入法已切到 Rime、已重新部署，按 `F4` 查看清單。
-- **候選區沒有讀音註解**：Rime 使用者資料夾的 `lua/` 應有 21 個 `phah_taibun_*.lua`（Lua 擴充模組共 21 個）。
+- **候選區沒有讀音註解**：Rime 使用者資料夾的 `lua/` 應有 23 個 `phah_taibun_*.lua`（Lua 擴充模組共 23 個）。
 - **注音反查 `~` 沒反應**：需要 `bopomofo_tw` 方案（Arch：`rime-bopomofo`＋`rime-terra-pinyin`；Debian/Ubuntu：`librime-data-*`）。
 - **重新安裝**：重新執行安裝指令，不會覆蓋自訂詞庫。
 

@@ -49,7 +49,7 @@ rime-phah-taibun/
 │   ├── moe700.yaml                   # 教育部 700 推薦用字
 │   └── default.custom.yaml           # 預設配置（含 switcher/save_options）
 │
-├── lua/                          # 21 個 Lua 模組（一功能一檔）
+├── lua/                          # 23 個 Lua 模組（一功能一檔）
 │   ├── phah_taibun_filter.lua        # 核心：拼音註解 + 輸出模式 + 漢羅轉換
 │   ├── phah_taibun_input.lua         # 輸入前處理 processor
 │   ├── phah_taibun_commit.lua        # 送出 processor
@@ -58,6 +58,8 @@ rime-phah-taibun/
 │   ├── phah_taibun_long_word.lua     # 長詞優先
 │   ├── phah_taibun_recommend.lua     # 推薦用字標記（◆/★）
 │   ├── phah_taibun_origin.lua        # 原形輸出
+│   ├── phah_taibun_roman_mode.lua    # 羅馬字候選只留目前拼音系統寫法（TL 模式濾 POJ 詞條、反之亦然）
+│   ├── phah_taibun_emoji_slot.lua    # Emoji 候選排在前 N 個非 emoji 候選之後
 │   ├── phah_taibun_synonym.lua       # 同音選字 '
 │   ├── phah_taibun_phrase.lua        # 造詞模式 ;
 │   ├── phah_taibun_wildcard.lua      # 萬用查字 ?
