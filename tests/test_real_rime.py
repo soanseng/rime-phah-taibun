@@ -156,6 +156,10 @@ def _build_and_run(
         )
     if (ROOT / "opencc").is_dir():
         shutil.copytree(ROOT / "opencc", user_data / "opencc")
+    candidate = os.environ.get("TAIGI_EMOJI_FILE")
+    if candidate:
+        # build_taigi_emoji.py 寫檔進前先驗:拿候選檔取代 repo 內的 emoji_taigi.txt
+        shutil.copyfile(candidate, user_data / "opencc" / "emoji_taigi.txt")
     if emoji_markers:
         taigi_emoji = user_data / "opencc" / "emoji_taigi.txt"
         lines = []

@@ -11,10 +11,9 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
 
     uv run python scripts/build_taigi_emoji.py            # 寫檔
     uv run python scripts/build_taigi_emoji.py --check    # 確認檔案是最新、詞攏有收
-    uv run python scripts/build_taigi_emoji.py --verify-engine   # 閣用真引擎驗組合詞（較慢，愛有 librime）
 
-預設的 build／--check 毋會跑真引擎；組合詞「整詞拍會出來、emoji 有綴著」是 --verify-engine
-（或 pytest -m real_rime）才有驗。改了組合詞請跑一擺。
+有組合詞（備註「組合=」）的時，build 佮 --check 攏會先用真 librime 驗「整詞拍會出來、emoji 有綴著」，
+驗袂過就毋寫檔、--check 嘛袂通過；引擎環境缺席算失敗（無旁路）。愛 g++、librime、librime-lua、librime-octagram。
 """
 
 # ruff: noqa: RUF001, RUF002, RUF003
@@ -117,36 +116,46 @@ def build() -> tuple[str, list[str]]:
     return "\n".join(lines) + "\n", problems
 
 
-def verify_engine() -> int:
-    """跑 tests/test_real_rime.py 的組合詞檢查。RIME_SMOKE_REQUIRED=1：引擎環境缺席算失敗，毋是 skip。"""
+def verify_engine(text: str) -> int:
+    """寫檔進前，用真引擎驗組合詞（tests/test_real_rime.py::taigi_compound_words）。
+
+    候選檔（text）經 TAIGI_EMOJI_FILE 交予測試，毋是先寫入 opencc/ 才驗。
+    RIME_SMOKE_REQUIRED=1：引擎環境缺席算失敗，毋是 skip。
+    """
     import os
     import subprocess
+    import tempfile
 
-    env = {**os.environ, "RIME_SMOKE_REQUIRED": "1"}
-    cmd = [sys.executable, "-m", "pytest", "tests/test_real_rime.py", "-m", "real_rime"]
-    cmd += ["-k", "taigi_compound_words", "-q", "-o", "addopts="]
-    result = subprocess.run(cmd, cwd=ROOT, env=env, check=False)
+    with tempfile.TemporaryDirectory() as tmp:
+        candidate = Path(tmp) / "emoji_taigi.txt"
+        candidate.write_text(text, encoding="utf-8")
+        env = {**os.environ, "RIME_SMOKE_REQUIRED": "1", "TAIGI_EMOJI_FILE": str(candidate)}
+        cmd = [sys.executable, "-m", "pytest", "tests/test_real_rime.py", "-m", "real_rime"]
+        cmd += ["-k", "taigi_compound_words", "-q", "-o", "addopts="]
+        result = subprocess.run(cmd, cwd=ROOT, env=env, check=False)
     if result.returncode != 0:
-        print("真引擎驗證失敗或環境無齊（需要 g++、librime、librime-lua、librime-octagram）", file=sys.stderr)
+        print(
+            "組合詞真引擎驗證失敗，或環境無齊（需要 g++、librime、librime-lua、librime-octagram）；"
+            "毋寫檔 / 毋算 --check 通過",
+            file=sys.stderr,
+        )
     return result.returncode
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
-    parser.add_argument(
-        "--verify-engine",
-        action="store_true",
-        help="另外用真 librime 驗組合詞整詞 emoji 有出現（愛 g++、librime、librime-lua、octagram；無就失敗，毋是略過）",
-    )
     args = parser.parse_args()
-    if args.verify_engine:
-        return verify_engine()
     text, problems = build()
     for p in problems:
         print(p, file=sys.stderr)
     if problems:
         return 1
+    if any(parts for _, _, _, parts in read_source()):
+        # 有組合詞就一定愛用真引擎驗過（無旁路）；驗袂過就毋寫檔
+        rc = verify_engine(text)
+        if rc != 0:
+            return rc
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != text:
             print("opencc/emoji_taigi.txt 過期，請重跑 scripts/build_taigi_emoji.py", file=sys.stderr)
