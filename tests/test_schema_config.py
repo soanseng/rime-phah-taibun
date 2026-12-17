@@ -251,6 +251,12 @@ def test_emoji_opencc_assets_are_vendored_with_attribution():
     opencc = Path("opencc")
     for name in ("emoji.json", "emoji_word.txt", "emoji_category.txt"):
         assert (opencc / name).is_file(), name
+    # 台語詞 → Emoji 是本專案資料；schema 用 phah_emoji.json 同時載入兩份，rime-emoji 原檔維持原樣
+    for name in ("phah_emoji.json", "emoji_taigi.txt"):
+        assert (opencc / name).is_file(), name
+    for schema in ("phah_taibun", "phah_taibun_telex"):
+        text = Path(f"schema/{schema}.schema.yaml").read_text(encoding="utf-8")
+        assert "opencc_config: phah_emoji.json" in text, schema
     attribution = "\n".join(p.read_text(encoding="utf-8") for p in (opencc.glob("*LICENSE*") or []) if p.is_file())
     assert "LESSER GENERAL PUBLIC LICENSE" in attribution
     assert "雪齋" in attribution or "rime-emoji" in attribution

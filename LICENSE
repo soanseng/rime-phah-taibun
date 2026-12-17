@@ -43,6 +43,7 @@ SOFTWARE.
 | （Android 一鍵包內附）terra_pinyin.dict.yaml | rime/rime-terra-pinyin | LGPL-3.0 |
 | （Android 一鍵包內附）bopomofo*.schema.yaml、zhuyin.yaml | rime/rime-bopomofo | LGPL-3.0 |
 | opencc/emoji.json、emoji_word.txt、emoji_category.txt（Emoji 候選） | rime/rime-emoji | LGPL-3.0 |
+| opencc/phah_emoji.json、opencc/emoji_taigi.txt（台語詞 → Emoji；`scripts/taigi_emoji.tsv` 人工審核，詞目對教育部《臺灣台語常用詞辭典》） | 本專案；詞目佮華語對照出自教育部《臺灣台語常用詞辭典》（CC BY-ND 3.0 TW），只取詞目配 Emoji | MIT（專案）＋CC BY-ND 3.0 TW（詞目來源） |
 | lua/phah_taibun_emoji_menu.lua（Emoji 分類選單，由 emoji-test.txt 產生） | Unicode.org emoji-test 15.1 | Unicode License |
 | （Windows 安裝包內附）小狼毫 Weasel 0.17.4 安裝程式（未修改；原始碼：https://github.com/rime/weasel/tree/0.17.4） | rime/weasel | GPL-3.0 |
 | docs/study/data/iongji.json（推薦用字選擇、寫作檢查） | 教育部《臺灣台語推薦用字700字詞》建議用字、異用字、用例（照原文）；新北市104學年度閩南語字音字形900例句（Taiwanese-Corpus，MIT） | CC BY-NC-ND 2.5 TW（**非商用、禁止改作**）＋MIT |

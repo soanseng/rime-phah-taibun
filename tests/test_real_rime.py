@@ -328,6 +328,14 @@ def test_wildcard_lists_syllables_with_counts_and_picks_one(real_rime_states):
     assert any(c["text"] == "食" for c in picked["candidates"]), picked["candidates"]
 
 
+def test_taigi_words_get_emoji_candidates(real_rime_states):
+    """台語詞（囡仔、落雨）毋是華語詞，rime-emoji 無，愛靠 emoji_taigi.txt 補。"""
+    gina = [c["text"] for c in real_rime_states["emoji_taigi_gina"]["candidates"]]
+    assert "囡仔" in gina and "👶" in "".join(gina), gina
+    loh = [c["text"] for c in real_rime_states["emoji_taigi_lohhoo"]["candidates"]]
+    assert "落雨" in loh and ("🌧" in "".join(loh) or "☔" in "".join(loh)), loh
+
+
 def test_main_dictionary_produces_taiwanese_candidates(real_rime_states):
     state = real_rime_states["tsiah8"]
     assert state["count"] > 0

@@ -352,6 +352,14 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "emoji_flags_back");
   api->clear_composition(session);
 
+  // 台語詞 → Emoji (opencc/emoji_taigi.txt): 囡仔 gin-a → 👶, 落雨 loh-hoo → 🌧️
+  api->simulate_key_sequence(session, "gin-a");
+  print_state(api, session, "emoji_taigi_gina");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "loh-hoo");
+  print_state(api, session, "emoji_taigi_lohhoo");
+  api->clear_composition(session);
+
   api->simulate_key_sequence(session, "`25");
   api->process_key(session, 0x5D, 0);
   print_state(api, session, "symbols_cat25_p2");

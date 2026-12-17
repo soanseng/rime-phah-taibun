@@ -168,6 +168,9 @@ PHAH_OPENCC_FILES = [
     "emoji_category.txt",
 ]
 
+# 本專案自己的 opencc 資料（非 rime-emoji）：台語詞 → Emoji，來源見 scripts/taigi_emoji.tsv
+PHAH_OWN_OPENCC_FILES = ["emoji_taigi.txt", "phah_emoji.json"]
+
 # LGPL-3.0 來源: rime-emoji (opencc 資料檔)
 PHAH_OPENCC_SOURCES = {
     "emoji.json": (
@@ -462,7 +465,7 @@ def build_tree(
             raise SystemExit(f"錯誤, 找不到反查依賴 {src} (用 --rime-data-dir 指向共享資料夾)")
         _copy_file(src, dest / name)
 
-    for name in PHAH_OPENCC_FILES:
+    for name in [*PHAH_OPENCC_FILES, *PHAH_OWN_OPENCC_FILES]:
         src = REPO_ROOT / "opencc" / name
         if not src.is_file():
             raise SystemExit(f"錯誤, 找不到 opencc 資料 {src}")

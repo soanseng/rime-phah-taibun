@@ -700,6 +700,8 @@ done
 OPENCC_FILES=(
     "emoji.json"
     "emoji_word.txt"
+    "emoji_taigi.txt"
+    "phah_emoji.json"
     "emoji_category.txt"
 )
 mkdir -p "$RIME_DIR/opencc"
