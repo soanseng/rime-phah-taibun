@@ -1498,5 +1498,7 @@ def test_telex_non_taigi_word_restores_typed_letters(real_rime_states):
     """毋是台語音節的字(英文)空白送出原本拍的字母, 毋是漢字碎片."""
     assert real_rime_states["ux_telex_restore_hello"]["commit"] == "hello"
     assert real_rime_states["ux_telex_restore_world"]["commit"] == "world"
+    # 退格了後才還原: 調鍵轉出的數字愛還原做原本的調鍵字母
+    assert real_rime_states["ux_telex_restore_after_backspace"]["commit"] == "taidb"
     valid = real_rime_states["ux_telex_valid_commit"]["commit"]
     assert valid in ("台語", "臺語"), valid

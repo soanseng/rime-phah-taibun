@@ -1287,6 +1287,13 @@ int main(int argc, char* argv[]) {
   api->simulate_key_sequence(session, "world ");
   print_commit(api, session, "ux_telex_restore_world");
   api->clear_composition(session);
+  // 調鍵轉出數字了後閣退格：還原愛送調鍵字母，毋是數字 (taid→tai5; b c ⌫ → taidb)
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "taidbc");
+  api->process_key(session, 0xFF08, 0);  // BackSpace
+  api->simulate_key_sequence(session, " ");
+  print_commit(api, session, "ux_telex_restore_after_backspace");
+  api->clear_composition(session);
   // 台語音節照常送漢字（毋通還原）
   drain_commit(api, session);
   api->simulate_key_sequence(session, "taidgiv ");
