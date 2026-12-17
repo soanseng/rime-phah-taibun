@@ -873,3 +873,22 @@ html.js .wl-row.inview .wl-fill {
     grid-template-columns: 3.6rem 1fr 4.2rem;
   }
 }
+
+/* 一分鐘上手動畫卡（SVG 內 CSS 動畫，prefers-reduced-motion 顯示靜態完整畫面） */
+
+.quickstart-figure {
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 24px 60px var(--color-shadow-lg);
+  overflow: hidden;
+}
+
+.quickstart-figure img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin-inline: auto;
+}
