@@ -358,14 +358,17 @@ def real_rime_taigi_compounds(tmp_path_factory):
     compounds = _taigi_compounds()
     markers = {word: chr(0xF0001 + i) for i, word in enumerate(compounds)}
     corpus = tmp_path_factory.mktemp("taigi-emoji") / "compounds.tsv"
-    corpus.write_text("".join(f"emoji_{w}\t{w}\t{k}\tallpages\n" for w, k in compounds.items()), encoding="utf-8")
+    # 第二欄放記號: allpages 掠到記號出現才停 (記號佇較後頁嘛揣會著), 毋是詞一出現就停
+    corpus.write_text(
+        "".join(f"emoji_{w}\t{markers[w]}\t{k}\tallpages\n" for w, k in compounds.items()), encoding="utf-8"
+    )
     states = _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(corpus),), emoji_markers=markers)
     return compounds, markers, states
 
 
 def test_taigi_compound_words_get_their_own_emoji(real_rime_taigi_compounds):
     """組合詞（咖啡店＝咖啡＋店）整詞出現的時，emoji 愛綴佇整詞 candidate；
-    毋是借部件（咖啡 → ☕️）的。算「整詞有出現」佇某一頁，才算數。"""
+    毋是借部件（咖啡 → ☕️）的。掠全頁，記號出現才停；整詞佮記號攏愛有出現。"""
     compounds, markers, states = real_rime_taigi_compounds
     for word in compounds:
         pages = {k: v for k, v in states.items() if k == f"emoji_{word}" or k.startswith(f"emoji_{word}#")}

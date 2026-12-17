@@ -11,6 +11,10 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
 
     uv run python scripts/build_taigi_emoji.py            # 寫檔
     uv run python scripts/build_taigi_emoji.py --check    # 確認檔案是最新、詞攏有收
+    uv run python scripts/build_taigi_emoji.py --verify-engine   # 閣用真引擎驗組合詞（較慢，愛有 librime）
+
+預設的 build／--check 毋會跑真引擎；組合詞「整詞拍會出來、emoji 有綴著」是 --verify-engine
+（或 pytest -m real_rime）才有驗。改了組合詞請跑一擺。
 """
 
 # ruff: noqa: RUF001, RUF002, RUF003
@@ -113,10 +117,31 @@ def build() -> tuple[str, list[str]]:
     return "\n".join(lines) + "\n", problems
 
 
+def verify_engine() -> int:
+    """跑 tests/test_real_rime.py 的組合詞檢查。RIME_SMOKE_REQUIRED=1：引擎環境缺席算失敗，毋是 skip。"""
+    import os
+    import subprocess
+
+    env = {**os.environ, "RIME_SMOKE_REQUIRED": "1"}
+    cmd = [sys.executable, "-m", "pytest", "tests/test_real_rime.py", "-m", "real_rime"]
+    cmd += ["-k", "taigi_compound_words", "-q", "-o", "addopts="]
+    result = subprocess.run(cmd, cwd=ROOT, env=env, check=False)
+    if result.returncode != 0:
+        print("真引擎驗證失敗或環境無齊（需要 g++、librime、librime-lua、librime-octagram）", file=sys.stderr)
+    return result.returncode
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--verify-engine",
+        action="store_true",
+        help="另外用真 librime 驗組合詞整詞 emoji 有出現（愛 g++、librime、librime-lua、octagram；無就失敗，毋是略過）",
+    )
     args = parser.parse_args()
+    if args.verify_engine:
+        return verify_engine()
     text, problems = build()
     for p in problems:
         print(p, file=sys.stderr)
