@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
-  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我 beh 去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 
 ---

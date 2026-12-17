@@ -9,7 +9,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
-  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我 beh 去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 
 <video src="demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video>
@@ -423,7 +423,7 @@ ziahv pngw     # 寫台文(Telex)：再加 ts 簡寫
 ```
 輸入: si7-an2-tsuann2-lang5-the3-tsiu2-liau2-au7
 Space → 是按怎人退酒了後（整句直接上屏）
-Enter → 同樣整句上屏；全羅模式則是送出你輸入的羅馬字
+Enter → 送出你輸入的羅馬字（帶調符，漢羅、全羅皆同）
 Ctrl+Enter → 送出原始輸入（不組字）
 ```
 
@@ -512,7 +512,7 @@ Ctrl+Enter → 送出原始輸入（不組字）
 
 ### 羅馬字原文候選：字典沒有的詞（任何模式）
 
-上面的 `Enter` 直接送出只在全羅模式有效。若你在**預設的漢羅模式**，又想打一個字典沒有的詞（人名、地名、新詞），不必切換模式——
+上面的 `Enter` 直接送出在漢羅、全羅模式都有效；若你想連羅馬字也當候選選，或是在**預設的漢羅模式**要打一個字典沒有的詞（人名、地名、新詞），不必切換模式——
 
 候選清單的**最後永遠有一個「羅馬字原文」候選**，把你輸入的音轉成帶調符的羅馬字，按它前面的選字鍵（寫台文：`q w d f z x v y`；Telex：數字）選它即可：
 
@@ -1290,7 +1290,7 @@ Step 4: 選「掠」→ 輸出
 | `Tab` | 跳到下一個音節 |
 | `Shift+字母` | 打大寫字母（不會切換到英文） |
 | `\` | 強制輸出羅馬字（帶調符，任何模式皆可）；手動漢羅：標記反白詞為羅馬字 |
-| `Enter` | 全羅模式下照目前 TL/POJ 拼音送出，保留 `-` / `--` |
+| `Enter` | 照目前 TL/POJ 拼音送出（漢羅、全羅皆可），保留 `-` / `--` |
 | `Ctrl+Enter` | 送出轉換後的文字 |
 | `Backspace` | 還原上一步 |
 | `Ctrl+Backspace` | 刪除前一個音節 |
