@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" role="img" aria-labelledby="t d">
+  <title id="t">Emoji：打詞，候選裡直接有附加的 Emoji</title>
+  <desc id="d">1. 打 tai5-uan5：台灣、臺灣，後面附加台灣旗 Emoji；2. 按 f ＝ 選第 4 個；3. 送出台灣旗；Emoji 是附加候選，不會取代漢字（F4 可關）</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 7.4s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 35.14% { opacity: 1; } 35.64%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 34.64% { opacity: 0; } 35.14%, 56.76% { opacity: 1; } 57.26%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 56.26% { opacity: 0; } 56.76%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="472" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">Emoji：打詞，候選裡直接有附加的 Emoji</text>
+  <rect x="24" y="64" width="672" height="324" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">tai5-uan5</tspan></text>
+    <rect x="48" y="148" width="500" height="216" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">台灣</text>
+    <text x="268" y="183" class="gloss">[tâi-uân]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">臺員</text>
+    <text x="268" y="223" class="gloss">[tâi-uân]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">臺灣</text>
+    <text x="268" y="263" class="gloss">[tâi-uân]</text>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">f</text>
+    <g role="img"><rect x="108.0" y="281.0" width="36.0" height="24.0" fill="#d7263d"/><rect x="108.0" y="281.0" width="18.0" height="12.0" fill="#1d3f8f"/><circle cx="117.0" cy="287.0" r="3.1" fill="#fff"/><circle cx="117.0" cy="287.0" r="5.0" fill="none" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.4 1.4"/></g>
+    <text x="268" y="303" class="gloss">Emoji</text>
+    <text x="82" y="340" class="cand dim">⋮</text>
+    <text x="24" y="432" class="note">打 tai5-uan5：台灣、臺灣，後面附加台灣旗 Emoji</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">tai5-uan5</tspan></text>
+    <rect x="48" y="148" width="500" height="216" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">台灣</text>
+    <text x="268" y="183" class="gloss">[tâi-uân]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">臺員</text>
+    <text x="268" y="223" class="gloss">[tâi-uân]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">臺灣</text>
+    <text x="268" y="263" class="gloss">[tâi-uân]</text>
+    <rect x="54" y="276" width="488" height="38" rx="7" fill="#e6f2ed"/>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#0b6f55" stroke="#0b6f55"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#fff" style="fill:#fff">f</text>
+    <g role="img"><rect x="108.0" y="281.0" width="36.0" height="24.0" fill="#d7263d"/><rect x="108.0" y="281.0" width="18.0" height="12.0" fill="#1d3f8f"/><circle cx="117.0" cy="287.0" r="3.1" fill="#fff"/><circle cx="117.0" cy="287.0" r="5.0" fill="none" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.4 1.4"/></g>
+    <text x="268" y="303" class="gloss">Emoji</text>
+    <text x="82" y="340" class="cand dim">⋮</text>
+    <rect x="24" y="404" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="432" text-anchor="middle" class="cap mono">f</text>
+    <text x="106" y="432" class="note">按 f ＝ 選第 4 個</text>
+  </g>
+  <g class="a s2 fin">
+    <g role="img"><rect x="48.0" y="100.0" width="42.0" height="28.0" fill="#d7263d"/><rect x="48.0" y="100.0" width="21.0" height="14.0" fill="#1d3f8f"/><circle cx="58.5" cy="107.0" r="3.6" fill="#fff"/><circle cx="58.5" cy="107.0" r="5.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></g>
+    <rect x="24" y="404" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="432" text-anchor="middle" class="cap mono">f</text>
+    <text x="106" y="432" class="note">送出台灣旗；Emoji 是附加候選，不會取代漢字（F4 可關）</text>
+  </g>
+</svg>

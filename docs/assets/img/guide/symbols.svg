@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="t d">
+  <title id="t">符號選單：按 ` 開選單，` 加兩位數字直達分類</title>
+  <desc id="d">1. 按 `：50 個分類目錄，往後翻有台羅調符；2. Page Down 翻頁：後面是台羅調符；3. 按 f ＝ 選「á」；4. 知道分類號碼就直達：`25 ＝ 性別；5. 按 q ＝ 選「♂」</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 11.6s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 20.69% { opacity: 1; } 21.19%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 20.19% { opacity: 0; } 20.69%, 37.93% { opacity: 1; } 38.43%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 37.43% { opacity: 0; } 37.93%, 53.45% { opacity: 1; } 53.95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 52.95% { opacity: 0; } 53.45%, 72.41% { opacity: 1; } 72.91%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 71.91% { opacity: 0; } 72.41%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="560" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">符號選單：按 ` 開選單，` 加兩位數字直達分類</text>
+  <rect x="24" y="64" width="672" height="412" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">`</tspan></text>
+    <rect x="48" y="148" width="500" height="196" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="160" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="180" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="181" class="cand">`</text>
+    <text x="268" y="181" class="gloss">〔半角〕</text>
+    <rect x="68" y="196" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="216" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="217" class="cand">[01]一般  [02]括號  [03]引號  [04]豎標  [05]數學</text>
+    <rect x="68" y="232" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="252" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="253" class="cand">[06]單位  [07]貨幣  [08]分數  [09]上標  [10]下標</text>
+    <rect x="68" y="268" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="288" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">f</text>
+    <text x="108" y="289" class="cand">[11]注音  [12]拼音  [13]音標  [14]平假  [15]片假</text>
+    <text x="82" y="322" class="cand dim">⋮</text>
+    <rect x="24" y="492" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 534 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="520" text-anchor="middle" class="cap mono">`</text>
+    <text x="106" y="520" class="note">按 `：50 個分類目錄，往後翻有台羅調符</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">`</tspan></text>
+    <rect x="48" y="148" width="500" height="304" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="160" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="180" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="181" class="cand">[36]框數  [37]框漢  [38]點數  [39]羅馬  [40]箭頭</text>
+    <rect x="68" y="196" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="216" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="217" class="cand">[41]線段  [42]框線  [43]圓形  [44]三角  [45]方形</text>
+    <rect x="68" y="232" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="252" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="253" class="cand">[46]星星  [47]八卦  [48]易經  [49]音樂  [50]圖案</text>
+    <rect x="68" y="268" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="288" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">f</text>
+    <text x="108" y="289" class="cand">á</text>
+    <text x="268" y="289" class="gloss">第二聲 (TL)</text>
+    <rect x="68" y="304" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="324" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">z</text>
+    <text x="108" y="325" class="cand">à</text>
+    <text x="268" y="325" class="gloss">第三聲 (TL)</text>
+    <rect x="68" y="340" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="360" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">x</text>
+    <text x="108" y="361" class="cand">â</text>
+    <text x="268" y="361" class="gloss">第五聲 (TL)</text>
+    <rect x="68" y="376" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="396" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">v</text>
+    <text x="108" y="397" class="cand">ā</text>
+    <text x="268" y="397" class="gloss">第七聲 (TL)</text>
+    <rect x="68" y="412" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="432" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">y</text>
+    <text x="108" y="433" class="cand">a̍</text>
+    <text x="268" y="433" class="gloss">第八聲 (TL)</text>
+    <rect x="24" y="492" width="151" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 534 H169" stroke="#c9d0cb" stroke-width="3"/><text x="100" y="520" text-anchor="middle" class="cap mono">Page Down</text>
+    <text x="193" y="520" class="note">Page Down 翻頁：後面是台羅調符</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan>á</tspan></text>
+    <rect x="24" y="492" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 534 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="520" text-anchor="middle" class="cap mono">f</text>
+    <text x="106" y="520" class="note">按 f ＝ 選「á」</text>
+  </g>
+  <g class="a s3">
+    <text x="48" y="128" class="ln"><tspan>á</tspan><tspan class="pre">`25</tspan></text>
+    <rect x="48" y="148" width="500" height="160" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="160" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="180" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="181" class="cand">♂</text>
+    <text x="268" y="181" class="gloss">性別</text>
+    <rect x="68" y="196" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="216" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="217" class="cand">♀</text>
+    <text x="268" y="217" class="gloss">性別</text>
+    <rect x="68" y="232" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="252" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="253" class="cand">⚦</text>
+    <text x="268" y="253" class="gloss">性別</text>
+    <text x="82" y="286" class="cand dim">⋮</text>
+    <rect x="24" y="492" width="73" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 534 H91" stroke="#c9d0cb" stroke-width="3"/><text x="60" y="520" text-anchor="middle" class="cap mono">`25</text>
+    <text x="115" y="520" class="note">知道分類號碼就直達：`25 ＝ 性別</text>
+  </g>
+  <g class="a s4 fin">
+    <text x="48" y="128" class="ln"><tspan>á♂</tspan></text>
+    <rect x="24" y="492" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 534 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="520" text-anchor="middle" class="cap mono">q</text>
+    <text x="106" y="520" class="note">按 q ＝ 選「♂」</text>
+  </g>
+</svg>

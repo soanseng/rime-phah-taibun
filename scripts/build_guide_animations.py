@@ -1,4 +1,4 @@
-# ruff: noqa: RUF001, RUF002, E501
+# ruff: noqa: RUF001, RUF002, RUF003, E501
 """產生使用手冊的操作動畫（docs/assets/img/guide/*.svg）。
 
 每張圖是一個單檔 SVG，內含 CSS 動畫：一個「狀態」就是一個畫面（打的字、候選、按的鍵、
@@ -46,6 +46,7 @@ class State:
     hi: int = -1
     key: str = ""
     more: bool = False  # draw a faint "⋮" row under the list
+    flag: bool = False  # 打字區畫台灣旗（旗幟 emoji 在 Windows 沒有字型，改用手繪）
 
 
 @dataclass
@@ -334,6 +335,172 @@ SCENES: list[Scene] = [
             ),
         ],
     ),
+    Scene(
+        "punct",
+        "全形標點：漢羅直接打，全羅維持半形",
+        [
+            State(
+                2.2,
+                "漢羅模式：打完整句 gua-beh-khi",
+                pre="gua-beh-khi",
+                rows=std(("我欲去", "guá-beh-khì"), ("我欲", "guá-beh"), ("我", "guá")),
+                more=True,
+            ),
+            State(
+                2.2,
+                "直接按 ,：整句先送出，再補全形逗號 ，",
+                commit="我欲去，",
+                key=",",
+            ),
+            State(
+                2.4,
+                "Ctrl+, ：這一個逗號臨時改成半形",
+                commit="我欲去，,",
+                key="Ctrl+,",
+            ),
+            State(
+                2.6,
+                "全羅模式：標點預設半形，整句送出羅馬字",
+                commit="Guá-beh-khì,",
+                key=",",
+            ),
+            State(
+                HOLD_END + 0.8,
+                "全羅模式的 Ctrl+. 才輸出全形句號 。",
+                commit="Guá-beh-khì,。",
+                key="Ctrl+.",
+            ),
+        ],
+    ),
+    Scene(
+        "symbols",
+        "符號選單：按 ` 開選單，` 加兩位數字直達分類",
+        [
+            State(
+                2.4,
+                "按 `：50 個分類目錄，往後翻有台羅調符",
+                pre="`",
+                rows=_rows(
+                    ("q", "`", "~〔半角〕"),
+                    ("w", "[01]一般  [02]括號  [03]引號  [04]豎標  [05]數學"),
+                    ("d", "[06]單位  [07]貨幣  [08]分數  [09]上標  [10]下標"),
+                    ("f", "[11]注音  [12]拼音  [13]音標  [14]平假  [15]片假"),
+                ),
+                more=True,
+                key="`",
+            ),
+            State(
+                2.0,
+                "Page Down 翻頁：後面是台羅調符",
+                pre="`",
+                rows=_rows(
+                    ("q", "[36]框數  [37]框漢  [38]點數  [39]羅馬  [40]箭頭"),
+                    ("w", "[41]線段  [42]框線  [43]圓形  [44]三角  [45]方形"),
+                    ("d", "[46]星星  [47]八卦  [48]易經  [49]音樂  [50]圖案"),
+                    ("f", "á", "~第二聲 (TL)"),
+                    ("z", "à", "~第三聲 (TL)"),
+                    ("x", "â", "~第五聲 (TL)"),
+                    ("v", "ā", "~第七聲 (TL)"),
+                    ("y", "a̍", "~第八聲 (TL)"),
+                ),
+                key="Page Down",
+            ),
+            State(
+                1.8,
+                "按 f ＝ 選「á」",
+                commit="á",
+                key="f",
+            ),
+            State(
+                2.2,
+                "知道分類號碼就直達：`25 ＝ 性別",
+                commit="á",
+                pre="`25",
+                rows=std(("♂", "~性別"), ("♀", "~性別"), ("⚦", "~性別")),
+                more=True,
+                key="`25",
+            ),
+            State(HOLD_END, "按 q ＝ 選「♂」", commit="á♂", key="q"),
+        ],
+        row_h=36,
+    ),
+    Scene(
+        "emoji-word",
+        "Emoji：打詞，候選裡直接有附加的 Emoji",
+        [
+            State(
+                2.6,
+                "打 tai5-uan5：台灣、臺灣，後面附加台灣旗 Emoji",
+                pre="tai5-uan5",
+                rows=std(
+                    ("台灣", "tâi-uân"),
+                    ("臺員", "tâi-uân"),
+                    ("臺灣", "tâi-uân"),
+                    ("🇹🇼", "~Emoji"),
+                ),
+                more=True,
+            ),
+            State(
+                1.6,
+                "按 f ＝ 選第 4 個",
+                pre="tai5-uan5",
+                rows=std(
+                    ("台灣", "tâi-uân"),
+                    ("臺員", "tâi-uân"),
+                    ("臺灣", "tâi-uân"),
+                    ("🇹🇼", "~Emoji"),
+                ),
+                hi=3,
+                more=True,
+                key="f",
+            ),
+            State(
+                HOLD_END,
+                "送出台灣旗；Emoji 是附加候選，不會取代漢字（F4 可關）",
+                flag=True,
+                key="f",
+            ),
+        ],
+    ),
+    Scene(
+        "emoji-menu",
+        "Emoji 分類瀏覽：`e 加分類號碼",
+        [
+            State(
+                2.4,
+                "按 `e：Unicode 分類（括號是 Emoji 數量）",
+                pre="`e",
+                rows=std(
+                    ("e1 笑臉與情感 (168)", ""),
+                    ("e2 人與身體 (2260)", ""),
+                    ("e3 動物與自然 (153)", ""),
+                    ("e4 食物與飲料 (135)", ""),
+                    ("e5 旅行與地點 (218)", ""),
+                ),
+                more=True,
+                key="`e",
+            ),
+            State(
+                2.4,
+                "`e1：笑臉類（右邊是英文名稱，可用 Page Down 翻頁）",
+                pre="`e1",
+                rows=std(
+                    ("😀", "~grinning face"),
+                    ("😃", "~grinning face with big eyes"),
+                    ("😄", "~grinning face with smiling eyes"),
+                ),
+                more=True,
+                key="`e1",
+            ),
+            State(
+                HOLD_END,
+                "按 q ＝ 送出 😀（Esc 取消；旗幟在 `e9）",
+                commit="😀",
+                key="q",
+            ),
+        ],
+        row_h=40,
+    ),
 ]
 
 
@@ -516,8 +683,10 @@ def _state_group(scene: Scene, i: int, st: State, is_last: bool, popup_h: int, f
             else ""
         )
         line += f'<tspan class="pre">{escape(sp + st.pre)}</tspan>'
-    if line:
+    if line and not st.flag:
         out.append(f'    <text x="{WIN_X + 24}" y="{LINE_Y}" class="ln">{line}</text>')
+    if st.flag:
+        out.append("    " + _flag(WIN_X + 24, LINE_Y - 28, 42))
     # candidate popup
     if st.rows:
         rh = scene.row_h
@@ -539,7 +708,10 @@ def _state_group(scene: Scene, i: int, st: State, is_last: bool, popup_h: int, f
                     f'<text x="{x + 13}" y="{mid - 1:.0f}" text-anchor="middle" class="ck mono" fill="{"#fff" if on else INK}" style="fill:{"#fff" if on else INK}">{escape(row.key)}</text>'
                 )
                 x += 40
-            out.append(f'    <text x="{x}" y="{mid:.0f}" class="cand">{escape(row.text)}</text>')
+            if row.text == FLAG:
+                out.append("    " + _flag(x, mid - 22))
+            else:
+                out.append(f'    <text x="{x}" y="{mid:.0f}" class="cand">{escape(row.text)}</text>')
             if row.gloss:
                 gx = WIN_X + 44 + 200
                 out.append(f'    <text x="{gx}" y="{mid:.0f}" class="gloss">{escape(_gloss(row.gloss))}</text>')
@@ -561,8 +733,25 @@ def _state_group(scene: Scene, i: int, st: State, is_last: bool, popup_h: int, f
     return "\n".join(out)
 
 
+FLAG = "🇹🇼"
+
+
+def _flag(x: float, y: float, w: float = 36) -> str:
+    """手繪台灣旗（青天白日滿地紅）：紅底、左上藍色、白日。"""
+    h = w * 2 / 3
+    cx, cy = x + w / 4, y + h / 4
+    return (
+        f'<g role="img"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#d7263d"/>'
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w / 2:.1f}" height="{h / 2:.1f}" fill="#1d3f8f"/>'
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{w * 0.085:.1f}" fill="#fff"/>'
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{w * 0.14:.1f}" fill="none" stroke="#fff" stroke-width="{w * 0.03:.1f}" stroke-dasharray="{w * 0.04:.1f} {w * 0.04:.1f}"/></g>'
+    )
+
+
 def _gloss(g: str) -> str:
-    return g if g.endswith("個字") or "個字" in g else f"[{g}]"
+    if g.startswith("~"):  # 照原樣顯示（不加方括號）
+        return g[1:]
+    return g if "個字" in g else f"[{g}]"
 
 
 def main() -> int:
