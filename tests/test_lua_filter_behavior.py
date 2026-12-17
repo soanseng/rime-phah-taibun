@@ -1,3 +1,4 @@
+# ruff: noqa: RUF002
 """Behavior tests for the phah_taibun Lua filter."""
 
 import shutil
@@ -2184,3 +2185,89 @@ def test_roman_mode_keeps_only_the_tl_spelling_in_tl_mode():
 def test_roman_mode_keeps_only_the_poj_spelling_in_poj_mode():
     out = run_lua(_roman_mode_script(poj=True)).strip()
     assert out == "戶,h\u014d\u0358,g\u00f3a,l\u00ed"
+
+
+def _reverse_feed_script(hoabun_code: str | None, rev_code: str) -> str:
+    """Harness: ~ㄔ composition, Space on a Mandarin char, see what is pushed back."""
+    hoabun = f'"{hoabun_code}"' if hoabun_code else "nil"
+    return textwrap.dedent(
+        rf"""
+        package.path = "lua/?.lua;" .. package.path
+        require("phah_taibun_data").hoabun_to_tl = function(_) return {hoabun} end
+
+        local pushed = ""
+        local selected = {{ type = "reverse_lookup", start = 0, _end = 2, text = "吃", comment = "" }}
+        local context = {{
+          input = "~t",
+          is_composing = function() return true end,
+          has_menu = function() return true end,
+          get_option = function() return false end,
+          get_selected_candidate = function() return selected end,
+          clear = function() end,
+          push_input = function(_, s) pushed = s end,
+        }}
+        local env = {{
+          engine = {{
+            context = context,
+            schema = {{ config = {{
+              get_int = function() return 10 end,
+              get_string = function() return "qwdfzxvy" end,
+            }} }},
+            commit_text = function() end,
+          }},
+        }}
+
+        local commit = require("phah_taibun_commit")
+        commit.init(env)
+        env.rev = {{ lookup = function(_, text) return "{rev_code}" end }}
+
+        commit.func({{
+          keycode = 0x20,
+          release = function() return false end,
+          repr = function() return "space" end,
+        }}, env)
+        print(pushed)
+        """
+    )
+
+
+def test_reverse_lookup_feeds_mandarin_to_taiwanese_word_not_first_dict_reading():
+    """~ㄔ 選「吃」要回 tsiah8（華→台對照），毋是字典頭一个讀音 gut4（文讀冷僻音）。"""
+    out = run_lua(_reverse_feed_script("tsiah8", "gut4 khik4 khit4")).splitlines()
+    assert out == ["tsiah8"]
+
+
+def test_reverse_lookup_falls_back_to_dictionary_reading_without_mapping():
+    """華→台對照表無的字（台語字本身，如 食），照舊用字典讀音。"""
+    out = run_lua(_reverse_feed_script(None, "tsiah8 sit8")).splitlines()
+    assert out == ["tsiah8"]
+
+
+def test_reverse_format_leaves_wildcard_counts_alone():
+    """?iah 的「6 個字」是字數，毋是調號——濾鏡毋通共數字消掉。"""
+    script = textwrap.dedent(
+        r"""
+        package.path = "lua/?.lua;" .. package.path
+        package.loaded["phah_taibun_data"] = {
+          tl_to_poj = function(s) return s end,
+          format_romanization = function(s) return (s:gsub("%d", "")) end,
+          poj_fix_diacritics = function(s) return s end,
+        }
+        Candidate = function(t, s, e, text, comment)
+          return { type = t, start = s, _end = e, text = text, comment = comment }
+        end
+        local mod = require("phah_taibun_reverse_format")
+        local env = { engine = { context = { get_option = function() return false end } } }
+        mod.init(env)
+        local items = { { type = "wildcard", start = 0, _end = 4, text = "piah", comment = "6 個字" } }
+        local input = { iter = function()
+          local i = 0
+          return function() i = i + 1; return items[i] end
+        end }
+        local out
+        yield = function(c) out = c.comment end
+        mod.func(input, env)
+        print(out)
+        """
+    )
+    assert run_lua(script).strip() == "6 個字"

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" role="img" aria-labelledby="t d">
+  <title id="t">造詞模式：; 加拼音，一個字一個字查</title>
+  <desc id="d">1. ;tsiah：只查字，不組詞；2. Space 送出反白的第一個「食」；3. 再 ;ho 查下一個字；4. ↓ 反白「好」；5. Space 送出：食好</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 10.4s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 21.15% { opacity: 1; } 21.65%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 20.65% { opacity: 0; } 21.15%, 34.62% { opacity: 1; } 35.12%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 34.12% { opacity: 0; } 34.62%, 53.85% { opacity: 1; } 54.35%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 53.35% { opacity: 0; } 53.85%, 69.23% { opacity: 1; } 69.73%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 68.73% { opacity: 0; } 69.23%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="472" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">造詞模式：; 加拼音，一個字一個字查</text>
+  <rect x="24" y="64" width="672" height="324" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">;tsiah</tspan></text>
+    <rect x="48" y="148" width="500" height="216" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="183" class="cand">食</text>
+    <text x="68" y="223" class="cand">隻</text>
+    <text x="68" y="263" class="cand">才</text>
+    <text x="68" y="303" class="cand">tsia̍h</text>
+    <text x="68" y="343" class="cand">chia̍h</text>
+    <rect x="24" y="404" width="112" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H130" stroke="#c9d0cb" stroke-width="3"/><text x="80" y="432" text-anchor="middle" class="cap mono">;tsiah</text>
+    <text x="154" y="432" class="note">;tsiah：只查字，不組詞</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan>食</tspan></text>
+    <rect x="24" y="404" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="432" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="432" class="note">Space 送出反白的第一個「食」</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan>食</tspan><tspan class="pre">;ho</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="183" class="cand">熇</text>
+    <text x="68" y="223" class="cand">好</text>
+    <text x="68" y="263" class="cand">hô</text>
+    <text x="68" y="303" class="cand">Hô</text>
+    <rect x="24" y="404" width="73" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H91" stroke="#c9d0cb" stroke-width="3"/><text x="60" y="432" text-anchor="middle" class="cap mono">;ho</text>
+    <text x="115" y="432" class="note">再 ;ho 查下一個字</text>
+  </g>
+  <g class="a s3">
+    <text x="48" y="128" class="ln"><tspan>食</tspan><tspan class="pre">;ho</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="183" class="cand">熇</text>
+    <rect x="54" y="196" width="488" height="38" rx="7" fill="#e6f2ed"/>
+    <text x="68" y="223" class="cand">好</text>
+    <text x="68" y="263" class="cand">hô</text>
+    <text x="68" y="303" class="cand">Hô</text>
+    <rect x="24" y="404" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="432" text-anchor="middle" class="cap mono">↓</text>
+    <text x="106" y="432" class="note">↓ 反白「好」</text>
+  </g>
+  <g class="a s4 fin">
+    <text x="48" y="128" class="ln"><tspan>食好</tspan></text>
+    <rect x="24" y="404" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 446 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="432" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="432" class="note">Space 送出：食好</text>
+  </g>
+</svg>

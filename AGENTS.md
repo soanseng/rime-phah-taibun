@@ -108,6 +108,7 @@ rime-phah-taibun/
 │   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、≥2 擺、max_homophones 3、rear_penalty -8；使用者 2026-12-16 決定）
 │   ├── build_extension.py        # ★ 瀏覽器擴充功能打包：讀 docs/try/ 產出 → dist/extension/{chrome,firefox}/＋商店 zip（Chrome MV3 offscreen／Firefox MV2 background page）
 │   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public（public 輸出自動接 build-lexfix＋build-runi；讀 data/orthography_pairs.tsv 標推薦寫法 p；≥2 字詞補教典主詞目讀音附佇後壁，漢→羅預設讀音毋變）、regress-r2h.mjs 回歸
+│   ├── build_guide_animations.py  # ★ 使用手冊操作動畫 docs/assets/img/guide/*.svg（單檔 SVG＋CSS 動畫；場景資料＝真 librime 逐鍵實測結果，改 schema／字典後要重測；--check 測仝步）
 │   ├── build_study_data.py        # 檢定練習：教育部推薦用字700 異用字 → docs/study/data/iongji.json（用字選擇、寫作檢查）
 │   ├── build_listen_data.py       # 聽寫：教典例句文字＋原音（Range 讀 MOE zip，轉 32 kbps）→ docs/study/data/listen.json、docs/study/audio/
 │   ├── build_grammar_page.py      # 文法筆記：grammar-notes.json → docs/grammar/index.html 靜態 HTML（SEO／LCP；改 JSON 後重跑，--check 測仝步）
@@ -156,6 +157,7 @@ rime-phah-taibun/
     ├── test_read_page.py          # 讀文章頁：出處標示、資料連結、導覽
     ├── test_parse_moe_articles.py # 讀文章官方讀音 → 字典源（輕聲 --、英文夾註排除）
     ├── test_real_rime_articles.py # ★ 真 librime：讀文章語料零「找不到」（全頁候選）＋ top-1 棘輪（tests/fixtures/article_baseline.json；已知例外 KNOWN_MISSES）
+    ├── test_guide_animations.py   # 使用手冊動畫：SVG 佮產生器仝步、手冊有引用、減少動態時有靜態畫面
     ├── test_site_pages.py         # 全站導覽一致、工具頁 SEO 掛佇主站、舊 /thak/ 轉址
     ├── test_articles.py           # 文章專區：網頁佮 Markdown 仝步、站內連結佮圖攏揣會著
     ├── test_lua_filter*.py        # Lua 模組測試
