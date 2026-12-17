@@ -26,7 +26,7 @@
 1. 到 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 下載對應手機架構的 APK——大多數手機是 `arm64-v8a`，電腦模擬器用 `x86_64`。
 2. 點開 APK → 系統要求允許「安裝未知應用程式」→ 允許後安裝。
 3. 系統設定 → 語言與輸入法 → 啟用 **寫台文 Trime**，並把預設輸入法切成它。
-4. 直接打 `gua beh khi tshit tho` →「我 beh 去 tshit-thô」。方案已預選；模式切換用長按中文鍵的寫台文面板。
+4. 直接打 `gua beh khi tshit tho` →「我欲去𨑨迌」。方案已預選；模式切換用長按中文鍵的寫台文面板。
 
 與官方同文**可並存**（套件名不同：`com.soanseng.phahtaibun`），兩個都裝也行。使用者資料夾在 `Android/data/com.soanseng.phahtaibun/files/rime`。
 
@@ -90,7 +90,7 @@ git submodule update --init --recursive
 5. **在 App 裡重新部署**（同文選單 → 重新部署；小企鵝 Rime 設定 → Deploy）。
 6. 系統輸入法選同文或小企鵝，再**在 App 的方案清單**選「寫台文(台)」。Android **不是**按 `F4`。
 
-測試：`gua beh khi tshit tho` →「我 beh 去 tshit-thô」。點候選即可，沒有選字模式。
+測試：`gua beh khi tshit tho` →「我欲去𨑨迌」。點候選即可，沒有選字模式。
 
 `~` 注音反查是可選功能；**一鍵包已內含**所需檔案。逐檔手動複製時不含 terra_pinyin / bopomofo，沒另拷那些檔時 `~` 不會有反應，主打字仍可用。見「可選：注音反查」。
 

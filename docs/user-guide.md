@@ -177,11 +177,11 @@ Font="Iansui 12"
 
 ```
 輸入: gua beh khi tshit tho
-候選: 我 beh 去 tshit-thô  [guá beh khì tshit-thô]
-送出: 我 beh 去 tshit-thô
+候選: 我欲去𨑨迌  [guá-beh-khì-tshit-thô]
+送出: 我欲去𨑨迌
 ```
 
-漢羅混寫自動處理：「我」「去」輸出漢字，「beh」「tshit-thô」依 LKK 規範輸出羅馬字。
+漢羅混寫自動處理：整句依詞典與 LKK 規範決定寫漢字或羅馬字（這句全部寫成漢字）。
 
 ### POJ 和 TL 都通
 
@@ -215,8 +215,8 @@ POJ 輸入: goa ai li  → 我愛你（同樣結果）
 輸入時聲調完全可以省略，輸入法會自動列出所有可能的聲調候選：
 
 ```
-完整拼音: gua2 beh4 khi3  → 我 beh 去
-省略聲調: gua beh khi     → 我 beh 去（同樣結果）
+完整拼音: gua2 beh4 khi3  → 我欲去
+省略聲調: gua beh khi     → 我欲去（同樣結果）
 ```
 
 加上聲調數字可以縮小候選範圍，更精準找到目標字：
@@ -454,10 +454,10 @@ Ctrl+Enter → 送出原始輸入（不組字）
 
 | 模式 | 輸出範例 |
 |------|---------|
-| 漢羅 TL（預設） | 我 beh 去 tshit-thô |
-| 漢羅 POJ | 我 beh 去 chhit-thô |
-| 全羅 TL | guá beh khì tshit-thô |
-| 全羅 POJ | góa beh khì chhit-thô |
+| 漢羅 TL（預設） | 我欲去𨑨迌 |
+| 漢羅 POJ | 我欲去𨑨迌 |
+| 全羅 TL | Guá-beh-khì-tshit-thô |
+| 全羅 POJ | Góa-beh-khì-chhit-thô |
 | 手動漢羅 TL（標記 beh） | 我 beh 去（beh 為你標記的詞，其餘漢字） |
 
 切換一次就會記住：選過的模式會存進 Rime 使用者設定（`user.yaml`），重新部署、重開機或開新的視窗後都會維持你的選擇，不必每次重選。要換模式時，再按 `F4`（或 `` Ctrl+` ``）開方案選單切換即可。既有安裝請先重跑安裝指令（或更新 `default.custom.yaml`）並重新部署，才會吃到這個設定。
@@ -467,8 +467,8 @@ Ctrl+Enter → 送出原始輸入（不組字）
 漢羅混寫是寫台文的核心功能。依照 LKK（李江却台語文教基金會）的用字規範：
 
 - **常用漢字**（如：我、你、食、去、來）→ 輸出漢字
-- **功能詞/虛詞**（如：beh、kah、hōo）→ 輸出羅馬字
-- **無固定漢字**（如：tshit-thô）→ 輸出羅馬字
+- **功能詞/虛詞**（如：kah、hōo）→ 輸出羅馬字
+- **無固定漢字的詞** → 輸出羅馬字
 
 你不需要記住哪些字該用漢字、哪些用羅馬字——輸入法自動處理。
 
@@ -654,10 +654,9 @@ Step 2: 按 w 選第二個；或按 Space 確認反白的候選（通常是第�
 ```
 輸入: gua beh khi tshit tho
 候選排序:
-  1. 我 beh 去 tshit-thô    ← 長詞組優先
-  2. 我
-  3. gua
-  4. 食飯                    ← 多字詞被提升
+  1. 我欲去𨑨迌            ← 長詞組優先
+  2. 我欲
+  3. 我
   ...
 ```
 
@@ -1172,7 +1171,7 @@ Step 4: 選「掠」→ 輸出
 | `chhut khi` | `tshut khi` | 出去 |
 | `chit8 tho5` | `tshit tho` | tshit-thô |
 
-兩套拼音混打也沒問題：`goa beh khi`（POJ 的 goa + TL 的 khi）一樣能找到「我 beh 去」。
+兩套拼音混打也沒問題：`goa beh khi`（POJ 的 goa + TL 的 khi）一樣能找到「我欲去」。
 
 ---
 

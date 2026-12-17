@@ -59,7 +59,7 @@ rime/
 
 Android **不是**桌面的 `F4`，也不要用桌面快捷鍵。
 
-測試：寫台文打 `gua beh khi tshit tho` → 應出現「我 beh 去 tshit-thô」。
+測試：寫台文打 `gua beh khi tshit tho` → 應出現「我欲去𨑨迌」。
 
 ---
 
