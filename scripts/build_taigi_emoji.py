@@ -4,7 +4,8 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
 這个檔補台語詞，格式佮 emoji_word.txt 仝款（`詞<Tab>詞 emoji emoji`），由 emoji.json 一齊載入。
 
 - 來源是人工翻譯，毋是華台對照表機器對：機器對會出現「不要→毋挃」這類錯配。
-- 每个詞愛佇教育部《臺灣台語常用詞辭典》（ChhoeTaigi KauiokpooTaigiSutian）有詞目，
+- 每个詞愛佇教育部《臺灣台語常用詞辭典》（ChhoeTaigi KauiokpooTaigiSutian）有詞目；
+  辭典無收的，查國教院兩本華台對照典（只查證，內容毋收進 repo），備註寫「華台對照」；
   佮主字典（引擎 candidate 的漢字）有收；無就失敗，免予 emoji 掛佇無人拍得出的字頂。
 - rime-emoji 已經有的詞（西瓜、冰）略過，毋改伊的結果。
 
@@ -30,7 +31,8 @@ MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTa
 
 
 def read_source() -> list[tuple[str, list[str], bool]]:
-    """(詞, emoji, 免查辭典詞目)。備註欄寫「常用詞組」的是辭典無獨立詞目的常用組合（食飯、好食）。"""
+    """(詞, emoji, 免查教育部詞目)。備註欄寫「常用詞組」的是辭典無獨立詞目的常用組合（食飯、好食）；
+    寫「華台對照」的是教育部辭典無收、但盧廣誠《華台對照詞典》佮《新編華台語對照典》（國教院公開查詢）有的詞。"""
     rows: list[tuple[str, list[str], bool]] = []
     seen: set[str] = set()
     for line in SOURCE.read_text(encoding="utf-8").splitlines():
@@ -41,7 +43,7 @@ def read_source() -> list[tuple[str, list[str], bool]]:
         if word in seen:
             raise SystemExit(f"重複的詞：{word}")
         seen.add(word)
-        rows.append((word, emoji.split(), "常用詞組" in note))
+        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note))
     return rows
 
 
