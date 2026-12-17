@@ -26,11 +26,16 @@ def test_every_animation_is_used_in_the_guide_with_alt_text():
         assert match, f"user-guide.md 沒用到 {scene.slug}.svg（或沒有 alt 文字）"
 
 
-def test_android_steps_animation_is_embedded_and_regenerated():
-    scene = anim.STEP_SCENES[0]
-    assert (anim.OUT_DIR / f"{scene.slug}.svg").read_text(encoding="utf-8") == anim.render_steps(scene)
-    android = (ROOT / "docs" / "android.md").read_text(encoding="utf-8")
-    assert re.search(rf"!\[[^\]]+\]\(assets/img/guide/{scene.slug}\.svg\)", android)
+def test_steps_animations_are_embedded_and_regenerated():
+    pages = {
+        "android-deploy": "android.md",
+        "personalize": "user-guide.md",
+    }
+    assert {s.slug for s in anim.STEP_SCENES} == set(pages)
+    for scene in anim.STEP_SCENES:
+        assert (anim.OUT_DIR / f"{scene.slug}.svg").read_text(encoding="utf-8") == anim.render_steps(scene)
+        page = (ROOT / "docs" / pages[scene.slug]).read_text(encoding="utf-8")
+        assert re.search(rf"!\[[^\]]+\]\(assets/img/guide/{scene.slug}\.svg\)", page), scene.slug
 
 
 def test_reduced_motion_shows_the_final_frame_only():
