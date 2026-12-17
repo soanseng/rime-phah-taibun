@@ -61,16 +61,16 @@ constexpr int kControlMask = 1 << 2;
 constexpr int kReleaseMask = 1 << 30;
 
 // Press the select key for the first menu candidate whose text equals
-// `wanted` (Tab selection mode: home-row aliases asdfghjkl; of the 1-9,0
-// menu labels). Returns false when the
+// `wanted` (main schema: the always-live letters qwdfzxvy, keys no TL/POJ
+// syllable spells). Returns false when the
 // candidate is absent, so scenarios fail loudly instead of picking the wrong
 // word when toneless ordering shifts.
 bool select_candidate_by_text(RimeApi* api, RimeSessionId session, const char* wanted) {
   RIME_STRUCT(RimeContext, context);
   if (!api->get_context(session, &context)) return false;
-  static const char kSelectKeys[] = "asdfghjkl;";
+  static const char kSelectKeys[] = "qwdfzxvy";
   for (int i = 0; i < context.menu.num_candidates; ++i) {
-    if (std::string(context.menu.candidates[i].text) == wanted && i < 10) {
+    if (std::string(context.menu.candidates[i].text) == wanted && i < 8) {
       api->free_context(&context);
       api->simulate_key_sequence(session, std::string(1, kSelectKeys[i]).c_str());
       return true;
@@ -307,10 +307,16 @@ int main(int argc, char* argv[]) {
   api->simulate_key_sequence(session, "`e1");
   print_state(api, session, "emoji_group1");
   api->clear_composition(session);
+  // Select letters pick in the ` menus too (their query is digits).
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "`e1");
+  api->simulate_key_sequence(session, "w");
+  print_commit(api, session, "emoji_group1_letter_pick");
+  api->clear_composition(session);
   // Browse into the People & Body list and verify a skin-tone glyph beyond
   // its first page survives the real librime candidate path.
   api->simulate_key_sequence(session, "`e2");
-  for (int page = 0; page < 16; ++page) {
+  for (int page = 0; page < 20; ++page) {  // 20 pages × 8 = old 16 × 10
     api->process_key(session, 0xFF56, 0);  // Page_Down
   }
   print_state(api, session, "emoji_group2_skin_tone");
@@ -389,7 +395,8 @@ int main(int argc, char* argv[]) {
 
   // Slot-0 verbatim candidate (PLAN section 9-1E): invalid pinyin must
   // offer the raw input itself as the first candidate.
-  api->simulate_key_sequence(session, "xqzv");
+  // Letters only (q w d f z x v y now pick candidates while a menu is up).
+  api->simulate_key_sequence(session, "brcr");
   print_state(api, session, "invalid_input");
   api->clear_composition(session);
 
@@ -406,13 +413,11 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
 
   // Word-by-word journey for an out-of-dictionary phrase (kio-tiann -> 橋鼎):
-  // pick the word (= tone) per syllable via Tab selection mode, then commit.
+  // pick the word (= tone) per syllable with the select letters, then commit.
   api->simulate_key_sequence(session, "kio");
-  api->process_key(session, 0xFF09, 0);  // Tab: enter selection mode
   select_candidate_by_text(api, session, "\xe6\xa9\x8b");  // 橋
   api->simulate_key_sequence(session, "tiann");
   print_state(api, session, "word_by_word_mid");
-  api->process_key(session, 0xFF09, 0);
   select_candidate_by_text(api, session, "\xe9\xbc\x8e");  // 鼎
   api->simulate_key_sequence(session, " ");  // confirm and commit
   RIME_STRUCT(RimeCommit, commit);
@@ -425,7 +430,7 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
 
   api->simulate_key_sequence(session, "tsiah8 ");
-  api->simulate_key_sequence(session, "qxyz");
+  api->simulate_key_sequence(session, "crbr");
   print_state(api, session, "origin_after_commit");
   api->clear_composition(session);
   {
@@ -659,6 +664,8 @@ int main(int argc, char* argv[]) {
 
   api->simulate_key_sequence(session, "ahx");
   print_state(api, session, "telex_ahx");
+  api->process_key(session, 0xFF56, 0);  // Page_Down: 8 per page now
+  print_state(api, session, "telex_ahx_p2");
   api->clear_composition(session);
 
   // -h coda 4/8 convergence: x -> 4 (借) vs v -> 8 (石).
@@ -671,7 +678,7 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
 
   // Toned POJ in the Telex schema resolves directly.
-  api->simulate_key_sequence(session, "chhia1");
+  api->simulate_key_sequence(session, "chhiax");  // digits pick in Telex
   print_state(api, session, "telex_chhia1");
   api->clear_composition(session);
 
@@ -798,7 +805,6 @@ int main(int argc, char* argv[]) {
   // Selects candidate index 1 (是按怎) for the first segment, then the rest
   // must compose without discarding the confirmed segment.
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);  // Tab: enter selection mode
   select_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e");  // 是按怎
   api->simulate_key_sequence(session, "the3-tsiu2");
   print_state(api, session, "liantua_midsel");
@@ -827,13 +833,14 @@ int main(int argc, char* argv[]) {
   api->set_option(session, "full_romanization", false);
   api->clear_composition(session);
 
-  // 全羅 mode: Tab selection must retain a chosen word in the composition.
+  // 全羅 mode: a mid-sentence letter selection must retain a chosen word in the composition.
   // Shift+s exercises the uppercase interception so capitalization does not
   // depend on scenario order within this shared session.
   api->set_option(session, "full_romanization", true);
+  // Last syllable toneless: a fully toned 全羅 input offers only the whole
+  // sentence (nothing to pick), so mid-sentence picking needs one open tone.
   api->process_key(session, 0x73, 0x1);  // Shift+s → capitalize_next
-  api->simulate_key_sequence(session, "i7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);  // Tab: enter selection mode
+  api->simulate_key_sequence(session, "i7-an2-tsuann2-lang");
   if (!select_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot select 是按怎 in full-roman mode\n";
     return 1;
@@ -861,11 +868,10 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
   api->set_option(session, "full_romanization", false);
 
-  // 手動漢羅 (B): Tab selection + backslash marks the highlighted span as
+  // 手動漢羅 (B): highlight (Down) + backslash marks the highlighted span as
   // romanization; unselected words stay hanzi. Roman segments follow poj_mode.
   api->set_option(session, "hanlo_manual", true);
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);  // Tab: enter selection mode
   if (!highlight_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot highlight 是按怎 for manual mix\n";
     return 1;
@@ -894,7 +900,6 @@ int main(int argc, char* argv[]) {
   // Same journey in POJ: the marked segment must come out as POJ romanization.
   api->set_option(session, "poj_mode", true);
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);
   if (!highlight_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot highlight 是按怎 for manual mix POJ\n";
     return 1;
@@ -912,15 +917,13 @@ int main(int argc, char* argv[]) {
   api->set_option(session, "poj_mode", false);
 
   // 手動漢羅: two segments marked/picked in order — mark 是按怎 as roman,
-  // Tab-pick 人 as hanzi — then Space assembles mix + hanzi remainder 退.
+  // letter-pick 人 as hanzi — then Space assembles mix + hanzi remainder 退.
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5-the3");
-  api->process_key(session, 0xFF09, 0);
   if (!highlight_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot highlight 是按怎 for two-mark mix\n";
     return 1;
   }
   api->process_key(session, 0x5C, 0);  // mark 是按怎 as roman
-  api->process_key(session, 0xFF09, 0);  // Tab again for the next word
   if (!select_candidate_by_text(api, session, "\xe4\xba\xba")) {  // 人 as hanzi
     std::cerr << "cannot select 人 for two-mark mix\n";
     return 1;
@@ -940,7 +943,6 @@ int main(int argc, char* argv[]) {
   // fresh marking journey must not inherit the cancelled mix state (a leak
   // would double the roman prefix).
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);
   if (!highlight_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot highlight 是按怎 for escape lifecycle\n";
     return 1;
@@ -949,7 +951,6 @@ int main(int argc, char* argv[]) {
   api->process_key(session, 0xFF1B, 0);  // Escape cancels the composition
   api->clear_composition(session);
   api->simulate_key_sequence(session, "si7-an2-tsuann2-lang5");
-  api->process_key(session, 0xFF09, 0);
   if (!highlight_candidate_by_text(api, session, "\xe6\x98\xaf\xe6\x8c\x89\xe6\x80\x8e")) {
     std::cerr << "cannot highlight 是按怎 after escape\n";
     return 1;
@@ -1156,7 +1157,7 @@ int main(int argc, char* argv[]) {
   print_commit(api, session, "ux_partial_period");
   api->clear_composition(session);
 
-  // U1: 聲調拍好才拍數字＝選字; 無聲調的數字猶是聲調; Tab 後數字＝選字
+  // U1: 聲調拍好才拍數字＝選字; 無聲調的數字猶是聲調; 字母 qwdfzxvy 隨時選字
   drain_commit(api, session);
   api->simulate_key_sequence(session, "tsiah8");
   print_state(api, session, "ux_digit_menu");
@@ -1168,11 +1169,46 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
   drain_commit(api, session);
   api->simulate_key_sequence(session, "tsiah");
-  print_state(api, session, "ux_tab_digit_menu");
-  api->process_key(session, 0xFF09, 0);  // Tab
-  api->simulate_key_sequence(session, "2");
-  print_commit(api, session, "ux_tab_digit");
+  print_state(api, session, "ux_letter_menu");
+  {
+    RIME_STRUCT(RimeContext, labels);
+    if (api->get_context(session, &labels)) {
+      std::cout << "COMMIT\tux_letter_labels\t"
+                << (labels.menu.select_keys ? labels.menu.select_keys : "") << '\n';
+      api->free_context(&labels);
+    }
+  }
+  api->simulate_key_sequence(session, "w");
+  print_commit(api, session, "ux_letter_select");
   api->clear_composition(session);
+  // 無調數字＝聲調（毋是選字）: tsiah + 2 → tsiah2
+  api->simulate_key_sequence(session, "tsiah2");
+  print_state(api, session, "ux_toneless_digit_is_tone");
+  api->clear_composition(session);
+  // Tab 毋閣入選字模式: Tab 後 w 猶原選第 2 个、2 是聲調
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah");
+  api->process_key(session, 0xFF09, 0);
+  print_state(api, session, "ux_tab_no_mode");
+  api->clear_composition(session);
+  // vv 說明：v 是選字鍵，但 vv 開頭照常入說明
+  api->simulate_key_sequence(session, "vvh");
+  print_state(api, session, "ux_vvh_with_select_v");
+  api->clear_composition(session);
+
+  // 全羅＋全句有調：干焦一个候選＝照拍的音（Unikey 式直接送）
+  drain_commit(api, session);
+  api->set_option(session, "full_romanization", true);
+  api->simulate_key_sequence(session, "kio5-tiann2");
+  print_state(api, session, "ux_fullroman_toned");
+  api->simulate_key_sequence(session, " ");
+  print_commit(api, session, "ux_fullroman_toned_commit");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "tsiah-png");
+  print_state(api, session, "ux_fullroman_toneless");
+  api->clear_composition(session);
+  api->set_option(session, "full_romanization", false);
+  drain_commit(api, session);
 
   // U3: Enter 送出帶調號的羅馬字 (漢羅嘛仝款)
   drain_commit(api, session);
@@ -1227,6 +1263,34 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "ux_telex_digit_menu");
   api->simulate_key_sequence(session, "1");
   print_commit(api, session, "ux_telex_digit");
+  api->clear_composition(session);
+  // Telex: 無調嘛是數字選字（數字毋閣是聲調）
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "tsiah");
+  print_state(api, session, "ux_telex_toneless_menu");
+  api->simulate_key_sequence(session, "2");
+  print_commit(api, session, "ux_telex_toneless_digit");
+  api->clear_composition(session);
+  // Telex: 仝一个調鍵連按兩擺＝取消聲調；換別个調鍵＝換調
+  api->simulate_key_sequence(session, "taidd");
+  print_state(api, session, "ux_telex_double_cancel");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "taidv");
+  print_state(api, session, "ux_telex_replace_tone");
+  api->clear_composition(session);
+  // Telex: 毋是台語音節 → 空白送原本拍的英文字母
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "hello ");
+  print_commit(api, session, "ux_telex_restore_hello");
+  api->clear_composition(session);
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "world ");
+  print_commit(api, session, "ux_telex_restore_world");
+  api->clear_composition(session);
+  // 台語音節照常送漢字（毋通還原）
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "taidgiv ");
+  print_commit(api, session, "ux_telex_valid_commit");
   api->clear_composition(session);
   api->destroy_session(session);
   api->finalize();

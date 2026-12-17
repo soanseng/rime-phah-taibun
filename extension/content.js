@@ -14,9 +14,15 @@ let composing = false;    // 頂一擺結果有候選
 let keyBuf = [];          // [{name, raw}] 連續印字鍵的緩衝（引擎無閒時囥等待）
 let inflight = 0;
 
-api.storage.local.get('enabled').then((s) => { enabled = Boolean(s.enabled); }).catch(console.error);
+let scheme = 'phah_taibun';
+api.storage.local.get(['enabled', 'scheme']).then((s) => {
+  enabled = Boolean(s.enabled);
+  scheme = s.scheme || scheme;
+}).catch(console.error);
 api.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !('enabled' in changes)) return;
+  if (area !== 'local') return;
+  if ('scheme' in changes) scheme = changes.scheme.newValue || 'phah_taibun';
+  if (!('enabled' in changes)) return;
   enabled = Boolean(changes.enabled.newValue);
   if (!enabled) abortComposition();
 });
@@ -235,14 +241,13 @@ function render(r) {
   if (!els.cands.isConnected) {
     els.panel.replaceChildren(els.preedit, els.cands, els.foot);
   }
-  const selecting = K.SELECT_PROMPT.test((r.head || '') + (r.body || '') + (r.tail || ''));
-  const strip = (s) => (s || '').replace(K.SELECT_PROMPT, '');
-  const h = document.createElement('span'); h.textContent = strip(r.head);
-  const b = document.createElement('span'); b.textContent = strip(r.body);
-  const t = document.createElement('span'); t.textContent = strip(r.tail);
+  const keys = K.SELECT_KEYS[scheme] ?? K.SELECT_KEYS.phah_taibun;
+  const h = document.createElement('span'); h.textContent = r.head || '';
+  const b = document.createElement('span'); b.textContent = r.body || '';
+  const t = document.createElement('span'); t.textContent = r.tail || '';
   els.preedit.replaceChildren(h, b, t);
-  els.mode.textContent = selecting ? '選字模式' : '候選';
-  els.tip.textContent = selecting ? '按候選頭前的數字揀字，Esc 退出' : '空白鍵送出反白，Tab 後按數字揀別个';
+  els.mode.textContent = '候選';
+  els.tip.textContent = `空白鍵送出反白，候選頭前的鍵（${keys[0]} ${keys[1]}…）揀別个`;
   const page = r.page ?? 0;
   els.pgno.textContent = `第 ${page + 1} 頁`;
   els.prev.disabled = page === 0;
@@ -252,7 +257,7 @@ function render(r) {
     const el = document.createElement('div');
     el.className = 'cand' + (i === r.highlighted ? ' hl' : '');
     const k = document.createElement('span'); k.className = 'k';
-    k.textContent = selecting ? K.SELECT_KEYS[i] ?? '' : (i === r.highlighted ? '␣' : '');
+    k.textContent = keys[i] ?? '';
     const tx = document.createElement('span'); tx.className = 't'; tx.textContent = c.text;
     el.append(k, tx);
     if (c.comment) {

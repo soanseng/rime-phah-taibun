@@ -129,7 +129,6 @@
       .mode.on { border-color: var(--color-green); color: var(--color-green); font-weight: 600; }
       #editor { position: relative; border: 2px solid var(--color-line); border-radius: var(--radius); padding: 16px 18px; min-height: 150px; cursor: text; background: var(--color-surface); box-shadow: 0 8px 24px var(--color-shadow); transition: border-color .15s; }
       #editor:focus { outline: none; border-color: var(--color-green); }
-      #editor.selecting { border-color: var(--color-blue); }
       #editor.idle #out:empty::before { content: "點遮，開始拍羅馬字…"; color: var(--color-muted); }
       #editor:not(:focus) .focus-tip { display: inline-block; }
       .focus-tip { display: none; position: absolute; right: 12px; bottom: 10px; font-size: .78rem; color: var(--color-muted); }
@@ -137,16 +136,12 @@
       #editor:not(.idle) #out:empty { min-height: 0; }
       #preedit { color: var(--color-green); font-size: 1.5rem; white-space: pre-wrap; }
       #preedit .sel { text-decoration: underline; text-underline-offset: 6px; }
-      #editor.selecting #preedit { color: var(--color-blue); }
       .editor-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
       #panel { margin-top: 12px; border: 1px solid var(--color-line); border-radius: 14px; overflow: hidden; background: var(--color-surface); }
       #panel.hidden-empty { display: none; }
       .panel-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--color-surface-alt); border-bottom: 1px solid var(--color-line); font-size: .88rem; color: var(--color-muted); }
       .panel-bar .mode-label { font-weight: 700; color: var(--color-ink); }
       .panel-bar .grow { flex: 1; }
-      #panel.selecting .panel-bar { background: var(--color-blue); color: #fff; border-bottom-color: var(--color-blue); }
-      #panel.selecting .panel-bar .mode-label { color: #fff; }
-      #panel.selecting .panel-bar kbd { color: var(--color-ink); }
       .pager { border: 1px solid var(--color-line); background: var(--color-surface); border-radius: 8px; padding: 2px 10px; cursor: pointer; font-size: .85rem; color: var(--color-ink); }
       .pager:disabled { opacity: .4; cursor: default; }
       #cands { display: grid; grid-template-columns: 1fr; }
@@ -155,12 +150,10 @@
       .cand { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--color-line); min-width: 0; }
       .cand:hover { background: var(--color-surface-alt); }
       .cand .k { flex: none; width: 1.7em; height: 1.7em; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font: 600 .85rem/1 "SFMono-Regular", Consolas, monospace; color: var(--color-muted); border: 1px solid transparent; }
-      #panel.selecting .cand .k { color: #fff; background: var(--color-blue); }
       .cand .t { font-size: 1.25rem; white-space: nowrap; }
       .cand .c { color: var(--color-muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
       .cand.hl { background: rgba(11, 111, 85, .08); }
       .cand.hl .k { border-color: var(--color-green); color: var(--color-green); }
-      #panel.selecting .cand.hl { background: rgba(36, 88, 184, .1); }
       #hint { font-size: .9rem; color: var(--color-muted); margin-top: 12px; }
       kbd { border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .8rem; background: var(--color-surface-alt); }
       .try-credits { font-size: .82rem; color: var(--color-muted); }
@@ -367,7 +360,7 @@
               <button class="mode" id="copy" type="button">複製</button>
               <button class="mode" id="clear" type="button">清空</button>
             </div>
-            <p id="hint">例：<span id="examples"></span>。<kbd>空白鍵</kbd>送出反白的候選；欲揀別个，按 <kbd>Tab</kbd> 進選字模式，才按候選頭前的鍵（<kbd>a</kbd><kbd>s</kbd><kbd>d</kbd><kbd>f</kbd>…），抑是直接點候選。<kbd>[</kbd><kbd>]</kbd>翻頁、<kbd>Esc</kbd>取消。拍 <code>vvh</code> 看全部按鍵。<br />練習：看讀音拍出整句，<kbd>Enter</kbd> 跳下一句；聽寫：聽教典原音拍；考試：干焦看漢羅。拍毋著的字會收入<a href="../study/review/">弱點複習</a>。<br />干焦欲練讀音？共打字區頂懸的「輸出：漢羅」切做<b>「輸出：全羅」</b>，送出的就是台羅（閣切「拼音：POJ」就出白話字，題目的讀音嘛綴咧換），免揀漢字；練習、聽寫、考試攏收羅馬字作答，比的是音節，聲調無算。</p>
+            <p id="hint">例：<span id="examples"></span>。<kbd>空白鍵</kbd>送出反白的候選；欲揀別个，直接按候選頭前的鍵（寫台文：<kbd>q</kbd><kbd>w</kbd><kbd>d</kbd><kbd>f</kbd>…，台語拼音用袂著的字母；Telex：<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>…），抑是直接點候選。<kbd>[</kbd><kbd>]</kbd>翻頁、<kbd>Esc</kbd>取消。拍 <code>vvh</code> 看全部按鍵。<br />練習：看讀音拍出整句，<kbd>Enter</kbd> 跳下一句；聽寫：聽教典原音拍；考試：干焦看漢羅。拍毋著的字會收入<a href="../study/review/">弱點複習</a>。<br />干焦欲練讀音？共打字區頂懸的「輸出：漢羅」切做<b>「輸出：全羅」</b>，送出的就是台羅（閣切「拼音：POJ」就出白話字，題目的讀音嘛綴咧換），免揀漢字；練習、聽寫、考試攏收羅馬字作答，比的是音節，聲調無算。</p>
             <section id="records" class="hidden" aria-label="練習記錄">
               <p id="rec-summary"></p>
               <p class="rec-more">檢定練習（推薦用字、造句、變調…）的進度佮備份，請看<a href="../study/">檢定練習總覽</a>；拍毋著的字佇<a href="../study/review/">弱點複習</a>。</p>
@@ -503,10 +496,8 @@ const keyName = (ev) => {
 
 // ---- state ----
 const UNHANDLED = 3; // api.cpp: COMMITTED, ACCEPTED, REJECTED, UNHANDLED
-// Tab 選字模式：phah_taibun_input.lua 共提示寫入 segment prompt（顯示佇 preedit 尾）；
-// 揀字鍵 = phah_taibun_input.lua SELECTION_KEYS（schema menu/alternative_select_keys）
-const SELECT_PROMPT = /〔選字[^〕]*〕/;
-const SELECT_KEYS = 'asdfghjkl;';
+// 揀字鍵 = schema menu/alternative_select_keys（phah_taibun_input.lua 隨時處理，無選字模式）
+// SCHEMES[scheme].selectKeys 佇下底
 const editor = $('editor'), panel = $('panel');
 let practice = null; // initPractice() 佇 modes 了後建立
 
@@ -514,26 +505,21 @@ function render(r) {
   if (typeof r === 'string') r = JSON.parse(r); // selectCandidateOnCurrentPage/changePage 回傳未 parse 的 JSON
   if ('committed' in r) { out.textContent += r.committed; practice?.update(out.textContent); }
   const composing = Boolean(r.candidates);
-  const selecting = composing && SELECT_PROMPT.test((r.head || '') + (r.body || '') + (r.tail || ''));
-  editor.classList.toggle('selecting', selecting);
   editor.classList.toggle('idle', !composing && out.textContent === '');
-  panel.classList.toggle('selecting', selecting);
   panel.classList.toggle('hidden-empty', !composing);
   if (!composing) {
     preedit.replaceChildren();
     candsEl.replaceChildren();
     return r;
   }
-  const strip = (s) => (s || '').replace(SELECT_PROMPT, '');
-  const h = document.createElement('span'); h.textContent = strip(r.head);
-  const b = document.createElement('span'); b.className = 'sel'; b.textContent = strip(r.body);
-  const t = document.createElement('span'); t.textContent = strip(r.tail);
+  const h = document.createElement('span'); h.textContent = r.head || '';
+  const b = document.createElement('span'); b.className = 'sel'; b.textContent = r.body || '';
+  const t = document.createElement('span'); t.textContent = r.tail || '';
   preedit.replaceChildren(h, b, t);
 
-  $('panel-mode').textContent = selecting ? '選字模式' : '候選';
-  $('panel-tip').innerHTML = selecting
-    ? '按候選頭前的鍵揀字，<kbd>Esc</kbd> 退出'
-    : '<kbd>空白</kbd> 送出反白，<kbd>Tab</kbd> 揀別个';
+  const keys = SCHEMES[scheme].selectKeys;
+  $('panel-mode').textContent = '候選';
+  $('panel-tip').innerHTML = `<kbd>空白</kbd> 送出反白，候選頭前的鍵（<kbd>${keys[0]}</kbd><kbd>${keys[1]}</kbd>…）揀別个`;
   const page = r.page ?? 0;
   $('pg-no').textContent = `第 ${page + 1} 頁`;
   $('pg-prev').disabled = page === 0;
@@ -547,8 +533,8 @@ function render(r) {
     el.setAttribute('role', 'option');
     el.setAttribute('aria-selected', String(i === r.highlighted));
     const k = document.createElement('span'); k.className = 'k';
-    // 選字模式：顯示揀字鍵；一般模式：反白的候選標「␣」（空白鍵送出）
-    k.textContent = selecting ? SELECT_KEYS[i] ?? '' : (i === r.highlighted ? '␣' : '');
+    // 逐个候選攏標伊的揀字鍵（隨時有效）
+    k.textContent = keys[i] ?? '';
     const t2 = document.createElement('span'); t2.className = 't'; t2.textContent = c.text;
     el.append(k, t2);
     if (c.comment) { const cc = document.createElement('span'); cc.className = 'c'; cc.textContent = c.comment.trim(); el.append(cc); }
@@ -633,10 +619,12 @@ practice = initPractice({
 const SCHEMES = {
   phah_taibun: {
     label: '方案：寫台文',
+    selectKeys: 'qwdfzxvy',
     examples: '<code>goasitaioanlang</code>、<code>chiahpng</code>、<code>chhit-tho</code>（數字是聲調：<code>tsiah8</code>）',
   },
   phah_taibun_telex: {
     label: '方案：Telex',
+    selectKeys: '12345678',
     examples: '<code>ziahvpngw</code>＝食飯、<code>guavsiwtaidoandlangd</code>＝我是台灣人（<code>x</code>=1/4 <code>v</code>=2/8 <code>y</code>=3 <code>d</code>=5 <code>w</code>=7 <code>q</code>=9，<code>z</code>=ts）',
   },
 };

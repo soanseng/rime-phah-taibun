@@ -386,7 +386,7 @@ def test_invalid_input_offers_verbatim_at_slot_zero(real_rime_states):
     state = real_rime_states["invalid_input"]
     candidates = state["candidates"]
     assert candidates, "invalid input must still produce candidates"
-    assert candidates[0]["text"] == "xqzv"
+    assert candidates[0]["text"] == "brcr"
 
 
 def test_unknown_phrase_with_hyphen_break_composes_per_syllable(real_rime_states):
@@ -413,7 +413,7 @@ def test_word_by_word_selection_commits_chosen_hanzi(real_rime_states):
     """Full OOD journey: pick 橋 for kio, then 鼎 for tiann, output 橋鼎.
 
     Tone is chosen by choosing the word: each syllable is selected
-    individually (Tab + asdf). Picking the candidate that spans the whole
+    individually (select letters qwdfzxvy). Picking the candidate that spans the whole
     input commits it (standard Rime), so after 橋 the composition holds only
     tiann, whose menu offers 鼎; the output is exactly the picked characters.
     """
@@ -922,8 +922,8 @@ def test_liantua_full_romanization_commit_has_word_boundaries(real_rime_states):
     assert "thè-tsiú" in words and "liáu-āu" in words, commit
 
 
-def test_full_roman_tab_selection_keeps_composition(real_rime_states):
-    """全羅模式句中 Tab 選字不得送出: confirm 進組句, Space 才整句上屏.
+def test_full_roman_mid_selection_keeps_composition(real_rime_states):
+    """全羅模式句中選字不得送出: confirm 進組句, Space 才整句上屏.
 
     Regression for v0.8.0: selection mode in 全羅 mode force-committed the
     picked word's romanization and cleared the remaining input.
@@ -947,7 +947,7 @@ def test_full_roman_tab_selection_keeps_composition(real_rime_states):
 
 
 def test_manual_mix_marked_word_roman_rest_hanzi(real_rime_states):
-    """手動漢羅: Tab 反白候選按 \\ 標記該詞為羅馬字, 其餘詞維持漢字.
+    """手動漢羅: ↑↓ 反白候選按 \\ 標記該詞為羅馬字, 其餘詞維持漢字.
 
     Marking mid-sentence must not commit; Space assembles the mixed text
     with a space between roman and hanzi segments.
@@ -1078,7 +1078,8 @@ def test_telex_x_tone_key_resolves_through_processor(real_rime_states):
     assert "伊" in ix, ix
     # 鴨 佇 ah4 選單頭頁 (教育部詞條調懸了後, 押/抑 排較頭前): 驗 x 確實轉做第 4 調。
     assert real_rime_states["telex_ahx"]["preedit"] == "ah4"
-    ahx = [c["text"] for c in real_rime_states["telex_ahx"]["candidates"][:10]]
+    ahx = [c["text"] for c in real_rime_states["telex_ahx"]["candidates"]]
+    ahx += [c["text"] for c in real_rime_states["telex_ahx_p2"]["candidates"]]
     assert "鴨" in ahx, ahx
     tsiohx = [c["text"] for c in real_rime_states["telex_tsiohx"]["candidates"][:5]]
     assert "借" in tsiohx, tsiohx
@@ -1111,7 +1112,7 @@ def test_moe_entries_reachable_via_toneless_poj(real_rime_states):
 
 
 def test_telex_toned_poj_resolves(real_rime_states):
-    """Telex 方案帶調 POJ (chhia1) 直接命中."""
+    """Telex 方案 POJ 拼法加調鍵 (chhiax = chhia1) 直接命中(Telex 數字是選字鍵)."""
     state = real_rime_states["telex_chhia1"]
     texts = [c["text"] for c in state["candidates"]]
     assert "車" in texts[:10], texts
@@ -1335,6 +1336,12 @@ def test_emoji_group1_browsable_and_selectable(real_rime_states):
     assert any(t in texts for t in ("😀", "😄", "😁")), texts
 
 
+def test_select_letter_picks_in_emoji_menu(real_rime_states):
+    """`e 分類選單: 選字字母照常揀(選單查詢是數字, 字母毋免讓)."""
+    group = _texts(real_rime_states["emoji_group1"])
+    assert real_rime_states["emoji_group1_letter_pick"]["commit"] == group[1]
+
+
 def test_skin_tone_emoji_survives_category_paging(real_rime_states):
     """People & Body category exposes a skin-tone candidate after paging."""
     state = real_rime_states["emoji_group2_skin_tone"]
@@ -1381,9 +1388,12 @@ def _texts(state):
 
 
 def test_semicolon_is_punctuation_not_the_tenth_candidate(real_rime_states):
-    """`;` used to be select key 10: with a full menu li2ho2 + semicolon sent the tenth candidate."""
+    """`;` used to be select key 10: with a full menu li2ho2 + semicolon sent the tenth candidate.
+
+    The page is full (8 = every select key) so a stray select binding on `;` would fire.
+    """
     menu = real_rime_states["ux_li2ho2"]
-    assert menu["count"] == 10, menu
+    assert menu["count"] == 8, menu
     assert real_rime_states["ux_semicolon"]["commit"] == "你好\uff1b"
 
 
@@ -1404,9 +1414,31 @@ def test_digit_after_a_finished_tone_selects_that_candidate(real_rime_states):
     assert real_rime_states["ux_digit_is_tone"]["preedit"] == "tai2"
 
 
-def test_tab_then_digit_selects_that_candidate(real_rime_states):
-    menu = _texts(real_rime_states["ux_tab_digit_menu"])
-    assert real_rime_states["ux_tab_digit"]["commit"] == menu[1]
+def test_select_letters_pick_without_a_mode(real_rime_states):
+    """標準模式選字毋免 Tab: qwdfzxvy 是 TL/POJ 拼袂出來的字母, 隨時選字.
+
+    無調拍字的人(tsiah)數字會變聲調, 干焦字母揀會著; 一頁 8 个, 逐个攏有鍵.
+    """
+    menu = _texts(real_rime_states["ux_letter_menu"])
+    assert real_rime_states["ux_letter_labels"]["commit"] == "qwdfzxvy"
+    assert real_rime_states["ux_letter_menu"]["count"] <= 8
+    assert real_rime_states["ux_letter_select"]["commit"] == menu[1]
+    # 無調後壁的數字猶是聲調
+    assert real_rime_states["ux_toneless_digit_is_tone"]["preedit"] == "tsiah2"
+    # Tab 毋閣是選字模式: 組字猶在、無提示
+    tab = real_rime_states["ux_tab_no_mode"]
+    assert tab["count"] > 0 and "選字" not in tab["preedit"], tab
+    # v 是選字鍵, 毋過 vv 開頭的說明照常
+    assert real_rime_states["ux_vvh_with_select_v"]["count"] > 0
+
+
+def test_full_romanization_with_every_tone_typed_offers_only_the_typed_sound(real_rime_states):
+    """全羅+逐音節攏有調: 結果已經確定, 干焦一个候選(字典無的詞嘛會使), 空白直接送."""
+    toned = real_rime_states["ux_fullroman_toned"]
+    assert toned["count"] == 1, toned
+    assert _nfc(real_rime_states["ux_fullroman_toned_commit"]["commit"]).lower() in ("kiô-tiánn", "kiô tiánn")
+    # 無調猶原愛候選(愛字典補聲調)
+    assert real_rime_states["ux_fullroman_toneless"]["count"] > 1
 
 
 def test_enter_commits_typed_romanization_in_han_lo_mode(real_rime_states):
@@ -1447,3 +1479,24 @@ def test_ctrl_backspace_deletes_a_whole_syllable(real_rime_states):
 def test_telex_digit_after_tone_key_selects(real_rime_states):
     menu = _texts(real_rime_states["ux_telex_digit_menu"])
     assert real_rime_states["ux_telex_digit"]["commit"] == menu[0]
+
+
+def test_telex_digits_always_select(real_rime_states):
+    """Telex 的聲調佇字母, 數字專門選字: 無調 tsiah 後按 2 選第 2 个."""
+    menu = _texts(real_rime_states["ux_telex_toneless_menu"])
+    assert real_rime_states["ux_telex_toneless_menu"]["count"] <= 8
+    assert real_rime_states["ux_telex_toneless_digit"]["commit"] == menu[1]
+
+
+def test_telex_same_tone_key_twice_cancels_and_another_replaces(real_rime_states):
+    """越南文 Telex 習慣: 仝調鍵連按=取消聲調, 換調鍵=換調."""
+    assert real_rime_states["ux_telex_double_cancel"]["preedit"] == "tai"
+    assert real_rime_states["ux_telex_replace_tone"]["preedit"] == "tai2"
+
+
+def test_telex_non_taigi_word_restores_typed_letters(real_rime_states):
+    """毋是台語音節的字(英文)空白送出原本拍的字母, 毋是漢字碎片."""
+    assert real_rime_states["ux_telex_restore_hello"]["commit"] == "hello"
+    assert real_rime_states["ux_telex_restore_world"]["commit"] == "world"
+    valid = real_rime_states["ux_telex_valid_commit"]["commit"]
+    assert valid in ("台語", "臺語"), valid

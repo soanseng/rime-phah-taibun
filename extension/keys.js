@@ -43,8 +43,8 @@ globalThis.PhahKeys = {
   keyName,
   isPrintable,
   shouldIntercept,
-  SELECT_PROMPT: /〔選字[^〕]*〕/,
-  SELECT_KEYS: '1234567890',
+  // 揀字鍵 = schema menu/alternative_select_keys（隨時有效，無選字模式）
+  SELECT_KEYS: { phah_taibun: 'qwdfzxvy', phah_taibun_telex: '12345678' },
   UNHANDLED: 3, // api.cpp: COMMITTED, ACCEPTED, REJECTED, UNHANDLED
 };
 })();
