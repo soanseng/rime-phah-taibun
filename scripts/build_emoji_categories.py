@@ -83,7 +83,9 @@ def lua_quote(text: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True, help="path to emoji-test.txt")
+    parser.add_argument(
+        "--input", type=Path, required=True, help="path to emoji-test.txt"
+    )
     parser.add_argument("--version", default="15.1", help="emoji-test.txt version")
     args = parser.parse_args()
 
@@ -111,8 +113,8 @@ def main() -> int:
         "-- DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.",
         "--",
         "-- Permission is hereby granted, free of charge, to any person obtaining a",
-        '-- copy of data files and any associated documentation (the "Data Files") or',
-        '-- software and any associated documentation (the "Software") to deal in',
+        "-- copy of data files and any associated documentation (the \"Data Files\") or",
+        "-- software and any associated documentation (the \"Software\") to deal in",
         "-- the Data Files or Software without restriction, including without limitation",
         "-- the rights to use, copy, modify, merge, publish, distribute, and/or sell",
         "-- copies of the Data Files or Software, and to permit persons to whom the",
@@ -121,7 +123,7 @@ def main() -> int:
         "-- Software, or (b) this copyright and permission notice appear in associated",
         "-- Documentation.",
         "--",
-        '-- THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY',
+        "-- THE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY",
         "-- KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF",
         "-- MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF",
         "-- THIRD PARTY RIGHTS.",
