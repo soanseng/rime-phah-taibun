@@ -2,7 +2,7 @@
 title: 台語詞 Emoji：囡仔 👶、落雨 🌧️ 按怎來--ê
 date: 2026-12-17
 tags: [技術分享, 輸入法, 語料資料]
-summary: 拍「囡仔」後壁綴一个 👶，看起來簡單，其實愛手工一个一个揣。講寫台文ê 549 个台語詞 Emoji 按怎審核、按怎查證、按怎用真引擎驗證，kah有ê做bē到ê。
+summary: 拍「囡仔」後壁綴一个 👶，看起來簡單，其實愛手工一个一个揣。講寫台文ê 566 个台語詞 Emoji 按怎審核、按怎查證、按怎用真引擎驗證，kah有ê做bē到ê。
 order: 8
 ---
 
@@ -12,7 +12,7 @@ order: 8
 
 Tsit个功能是 [rime-emoji](https://github.com/rime/rime-emoji) 做--ê，伊ê詞表有約 4,669 條，lóng是華語詞：西瓜、冰、加油。台語詞「囡仔」「落雨」「日頭」「厝」，伊lóng m̄識，所以以早拍 `gin-a`，有「囡仔」，毋過後壁空空。
 
-寫台文就家己補一份：`opencc/emoji_taigi.txt`，hōo引擎kah rime-emoji 一齊載入。Tsit-má有 549 个詞。
+寫台文就家己補一份：`opencc/emoji_taigi.txt`，hōo引擎kah rime-emoji 一齊載入。Tsit-má有 566 个詞。
 
 ![打 tai5-uan5，候選後壁有旗幟 Emoji，按 f 送出](/assets/img/guide/emoji-word.svg)
 
