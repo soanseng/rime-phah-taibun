@@ -58,6 +58,8 @@ git submodule update --init --recursive
 
 ## 一鍵包：`PhahTaiBun-Trime.zip`／`PhahTaiBun-Trime-liur.zip`
 
+![Android 一鍵包動畫：裝前端並啟用、下載一鍵包、解壓到 Rime 使用者資料夾、在 App 裡重新部署、在方案清單選寫台文](assets/img/guide/android-deploy.svg)
+
 先用下表裝好一個前端——**同文 Trime 不是手機內建，要自己安裝**：在 [F-Droid](https://f-droid.org/packages/com.osfans.trime) 安裝可以自動更新，或到 [同文自己的 Releases](https://github.com/osfans/trime/releases) 下載 APK 手動裝；裝完在系統設定啟用該輸入法。
 
 然後從 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) 下載其中一種包，解壓到 **Rime 使用者資料夾**根目錄（見下節），再在 App 裡重新部署。**兩種包，自己選**：

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 564" role="img" aria-labelledby="t d">
+  <title id="t">Android 一鍵包：五步裝好</title>
+  <desc id="d">1. 裝前端並啟用（同文 Trime（F-Droid 或同文 Releases）；裝完在系統設定啟用）；2. 下載一鍵包（Releases 的 PhahTaiBun-Trime.zip（要嘸蝦米改抓 -liur.zip））；3. 解壓到 Rime 使用者資料夾（用 App 顯示的路徑；Android 11+ 多數檔案總管進不了 Android/data）；4. 在 App 裡重新部署（同文選單 → 重新部署）；5. 在方案清單選「寫台文(台)」（Android 不是按 F4；選好就能打 gua beh khi）。想省事：直接裝客製 APK「寫台文 Trime」，方案已預裝，不必找檔案、不必重新部署</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .a { animation-duration: 12.5s; animation-iteration-count: infinite; animation-timing-function: linear; }
+    @keyframes t0 { 0%, 0% { opacity: 0.28; } 0%, 97% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes h0 { 0%, 0% { fill: #f5f7f5; stroke: #e3e7e4; } 0%, 15.2% { fill: #e6f2ed; stroke: #0b6f55; } 15.7%, 100% { fill: #f5f7f5; stroke: #e3e7e4; } }
+    @keyframes t1 { 0%, 14.7% { opacity: 0.28; } 15.2%, 97% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes h1 { 0%, 14.7% { fill: #f5f7f5; stroke: #e3e7e4; } 15.2%, 30.4% { fill: #e6f2ed; stroke: #0b6f55; } 30.9%, 100% { fill: #f5f7f5; stroke: #e3e7e4; } }
+    @keyframes t2 { 0%, 29.9% { opacity: 0.28; } 30.4%, 97% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes h2 { 0%, 29.9% { fill: #f5f7f5; stroke: #e3e7e4; } 30.4%, 45.6% { fill: #e6f2ed; stroke: #0b6f55; } 46.1%, 100% { fill: #f5f7f5; stroke: #e3e7e4; } }
+    @keyframes t3 { 0%, 45.1% { opacity: 0.28; } 45.6%, 97% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes h3 { 0%, 45.1% { fill: #f5f7f5; stroke: #e3e7e4; } 45.6%, 60.8% { fill: #e6f2ed; stroke: #0b6f55; } 61.3%, 100% { fill: #f5f7f5; stroke: #e3e7e4; } }
+    @keyframes t4 { 0%, 60.3% { opacity: 0.28; } 60.8%, 97% { opacity: 1; } 100% { opacity: 0.28; } }
+    @keyframes h4 { 0%, 60.3% { fill: #f5f7f5; stroke: #e3e7e4; } 60.8%, 76% { fill: #e6f2ed; stroke: #0b6f55; } 76.5%, 100% { fill: #f5f7f5; stroke: #e3e7e4; } }
+    .t0 { animation-name: t0; } .h0 { animation-name: h0; opacity: 1; }
+    .t1 { animation-name: t1; } .h1 { animation-name: h1; opacity: 1; }
+    .t2 { animation-name: t2; } .h2 { animation-name: h2; opacity: 1; }
+    .t3 { animation-name: t3; } .h3 { animation-name: h3; opacity: 1; }
+    .t4 { animation-name: t4; } .h4 { animation-name: h4; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .a[class*="h"] { fill: #e6f2ed; stroke: #0b6f55; } }
+  </style>
+  <rect width="720" height="564" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">Android 一鍵包：五步裝好</text>
+  <g class="a t0"><rect class="a h0" x="24" y="64" width="672" height="74" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/><circle cx="58" cy="101" r="19" fill="#0b6f55"/><text x="58" y="108" text-anchor="middle" class="cap" style="fill:#fff">1</text><text x="94" y="96" class="cand" style="font-weight:700">裝前端並啟用</text><text x="94" y="122" class="gloss">同文 Trime（F-Droid 或同文 Releases）；裝完在系統設定啟用</text></g>
+  <g class="a t1"><rect class="a h1" x="24" y="150" width="672" height="74" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/><circle cx="58" cy="187" r="19" fill="#0b6f55"/><text x="58" y="194" text-anchor="middle" class="cap" style="fill:#fff">2</text><text x="94" y="182" class="cand" style="font-weight:700">下載一鍵包</text><text x="94" y="208" class="gloss">Releases 的 PhahTaiBun-Trime.zip（要嘸蝦米改抓 -liur.zip）</text></g>
+  <g class="a t2"><rect class="a h2" x="24" y="236" width="672" height="74" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/><circle cx="58" cy="273" r="19" fill="#0b6f55"/><text x="58" y="280" text-anchor="middle" class="cap" style="fill:#fff">3</text><text x="94" y="268" class="cand" style="font-weight:700">解壓到 Rime 使用者資料夾</text><text x="94" y="294" class="gloss">用 App 顯示的路徑；Android 11+ 多數檔案總管進不了 Android/data</text></g>
+  <g class="a t3"><rect class="a h3" x="24" y="322" width="672" height="74" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/><circle cx="58" cy="359" r="19" fill="#0b6f55"/><text x="58" y="366" text-anchor="middle" class="cap" style="fill:#fff">4</text><text x="94" y="354" class="cand" style="font-weight:700">在 App 裡重新部署</text><text x="94" y="380" class="gloss">同文選單 → 重新部署</text></g>
+  <g class="a t4"><rect class="a h4" x="24" y="408" width="672" height="74" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/><circle cx="58" cy="445" r="19" fill="#0b6f55"/><text x="58" y="452" text-anchor="middle" class="cap" style="fill:#fff">5</text><text x="94" y="440" class="cand" style="font-weight:700">在方案清單選「寫台文(台)」</text><text x="94" y="466" class="gloss">Android 不是按 F4；選好就能打 gua beh khi</text></g>
+  <text x="24" y="538" class="note">想省事：直接裝客製 APK「寫台文 Trime」，方案已預裝，不必找檔案、不必重新部署</text>
+</svg>

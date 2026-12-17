@@ -337,6 +337,38 @@ SCENES: list[Scene] = [
 ]
 
 
+@dataclass
+class Step:
+    title: str
+    detail: str
+
+
+@dataclass
+class StepsScene:
+    """步驟圖：步驟一格一格亮起來，最後全部亮著停一下（沒有假的手機畫面，只畫手冊寫的步驟）。"""
+
+    slug: str
+    title: str
+    steps: list[Step]
+    foot: str
+
+
+STEP_SCENES: list[StepsScene] = [
+    StepsScene(
+        "android-deploy",
+        "Android 一鍵包：五步裝好",
+        [
+            Step("裝前端並啟用", "同文 Trime（F-Droid 或同文 Releases）；裝完在系統設定啟用"),
+            Step("下載一鍵包", "Releases 的 PhahTaiBun-Trime.zip（要嘸蝦米改抓 -liur.zip）"),
+            Step("解壓到 Rime 使用者資料夾", "用 App 顯示的路徑；Android 11+ 多數檔案總管進不了 Android/data"),
+            Step("在 App 裡重新部署", "同文選單 → 重新部署"),
+            Step("在方案清單選「寫台文(台)」", "Android 不是按 F4；選好就能打 gua beh khi"),
+        ],
+        "想省事：直接裝客製 APK「寫台文 Trime」，方案已預裝，不必找檔案、不必重新部署",
+    ),
+]
+
+
 def _fmt(x: float) -> str:
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
@@ -399,6 +431,61 @@ def render(scene: Scene) -> str:
   <path d="M{WIN_X} {WIN_Y + 28} H{W - WIN_X}" stroke="{LINE}"/>
   <circle cx="{WIN_X + 18}" cy="{WIN_Y + 14}" r="5" fill="#d9ddda"/><circle cx="{WIN_X + 35}" cy="{WIN_Y + 14}" r="5" fill="#d9ddda"/><circle cx="{WIN_X + 52}" cy="{WIN_Y + 14}" r="5" fill="#d9ddda"/>
 {chr(10).join(groups)}
+</svg>
+"""
+
+
+STEP_H = 86
+
+
+def render_steps(scene: StepsScene) -> str:
+    n = len(scene.steps)
+    hold = 3.0
+    per = 1.9
+    total = per * n + hold
+    height = 64 + n * STEP_H + 70
+    css: list[str] = []
+    body: list[str] = []
+    for i, st in enumerate(scene.steps):
+        on = i * per / total * 100
+        css.append(
+            f"@keyframes t{i} {{ 0%, {_fmt(max(on - 0.5, 0))}% {{ opacity: 0.28; }} {_fmt(on)}%, 97% {{ opacity: 1; }} 100% {{ opacity: 0.28; }} }}"
+        )
+        css.append(
+            f"@keyframes h{i} {{ 0%, {_fmt(max(on - 0.5, 0))}% {{ fill: {ALT}; stroke: {LINE}; }} {_fmt(on)}%, {_fmt((i + 1) * per / total * 100)}% {{ fill: {SOFT}; stroke: {GREEN}; }} {_fmt(min((i + 1) * per / total * 100 + 0.5, 100))}%, 100% {{ fill: {ALT}; stroke: {LINE}; }} }}"
+        )
+        y = 64 + i * STEP_H
+        body.append(
+            f'  <g class="a t{i}">'
+            f'<rect class="a h{i}" x="{WIN_X}" y="{y}" width="{W - 2 * WIN_X}" height="{STEP_H - 12}" rx="12" fill="{ALT}" stroke="{LINE}"/>'
+            f'<circle cx="{WIN_X + 34}" cy="{y + 37}" r="19" fill="{GREEN}"/>'
+            f'<text x="{WIN_X + 34}" y="{y + 44}" text-anchor="middle" class="cap" style="fill:#fff">{i + 1}</text>'
+            f'<text x="{WIN_X + 70}" y="{y + 32}" class="cand" style="font-weight:700">{escape(st.title)}</text>'
+            f'<text x="{WIN_X + 70}" y="{y + 58}" class="gloss">{escape(st.detail)}</text>'
+            "</g>"
+        )
+    css_text = "\n    ".join(css)
+    anim = "\n    ".join(
+        f".t{i} {{ animation-name: t{i}; }} .h{i} {{ animation-name: h{i}; opacity: 1; }}" for i in range(n)
+    )
+    desc = "；".join(f"{i + 1}. {st.title}（{st.detail}）" for i, st in enumerate(scene.steps)) + "。" + scene.foot
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" role="img" aria-labelledby="t d">
+  <title id="t">{escape(scene.title)}</title>
+  <desc id="d">{escape(desc)}</desc>
+  <style>
+    text {{ font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: {INK}; }}
+    .ttl {{ font-size: 21px; font-weight: 700; fill: {GREEN}; }}
+    .cand {{ font-size: 21px; }} .gloss {{ font-size: 15px; fill: {MUTED}; }}
+    .cap {{ font-size: 20px; font-weight: 700; }} .note {{ font-size: 17px; }}
+    .a {{ animation-duration: {_fmt(total)}s; animation-iteration-count: infinite; animation-timing-function: linear; }}
+    {css_text}
+    {anim}
+    @media (prefers-reduced-motion: reduce) {{ .a {{ animation: none; opacity: 1; }} .a[class*="h"] {{ fill: {SOFT}; stroke: {GREEN}; }} }}
+  </style>
+  <rect width="{W}" height="{height}" rx="18" fill="#fff"/>
+  <text x="{WIN_X}" y="40" class="ttl">{escape(scene.title)}</text>
+{chr(10).join(body)}
+  <text x="{WIN_X}" y="{height - 26}" class="note">{escape(scene.foot)}</text>
 </svg>
 """
 
@@ -472,9 +559,8 @@ def main() -> int:
     args = parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stale = []
-    for scene in SCENES:
+    for scene, svg in [(sc, render(sc)) for sc in SCENES] + [(sc, render_steps(sc)) for sc in STEP_SCENES]:
         path = OUT_DIR / f"{scene.slug}.svg"
-        svg = render(scene)
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != svg:
                 stale.append(path.name)
