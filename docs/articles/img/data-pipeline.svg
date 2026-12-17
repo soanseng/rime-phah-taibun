@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img" aria-labelledby="t d">
   <title id="t">寫台文字典的資料管線</title>
-  <desc id="d">辭典資料佮七份語料入來。語料先抽詞頻，辭典轉做主字典、算權重。閣補術語、地名、讀文章、國教院審核過的詞，加詞組佮輕聲，照審核表統一用字，保證長詞不敗。驗證過關才產生字典、搭配表、同字異音提示佮網頁精簡字典。</desc>
+  <desc id="d">辭典資料佮七份語料入來。語料先抽詞頻，辭典轉做主字典、算權重。閣補術語、地名、讀文章、國教院有辭典佐證的詞，加詞組佮輕聲，照用字表統一用字，保證長詞不敗。驗證過關才產生字典、搭配表、同字異音提示佮網頁精簡字典。</desc>
   <style>
     text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
     .muted { fill: #5b6560; }
@@ -41,7 +41,7 @@
 
   <rect x="24" y="360" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
   <text x="42" y="390" class="name">補詞</text>
-  <text x="42" y="416" class="note">學科術語、地名、讀文章官方讀音、國教院審核過的詞</text>
+  <text x="42" y="416" class="note">學科術語、地名、讀文章官方讀音、國教院有辭典佐證的詞</text>
 
   <rect x="24" y="460" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
   <text x="42" y="490" class="name">詞組、輕聲</text>
@@ -49,7 +49,7 @@
 
   <rect x="24" y="560" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
   <text x="42" y="590" class="name">統一用字、長詞不敗</text>
-  <text x="42" y="616" class="note">照審核表換推薦寫法；整詞權重 ≥ 1.2 × 拆開加起來</text>
+  <text x="42" y="616" class="note">照用字表換推薦寫法；整詞權重 ≥ 1.2 × 拆開加起來</text>
 
   <rect x="24" y="660" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
   <text x="42" y="690" class="name">驗證</text>
