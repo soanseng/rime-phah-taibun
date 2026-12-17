@@ -1,5 +1,5 @@
 ---
-title: 佮 TaigiKeyboard 比較：Rime 方案 kah 全平台 App
+title: 台語輸入法比較：寫台文 Rime 方案 kah TaigiKeyboard 全平台 App
 date: 2026-12-17
 tags: [輸入法, 技術分享]
 summary: TaigiKeyboard 台語齒盤是另外一套開源台語輸入法，iPhone、Android、桌機、瀏覽器lóng有正式版，做kah真用心，阮真推薦。Tsit篇讀伊ê原始碼，講兩套ê架構差tī佗、寫台文做Rime方案ê特色，koh講伊做kah好ê所在。
