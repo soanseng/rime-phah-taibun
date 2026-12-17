@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>開發者心得：用 AI 一面學台文，一面做輸入法｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="十外冬前想beh寫台語輸入法，失敗矣。Tsit-má有 AI，我一面學台文、一面做寫台文。Tsit篇講按怎kah AI 做伙做、佗位ài信伊、佗位bē使信伊，kah一面拍字一面修車ê日子。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/dev-notes/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="開發者心得：用 AI 一面學台文，一面做輸入法｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="十外冬前想beh寫台語輸入法，失敗矣。Tsit-má有 AI，我一面學台文、一面做寫台文。Tsit篇講按怎kah AI 做伙做、佗位ài信伊、佗位bē使信伊，kah一面拍字一面修車ê日子。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/dev-notes/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="開發者心得：用 AI 一面學台文，一面做輸入法｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="十外冬前想beh寫台語輸入法，失敗矣。Tsit-má有 AI，我一面學台文、一面做寫台文。Tsit篇講按怎kah AI 做伙做、佗位ài信伊、佗位bē使信伊，kah一面拍字一面修車ê日子。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/dev-notes/",
+  "url": "https://taigi.anatomind.com/articles/dev-notes/",
+  "headline": "開發者心得：用 AI 一面學台文，一面做輸入法",
+  "description": "十外冬前想beh寫台語輸入法，失敗矣。Tsit-má有 AI，我一面學台文、一面做寫台文。Tsit篇講按怎kah AI 做伙做、佗位ài信伊、佗位bē使信伊，kah一面拍字一面修車ê日子。",
+  "datePublished": "2026-12-17",
+  "inLanguage": "nan",
+  "keywords": [
+    "AI",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "開發者心得：用 AI 一面學台文，一面做輸入法",
+        "item": "https://taigi.anatomind.com/articles/dev-notes/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>開發者心得：用 AI 一面學台文，一面做輸入法</h1>
+          <p class="art-meta"><time datetime="2026-12-17">2026-12-17</time><a class="art-tag" href="../?tag=AI">AI</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">十外冬前想beh寫台語輸入法，失敗矣。Tsit-má有 AI，我一面學台文、一面做寫台文。Tsit篇講按怎kah AI 做伙做、佗位ài信伊、佗位bē使信伊，kah一面拍字一面修車ê日子。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>十外冬前失敗ê輸入法</h2>
+<p>我本底lóng用嘸蝦米，用kah真慣勢；Linux、Windows、Mac mā用 Rime 用真濟冬。十外冬前，我iáu真菜ê時陣，掠準家己ē曉寫一个台語輸入法，hit陣失敗矣。</p>
+<p>Tsit-má有 AI，台語ê資源mā一年比一年濟，我就koh寫一擺，寫一个家己ē用ê。家己拍字ê艱苦、學台文ê艱苦，lóng囥tī tsit个輸入法內底，一面開發、一面重學。</p>
+<p>另外一爿，真濟台語文學冊tsiânn讚，漢羅看有，拼音suah bē曉。想beh學，就ài一字一字查；倒轉來看白話字、台羅ê時，koh想beh緊知影意思。所以我kā輸入法ê字典提--來，做網站ê轉換、詞彙查詢；想beh問文法kám ē使mā整理做伙，就koh做文法筆記。</p>
+<h2>一路行來</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>時間</th>
+<th>做了siánn-mih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-03</td>
+<td>頭一工就有ē拍ê版本：Rime 方案、字典、漢羅轉換</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td>Telex 調鍵方案、Android 一鍵包、用文章考輸入法ê準確度</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td>改名寫台文；網頁試拍、轉換、詞彙、文法頁；瀏覽器擴充功能；讀文章</td>
+</tr>
+<tr>
+<td>2026-12</td>
+<td>國教院語料、組句搭配表、同字異音提示、AI 台文檢查、文章專區</td>
+</tr>
+</tbody>
+</table></div>
+<p>Git 紀錄有四百外个 commit，分佈tī 42 工。M̄是逐工lóng leh寫，是有時間、有問題tsiah做一陣。</p>
+<h2>我kah AI 按怎分工</h2>
+<p>程式差不多lóng是 AI 寫--ê。我做ê是：</p>
+<ul>
+<li><strong>用</strong>：逐工用寫台文拍字，電腦拍、手機拍、網頁mā拍。</li>
+<li><strong>發現</strong>：拍出來m̄著，iah是拍bē出--來，就記--落來。</li>
+<li><strong>決定</strong>：AI ē提幾若个做法，我揀；beh做到佗位、siánn-mih無beh做，我決定。</li>
+<li><strong>驗收</strong>：AI 講「好--矣」m̄算，我ài家己拍一擺。</li>
+</ul>
+<p>AI 做ê是：揣原因、讀程式、改程式、寫測試、整理資料、寫文件。真濟我家己bē曉ê代誌，親像 Rime ê Lua、librime ê原始碼、WebAssembly 編譯，lóng是 AI 先讀、先試，tsiah講hōo我聽。</p>
+<h2>佗位ài信 AI，佗位bē使</h2>
+<p><strong>程式ē-tàng信，m̄-koh ài有測試。</strong> AI 改程式真緊，mā真捷修東邊拍歹西邊。所以專案有一條規矩：先寫測試，tsiah改程式。Koh有一套用真ê Rime 引擎拍字ê測試，逐句ê排名記--落來，kan-na ē-tàng進步，bē使退步。AI 講修好矣，測試bē過就m̄算。</p>
+<p><strong>台語bē使直接信。</strong> AI 講台語講kah真有自信，m̄-koh ē錯。我bat考過 6 个 AI 模型ê台語：上好ê標音kah台羅轉漢字有 96% 以上，khah差ê ē kā漢字原文抄轉--來，iah是寫錯字。（看<a href="/articles/llm-taigi-2026-12/">AI 模型ê台語考試</a>。）</p>
+<p>所以台語ê代誌，AI ē-tàng提議，m̄-koh ài有證據：</p>
+<ul>
+<li>用字ài有教典ê根據，iah是kah教典仝音詞ê證據。</li>
+<li>新詞ài有辭典收錄。</li>
+<li>讀音有爭議ê，看語料、看辭典，m̄是看 AI 按怎講。</li>
+</ul>
+<p>我家己mā iáu leh學，bē-tàng逐條判斷。所以tsit寡規矩m̄是為tio̍h AI 設ê，是為tio̍h我家己設ê：無證據就m̄收。</p>
+<h2>一面拍字，一面學台文</h2>
+<p>做輸入法上大ê好處，是逼我逐工寫台文。候選永遠有「漢字＋拼音註解」，拍一擺就學一擺。真濟代誌是拍字拍出來--ê：</p>
+<ul>
+<li>「矣」kah「啊」：拍 <code>lai-ah</code> 揣無「來--矣」，tsiah發現教典kā完成貌ê ah 寫做「矣」、標做輕聲，輸入法suah無處理。</li>
+<li>「敆房」m̄是「合房」：教典推薦寫「敆房」，m̄是khah捷看tio̍h ê「合房」。</li>
+<li>台語ê ph m̄是 f：ph 是送氣ê p，所以 <code>f</code> bē使當做 ph ê模糊音。</li>
+<li>同字異音：「作」有 tsok（工作）kah tsoh（作穡），所以候選ê註解ē提醒另外一个讀音。</li>
+</ul>
+<p>Tsit寡lóng變做輸入法ê功能iah是規則。我學tio̍h ê，下一个用ê人就免koh踏一擺。</p>
+<h2>hōo AI ē記得</h2>
+<p>AI 逐擺開新ê對話lóng bē記得頂擺講siánn-mih。所以專案有一个 <code>AGENTS.md</code>，寫專案ê規矩、資料來源kah授權、bat踏過ê坑。親像「Lua 模組ài家己 require 資料」，就是推薦用字ê ◆★ 規批無去了後寫入去ê。</p>
+<p>新ê對話開始，AI 先讀tsit份文件，就知影專案ê規矩，bē koh踏仝一个坑。</p>
+<h2>任性ê工具</h2>
+<p>Tsit个輸入法kah網站，lóng是我任性、做hōo我家己用ê。若mā對你有路用，真歡喜。拍tio̍h m̄-tio̍h ê字，歡迎去 <a href="https://github.com/soanseng/rime-phah-taibun/issues">GitHub</a> 講，我ē koh叫 AI 來修。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ranking/">候選按怎排：權重、長詞不敗、學習</a><span class="art-more-date">2026-12-17</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

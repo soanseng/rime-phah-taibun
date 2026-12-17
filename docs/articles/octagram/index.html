@@ -134,7 +134,7 @@
 <h2>連拍一句，輸入法ài家己揀字</h2>
 <p>寫台文ē-tàng免拍聲調、一句連suà拍。拍 <code>kin-a-jit-am-si</code>，引擎ài家己kā音節切做詞，koh ài對逐个詞ê同音字內底揀一个。</p>
 <p>問題tī <code>am-si</code>。免拍調ê時，tsit兩个音節有「暗示 àm-sī」kah「暗時 àm-sî」。以早引擎kan-na看字典ê權重：暗示是 18,495，暗時是 11,144，所以暗示永遠贏。頭前寫「今仔日」iah是「伊kā我」，結果lóng仝款，出來ê是「今仔日暗示」。</p>
-<p>人看就知影是「今仔日暗時」，因為「日」後壁接「暗時」是真自然ê講法。beh hōo輸入法mā看ē出--來，ài hōo伊一張「siánn-mih字tiānn-tiānn kah siánn-mih字做伙出現」ê表。Tse就是搭配表。</p>
+<p>人看就知影是「今仔日暗時」，因為「日」後壁接「暗時」是真自然ê講法。Beh hōo輸入法mā看ē出--來，ài hōo伊一張「siánn-mih字tiānn-tiānn kah siánn-mih字做伙出現」ê表。Tse就是搭配表。</p>
 <h2>librime-octagram 是siánn-mih</h2>
 <p><a href="https://github.com/lotem/librime-octagram">librime-octagram</a> 是 Rime 官方ê外掛，作者是 Rime ê開發者佛振（lotem）。本底是為著華語做--ê，配一份用文章統計出來ê華語搭配表。</p>
 <p>伊ê做法真簡單：</p>
@@ -154,7 +154,7 @@
 <li><strong>寫法換做字典ê</strong>：搭配表比ê是字面，語料寫「個」、字典寫「个」，就查bē tio̍h，所以ài先換。字典拍bē出來ê詞，就拆做字典有ê單字；拆bē開ê（對齊錯誤），就斷開m̄算。</li>
 <li><strong>算次數</strong>：逐个詞ê交界，記「前文尾 1–3 字＋後一个詞ê頭」出現幾擺。總共 310 萬組，檔案 12 MB。</li>
 </ol>
-<p>koh有兩項ài特別設定：</p>
+<p>Koh有兩項ài特別設定：</p>
 <ul>
 <li><strong>同音詞lóng ài提來比</strong>：Rime 預設仝一个拼音kan-na提權重上kuân ê詞來組句，「暗時」根本無機會。方案設 <code>max_homophones: 7</code>，hōo搭配表有物件thang揀。</li>
 <li><strong>擴充字無收</strong>：2026 年 7 月以前ê librime-octagram，ASCII kah U+4000–U+9FFF 以外ê字，編碼有錯。有 𪜶、ê tsit款字ê搭配，換一个版本可能查bē tio̍h，iah是撞tio̍h別組，所以先lóng無收。</li>
@@ -163,12 +163,12 @@
 <p>國家教育研究院ê「國教院整理文字檔」，來自教育部閩南語語音語料庫建置計畫（計畫主持人廖元甫教授）：57 位作者寫ê台語原生文章，約 30 萬字。國教院kā重複ê提掉，整理做 26,046 句，逐句lóng有漢字句kah臺羅句。</p>
 <p>Tsit份語料對搭配表有三个用途：</p>
 <ul>
-<li><strong>是原生ê台語文章</strong>：m̄是對華語翻過來ê，寫ê人家己用台語想、用台語寫。詞kah詞按怎接，khah接近台語本底ê講法。</li>
+<li><strong>是原生ê台語文章</strong>：M̄是對華語翻過來ê，寫ê人家己用台語想、用台語寫。詞kah詞按怎接，khah接近台語本底ê講法。</li>
 <li><strong>臺羅已經分好詞</strong>：臺羅句用空白分詞、連字號連音節。照音節數對齊，有 21,658 句（83%）對會齊，ē-tàng直接提tio̍h詞ê界線。</li>
 <li><strong>hōo阮有一枝尺thang量</strong>：照句ê編號抽十分之一出--來，tsit寡句bē入搭配表，專門用來考輸入法。內底koh分開發集kah測試集：參數tī開發集調（<code>collocation_penalty</code> 對預設ê -12 調做 -4），測試集從來無看、無調參，kan-na量一擺。</li>
 </ul>
 <p>第三點上要緊。無tsit枝尺，改一个參數，kan-na ē-tàng拍幾句仔看感覺。有tsit枝尺，逐擺改lóng有數字，知影是變好iah是變bái。</p>
-<p>ài老實講：搭配表是九份語料做伙做--ê，阮無單獨量過「提掉國教院語料」ē差偌濟。國教院語料上大ê貢獻，是hōo阮ē-tàng量、ē-tàng調。</p>
+<p>Ài老實講：搭配表是九份語料做伙做--ê，阮無單獨量過「提掉國教院語料」ē差偌濟。國教院語料上大ê貢獻，是hōo阮ē-tàng量、ē-tàng調。</p>
 <h2>有伊kah無伊：實際差偌濟</h2>
 <p>考法：國教院 held-out ê句，免拍調、一句連suà拍，看第一个候選是m̄是規句全對。</p>
 <div class="tbl-wrap"><table>
@@ -248,7 +248,7 @@
 <li>同音詞比 3 个就好。</li>
 <li>句尾ê證據khah重（<code>rear_penalty: -8</code>）。</li>
 </ul>
-<p>tī開發集 150 句試算，網頁版約 29%，桌面版仝款 150 句約 36%。下載量kan-na桌面版ê三分之一左右。</p>
+<p>Tī開發集 150 句試算，網頁版約 29%，桌面版仝款 150 句約 36%。下載量kan-na桌面版ê三分之一左右。</p>
 <h2>beh按怎用</h2>
 <ul>
 <li><strong>Windows（小狼毫）、macOS（鼠鬚管）、Android（Trime）</strong>：官方ê librime 已經內建 octagram，裝寫台文就有。</li>
@@ -266,7 +266,7 @@
       </article>
       <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
         <h2 id="art-more-h">其他文章</h2>
-        <ul><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ranking/">候選按怎排：權重、長詞不敗、學習</a><span class="art-more-date">2026-12-17</span></li><li><a href="../llm-taigi-2026-12/">AI 模型的台語考試（2026 年 12 月）</a><span class="art-more-date">2026-12-15</span></li></ul>
+        <ul><li><a href="../dev-notes/">開發者心得：用 AI 一面學台文，一面做輸入法</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ranking/">候選按怎排：權重、長詞不敗、學習</a><span class="art-more-date">2026-12-17</span></li></ul>
         <p><a href="../">所有文章</a></p>
       </aside>
     </main>

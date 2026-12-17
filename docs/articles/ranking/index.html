@@ -153,15 +153,15 @@
 <p>整詞權重 ≥ 1.2 × 拆開加起來ê權重</p>
 </blockquote>
 <p>拆開有兩款算法，取khah大ê：逐字上kuân ê權重加起來，iah是上好ê「切兩半」（兩半lóng是字典有ê詞）加起來。親像「轉來」是 ceil(1.2 × (500 + 600)) = 1320。</p>
-<p>提kuân ê時，仝一个拼音ê詞lóng加仝一个數，本底ê高低順序bē變。輕聲ê <code>--</code> 詞另外有上限：bē使比本來ê詞khah kuân，上少差 100。</p>
+<p>提kuân ê時，仝一个拼音ê詞lóng加仝一个數，本底ê高低順序bē變。輕聲ê <code>--</code> 詞另外有上限：Bē使比本來ê詞khah kuân，上少差 100。</p>
 <h2>第三層：組句、搭配表</h2>
-<p>拍規句ê時，script_translator kā音節切做詞、組做一句，用權重揀。kan-na看權重，<code>am-si</code> 永遠是「暗示」，頭前寫siánn-mih lóng無差。</p>
+<p>拍規句ê時，script_translator kā音節切做詞、組做一句，用權重揀。Kan-na看權重，<code>am-si</code> 永遠是「暗示」，頭前寫siánn-mih lóng無差。</p>
 <p>所以阮加搭配表：同音詞lóng提來比（<code>max_homophones: 7</code>），前後字bat做伙出現就加分。詳細看<a href="/articles/octagram/">組句搭配表 octagram</a>。</p>
 <h2>第四層：Lua 小調整</h2>
-<p>候選出來了後，Lua 篩選器koh調一寡。重點是「小」：lóng有上限，bē kā字典ê順序翻過--來。</p>
+<p>候選出來了後，Lua 篩選器koh調一寡。重點是「小」：Lóng有上限，bē kā字典ê順序翻過--來。</p>
 <ul>
 <li><strong>免調單字</strong>：拍 <code>lim</code>，拍到上尾ê完整音節「林」排第一，m̄ hōo <code>li</code>＋<code>m</code> 兩个縮寫切碎。</li>
-<li><strong>推薦用字 ◆★</strong>：LKK 推薦ê徙khah頭前 3 格，教育部 700 字徙khah頭前 1 格。m̄是加分，是限定格數。因為 Rime ê filter bē照分數重排，字典ê候選mā無分數，kan-na ē-tàng徙位。整句ê候選bē hōo徙過。</li>
+<li><strong>推薦用字 ◆★</strong>：LKK 推薦ê徙khah頭前 3 格，教育部 700 字徙khah頭前 1 格。M̄是加分，是限定格數。因為 Rime ê filter bē照分數重排，字典ê候選mā無分數，kan-na ē-tàng徙位。整句ê候選bē hōo徙過。</li>
 <li><strong>長詞提前</strong>：頭前 3 个無動，第 4 个以後若有比第一个khah長ê詞，上濟提 2 个起來。</li>
 <li><strong>學習</strong>：你揀過ê詞，記tī <code>phah_taibun_learning.tsv</code>。</li>
 </ul>
@@ -170,7 +170,7 @@
 <p>加分 ＝ 2.0 × min(1, 揀ê次數 ÷ 40) × 0.5^(過幾工 ÷ 30)</p>
 </blockquote>
 <p>揀 40 擺就到上限，bē一直加起--去；30 工無用，加分減一半。án-ne一个詞bē因為你揀過幾擺就永遠霸佔第一，mā ē tuè你近來ê習慣。</p>
-<p>Rime 本底ê使用者字典ē記「揀過ê詞」，m̄-koh伊ê衰減寫死tī程式內底，方案bē-tàng調，所以阮另外用 Lua 做。方案mā kā <code>enable_encoder</code> 關掉：kan-na學你揀過ê詞，bē對你拍過ê字家己造新詞。</p>
+<p>Rime 本底ê使用者字典ē記「揀過ê詞」，m̄-koh伊ê衰減寫死tī程式內底，方案bē-tàng調，所以阮另外用 Lua 做。方案mā kā <code>enable_encoder</code> 關掉：Kan-na學你揀過ê詞，bē對你拍過ê字家己造新詞。</p>
 <h2>按怎知影有變好</h2>
 <p>排序ê代誌，靠感覺bē準。阮用幾套固定ê句，逐擺改lóng用真ê Rime 引擎拍：</p>
 <ul>
@@ -184,7 +184,7 @@
       </article>
       <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
         <h2 id="art-more-h">其他文章</h2>
-        <ul><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li><li><a href="../llm-taigi-2026-12/">AI 模型的台語考試（2026 年 12 月）</a><span class="art-more-date">2026-12-15</span></li></ul>
+        <ul><li><a href="../dev-notes/">開發者心得：用 AI 一面學台文，一面做輸入法</a><span class="art-more-date">2026-12-17</span></li><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li></ul>
         <p><a href="../">所有文章</a></p>
       </aside>
     </main>
