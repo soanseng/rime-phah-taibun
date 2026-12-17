@@ -789,6 +789,36 @@
           </div>
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
+              <time datetime="2026-12-17">2026-12-17</time>
+              <h3>0.21.0 beta：揀字免 Tab、Telex 學越南文拍法、全羅聲調拍齊直接送</h3>
+              <ul>
+                <li>
+                  揀字免閣按 <code>Tab</code>：寫台文（台）用 <code>q w d f z x v y</code>
+                  隨時揀第 1–8 个候選，數字猶原是聲調（拍 <code>tsiah8</code> 了後閣按數字嘛會當揀）；
+                  Telex 用 <code>1</code>–<code>8</code> 揀，數字調改用字母拍（<code>chhia1</code> → <code>chhiax</code>）。
+                  一頁候選 10 个改做 8 个，符號、Emoji 選單嘛用字母揀。
+                </li>
+                <li>
+                  Telex 學越南文：調鍵連按兩擺取消聲調（<code>taidd</code> → tai），
+                  按別个調鍵直接換（<code>taidv</code> → tai2）；拍 <code>hello</code> 這款毋是台語的，
+                  按空白就送出原本拍的字母，退格、移游標了後嘛仝款。
+                </li>
+                <li>全羅模式逐个音節攏有拍聲調，按空白直接送出，連字符照字典。</li>
+                <li>
+                  手機 Trime（v0.1.12-beta.3）：面板提掉「選字」鍵；26 鍵上滑數字佇台是聲調、佇 Telex 是揀字；
+                  版號規則改過，beta 會當直接蓋過舊版升級。
+                </li>
+                <li>
+                  注意：<code>F大調</code>、<code>維生素D</code> 這款拼音內底有選字字母的外文詞，請切英文模式拍。
+                  測試版佇
+                  <a href="https://github.com/soanseng/rime-phah-taibun/releases/tag/v0.21.0-beta.2"
+                    >GitHub Releases</a
+                  >，一行安裝指令猶原裝 0.20.0；設計過程看
+                  <a href="articles/select-keys/">選字鍵按怎揀</a>。
+                </li>
+              </ul>
+            </article>
+            <article>
               <time datetime="2026-12-15">2026-12-15</time>
               <h3>0.20.0：教典推薦用字、輕聲助詞、轉換工具修正、Windows 安裝顯示版本</h3>
               <ul>
@@ -824,23 +854,6 @@
                 <li>
                   詞庫：教育部辭典權重調懸、加入「又唸作／俗唸作」（家己 ka-tī）；iTaigi、台灣植物名彙、
                   白話字文獻館無閣收，賰 4 本辭典、216,585 詞條。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-10-16">2026-10-16</time>
-              <h3>0.11.0：同音字袂閣無去、語料加權修正</h3>
-              <ul>
-                <li>
-                  打 <code>in1</code> 揀會著 𪜶、<code>nih4</code> 揀會著 𥍉、<code>kah4</code>
-                  揀會著 佮：LKK 羅馬字讀音（in、nih、kah…）的同音漢字袂閣予候選合併食去，羅馬字猶原排第一。
-                </li>
-                <li>
-                  語料詞頻修正：1／4 聲免標、白話字、調符寫法攏對會著字典，這 <code>tsit4</code>、佮
-                  <code>kah4</code> 排第一；免調打 <code>long</code>、<code>loo</code> 先出 攏、路。
-                </li>
-                <li>
-                  字典提掉私用區字元（無特定字型會變方框）；詞組挖掘保留聲調，袂閣造出「曹的」「衫字」這款假詞。
                 </li>
               </ul>
             </article>
