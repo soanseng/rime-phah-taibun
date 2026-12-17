@@ -12,7 +12,7 @@
 # 鍵盤/面板定義與 trime.custom.yaml 相同（兩主題各自自帶 preset_keys，
 # 引用的上游鍵名兩邊皆有）。
 patch:
-  config_version: "3.0-ptaibun9"
+  config_version: "3.0-ptaibun10"
   name: 寫台文·精簡
 
   # 候選＋註解字型：芫荽（見 trime.custom.yaml）
@@ -38,7 +38,6 @@ patch:
   # 台文鍵盤專用的中英鍵（鍵面＝方案名）；共用的 Mode_switch 不動（其他方案也在用）
   preset_keys/Taigi_Mode: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [台文, 西文]}
 
-  preset_keys/Taigi_Tab: {label: 選字, send: Tab}
   preset_keys/Taigi_Roman: {label: 羅, send: backslash}
   preset_keys/Taigi_Poj: {label: TL/POJ, send: SWITCH_CHARSET, toggle: poj_mode, states: [TL, POJ]}
   preset_keys/Taigi_Hanlo: {label: 漢/全, send: SWITCH_CHARSET, toggle: full_romanization, states: [漢羅, 全羅]}
@@ -56,11 +55,10 @@ patch:
     height: 48
     lock: false
     keys:
-    - {click: Taigi_Tab, width: 20}
-    - {click: Taigi_Roman, width: 20}
-    - {click: Page_Up, width: 20}
-    - {click: Page_Down, width: 20}
-    - {click: BackToPreviousSyllable, width: 20}
+    - {click: Taigi_Roman, width: 25}
+    - {click: Page_Up, width: 25}
+    - {click: Page_Down, width: 25}
+    - {click: BackToPreviousSyllable, width: 25}
     - {click: Taigi_Poj, width: 20}
     - {click: Taigi_Hanlo, width: 20}
     - {click: Taigi_Manual, width: 20}

@@ -243,7 +243,7 @@ def test_trime_patch_ships_verbatim_and_enables_comment_annotation(tmp_path: Pat
 
 @pytest.mark.skipif(not RIME_DATA.exists(), reason="需要系統 rime-data (terra_pinyin/bopomofo 反查依賴)")
 def test_trime_patch_defines_taigi_function_keys(tmp_path: Path) -> None:
-    """preset_keys 定義 Tab 選字、羅馬字標記與 TL/POJ、漢羅/全羅切換鍵 (A-b/c/e).
+    """preset_keys 定義羅馬字標記與 TL/POJ、漢羅/全羅切換鍵 (A-b/c/e); 無選字模式鍵.
 
     toggle 的選項名必須是 schema switches 的實際名稱, 且已列入
     default.custom.yaml 的 save_options — Trime 按鍵切換的模式才會跨 session 記憶.
@@ -251,7 +251,8 @@ def test_trime_patch_defines_taigi_function_keys(tmp_path: Path) -> None:
     tree = _build_tree(tmp_path, liur=False)
     patch = yaml.safe_load((tree / "trime.custom.yaml").read_text(encoding="utf-8"))["patch"]
     pk = {k.split("/", 1)[1]: v for k, v in patch.items() if k.startswith("preset_keys/")}
-    assert pk["Taigi_Tab"]["send"] == "Tab", "桌面 Tab 逐詞選字在 Trime 靠這顆鍵"
+    # 選字無模式(桌面選字鍵隨時有效、手機直接點候選): 毋通閣有送 Tab 的「選字」鍵
+    assert "Taigi_Tab" not in pk, "選字模式已取消, 面板毋通留 Tab 選字鍵"
     assert pk["Taigi_Roman"]["send"] == "backslash", "手動漢羅的 \\ 標記鍵"
     # send: SWITCH_CHARSET 是必要條件: Trime 的 CommonKeyboardActionListener
     # 只在 KEYCODE_SWITCH_CHARSET 路徑呼叫 handleSwitchCharset (set_option);
@@ -292,8 +293,10 @@ def test_trime_patch_defines_schema_keyboards_and_panel(tmp_path: Path) -> None:
         (REPO / "packaging" / "android" / "tongwenfeng.trime.custom.yaml").read_text(encoding="utf-8")
     )
     assert tong["patch"]["config_version"] == patch["config_version"], "兩個主題同步 bump"
-    # 版面改了才 bump: 上一版 (面板一列八鍵、Mode_switch 改鍵面) 是 ptaibun8, 已安裝的主題靠版本號判斷要不要重部署
-    assert patch["config_version"] != "3.0-ptaibun8", "鍵盤版面已改, config_version 須高於上一版 ptaibun8"
+    # 版面改了才 bump: 上一版 (面板猶有「選字」Tab 鍵) 是 ptaibun9, 已安裝的主題靠版本號判斷要不要重部署
+    assert patch["config_version"] not in ("3.0-ptaibun8", "3.0-ptaibun9"), (
+        "鍵盤版面已改, config_version 須高於上一版 ptaibun9"
+    )
 
     for kb in ("phah_taibun", "phah_taibun_telex"):
         keys = patch[f"preset_keyboards/{kb}"]["keys"]
@@ -304,7 +307,6 @@ def test_trime_patch_defines_schema_keyboards_and_panel(tmp_path: Path) -> None:
 
     panel = patch["preset_keyboards/taigi_panel"]["keys"]
     assert [k["click"] for k in panel] == [
-        "Taigi_Tab",
         "Taigi_Roman",
         "Page_Up",
         "Page_Down",
@@ -314,8 +316,10 @@ def test_trime_patch_defines_schema_keyboards_and_panel(tmp_path: Path) -> None:
         "Taigi_Manual",
         "Taigi_Menu",
         "Taigi_Back",
-    ], "面板=選字/羅/上頁/下頁/刪音節 + TL-POJ/漢全羅/手動漢羅/方案選單/返回"
-    assert [sum(k["width"] for k in panel[i : i + 5]) for i in (0, 5)] == [100, 100], "面板兩列各五鍵、每列寬度和 100"
+    ], "面板=羅/上頁/下頁/刪音節 + TL-POJ/漢全羅/手動漢羅/方案選單/返回"
+    assert [sum(k["width"] for k in panel[:4]), sum(k["width"] for k in panel[4:])] == [100, 100], (
+        "面板兩列 (4+5 鍵)、每列寬度和 100 才會自成一列"
+    )
     assert patch["preset_keys/BackSpace/label"] == "←", "退格鍵面=倒退箭頭"
 
 

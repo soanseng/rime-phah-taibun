@@ -13,6 +13,12 @@
 --   map them onto the shared TL dictionary
 --   f  → syllable hyphen after a complete syllable; ff = -- (manual
 --        light-tone liân-jī marker)
+--
+-- Vietnamese-Telex habits (Unikey):
+--   same tone key twice cancels the tone (taidd → tai); another tone key
+--   replaces it (taidv → tai2)
+--   Space on a word that is not Taigi (hello) commits the letters as typed
+-- Digits are not tones here: they pick candidates (phah_taibun_input).
 
 local M = {}
 
@@ -69,11 +75,13 @@ do
   end)
 end
 
--- Longest raw initial first. z/zh are NOT rewritten here (prism derive).
+-- Longest raw initial first. z/zh stay as typed (prism derive maps them).
 local INITIALS = {
   { "tsh", "tsh" },
+  { "zh", "zh" },
   { "chh", "chh" },
   { "ts", "ts" },
+  { "z", "z" },
   { "th", "th" },
   { "ph", "ph" },
   { "kh", "kh" },
@@ -160,7 +168,9 @@ local SKIP_EXACT = {
   vvjit = true,
 }
 
-function M.normalize(input)
+-- Returns the normalized input and whether any letter fell outside a Taigi
+-- syllable (has_raw: "hello" → h-e + raw l + lo).
+local function normalize_parts(input)
   if not input or input == "" then
     return input
   end
@@ -173,6 +183,7 @@ function M.normalize(input)
   local n = #input
   local out = {}
   local last_kind
+  local has_raw = false
 
   local function emit(piece, kind)
     out[#out + 1] = piece
@@ -197,11 +208,22 @@ function M.normalize(input)
       i = i + 1
     else
       emit(input:sub(i, i), "raw")
+      has_raw = true
       i = i + 1
     end
   end
 
-  return table.concat(out)
+  return table.concat(out), has_raw
+end
+
+function M.normalize(input)
+  return (normalize_parts(input))
+end
+
+-- Is `input` a run of Taigi syllables and separators (nothing left over)?
+function M.is_taigi(input)
+  local _, has_raw = normalize_parts(input)
+  return not has_raw
 end
 
 local function should_skip_input(input, next_char)
@@ -231,7 +253,29 @@ local INTERCEPT_KEY = {
 }
 
 function M.init(env)
-  env.shared = data_mod and data_mod.get_shared_state() or { selection_mode = false }
+  env.shared = data_mod and data_mod.get_shared_state() or {}
+  env.raw, env.seen = "", ""
+end
+
+-- Keep env.raw (the letters as typed) in step with the composition. Keys this
+-- module passes on reach the speller unchanged, so an input that grew past
+-- what we last saw grew by those very letters; anything else (BackSpace,
+-- caret moves) resyncs to the composition itself.
+local function sync_raw(env, input)
+  if input == env.seen then return end
+  if env.seen ~= "" and input:sub(1, #env.seen) == env.seen then
+    env.raw = env.raw .. input:sub(#env.seen + 1)
+  else
+    env.raw = input
+  end
+  env.seen = input
+end
+
+local function rewrite(env, context, new_input, raw)
+  context:clear()
+  context:push_input(new_input)
+  env.raw = raw
+  env.seen = context.input or new_input
 end
 
 function M.func(key, env)
@@ -243,24 +287,46 @@ function M.func(key, env)
       or repr:find("Alt+", 1, true) or repr:find("Super+", 1, true) then
     return 2  -- modifiers: uppercase / shortcuts stay with phah_taibun_input
   end
-  local code = key.keycode
-  if not INTERCEPT_KEY[code] then
-    return 2
-  end
-
   local context = env.engine.context
   if context:get_option("ascii_mode") then
     return 2
   end
-  local shared = env.shared
-  if shared and shared.selection_mode then
-    return 2  -- Tab selection: letters pick candidates, phah_taibun_input owns them
+  local input = context.input or ""
+  if not context:is_composing() then
+    env.raw, env.seen = "", ""
+  else
+    sync_raw(env, input)
   end
 
-  local input = context.input or ""
+  local code = key.keycode
+  -- Space on a word that is not Taigi: commit the letters as typed.
+  if code == 0x20 and input ~= "" and not should_skip_input(input, nil)
+      and not input:match("^vv") and not M.is_taigi(input) then
+    env.engine:commit_text(env.raw ~= "" and env.raw or input)
+    context:clear()
+    env.raw, env.seen = "", ""
+    return 1  -- kAccepted
+  end
+
+  if not INTERCEPT_KEY[code] then
+    return 2
+  end
+
   local next_char = string.char(code)
   if should_skip_input(input, next_char) then
     return 2
+  end
+
+  -- A tone key right after a toned syllable edits that tone: the same key
+  -- cancels it, another key replaces it. (No tone letter starts a syllable.)
+  if TONE_LETTER[next_char] then
+    local syl, digit = input:match("([a-z]+)([1-9])$")
+    if syl then
+      local wanted = tone_digit(next_char, is_checked(syl))
+      local edited = input:sub(1, -2) .. (wanted == digit and "" or wanted)
+      rewrite(env, context, edited, env.raw .. next_char)
+      return 1  -- kAccepted
+    end
   end
 
   local new_input = input .. next_char
@@ -269,8 +335,7 @@ function M.func(key, env)
     return 2  -- let the speller handle the plain pass-through key
   end
 
-  context:clear()
-  context:push_input(normalized)
+  rewrite(env, context, normalized, env.raw .. next_char)
   return 1  -- kAccepted: the key is already part of the rewritten input
 end
 

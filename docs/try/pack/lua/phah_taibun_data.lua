@@ -983,7 +983,6 @@ end
 -- Shared state for cross-processor communication
 -- ============================================================
 local _shared_state = {
-  selection_mode = false,
   capitalize_next = true,
   last_text = nil,
   last_code = nil,

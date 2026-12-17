@@ -14,7 +14,7 @@
 | INV-03 | 打字典詞全讀 `tsiah8-png7` | 整詞「食飯」出現且排名高於任何單字碎片 | tests/test_real_rime.py::test_dictionary_word_outranks_fragments | ✅ |
 | INV-04 | 熱字＋字典詞 `gua2-tsiah8-png7` | 前排候選中「食飯」保持完整不被拆 | tests/test_real_rime.py::test_hot_single_chars_do_not_fragment_dictionary_word | ✅ |
 | INV-05 | 字典外詞 `kio-tiann` | 逐音節組字，候選含「橋」 | tests/test_real_rime.py::test_unknown_phrase_with_hyphen_break_composes_per_syllable | ✅ |
-| INV-06 | `kio`→Tab→`d`→`tiann`→Tab→`d`→空白 | 送出「橋鼎」（選字即選調） | tests/test_real_rime.py::test_word_by_word_selection_commits_chosen_hanzi | ✅ |
+| INV-06 | `kio`→選字鍵挑「橋」→`tiann`→選字鍵挑「鼎」→空白 | 送出「橋鼎」（選字即選調） | tests/test_real_rime.py::test_word_by_word_selection_commits_chosen_hanzi | ✅ |
 | INV-07 | 字典內任一 n≥2 音節詞 W | weight(W) ≥ ⌈1.2×最強單音節和⌉ | tests/test_frequency.py::TestEnforceLongWordInvariant、TestCommittedDictInvariant | ✅ |
 
 ## 模式與輸出
@@ -29,10 +29,13 @@
 | INV-11 | 漢羅規則詞（如 ê） | 依 hanlo_rules 輸出羅馬字 | tests/test_lua_filter_behavior.py（hanlo replacement 系列） | ✅ |
 | INV-12 | origin 模式各觸發 | 原形輸出行為（跳過特殊模式、單次大寫等） | tests/test_lua_filter_behavior.py（origin 系列） | ✅ |
 | INV-13 | 輸出模式切換（TL/POJ、漢羅/全羅） | 跨 session 記憶（switcher/save_options） | tests/test_schema_config.py | ✅ |
-| INV-21 | 全羅模式整句連打，句中 Tab→數字（或 asdf）選字後續打→空白 | 不中途送出；已選詞保留在組句，最後整句羅馬字一次上屏（詞界保留） | tests/test_real_rime.py::test_full_roman_tab_selection_keeps_composition | ✅ |
-| INV-22 | 手動漢羅整句，Tab 反白詞按 \\ 標記→Space | 標記詞輸出羅馬字（隨 TL/POJ 開關），其餘詞漢字；Escape 取消後不殘留 | tests/test_real_rime.py（manual_mix 系列） | ✅ |
+| INV-21 | 全羅模式整句連打（尾音節無調），句中按選字鍵選字後續打→空白 | 不中途送出；已選詞保留在組句，最後整句羅馬字一次上屏（詞界保留） | tests/test_real_rime.py::test_full_roman_mid_selection_keeps_composition | ✅ |
+| INV-22 | 手動漢羅整句，↑↓ 反白詞按 \\ 標記→Space | 標記詞輸出羅馬字（隨 TL/POJ 開關），其餘詞漢字；Escape 取消後不殘留 | tests/test_real_rime.py（manual_mix 系列） | ✅ |
 | INV-23 | 全羅輸出 `mng5`／`nng7` | `mn̂g`／`nn̄g`——韻化輔音標 ng 的 n（mng 毋是標 m）；單音節 m 標 m̄ | tests/test_lua_romanization.py::test_syllabic_nasals_mark_the_n_of_ng | ✅ |
 | INV-24 | `tl_to_poj("khuann3"/"too7"/"tsui2"/"khiu5")` | `khoaⁿ3`／`to͘7`（正式字形 ⁿ・o͘；nng、n 帶調符袂換）；`chúi`（POJ ui 標 u）；iu 兩式攏標 u（`khiû`） | tests/test_lua_romanization.py、tests/test_tl_poj_convert.py::TestTlToPojFormalGlyphs | ✅ |
+| INV-26 | 寫台文(台) 有候選時按 `q w d f z x v y`；無調後按數字 | 字母隨時選第 1-8 候選（免 Tab）；無調的數字是聲調、聲調後的數字是選字；`vvh` 照常 | tests/test_real_rime.py::test_select_letters_pick_without_a_mode | ✅ |
+| INV-27 | 寫台文(Telex) 有候選時按數字；調鍵連按／換鍵；`hello␣` | 數字一律選字；仝調鍵取消聲調、別調鍵換調；非台語音節空白送原字母 | tests/test_real_rime.py（telex_digits／same_tone／non_taigi） | ✅ |
+| INV-28 | 全羅＋逐音節攏有調 | 干焦一个候選（第一个涵蓋全句者，保留詞界），空白直接送 | tests/test_real_rime.py::test_full_romanization_with_every_tone_typed_offers_only_the_typed_sound | ✅ |
 
 ## 資料管線
 

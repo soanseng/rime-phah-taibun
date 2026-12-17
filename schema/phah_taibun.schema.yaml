@@ -4,7 +4,7 @@
 schema:
   schema_id: phah_taibun
   name: "寫台文(台)"
-  version: "0.20.0"
+  version: "0.21.0"
   author:
     - "寫台文開發團隊"
   dependencies:
@@ -172,11 +172,11 @@ custom_phrase:
   initial_quality: 1
 
 menu:
-  page_size: 10
-  # 標籤＝數字鍵；數字平常打聲調，選字用 Tab 後按數字（或 asdf 別名），
-  # 或「聲調打好後再按數字」（lua/phah_taibun_input.lua）。`;` 不當選字鍵，
-  # 否則候選滿 10 個時 `;` 會誤選第 10 個（李；）。
-  alternative_select_keys: "1234567890"
+  page_size: 8
+  # 選字鍵＝TL/POJ 拼袂出來的 8 个字母，隨時有效、毋免 Tab（lua/phah_taibun_input.lua）。
+  # 數字專門打聲調；聲調拍好後隨閣按數字＝選字（tsiah8 後按 2）。
+  # r（ir/er）、;（造詞）毋當選字鍵；一頁 8 个，逐个候選攏有鍵。
+  alternative_select_keys: "qwdfzxvy"
 
 punctuator:
   # 完整定義（非 import_preset）：librime 1.13 對 import_preset + 本地

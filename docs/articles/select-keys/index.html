@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>選字鍵按怎揀：對 Tab 到免切模式｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="本底揀字ài先按 Tab，才按 asdf iah是數字。Tsit篇講阮按怎看台語拍字ê特性、讀 taigikeyboard ê原始碼、參考越南文 Telex，最後改做選字鍵隨時有效：寫台文用台羅拼bē出ê字母，Telex 用數字。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/select-keys/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="選字鍵按怎揀：對 Tab 到免切模式｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="本底揀字ài先按 Tab，才按 asdf iah是數字。Tsit篇講阮按怎看台語拍字ê特性、讀 taigikeyboard ê原始碼、參考越南文 Telex，最後改做選字鍵隨時有效：寫台文用台羅拼bē出ê字母，Telex 用數字。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/select-keys/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="選字鍵按怎揀：對 Tab 到免切模式｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="本底揀字ài先按 Tab，才按 asdf iah是數字。Tsit篇講阮按怎看台語拍字ê特性、讀 taigikeyboard ê原始碼、參考越南文 Telex，最後改做選字鍵隨時有效：寫台文用台羅拼bē出ê字母，Telex 用數字。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/select-keys/",
+  "url": "https://taigi.anatomind.com/articles/select-keys/",
+  "headline": "選字鍵按怎揀：對 Tab 到免切模式",
+  "description": "本底揀字ài先按 Tab，才按 asdf iah是數字。Tsit篇講阮按怎看台語拍字ê特性、讀 taigikeyboard ê原始碼、參考越南文 Telex，最後改做選字鍵隨時有效：寫台文用台羅拼bē出ê字母，Telex 用數字。",
+  "datePublished": "2026-12-17",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "選字鍵按怎揀：對 Tab 到免切模式",
+        "item": "https://taigi.anatomind.com/articles/select-keys/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>選字鍵按怎揀：對 Tab 到免切模式</h1>
+          <p class="art-meta"><time datetime="2026-12-17">2026-12-17</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">本底揀字ài先按 Tab，才按 asdf iah是數字。Tsit篇講阮按怎看台語拍字ê特性、讀 taigikeyboard ê原始碼、參考越南文 Telex，最後改做選字鍵隨時有效：寫台文用台羅拼bē出ê字母，Telex 用數字。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>問題：揀一个字ài按兩擺</h2>
+<p>寫台文本底ê揀字方法是按 <code>Tab</code> 進入「選字模式」，tsiah按候選頭前ê <code>a s d f</code>，iah是數字。</p>
+<p>Án-ne做ê理由真簡單：<code>a s d f</code> 是拼音字母，數字是聲調，平常lóng ài留hōo拼音用。所以ài先講「我beh揀字矣」，tsiah ē-tàng kā tsia ê鍵借來揀字。</p>
+<p>M̄-koh用久就感覺真麻煩。Beh揀第二个候選，ài按 <code>Tab</code> koh按 <code>s</code>，兩擺。Koh候選頭前標 <code>a s d f</code>，直接按 <code>s</code> suah變做ke一个字母，真捷拍m̄著。</p>
+<p>阮先試過另外一个辦法：「聲調拍好了後koh按數字就是揀字」。<code>tsiah8</code> 後壁koh按 <code>2</code>，就是揀第二个。因為仝一个音節bē有兩个聲調，tsit个數字一定是揀字，bē拍m̄著。</p>
+<p>M̄-koh tsit个辦法對無拍聲調ê人無效。</p>
+<h2>台語拍字ê特性：真濟人無拍聲調</h2>
+<p>寫台文是為tio̍h「會曉講、m̄-koh bē曉拍」ê人做--ê，聲調ē-tàng省略。無拍聲調ê時，數字就是聲調：拍 <code>tsiah</code> 了後按 <code>2</code>，是變做 <code>tsiah2</code>，候選ē減少，m̄是揀字。</p>
+<p>所以上需要揀字ê人，用數字揀bē著。數字ài留hōo聲調，揀字一定ài用字母，koh bē使ài切模式。</p>
+<h2>Taigikeyboard 按怎做</h2>
+<p><a href="https://github.com/taigikeyboard/taigikeyboard">Taigikeyboard</a> 是另外一套台語輸入法。阮去讀伊 macOS 版ê原始碼（<code>ComposingKeyBindings.swift</code>），伊ê做法是：</p>
+<ul>
+<li><strong>標準模式</strong>：<code>q w d f z x v y ;</code> 九个鍵隨時揀字。Tsia ê字母台羅kah白話字lóng拼bē出--來，拍字用bē著。</li>
+<li><strong>Telex 模式</strong>：聲調囥tī字母頂面，所以改用數字 <code>1</code>–<code>9</code> 揀字。</li>
+<li>仝一个時間kan-na一組選字鍵，無「選字模式」。</li>
+</ul>
+<p>伊ê註解寫kah真清楚：字母kah數字是仝一組鍵，兩種方案kan-na是kā兩種用途對換。聲調用tio̍h佗一組鍵，另外一組就提來揀字。</p>
+<h2>越南文按怎拍</h2>
+<p>越南文mā是拉丁字母加聲調，所以阮mā去看越南文ê輸入法。</p>
+<p><strong>國語字（Quốc ngữ）根本無候選。</strong> Unikey、EVKey tsia ê輸入法，拍字ê時直接kā字母轉做有聲調ê字：</p>
+<ul>
+<li><strong>Telex</strong>：用越南文bē出現tī字尾ê字母當聲調，<code>s f r x j</code>；<code>z</code> 是kā聲調提掉。</li>
+<li><strong>VNI</strong>：用數字 <code>1</code>–<code>9</code> 當聲調，kah寫台文ê數字調仝款。</li>
+<li>仝一个聲調鍵連紲按兩擺，聲調就取消。</li>
+<li>拼出來m̄是越南文音節ê字，ē自動還原做原本拍ê英文字母。</li>
+</ul>
+<p><strong>拍漢喃字（Chữ Nôm）tsiah需要揀字。</strong> 親像 <a href="https://github.com/qtng/vietime">vietime</a>，Telex 拍出國語字了後，跳出漢喃候選；聲調tī字母頂面，數字就空出來揀字。</p>
+<p>越南文hōo阮兩个啟示：</p>
+<ol>
+<li>聲調用佗一組鍵，另外一組就提來揀字，kah taigikeyboard 仝款。</li>
+<li>上好ê揀字是免揀。結果已經確定ê時，就免跳候選。</li>
+</ol>
+<h2>最後ê設計</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>寫台文(台)</th>
+<th>寫台文(Telex)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一个候選</td>
+<td>空白鍵</td>
+<td>空白鍵</td>
+</tr>
+<tr>
+<td>揀第 1–8 个</td>
+<td><code>q w d f z x v y</code></td>
+<td>數字 <code>1</code>–<code>8</code></td>
+</tr>
+<tr>
+<td>數字</td>
+<td>聲調；聲調拍好koh按數字＝揀字</td>
+<td>揀字</td>
+</tr>
+<tr>
+<td>聲調</td>
+<td>數字</td>
+<td>字母 <code>v x y d w q</code></td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>跳下一个音節</td>
+<td>跳下一个音節</td>
+</tr>
+</tbody>
+</table></div>
+<p>幾个細節：</p>
+<ul>
+<li><strong>為啥物是 8 个字母？</strong> <code>r</code> 有 <code>ir</code>、<code>er</code> ài用，<code>;</code> 是造詞，lóng bē使提來揀字。一頁 8 个候選，逐个lóng有家己ê鍵。</li>
+<li><strong><code>vvh</code> 說明照常用。</strong> <code>v</code> 雖然是選字鍵，m̄-koh <code>vv</code> 開頭ê說明、日期lóng照常。</li>
+<li><strong>符號kah Emoji 選單mā用字母揀</strong>，因為選單ê查詢是數字。</li>
+<li><strong>全羅模式全句有聲調</strong>（<code>kio5-tiann2</code>）：結果已經確定，候選kan-na賰一个，空白鍵直接送出。同音ê漢字tī全羅輸出lóng仝款，免揀。</li>
+<li><strong>Telex 照越南文ê習慣</strong>：仝一个調鍵連紲按兩擺取消聲調（<code>taidd</code> → <code>tai</code>），換別个調鍵就換調（<code>taidv</code> → <code>tai2</code>）；拼bē成台語音節ê字（<code>hello</code>），空白鍵送原本拍ê字母。</li>
+<li><strong>手機</strong>：直接點候選，無選字模式，面板ê「選字」鍵mā提掉矣。26 鍵鍵盤頂滑出來ê數字，寫台文(台) 是聲調，Telex 是揀字。</li>
+</ul>
+<h2>付出ê代價</h2>
+<p><strong>有一寡詞拍bē出--來矣。</strong> 字典有幾个詞ê讀音有 tsia ê字母，親像「F大調」（<code>f1</code>）、「維生素D」（<code>d1</code>）、「LED照明」。Tsit寡ài切去英文模式拍字母。總共差不多十个詞，阮認為值得。</p>
+<p><strong>Telex bē使閣用數字拍聲調。</strong> 本底 Telex mā接受 <code>chhia1</code> án-ne ê數字調，tsit-má ài拍 <code>chhiax</code>。會揀 Telex ê人本底就是m̄想beh按數字，所以影響無大。</p>
+<p><strong>舊習慣ài改。</strong> 本底按 <code>Tab</code> 進選字模式ê人，tsit-má免按 <code>Tab</code>；<code>asdf</code> mā恢復做一般ê拼音字母。</p>
+<h2>按怎做--ê</h2>
+<p>Tsit擺mā是 AI 寫程式、我決定。過程是án-ne：</p>
+<ol>
+<li>AI 先做 UX 分析，列出「候選標 <code>asdf</code>，m̄-koh直接按suah是加字母」tsit類ê問題。</li>
+<li>我問：數字好iah是 <code>asdf</code> 好？AI 去讀 taigikeyboard ê原始碼，koh查越南文ê輸入法。</li>
+<li>中間 AI 有講m̄著--ê：伊本底講「聲調後ê數字揀字」ē拍m̄著，後來發現兩个聲調數字bē連做伙，tsit條規則其實無歧義。另外伊mā漏看 Telex 有支援數字調、手機 26 鍵是頂滑出數字。Tsia ê錯lóng是 review 揣--出來ê。</li>
+<li>我揀方案，AI 先寫ē失敗ê測試，用真ê Rime 引擎拍字，tsiah改程式到測試通過。</li>
+</ol>
+<p>所以 AI ê建議ài有證據：原始碼、資料、測試。講kah真有自信ê，mā ē錯。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../dev-notes/">開發者心得：用 AI 一面學台文，一面做輸入法</a><span class="art-more-date">2026-12-17</span></li><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：邊開車邊修車</a><span class="art-more-date">2026-12-17</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

@@ -6,7 +6,7 @@
 schema:
   schema_id: phah_taibun_telex
   name: "寫台文(Telex)"
-  version: "0.20.0"
+  version: "0.21.0"
   author:
     - "寫台文開發團隊"
   dependencies:
@@ -167,9 +167,9 @@ custom_phrase:
   initial_quality: 1
 
 menu:
-  page_size: 10
-  # 標籤＝數字鍵：聲調打好後（含 Telex 的 taid）再按數字即選字（lua/phah_taibun_input.lua）。
-  alternative_select_keys: "1234567890"
+  page_size: 8
+  # Telex 聲調佇字母（v x y d w q），數字專門選字、隨時有效（lua/phah_taibun_input.lua）。
+  alternative_select_keys: "12345678"
 
 punctuator:
   # 完整定義（非 import_preset）：librime 1.13 對 import_preset + 本地

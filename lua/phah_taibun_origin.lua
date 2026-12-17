@@ -2,6 +2,10 @@
 -- 羅馬字原文：在候選清單最後附加一個「照你打的音」候選。
 -- 用途：字典沒有的台羅／POJ 詞（人名、地名、新詞），可直接送出自己輸入的音，
 -- 支援 `-` 音節連字符與 `--` 輕聲標記，並轉成 Unicode 調符。任何模式都會出現。
+--
+-- 全羅模式＋逐音節攏拍聲調：結果已經確定（像越南文 Unikey），干焦留第一个
+-- 涵蓋全部輸入的候選（字典分詞予羅馬字詞間空白），其他同音漢字候選佇全羅
+-- 輸出攏仝款，毋免揀。
 
 local M = {}
 
@@ -33,8 +37,25 @@ function M.init(env)
   env.enabled = (setting ~= false)
 end
 
+-- Every syllable carries its tone digit ("kio5-tiann2", "tsiah8png7"):
+-- nothing but toned syllables and single separators.
+local function fully_toned(text)
+  return not text:find("--", 1, true)
+    and text:gsub("[a-z]+[1-9]", ""):match("^[%s%-]*$") ~= nil
+end
+
+local function origin_candidate(data, context, text, seg_start, seg_end)
+  local poj = context:get_option("poj_mode")
+  local roman = data.format_input_romanization(text, poj)
+  if not roman or roman == "" then return nil end
+  return Candidate("origin", seg_start, seg_end, roman, "〔羅馬字原文〕")
+end
+
 function M.func(input, env)
   local data = load_data()
+  local context = env.engine.context
+  local active = env.enabled and data and not context:get_option("ascii_mode")
+  local full_input = context.input or ""
 
   -- 先原樣放行所有候選，並記下 segment 範圍。
   local seg_start, seg_end
@@ -44,24 +65,24 @@ function M.func(input, env)
       seg_start = cand.start
       seg_end = cand._end
       seen = true
+      -- 全羅＋全句有調：第一个候選就涵蓋全部輸入 → 干焦留伊。
+      if active and context:get_option("full_romanization")
+         and seg_start == 0 and seg_end == #full_input
+         and not should_skip(full_input) and fully_toned(full_input) then
+        yield(cand)
+        return
+      end
     end
     yield(cand)
   end
 
-  if not env.enabled or not data or not seen then return end
+  if not active or not seen then return end
 
-  local context = env.engine.context
-  if context:get_option("ascii_mode") then return end
-
-  local full_input = context.input or ""
   local text = full_input:sub(seg_start + 1, seg_end)
   if should_skip(text) then return end
 
-  local poj = context:get_option("poj_mode")
-  local roman = data.format_input_romanization(text, poj)
-  if not roman or roman == "" then return end
-
-  local cand = Candidate("origin", seg_start, seg_end, roman, "〔羅馬字原文〕")
+  local cand = origin_candidate(data, context, text, seg_start, seg_end)
+  if not cand then return end
   cand.quality = -1
   yield(cand)
 end

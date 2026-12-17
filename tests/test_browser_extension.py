@@ -205,7 +205,8 @@ for (const id of ['t', 'ce']) {
             assert hl2, "contenteditable 應該有反白候選"
             page.keyboard.press(" ")
             page.wait_for_function("v => document.getElementById('ce').textContent === v", arg=hl2, timeout=10_000)
-            # 聲調拍好才拍數字=選第 2 个候選; Tab 後數字仝款 (引擎 Lua 愛佮擴充套件打包的 pack 仝版)
+            # 聲調拍好才拍數字=選第 2 个候選; 無調用字母 w 選第 2 个 (無選字模式;
+            # 引擎 Lua 愛佮擴充套件打包的 pack 仝版)
             # 面板是 closed shadow DOM, 干焦 data-phah-hl (反白候選) 看會著: 用 Down 揣第 2 个候選字
             stable = "#phah-taibun-panel[data-phah-hl]:not([data-phah-hl='']):not([data-phah-pending])"
 
@@ -237,8 +238,7 @@ for (const id of ['t', 'ce']) {
             page.keyboard.type("tsiah")
             page.wait_for_selector(stable, timeout=30_000)
             second = second_candidate()
-            page.keyboard.press("Tab")
-            page.keyboard.press("2")
+            page.keyboard.press("w")
             page.wait_for_function("v => document.getElementById('t').value === v", arg=second, timeout=10_000)
         finally:
             context.close()
