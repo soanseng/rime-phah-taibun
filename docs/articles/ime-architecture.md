@@ -20,6 +20,10 @@ order: 3
 
 ![寫台文一个按鍵到一个字ê流程](/articles/img/architecture.svg)
 
+實際拍一句看māi：拍 `kin-a-jit-am-si`，逐層看tio̍h ê物件。
+
+![拍 kin-a-jit-am-si，逐層看tio̍h ê物件（動畫）](/articles/img/keystroke-flow.svg)
+
 ### 處理按鍵
 
 頭一關是 processor。寫台文家己ê `phah_taibun_input` 先看：大寫字母、Tab 揀字、Ctrl+Shift+P／L／M 切換白話字、全羅、漢羅。賰ê tsiah交hōo Rime 內建ê處理器。

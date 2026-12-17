@@ -59,6 +59,8 @@ uv run python scripts/build_all.py
 3. 改好就加一條測試，用真引擎拍仝一句，釘tiâu伊bē koh退步。
 4. 測試lóng過，tsiah出版。
 
+![邊開車邊修車：一个 bug 按怎修（動畫）](/articles/img/fix-loop.svg)
+
 Tse就是「邊開車邊修車」：車一直leh行，路上發現siánn-mih問題就修siánn-mih。Git 紀錄對 2026 年 3 月開始，到 12 月有四百外个 commit，其中 133 个是 fix。幾个例：
 
 | 時間 | 發現ê問題 | 原因kah修法 |

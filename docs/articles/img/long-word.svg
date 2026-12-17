@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="t d">
+  <title id="t">長詞不敗：轉來的權重按怎調</title>
+  <desc id="d">測試資料的例：轉 500、來 600，拆開加起來 1,100。整詞愛至少 1.2 倍，就是 1,320。轉來本底 1,200，提懸到 1,320。輕聲的轉--來本底 7,108，袂使比母詞較懸，壓到 1,320 減 100，就是 1,220。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .green { fill: #0b6f55; }
+    .word { font-size: 20px; font-weight: 700; }
+    .num { font-size: 14px; fill: #343840; font-variant-numeric: tabular-nums; }
+    .note { font-size: 14px; }
+    .bar { transform-box: fill-box; transform-origin: left center; }
+
+    .a { animation-duration: 11s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .g1 { animation-name: g1; } .g2 { animation-name: g2; } .sum { animation-name: sum; }
+    .line { animation-name: line; } .lift { animation-name: lift; } .liftLbl { animation-name: liftLbl; }
+    .cut { animation-name: cut; } .cutOld { animation-name: cutOld; } .cutLbl { animation-name: cutLbl; }
+    @keyframes g1 { 0%, 3% { transform: scaleX(0); } 12%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+    @keyframes g2 { 0%, 8% { transform: scaleX(0); } 17%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+    @keyframes sum { 0%, 18% { opacity: 0; } 23%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes line { 0%, 26% { opacity: 0; } 31%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes lift { 0%, 36% { transform: scaleX(0); } 46%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+    @keyframes liftLbl { 0%, 42% { opacity: 0; } 47%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    /* 轉--來：先長（7,108，畫斷），才縮到 1,220 */
+    @keyframes cut { 0%, 54% { transform: scaleX(1.84); } 66%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(1.84); } }
+    @keyframes cutOld { 0%, 54% { opacity: 1; } 58%, 100% { opacity: 0; } }
+    @keyframes cutLbl { 0%, 62% { opacity: 0; } 67%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    .cutOld { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
+  </style>
+
+  <!-- scale: 0.25 px per weight unit, bars start at x=170 -->
+  <text x="40" y="58" class="word">轉</text>
+  <rect x="170" y="42" width="125" height="22" rx="4" fill="#c9d0cb" class="a g1 bar"/>
+  <text x="305" y="59" class="num">500</text>
+
+  <text x="40" y="102" class="word">來</text>
+  <rect x="170" y="86" width="150" height="22" rx="4" fill="#c9d0cb" class="a g2 bar"/>
+  <text x="330" y="103" class="num">600</text>
+
+  <g class="a sum">
+    <text x="40" y="146" class="word muted">拆開</text>
+    <rect x="170" y="130" width="125" height="22" rx="4" fill="#c9d0cb"/>
+    <rect x="296" y="130" width="149" height="22" rx="4" fill="#dfe4e1"/>
+    <text x="512" y="147" class="num">500 + 600 = 1,100</text>
+  </g>
+
+  <!-- threshold: 1.2 × 1,100 = 1,320 → x = 170 + 330 = 500 -->
+  <g class="a line">
+    <path d="M500 30 V320" stroke="#0b6f55" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="508" y="34" class="note green">整詞 ≥ 1.2 × 1,100 = 1,320</text>
+  </g>
+
+  <text x="40" y="212" class="word">轉來</text>
+  <rect x="170" y="196" width="300" height="22" rx="4" fill="#c9d0cb"/>
+  <rect x="470" y="196" width="30" height="22" rx="4" fill="#0b6f55" class="a lift bar"/>
+  <text x="512" y="213" class="num a liftLbl">1,200 → 1,320（提懸）</text>
+
+  <text x="40" y="276" class="word">轉--來</text>
+  <text x="40" y="298" class="note muted">輕聲</text>
+  <rect x="170" y="260" width="305" height="22" rx="4" fill="#b9d8cd" class="a cut bar"/>
+  <g class="a cutOld">
+    <path d="M722 256 l-8 15 l10 0 l-8 15" fill="none" stroke="#5b6560" stroke-width="2"/>
+    <text x="640" y="312" class="num">7,108</text>
+  </g>
+  <text x="512" y="277" class="num a cutLbl">7,108 → 1,220（母詞 − 100）</text>
+
+  <text x="40" y="352" class="note muted">數字是測試資料的例（tests/test_frequency.py），毋是字典的實際權重。</text>
+</svg>

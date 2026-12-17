@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" role="img" aria-labelledby="t d">
+  <title id="t">拍 kin-a-jit-am-si，逐層看著啥物</title>
+  <desc id="d">處理按鍵：收著 kin-a-jit-am-si。拼字規則：切做 kin、a、jit、am、si，免調逐音節攏提來比。查字典、組句：今仔日加上暗示抑是暗時，搭配表揀暗時。篩選：候選今仔日暗時，加拼音註解。送出：今仔日暗時；全羅模式送羅馬字。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .green { fill: #0b6f55; }
+    .name { font-size: 18px; font-weight: 700; }
+    .en { font-size: 13px; fill: #5b6560; }
+    .data { font-size: 19px; }
+    .note { font-size: 14px; fill: #5b6560; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .big { font-size: 24px; font-weight: 700; }
+
+    .a { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .rail { transform-box: fill-box; transform-origin: center top; animation-name: rail; }
+    @keyframes rail { 0%, 7% { transform: scaleY(0); } 22% { transform: scaleY(0.25); } 38% { transform: scaleY(0.5); } 58% { transform: scaleY(0.75); } 72%, 92% { transform: scaleY(1); } 97%, 100% { transform: scaleY(0); } }
+    .d0 { animation-name: d0; } .d1 { animation-name: d1; } .d2 { animation-name: d2; } .d3 { animation-name: d3; } .d4 { animation-name: d4; }
+    .d2b { animation-name: d2b; }
+    @keyframes d0 { 0%, 3% { opacity: 0; } 7%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes d1 { 0%, 18% { opacity: 0; } 22%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes d2 { 0%, 34% { opacity: 0; } 38%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes d2b { 0%, 44% { opacity: 0; } 48%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes d3 { 0%, 54% { opacity: 0; } 58%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes d4 { 0%, 68% { opacity: 0; } 72%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    .k0 { animation-name: k0; } .k1 { animation-name: k1; } .k2 { animation-name: k2; } .k3 { animation-name: k3; } .k4 { animation-name: k4; }
+    @keyframes k0 { 0%, 3% { fill: #fff; } 7%, 92% { fill: #0b6f55; } 97%, 100% { fill: #fff; } }
+    @keyframes k1 { 0%, 18% { fill: #fff; } 22%, 92% { fill: #0b6f55; } 97%, 100% { fill: #fff; } }
+    @keyframes k2 { 0%, 34% { fill: #fff; } 38%, 92% { fill: #0b6f55; } 97%, 100% { fill: #fff; } }
+    @keyframes k3 { 0%, 54% { fill: #fff; } 58%, 92% { fill: #0b6f55; } 97%, 100% { fill: #fff; } }
+    @keyframes k4 { 0%, 68% { fill: #fff; } 72%, 92% { fill: #0b6f55; } 97%, 100% { fill: #fff; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
+  </style>
+
+  <!-- rail -->
+  <path d="M44 56 V456" stroke="#e3e7e4" stroke-width="4"/>
+  <rect x="42" y="56" width="4" height="400" fill="#0b6f55" class="a rail"/>
+
+  <!-- stage 1 -->
+  <circle cx="44" cy="56" r="11" fill="#0b6f55" stroke="#0b6f55" stroke-width="3" class="a k0"/>
+  <text x="72" y="54" class="name">處理按鍵</text>
+  <text x="72" y="74" class="en">processor</text>
+  <g class="a d0">
+    <rect x="258" y="32" width="200" height="40" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+    <text x="274" y="59" class="data mono">kin-a-jit-am-si</text>
+  </g>
+
+  <!-- stage 2 -->
+  <circle cx="44" cy="156" r="11" fill="#0b6f55" stroke="#0b6f55" stroke-width="3" class="a k1"/>
+  <text x="72" y="154" class="name">拼字規則</text>
+  <text x="72" y="174" class="en">speller</text>
+  <g class="a d1">
+    <g class="data mono">
+      <rect x="258" y="134" width="52" height="34" rx="8" fill="#fff" stroke="#c9d0cb"/><text x="284" y="158" text-anchor="middle">kin</text>
+      <rect x="318" y="134" width="34" height="34" rx="8" fill="#fff" stroke="#c9d0cb"/><text x="335" y="158" text-anchor="middle">a</text>
+      <rect x="360" y="134" width="52" height="34" rx="8" fill="#fff" stroke="#c9d0cb"/><text x="386" y="158" text-anchor="middle">jit</text>
+      <rect x="420" y="134" width="44" height="34" rx="8" fill="#fff" stroke="#c9d0cb"/><text x="442" y="158" text-anchor="middle">am</text>
+      <rect x="472" y="134" width="44" height="34" rx="8" fill="#fff" stroke="#c9d0cb"/><text x="494" y="158" text-anchor="middle">si</text>
+    </g>
+    <text x="258" y="190" class="note">免調：逐个音節攏照所有聲調來比</text>
+  </g>
+
+  <!-- stage 3 -->
+  <circle cx="44" cy="256" r="11" fill="#0b6f55" stroke="#0b6f55" stroke-width="3" class="a k2"/>
+  <text x="72" y="254" class="name">查字典、組句</text>
+  <text x="72" y="274" class="en">translator</text>
+  <g class="a d2">
+    <text x="258" y="262" class="data">今仔日 ＋ 暗示／暗時</text>
+  </g>
+  <g class="a d2b">
+    <text x="258" y="292" class="note green">搭配表：「日暗時」捌出現 → 揀暗時</text>
+  </g>
+
+  <!-- stage 4 -->
+  <circle cx="44" cy="356" r="11" fill="#0b6f55" stroke="#0b6f55" stroke-width="3" class="a k3"/>
+  <text x="72" y="354" class="name">篩選、排序</text>
+  <text x="72" y="374" class="en">filter × 16</text>
+  <g class="a d3">
+    <rect x="258" y="330" width="380" height="44" rx="10" fill="#fff" stroke="#c9d0cb"/>
+    <text x="274" y="359" class="data">1. 今仔日暗時</text>
+    <text x="416" y="359" class="data muted">[kin-á-ji̍t àm-sî]</text>
+    <text x="258" y="396" class="note">加拼音註解、推薦用字、學習、同字異音提示</text>
+  </g>
+
+  <!-- stage 5 -->
+  <circle cx="44" cy="456" r="11" fill="#0b6f55" stroke="#0b6f55" stroke-width="3" class="a k4"/>
+  <text x="72" y="454" class="name">送出</text>
+  <text x="72" y="474" class="en">commit</text>
+  <g class="a d4">
+    <text x="258" y="464" class="big">今仔日暗時</text>
+    <text x="258" y="496" class="note">全羅模式就送羅馬字，補聲調、連字號</text>
+  </g>
+</svg>

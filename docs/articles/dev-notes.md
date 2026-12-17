@@ -36,6 +36,10 @@ Git 紀錄有四百外个 commit，分佈tī 42 工。M̄是逐工lóng leh寫�
 
 AI 做ê是：揣原因、讀程式、改程式、寫測試、整理資料、寫文件。真濟我家己bē曉ê代誌，親像 Rime ê Lua、librime ê原始碼、WebAssembly 編譯，lóng是 AI 先讀、先試，tsiah講hōo我聽。
 
+一个 bug 按怎修，看tsit輪就知影我kah AI 逐个做siánn-mih：
+
+![邊開車邊修車：一个 bug 按怎修（動畫）](/articles/img/fix-loop.svg)
+
 ## 佗位ài信 AI，佗位bē使
 
 **程式ē-tàng信，m̄-koh ài有測試。** AI 改程式真緊，mā真捷修東邊拍歹西邊。所以專案有一條規矩：先寫測試，tsiah改程式。Koh有一套用真ê Rime 引擎拍字ê測試，逐句ê排名記--落來，kan-na ē-tàng進步，bē使退步。AI 講修好矣，測試bē過就m̄算。

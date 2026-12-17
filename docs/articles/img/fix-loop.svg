@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
+  <title id="t">邊開車邊修車：一个 bug 按怎修</title>
+  <desc id="d">一輪五步：我拍字，我發現問題，AI 揣原因閣修，AI 加測試釘牢，我驗收出版，閣轉去拍字。例：拍 lai-ah 揣無「來矣」，原因是教典輕聲詞目頭前的 -- 無處理，修好了後真引擎測試 lai-ah 第一个是來矣，手機版 v0.1.11 出版。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .green { fill: #0b6f55; }
+    .name { font-size: 18px; font-weight: 700; }
+    .who { font-size: 13px; font-weight: 800; }
+    .title { font-size: 17px; font-weight: 800; }
+    .ex { font-size: 15px; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+
+    .node { transition: none; }
+    .a { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .dot { offset-path: path("M380 70 A160 160 0 1 1 379.99 70"); offset-rotate: 0deg; animation-name: move; animation-timing-function: linear; }
+    @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    .n0 { animation-name: n0; } .n1 { animation-name: n1; } .n2 { animation-name: n2; } .n3 { animation-name: n3; } .n4 { animation-name: n4; }
+    @keyframes n0 { 0%, 14% { fill: #e7f2ee; stroke: #0b6f55; } 18%, 96% { fill: #fff; stroke: #c9d0cb; } 100% { fill: #e7f2ee; stroke: #0b6f55; } }
+    @keyframes n1 { 0%, 18% { fill: #fff; stroke: #c9d0cb; } 21%, 34% { fill: #e7f2ee; stroke: #0b6f55; } 38%, 100% { fill: #fff; stroke: #c9d0cb; } }
+    @keyframes n2 { 0%, 38% { fill: #fff; stroke: #c9d0cb; } 41%, 54% { fill: #e7f2ee; stroke: #0b6f55; } 58%, 100% { fill: #fff; stroke: #c9d0cb; } }
+    @keyframes n3 { 0%, 58% { fill: #fff; stroke: #c9d0cb; } 61%, 74% { fill: #e7f2ee; stroke: #0b6f55; } 78%, 100% { fill: #fff; stroke: #c9d0cb; } }
+    @keyframes n4 { 0%, 78% { fill: #fff; stroke: #c9d0cb; } 81%, 94% { fill: #e7f2ee; stroke: #0b6f55; } 98%, 100% { fill: #fff; stroke: #c9d0cb; } }
+    .e0 { animation-name: e0; } .e1 { animation-name: e1; } .e2 { animation-name: e2; } .e3 { animation-name: e3; } .e4 { animation-name: e4; }
+    @keyframes e0 { 0%, 16% { opacity: 1; } 19%, 98% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes e1 { 0%, 18% { opacity: 0; } 21%, 36% { opacity: 1; } 39%, 100% { opacity: 0; } }
+    @keyframes e2 { 0%, 38% { opacity: 0; } 41%, 56% { opacity: 1; } 59%, 100% { opacity: 0; } }
+    @keyframes e3 { 0%, 58% { opacity: 0; } 61%, 76% { opacity: 1; } 79%, 100% { opacity: 0; } }
+    @keyframes e4 { 0%, 78% { opacity: 0; } 81%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    /* 無動畫：干焦顯示頭一个例 */
+    .e1, .e2, .e3, .e4 { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .dot { display: none; } }
+  </style>
+
+  <!-- track -->
+  <circle cx="380" cy="230" r="160" fill="none" stroke="#e3e7e4" stroke-width="3"/>
+  <circle r="7" fill="#0b6f55" class="a dot"/>
+
+  <!-- center: one bug's life -->
+  <text x="380" y="252" text-anchor="middle" class="title">一个 bug 按怎修</text>
+  <g text-anchor="middle" class="ex">
+    <text x="380" y="284" class="a e0">拍 <tspan class="mono">lai-ah</tspan></text>
+    <text x="380" y="284" class="a e1">揣無「來矣」</text>
+    <text x="380" y="284" class="a e2">教典輕聲詞目的 -- 無處理</text>
+    <text x="380" y="284" class="a e3">真引擎：<tspan class="mono">lai-ah</tspan> → 來矣</text>
+    <text x="380" y="284" class="a e4">手機版 v0.1.11 出版</text>
+  </g>
+
+  <!-- nodes: top, then clockwise -->
+  <rect x="305" y="42" width="150" height="58" rx="12" stroke-width="1.5" fill="#e7f2ee" stroke="#0b6f55" class="a n0"/>
+  <text x="380" y="68" text-anchor="middle" class="name">拍字</text>
+  <text x="380" y="88" text-anchor="middle" class="who muted">我</text>
+
+  <rect x="457" y="152" width="150" height="58" rx="12" stroke-width="1.5" fill="#fff" stroke="#c9d0cb" class="a n1"/>
+  <text x="532" y="178" text-anchor="middle" class="name">發現問題</text>
+  <text x="532" y="198" text-anchor="middle" class="who muted">我</text>
+
+  <rect x="399" y="330" width="150" height="58" rx="12" stroke-width="1.5" fill="#fff" stroke="#c9d0cb" class="a n2"/>
+  <text x="474" y="356" text-anchor="middle" class="name">揣原因、修</text>
+  <text x="474" y="376" text-anchor="middle" class="who green">AI</text>
+
+  <rect x="211" y="330" width="150" height="58" rx="12" stroke-width="1.5" fill="#fff" stroke="#c9d0cb" class="a n3"/>
+  <text x="286" y="356" text-anchor="middle" class="name">加測試釘牢</text>
+  <text x="286" y="376" text-anchor="middle" class="who green">AI</text>
+
+  <rect x="153" y="152" width="150" height="58" rx="12" stroke-width="1.5" fill="#fff" stroke="#c9d0cb" class="a n4"/>
+  <text x="228" y="178" text-anchor="middle" class="name">驗收、出版</text>
+  <text x="228" y="198" text-anchor="middle" class="who muted">我</text>
+
+  <text x="380" y="446" text-anchor="middle" class="ex muted">四百外个 commit，就是按呢一輪一輪來的</text>
+</svg>
