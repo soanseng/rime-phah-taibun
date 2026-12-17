@@ -27,4 +27,4 @@ def test_hand_reviewed_words_do_not_override_rime_emoji():
 def test_taigi_only_words_are_covered():
     """華語無仝款講法的台語詞（囡仔、厝、日頭、落雨）才是這份資料存在的原因。"""
     generated = {line.split("\t", 1)[0] for line in taigi.OUTPUT.read_text(encoding="utf-8").splitlines()}
-    assert {"囡仔", "厝", "日頭", "落雨", "月娘"} <= generated
+    assert {"囡仔", "厝", "日頭", "落雨", "月娘", "尾蝶", "海翁", "炮仔", "雞卵糕"} <= generated
