@@ -283,17 +283,20 @@ function M.func(key, env)
     local poj = context:get_option("poj_mode")
 
     local function lookup_tl(text)
-      -- Try ReverseLookup (for chars in our dictionary like 食, 人, 大)
+      -- hoabun_map first: the candidates here are Mandarin chars, so the
+      -- 華→台 map gives the reading people mean (吃→tsiah8, 好→ho2). The
+      -- dictionary's first reading for the same char is often a rare literary
+      -- one (吃→gut4, 好→hau5).
+      if data_mod and data_mod.hoabun_to_tl then
+        local tl = data_mod.hoabun_to_tl(text)
+        if tl then return tl end
+      end
+      -- Fallback: ReverseLookup (chars that are Taiwanese themselves, like 食)
       if env.rev then
         local code = env.rev:lookup(text)
         if code and code ~= "" then
           return code:match("^(%S+)")
         end
-      end
-      -- Fallback: hoabun_map (for Mandarin chars like 吃→tsiah8, 好→ho2)
-      if data_mod and data_mod.hoabun_to_tl then
-        local tl = data_mod.hoabun_to_tl(text)
-        if tl then return tl end
       end
       return nil
     end
