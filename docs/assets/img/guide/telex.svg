@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-labelledby="t d">
+  <title id="t">Telex：聲調打在字母上，數字專門選字</title>
+  <desc id="d">1. ziahv：z ＝ ts，v ＝ 第 8 調（收 -h 的入聲）；2. Space 送出第一個候選；3. taid：d ＝ 第 5 調；4. 同一個調鍵再按一次 ＝ 取消聲調；5. 換按別的調鍵 ＝ 改調：d 換成 v（第 2 調）</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 12.8s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 20.31% { opacity: 1; } 20.81%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 19.81% { opacity: 0; } 20.31%, 32.81% { opacity: 1; } 33.31%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 32.31% { opacity: 0; } 32.81%, 50% { opacity: 1; } 50.5%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 49.5% { opacity: 0; } 50%, 68.75% { opacity: 1; } 69.25%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 68.25% { opacity: 0; } 68.75%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="432" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">Telex：聲調打在字母上，數字專門選字</text>
+  <rect x="24" y="64" width="672" height="284" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">ziah8</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">1</text>
+    <text x="108" y="183" class="cand">食</text>
+    <text x="268" y="183" class="gloss">[tsia̍h]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">2</text>
+    <text x="108" y="223" class="cand">tsia̍h</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">3</text>
+    <text x="108" y="263" class="cand">炸</text>
+    <text x="268" y="263" class="gloss">[tsia̍h]</text>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">4</text>
+    <text x="108" y="303" class="cand">炙</text>
+    <text x="268" y="303" class="gloss">[tsia̍h]</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">v</text>
+    <text x="106" y="392" class="note">ziahv：z ＝ ts，v ＝ 第 8 調（收 -h 的入聲）</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan>食</tspan></text>
+    <rect x="24" y="364" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="392" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="392" class="note">Space 送出第一個候選</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan>食</tspan><tspan class="pre">tai5</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">1</text>
+    <text x="108" y="183" class="cand">台</text>
+    <text x="268" y="183" class="gloss">[tâi]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">2</text>
+    <text x="108" y="223" class="cand">埋</text>
+    <text x="268" y="223" class="gloss">[tâi]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">3</text>
+    <text x="108" y="263" class="cand">檯</text>
+    <text x="268" y="263" class="gloss">[tâi]</text>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">4</text>
+    <text x="108" y="303" class="cand">tâi</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">d</text>
+    <text x="106" y="392" class="note">taid：d ＝ 第 5 調</text>
+  </g>
+  <g class="a s3">
+    <text x="48" y="128" class="ln"><tspan>食</tspan><tspan class="pre">tai</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">1</text>
+    <text x="108" y="183" class="cand">代</text>
+    <text x="268" y="183" class="gloss">[tāi]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">2</text>
+    <text x="108" y="223" class="cand">台</text>
+    <text x="268" y="223" class="gloss">[tâi]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">3</text>
+    <text x="108" y="263" class="cand">帶</text>
+    <text x="268" y="263" class="gloss">[tài]</text>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">4</text>
+    <text x="108" y="303" class="cand">tài</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">d</text>
+    <text x="106" y="392" class="note">同一個調鍵再按一次 ＝ 取消聲調</text>
+  </g>
+  <g class="a s4 fin">
+    <text x="48" y="128" class="ln"><tspan>食</tspan><tspan class="pre">tai2</tspan></text>
+    <rect x="48" y="148" width="500" height="136" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">1</text>
+    <text x="108" y="183" class="cand">歹</text>
+    <text x="268" y="183" class="gloss">[tái]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">2</text>
+    <text x="108" y="223" class="cand">滓</text>
+    <text x="268" y="223" class="gloss">[tái]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">3</text>
+    <text x="108" y="263" class="cand">tái</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">v</text>
+    <text x="106" y="392" class="note">換按別的調鍵 ＝ 改調：d 換成 v（第 2 調）</text>
+  </g>
+</svg>

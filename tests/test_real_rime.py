@@ -1,3 +1,4 @@
+# ruff: noqa: RUF002
 """Behavior tests that compile and exercise the real librime engine."""
 
 from __future__ import annotations
@@ -309,6 +310,22 @@ def test_reverse_lookup_space_feeds_reading_back_to_main_input(real_rime_states,
     assert not state["preedit"].startswith("~"), state
     assert re.fullmatch(r"[a-z0-9]+", state["preedit"]), state
     assert state["count"] > 0, state
+
+
+def test_reverse_lookup_feeds_taiwanese_word_from_mandarin_map(real_rime_states, _reverse_closure):
+    """~ㄏㄠˇ 選「好」回 ho2（毋是字典頭一个讀音 hau5）；孩子回 gin2 a2。"""
+    assert real_rime_states["reverse_hao_fed"]["preedit"] == "ho2"
+    assert real_rime_states["reverse_hai_zi_fed"]["preedit"] == "gin2 a2"
+
+
+def test_wildcard_lists_syllables_with_counts_and_picks_one(real_rime_states):
+    """?iah 的「N 個字」數字袂使予濾鏡吞掉；選 tsiah 了後出現食。"""
+    cands = real_rime_states["wildcard_iah"]["candidates"]
+    assert cands, real_rime_states["wildcard_iah"]
+    assert all(re.search(r"\d+ 個字", c["comment"]) for c in cands), cands
+    picked = real_rime_states["wildcard_iah_picked"]
+    assert picked["preedit"] == "tsiah", picked
+    assert any(c["text"] == "食" for c in picked["candidates"]), picked["candidates"]
 
 
 def test_main_dictionary_produces_taiwanese_candidates(real_rime_states):

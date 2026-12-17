@@ -287,6 +287,27 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "reverse_zhuyin_fed");
   api->clear_composition(session);
 
+  // 華→台 map must win over the dictionary's first reading: ㄏㄠˇ (好) feeds
+  // ho2, not hau5 (候); ㄏㄞˊㄗ (孩子) feeds gin2 a2 (囡仔).
+  api->simulate_key_sequence(session, "~cl3");
+  api->process_key(session, 0x20, 0);
+  print_state(api, session, "reverse_hao_fed");
+  api->clear_composition(session);
+  api->simulate_key_sequence(session, "~c96y");
+  api->process_key(session, 0x20, 0);
+  print_state(api, session, "reverse_hai_zi_fed");
+  api->clear_composition(session);
+
+  // 萬用查字: ?iah lists syllables with real counts (the count digits must
+  // survive the comment filters); ↓×3 + Space on page 2 picks tsiah.
+  api->simulate_key_sequence(session, "?iah");
+  print_state(api, session, "wildcard_iah");
+  api->process_key(session, 0xff56, 0);  // Page_Down
+  for (int i = 0; i < 3; ++i) api->process_key(session, 0xff54, 0);  // Down
+  api->process_key(session, 0x20, 0);
+  print_state(api, session, "wildcard_iah_picked");
+  api->clear_composition(session);
+
   // Symbol categories (rime-liur port): ` opens a directory, `NN jumps
   // straight into one of the 50 categories.
   api->simulate_key_sequence(session, "`");

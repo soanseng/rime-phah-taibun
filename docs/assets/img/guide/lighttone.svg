@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-labelledby="t d">
+  <title id="t">輕聲：同一個音，自動多一個 -- 的變體</title>
+  <desc id="d">1. au-jit：後日（以後）；後面還有輕聲變體 後--日（後天）；2. ↓ 反白輕聲那個；3. Space 送出「後--日」</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 7.6s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 36.84% { opacity: 1; } 37.34%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 36.34% { opacity: 0; } 36.84%, 57.89% { opacity: 1; } 58.39%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 57.39% { opacity: 0; } 57.89%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="432" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">輕聲：同一個音，自動多一個 -- 的變體</text>
+  <rect x="24" y="64" width="672" height="284" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">au-jit</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">後日</text>
+    <text x="268" y="183" class="gloss">[āu-ji̍t]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">後--日</text>
+    <text x="268" y="223" class="gloss">[āu--ji̍t]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">āu-ji̍t</text>
+    <text x="82" y="300" class="cand dim">⋮</text>
+    <text x="24" y="392" class="note">au-jit：後日（以後）；後面還有輕聲變體 後--日（後天）</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">au-jit</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">後日</text>
+    <text x="268" y="183" class="gloss">[āu-ji̍t]</text>
+    <rect x="54" y="196" width="488" height="38" rx="7" fill="#e6f2ed"/>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#0b6f55" stroke="#0b6f55"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#fff" style="fill:#fff">w</text>
+    <text x="108" y="223" class="cand">後--日</text>
+    <text x="268" y="223" class="gloss">[āu--ji̍t]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">āu-ji̍t</text>
+    <text x="82" y="300" class="cand dim">⋮</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">↓</text>
+    <text x="106" y="392" class="note">↓ 反白輕聲那個</text>
+  </g>
+  <g class="a s2 fin">
+    <text x="48" y="128" class="ln"><tspan>後--日</tspan></text>
+    <rect x="24" y="364" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="392" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="392" class="note">Space 送出「後--日」</text>
+  </g>
+</svg>

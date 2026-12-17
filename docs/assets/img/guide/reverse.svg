@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-labelledby="t d">
+  <title id="t">注音反查：用華語注音找台語字</title>
+  <desc id="d">1. 按 ~ 進入反查（候選區顯示「注音反查」）；2. 用注音打華語「孩子」ㄏㄞˊㄗ（鍵盤 c 9 6 y）；3. Space：華語轉成台語讀音 gin2 a2，回到主輸入；4. 再按 Space 送出台語字「囡仔」</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 16% { opacity: 1; } 16.5%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 15.5% { opacity: 0; } 16%, 42% { opacity: 1; } 42.5%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 41.5% { opacity: 0; } 42%, 68% { opacity: 1; } 68.5%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 67.5% { opacity: 0; } 68%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="432" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">注音反查：用華語注音找台語字</text>
+  <rect x="24" y="64" width="672" height="284" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">~</tspan></text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">~</text>
+    <text x="106" y="392" class="note">按 ~ 進入反查（候選區顯示「注音反查」）</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">~ㄏㄞˊㄗ</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="183" class="cand">孩子</text>
+    <text x="68" y="223" class="cand">還在</text>
+    <text x="68" y="263" class="cand">還早</text>
+    <text x="68" y="303" class="cand">還曾</text>
+    <rect x="24" y="364" width="125" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H143" stroke="#c9d0cb" stroke-width="3"/><text x="86" y="392" text-anchor="middle" class="cap mono">c 9 6 y</text>
+    <text x="167" y="392" class="note">用注音打華語「孩子」ㄏㄞˊㄗ（鍵盤 c 9 6 y）</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan class="pre">gin2 a2</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">囡仔</text>
+    <text x="268" y="183" class="gloss">[gín-á]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">囡--仔</text>
+    <text x="268" y="223" class="gloss">[gín--á]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">gín仔</text>
+    <text x="268" y="263" class="gloss">[gín-á]</text>
+    <rect x="68" y="282" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="302" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">f</text>
+    <text x="108" y="303" class="cand">gín-á</text>
+    <text x="268" y="303" class="gloss">[gín-á]</text>
+    <rect x="24" y="364" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="392" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="392" class="note">Space：華語轉成台語讀音 gin2 a2，回到主輸入</text>
+  </g>
+  <g class="a s3 fin">
+    <text x="48" y="128" class="ln"><tspan>囡仔</tspan></text>
+    <rect x="24" y="364" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="392" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="392" class="note">再按 Space 送出台語字「囡仔」</text>
+  </g>
+</svg>

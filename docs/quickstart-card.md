@@ -64,8 +64,8 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 | 想打 | 輸入 | 會看到 |
 |------|------|--------|
-| 臺／台 | `taid` | 臺、台 [tâi] |
-| 臺語 | `taidfgiv` 或 `taid-giv` | 臺語 [tâi-gí] |
+| 台 | `taid` | 台 [tâi]（臺在後面） |
+| 台語 | `taidfgiv` 或 `taid-giv` | 台語 [tâi-gí] |
 | 食 | `ziahv` 或 `tsiahv` | 食 [tsia̍h] |
 | 斜 | `zhiahv` | 斜 [tshia̍h] |
 | 食飯 | `ziahv pngw` | 食飯 |
@@ -131,16 +131,20 @@ Telex 方案的數字 `1`–`8` 是選字鍵，不是聲調（`chhia1` 請打 `c
 按 `~` 進入注音反查：
 
 ```text
-~ㄔ → 選「吃」→ 回到台語候選「食」
+~ㄏㄞˊㄗ（鍵盤 c 9 6 y）→ 「孩子」→ Space → 台語讀音 gin2 a2 → Space → 「囡仔」
 ```
+
+注音要打完整（含聲調鍵）；只打聲母會列出太多字。選反查結果用 `↑↓` 加 `Space`，字母鍵不能選。
 
 ### 忘記聲母
 
 用 `?` 查音節：
 
 ```text
-?iah → 選 tsiah → 食、炸、即、脊...
+?iah → Page Down 翻頁 → ↓ 移到 tsiah → Space → 食、tsiah、隻、tsia̍h...
 ```
+
+選音節用 `↑↓` 加 `Space`，字母鍵不能選。
 
 ### 想選單字
 

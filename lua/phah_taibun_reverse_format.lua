@@ -32,7 +32,8 @@ function M.func(input, env)
     -- Only process if there are tone numbers (digits) in the comment.
     -- Normal candidates already have diacritics by this point, so this
     -- naturally targets only reverse lookup results.
-    if comment ~= "" and comment:match("[1-9]") and data_mod then
+    -- Wildcard candidates carry a count ("6 個字"), not readings: skip them.
+    if comment ~= "" and cand.type ~= "wildcard" and comment:match("[1-9]") and data_mod then
       local tokens = {}
       for token in comment:gmatch("[^%s]+") do
         -- Separate syllable from annotation like (文) or (白)

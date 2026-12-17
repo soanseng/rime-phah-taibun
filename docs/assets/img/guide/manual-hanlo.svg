@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" role="img" aria-labelledby="t d">
+  <title id="t">手動漢羅：自己決定哪個詞寫成羅馬字</title>
+  <desc id="d">1. 切到「手動漢羅」（F4）。整句預設全寫漢字；2. ↓ ↓ 反白想寫成羅馬字的詞「我」；3. 按 \ ＝ 標記，「我」改成羅馬字 Guá；繼續處理後面；4. Space 送出：標記的是羅馬字，其餘是漢字</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 9.6s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 25% { opacity: 1; } 25.5%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 24.5% { opacity: 0; } 25%, 43.75% { opacity: 1; } 44.25%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 43.25% { opacity: 0; } 43.75%, 66.67% { opacity: 1; } 67.17%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 66.17% { opacity: 0; } 66.67%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="432" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">手動漢羅：自己決定哪個詞寫成羅馬字</text>
+  <rect x="24" y="64" width="672" height="284" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">gua-beh-khi</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">我欲去</text>
+    <text x="268" y="183" class="gloss">[guá-beh-khì]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">我欲</text>
+    <text x="268" y="223" class="gloss">[guá-beh]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">我</text>
+    <text x="268" y="263" class="gloss">[guá]</text>
+    <text x="82" y="300" class="cand dim">⋮</text>
+    <text x="24" y="392" class="note">切到「手動漢羅」（F4）。整句預設全寫漢字</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">gua-beh-khi</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">我欲去</text>
+    <text x="268" y="183" class="gloss">[guá-beh-khì]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">我欲</text>
+    <text x="268" y="223" class="gloss">[guá-beh]</text>
+    <rect x="54" y="236" width="488" height="38" rx="7" fill="#e6f2ed"/>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#0b6f55" stroke="#0b6f55"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#fff" style="fill:#fff">d</text>
+    <text x="108" y="263" class="cand">我</text>
+    <text x="268" y="263" class="gloss">[guá]</text>
+    <text x="82" y="300" class="cand dim">⋮</text>
+    <rect x="24" y="364" width="73" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H91" stroke="#c9d0cb" stroke-width="3"/><text x="60" y="392" text-anchor="middle" class="cap mono">↓ ↓</text>
+    <text x="115" y="392" class="note">↓ ↓ 反白想寫成羅馬字的詞「我」</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan>Guá</tspan><tspan class="pre">beh-khi</tspan></text>
+    <rect x="48" y="148" width="500" height="136" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="162" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="182" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="183" class="cand">欲去</text>
+    <text x="268" y="183" class="gloss">[beh-khì]</text>
+    <rect x="68" y="202" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="222" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="223" class="cand">欲--去</text>
+    <text x="268" y="223" class="gloss">[beh--khì]</text>
+    <rect x="68" y="242" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="262" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="263" class="cand">欲起</text>
+    <text x="268" y="263" class="gloss">[beh-khí]</text>
+    <rect x="24" y="364" width="64" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H82" stroke="#c9d0cb" stroke-width="3"/><text x="56" y="392" text-anchor="middle" class="cap mono">\</text>
+    <text x="106" y="392" class="note">按 \ ＝ 標記，「我」改成羅馬字 Guá；繼續處理後面</text>
+  </g>
+  <g class="a s3 fin">
+    <text x="48" y="128" class="ln"><tspan>Guá 欲去</tspan></text>
+    <rect x="24" y="364" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 406 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="392" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="392" class="note">Space 送出：標記的是羅馬字，其餘是漢字</text>
+  </g>
+</svg>

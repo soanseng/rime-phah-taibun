@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" role="img" aria-labelledby="t d">
+  <title id="t">萬用查字：只記得韻母，用 ? 代替聲母</title>
+  <desc id="d">1. ?iah：列出所有 -iah 音節，後面是這個音節有幾個字；2. Page Down 翻到下一頁；3. ↓ ↓ ↓ 移到 tsiah（這一步用方向鍵，字母鍵不能選）；4. Space：音節送回主輸入，列出 tsiah 的字；5. 再按 Space 送出「食」</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .ttl { font-size: 21px; font-weight: 700; fill: #0b6f55; }
+    .ln { font-size: 28px; } .pre { fill: #0b6f55; text-decoration: underline; }
+    .cand { font-size: 21px; } .gloss { font-size: 15px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .cap { font-size: 20px; font-weight: 700; } .note { font-size: 17px; }
+    .dim { fill: #5b6560; }
+    .a { animation-duration: 11.6s; animation-iteration-count: infinite; animation-timing-function: linear; opacity: 0; }
+    .fin { opacity: 0; }
+    @keyframes s0 { 0%, 20.69% { opacity: 1; } 21.19%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 20.19% { opacity: 0; } 20.69%, 36.21% { opacity: 1; } 36.71%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 35.71% { opacity: 0; } 36.21%, 51.72% { opacity: 1; } 52.22%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 51.22% { opacity: 0; } 51.72%, 72.41% { opacity: 1; } 72.91%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 71.91% { opacity: 0; } 72.41%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .s0 { animation-name: s0; }
+    .s1 { animation-name: s1; }
+    .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
+  </style>
+  <rect width="720" height="528" rx="18" fill="#fff"/>
+  <text x="24" y="40" class="ttl">萬用查字：只記得韻母，用 ? 代替聲母</text>
+  <rect x="24" y="64" width="672" height="380" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <path d="M24 92 H696" stroke="#e3e7e4"/>
+  <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>
+  <g class="a s0">
+    <text x="48" y="128" class="ln"><tspan class="pre">?iah</tspan></text>
+    <rect x="48" y="148" width="500" height="272" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="179" class="cand">iah</text>
+    <text x="268" y="179" class="gloss">20 個字（零聲母）</text>
+    <text x="68" y="211" class="cand">piah</text>
+    <text x="268" y="211" class="gloss">6 個字</text>
+    <text x="68" y="243" class="cand">phiah</text>
+    <text x="268" y="243" class="gloss">9 個字</text>
+    <text x="68" y="275" class="cand">tiah</text>
+    <text x="268" y="275" class="gloss">5 個字</text>
+    <text x="68" y="307" class="cand">thiah</text>
+    <text x="268" y="307" class="gloss">2 個字</text>
+    <text x="68" y="339" class="cand">niah</text>
+    <text x="268" y="339" class="gloss">1 個字</text>
+    <text x="68" y="371" class="cand">liah</text>
+    <text x="268" y="371" class="gloss">14 個字</text>
+    <text x="68" y="403" class="cand">kiah</text>
+    <text x="268" y="403" class="gloss">6 個字</text>
+    <rect x="24" y="460" width="86" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 502 H104" stroke="#c9d0cb" stroke-width="3"/><text x="67" y="488" text-anchor="middle" class="cap mono">?iah</text>
+    <text x="128" y="488" class="note">?iah：列出所有 -iah 音節，後面是這個音節有幾個字</text>
+  </g>
+  <g class="a s1">
+    <text x="48" y="128" class="ln"><tspan class="pre">?iah</tspan></text>
+    <rect x="48" y="148" width="500" height="272" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="179" class="cand">khiah</text>
+    <text x="268" y="179" class="gloss">2 個字</text>
+    <text x="68" y="211" class="cand">giah</text>
+    <text x="268" y="211" class="gloss">7 個字</text>
+    <text x="68" y="243" class="cand">ngiah</text>
+    <text x="268" y="243" class="gloss">1 個字</text>
+    <text x="68" y="275" class="cand">tsiah</text>
+    <text x="268" y="275" class="gloss">20 個字</text>
+    <text x="68" y="307" class="cand">tshiah</text>
+    <text x="268" y="307" class="gloss">8 個字</text>
+    <text x="68" y="339" class="cand">siah</text>
+    <text x="268" y="339" class="gloss">10 個字</text>
+    <text x="68" y="371" class="cand">jiah</text>
+    <text x="268" y="371" class="gloss">4 個字</text>
+    <text x="68" y="403" class="cand">hiah</text>
+    <text x="268" y="403" class="gloss">5 個字</text>
+    <rect x="24" y="460" width="151" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 502 H169" stroke="#c9d0cb" stroke-width="3"/><text x="100" y="488" text-anchor="middle" class="cap mono">Page Down</text>
+    <text x="193" y="488" class="note">Page Down 翻到下一頁</text>
+  </g>
+  <g class="a s2">
+    <text x="48" y="128" class="ln"><tspan class="pre">?iah</tspan></text>
+    <rect x="48" y="148" width="500" height="272" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <text x="68" y="179" class="cand">khiah</text>
+    <text x="268" y="179" class="gloss">2 個字</text>
+    <text x="68" y="211" class="cand">giah</text>
+    <text x="268" y="211" class="gloss">7 個字</text>
+    <text x="68" y="243" class="cand">ngiah</text>
+    <text x="268" y="243" class="gloss">1 個字</text>
+    <rect x="54" y="252" width="488" height="30" rx="7" fill="#e6f2ed"/>
+    <text x="68" y="275" class="cand">tsiah</text>
+    <text x="268" y="275" class="gloss">20 個字</text>
+    <text x="68" y="307" class="cand">tshiah</text>
+    <text x="268" y="307" class="gloss">8 個字</text>
+    <text x="68" y="339" class="cand">siah</text>
+    <text x="268" y="339" class="gloss">10 個字</text>
+    <text x="68" y="371" class="cand">jiah</text>
+    <text x="268" y="371" class="gloss">4 個字</text>
+    <text x="68" y="403" class="cand">hiah</text>
+    <text x="268" y="403" class="gloss">5 個字</text>
+    <rect x="24" y="460" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 502 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="488" text-anchor="middle" class="cap mono">↓ ↓ ↓</text>
+    <text x="141" y="488" class="note">↓ ↓ ↓ 移到 tsiah（這一步用方向鍵，字母鍵不能選）</text>
+  </g>
+  <g class="a s3">
+    <text x="48" y="128" class="ln"><tspan class="pre">tsiah</tspan></text>
+    <rect x="48" y="148" width="500" height="176" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/>
+    <rect x="68" y="158" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="178" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">q</text>
+    <text x="108" y="179" class="cand">食</text>
+    <text x="268" y="179" class="gloss">[tsia̍h]</text>
+    <rect x="68" y="190" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="210" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">w</text>
+    <text x="108" y="211" class="cand">tsiah</text>
+    <rect x="68" y="222" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="242" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">d</text>
+    <text x="108" y="243" class="cand">隻</text>
+    <text x="268" y="243" class="gloss">[tsiah]</text>
+    <rect x="68" y="254" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="274" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">f</text>
+    <text x="108" y="275" class="cand">tsia̍h</text>
+    <rect x="68" y="286" width="26" height="26" rx="6" fill="#f5f7f5" stroke="#e3e7e4"/><text x="81" y="306" text-anchor="middle" class="ck mono" fill="#1a1f1d" style="fill:#1a1f1d">z</text>
+    <text x="108" y="307" class="cand">姊仔</text>
+    <text x="268" y="307" class="gloss">[tsí-á]</text>
+    <rect x="24" y="460" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 502 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="488" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="488" class="note">Space：音節送回主輸入，列出 tsiah 的字</text>
+  </g>
+  <g class="a s4 fin">
+    <text x="48" y="128" class="ln"><tspan>食</tspan></text>
+    <rect x="24" y="460" width="99" height="42" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M30 502 H117" stroke="#c9d0cb" stroke-width="3"/><text x="74" y="488" text-anchor="middle" class="cap mono">Space</text>
+    <text x="141" y="488" class="note">再按 Space 送出「食」</text>
+  </g>
+</svg>
