@@ -124,7 +124,7 @@ def _fix_nav(page: str) -> str:
         '<a href="../../articles/" aria-current="page">文章</a>', '<a href="../../articles/">文章</a>', 1
     )
     return page.replace(
-        '<a href="../../guide.html">使用說明</a>', '<a href="../../guide.html" aria-current="page">使用說明</a>', 1
+        '<a href="../../manual/">使用說明</a', '<a href="../../manual/" aria-current="page">使用說明</a', 1
     )
 
 
@@ -222,9 +222,7 @@ def render_index(titles: dict[str, str]) -> str:
     page = header("../", "../articles/").replace(
         '<a href="../articles/" aria-current="page">文章</a>', '<a href="../articles/">文章</a>', 1
     )
-    page = page.replace(
-        '<a href="../guide.html">使用說明</a>', '<a href="../guide.html" aria-current="page">使用說明</a>', 1
-    )
+    page = page.replace('<a href="../manual/">使用說明</a', '<a href="../manual/" aria-current="page">使用說明</a', 1)
     out += (
         "\n"
         + page

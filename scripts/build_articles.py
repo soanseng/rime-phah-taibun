@@ -180,7 +180,7 @@ def header(prefix: str, articles_href: str) -> str:
             ><div class="nav-menu" id="nav-study"
               ><a href="{p}study/">檢定練習總覽</a><a href="{p}pronounce/">拼音發音教學</a><a href="{p}read/">讀文章（全文・羅馬字）</a><a href="{p}try/#practice">打字練習・模擬考</a><a href="{p}try/#listen">聽寫練習</a><a href="{p}study/iongji/">推薦用字選擇</a><a href="{p}study/hoa2tai/">華語→台語造句</a><a href="{p}study/sandhi/">變調練習</a><a href="{p}study/review/">弱點複習</a><a href="{p}study/worksheet/">學習單列印</a></div
             ></div
-          ><a href="{articles_href}" aria-current="page">文章</a><a href="{p}guide.html">使用說明</a
+          ><a href="{articles_href}" aria-current="page">文章</a><a href="{p}manual/">使用說明</a
           ><a
             class="nav-cta"
             href="https://github.com/soanseng/rime-phah-taibun/releases"
@@ -198,7 +198,7 @@ def footer(prefix: str, scripts: list[str]) -> str:
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
         <nav aria-label="頁尾連結">
-          <a href="{p}">首頁</a><a href="{p}articles/">文章</a><a href="{p}guide.html">使用說明</a
+          <a href="{p}">首頁</a><a href="{p}articles/">文章</a><a href="{p}manual/">使用說明</a
           ><a href="{p}try/">網頁試拍</a><a href="{p}convert/">轉換</a><a href="{p}check/">寫作檢查</a
           ><a href="{p}sitemap.xml">Sitemap</a
           ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
