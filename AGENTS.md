@@ -111,6 +111,7 @@ rime-phah-taibun/
 │   ├── build_study_data.py        # 檢定練習：教育部推薦用字700 異用字 → docs/study/data/iongji.json（用字選擇、寫作檢查）
 │   ├── build_listen_data.py       # 聽寫：教典例句文字＋原音（Range 讀 MOE zip，轉 32 kbps）→ docs/study/data/listen.json、docs/study/audio/
 │   ├── build_grammar_page.py      # 文法筆記：grammar-notes.json → docs/grammar/index.html 靜態 HTML（SEO／LCP；改 JSON 後重跑，--check 測仝步）
+│   ├── build_articles.py          # 文章專區：docs/articles/*.md（front matter：title/date/tags/summary/order）→ docs/articles/index.html＋<slug>/index.html＋sitemap；改文章後重跑，--check 測仝步
 │   ├── build_pronounce_data.py    # 拼音發音教學：教育部《學拼音有撇步》(refs/ PDF，版權所有毋 commit，無就自動下載) → docs/pronounce/data/lessons.json；音檔連官方網址毋轉存；入聲表第 8 調照渲染頁面人工對（uv run --with pdfplumber）
 │   ├── build_article_data.py      # 讀文章：教育部《讀文章蓋趣味》01、02 59 篇 → docs/read/data/articles.json＋docs/read/audio/（32 kbps）；文字用 OpenTaigi 抽好的版面行（毋重抽 PDF）、音檔用 Lan-Lai-Oh-Taigi，兩个攏釘 commit；說明文「閩南語」→「台語」，引用刊名照原文
 │   │                               #   全文羅馬字：bun scripts/thak/article-roman.mjs → docs/read/data/roman.json（括號官方讀音優先，其他轉換詞典自動轉）
@@ -127,6 +128,7 @@ rime-phah-taibun/
 │   ├── try/                       # 網頁試拍：引擎＋pack（build_web_playground.py 產生）、練習/考試/記錄（practice*.js）
 │   ├── convert/ vocab/ grammar/   # 網頁工具頁：漢羅⇄羅馬字轉換、詞彙查詢、文法筆記（共用 docs/thak/js/main.js）；轉換頁有「🔊 唸予我聽」（預設關，tts-core.js／tts.js／ui/tts.js）
 │   ├── read/                      # 讀文章：《讀文章蓋趣味》59 篇漢羅／台羅／白話字／對照、全文＋詞彙音檔；連 try 打字練習（?article=）、聽寫（?listen=article:）
+│   ├── articles/                  # 文章專區（技術分享等，漢羅寫、taigi-check --style hanlo 檢查）：*.md 原稿、img/ 說明圖、產生的 <slug>/index.html；舊 guide.html#/articles/… 由 guide.html 轉來
 │   ├── tts/                       # 語音模型（build_tts_model.py 產生）：manifest.json＋parts/ 含雜湊切塊（Cloudflare 單檔上限 25 MiB；_headers 永久快取）
 │   ├── thak/                      # 工具共用 JS/CSS/data-public（2026-10 由 soanseng/thak-tai-bun subtree 併入；舊 /thak/ 由 _redirects 301 去 /convert/）
 │   └── _redirects                 # Cloudflare 靜態資產轉址
@@ -155,6 +157,7 @@ rime-phah-taibun/
     ├── test_parse_moe_articles.py # 讀文章官方讀音 → 字典源（輕聲 --、英文夾註排除）
     ├── test_real_rime_articles.py # ★ 真 librime：讀文章語料零「找不到」（全頁候選）＋ top-1 棘輪（tests/fixtures/article_baseline.json；已知例外 KNOWN_MISSES）
     ├── test_site_pages.py         # 全站導覽一致、工具頁 SEO 掛佇主站、舊 /thak/ 轉址
+    ├── test_articles.py           # 文章專區：網頁佮 Markdown 仝步、站內連結佮圖攏揣會著
     ├── test_lua_filter*.py        # Lua 模組測試
     ├── test_frequency.py / test_validate.py / test_dict_conversion.py …
     └── rime_smoke.cpp             # C++ smoke

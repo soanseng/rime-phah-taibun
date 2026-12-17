@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>21 萬詞ê字典按怎做出來：資料管線kah人工審核｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文ê字典m̄是一份辭典直接提來用，是幾若份辭典、七份語料、幾若份官方資料，經過一條管線合做伙。Tsit篇講管線逐步leh做siánn-mih，kah阮按怎用審核表、驗證關卡顧品質。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/data-pipeline/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="21 萬詞ê字典按怎做出來：資料管線kah人工審核｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文ê字典m̄是一份辭典直接提來用，是幾若份辭典、七份語料、幾若份官方資料，經過一條管線合做伙。Tsit篇講管線逐步leh做siánn-mih，kah阮按怎用審核表、驗證關卡顧品質。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/data-pipeline/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="21 萬詞ê字典按怎做出來：資料管線kah人工審核｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文ê字典m̄是一份辭典直接提來用，是幾若份辭典、七份語料、幾若份官方資料，經過一條管線合做伙。Tsit篇講管線逐步leh做siánn-mih，kah阮按怎用審核表、驗證關卡顧品質。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/data-pipeline/",
+  "url": "https://taigi.anatomind.com/articles/data-pipeline/",
+  "headline": "21 萬詞ê字典按怎做出來：資料管線kah人工審核",
+  "description": "寫台文ê字典m̄是一份辭典直接提來用，是幾若份辭典、七份語料、幾若份官方資料，經過一條管線合做伙。Tsit篇講管線逐步leh做siánn-mih，kah阮按怎用審核表、驗證關卡顧品質。",
+  "datePublished": "2026-12-17",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "語料資料"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "21 萬詞ê字典按怎做出來：資料管線kah人工審核",
+        "item": "https://taigi.anatomind.com/articles/data-pipeline/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>21 萬詞ê字典按怎做出來：資料管線kah人工審核</h1>
+          <p class="art-meta"><time datetime="2026-12-17">2026-12-17</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=語料資料">語料資料</a></p>
+          <p class="lead">寫台文ê字典m̄是一份辭典直接提來用，是幾若份辭典、七份語料、幾若份官方資料，經過一條管線合做伙。Tsit篇講管線逐步leh做siánn-mih，kah阮按怎用審核表、驗證關卡顧品質。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>一句指令做規份字典</h2>
+<p>字典、搭配表、同字異音提示，lóng是一句指令做出來ê：</p>
+<pre><code class="language-bash">uv run python scripts/build_all.py
+</code></pre>
+<p>原始資料（辭典、語料）放tī <code>data/</code>，bē入 repo，ài先用 <code>scripts/download_resources.sh</code> 下載。管線行suah，<code>schema/</code> 內底就是新ê字典。</p>
+<p class="fig"><a href="/articles/img/data-pipeline.svg"><img loading="lazy" decoding="async" src="/articles/img/data-pipeline.svg" alt="寫台文字典ê資料管線" /></a></p>
+<h2>材料：辭典kah語料</h2>
+<p>材料分兩款，用途無仝：</p>
+<ul>
+<li><strong>辭典</strong>決定「有siánn-mih詞」：教育部《臺灣台語常用詞辭典》（教典）、台華線頂對照典、台日大辭典、甘字典等等，lóng是 ChhoeTaigi 整理好ê。</li>
+<li><strong>語料</strong>決定「siánn-mih詞khah捷用」：iCorpus 新聞、楊允言老師ê字詞頻調查、國校仔課本、900 例句、國教院整理文字檔、NMTL 台語文學、教典例句，總共七份。</li>
+</ul>
+<p>語料主要用來算詞頻。對語料加ê，kan-na是字典本底有ê詞連做伙ê詞組；全新ê詞ài有辭典iah是官方資料做根據。</p>
+<h2>管線逐步做siánn-mih</h2>
+<p><strong>抽詞頻</strong>：七份語料逐份算詞出現幾擺。有漢字koh有羅馬字對齊ê語料，mā記「漢字＋讀音」ê次數，hōo同音詞分會出高低。</p>
+<p><strong>轉主字典、算權重</strong>：辭典轉做 Rime ê字典格式，讀音統一做台羅數字調。權重án-ne算：</p>
+<ul>
+<li>來源基底：教典 1500、台華線頂 500，以此類推。</li>
+<li>字數：兩三字ê詞乘 1.2，單字乘 0.8。</li>
+<li>幾个來源有收：逐加一个乘 1.1。</li>
+<li>語料詞頻：乘 1 + 0.3·log₁₀(1+次數)。</li>
+</ul>
+<p>詳細看<a href="/articles/ranking/">候選按怎排</a>hit篇。</p>
+<p><strong>補詞</strong>：教育部學科術語、台灣地名、《讀文章蓋趣味》ê官方讀音、國教院語料內底審核過ê詞。</p>
+<p><strong>詞組kah輕聲</strong>：語料內底bat連做伙出現 5 擺以上ê詞，加做詞組，連拍就ē整詞出--來。</p>
+<p><strong>統一用字</strong>：教典有推薦寫法ê，推薦ê排頭前，舊寫法留做後一个候選，m̄是刣掉。</p>
+<p><strong>長詞不敗</strong>：整詞ê權重至少是拆開ê 1.2 倍，連拍bē hōo單字切碎。</p>
+<p><strong>驗證</strong>：格式、白話字對應、一寡一定ài拍ē出來ê拼音。bē過就停，m̄出貨。</p>
+<h2>人工審核：機器提議，人決定</h2>
+<p>有一寡代誌，程式ē-tàng揣出--來，m̄-koh m̄好家己決定。阮用三份審核表，lóng是純文字ê TSV，逐行有根據：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>審核表</th>
+<th>管siánn-mih</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orthography_overrides.tsv</code></td>
+<td>舊寫法換新寫法，iah是禁止換</td>
+<td>合房 → 敆房（apply）；那行 ↛ 哪行（deny）</td>
+</tr>
+<tr>
+<td><code>weight_overrides.tsv</code></td>
+<td>調權重；權重 0 就是提掉tsit个讀音</td>
+<td>「的」teh4 提掉，因為伊ē蓋過「咧」</td>
+</tr>
+<tr>
+<td><code>naer_lexicon_review.tsv</code></td>
+<td>國教院語料揣tio̍h、字典無ê讀音kah新詞</td>
+<td>514 筆，AI 先建議，決定欄一律 pending</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三份上要緊ê規矩：AI ê判斷kan-na寫tī「建議」欄，決定欄ài人改做 apply tsiah ē入字典。語料有對m̄齊ê時陣，親像漢字寫「佯做」、臺羅寫 <code>tè tsò</code>，若hōo機器家己決定，錯ê讀音就入字典矣。</p>
+<h2>驗證關卡</h2>
+<p>字典是 22 萬行ê文字檔，錯一行人看bē出--來。所以阮設幾个關卡：</p>
+<ul>
+<li><strong>字典無重做成功，後面就m̄做</strong>：主字典轉換若失敗，後面補詞ê步驟lóng停，規个管線報失敗，bē tī舊字典頂kuân加物件。</li>
+<li><strong>白話字對應</strong>：逐个白話字讀音，lóng ài kah TL 轉過去ê一字一字仝款。</li>
+<li><strong>必要ê拼音</strong>：一張清單列一寡一定ài拍ē出來ê拼音，字典若無，就停。</li>
+<li><strong>留清單thang比較</strong>：逐擺做字典lóng留一份「漢字＋讀音」清單，出版ê時ē-tàng kah前一版比，看加減siánn-mih詞。</li>
+</ul>
+<h2>掠tio̍h ê bug</h2>
+<p>關卡m̄是寫好看ê，第一擺開就揣tio̍h兩个真ê bug：</p>
+<ul>
+<li><strong>大寫逃過轉換</strong>：TL 轉 POJ ê程式大小寫有分，大寫開頭ê音節（Tsuí、Ing-ko）完全無轉。字典內底 35 行標做 POJ ê，其實是 TL 拼法。</li>
+<li><strong>逐擺做出來無仝</strong>：做輕聲詞ê時用tio̍h Python ê set，順序tuè <code>PYTHONHASHSEED</code> 變，仝款ê資料做兩擺，有 18,256 行無仝。改做排序了後，做兩擺逐位元組lóng仝款。</li>
+</ul>
+<h2>授權</h2>
+<p>逐份資料ê授權lóng分開記tī <a href="https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE">LICENSE</a>。台日大辭典、甘字典是非商用授權（CC BY-NC-SA），所以寫台文kan-na做非商業用途。搭配表是逐个平台lóng出貨ê，所以無用tsit兩份。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ranking/">候選按怎排：權重、長詞不敗、學習</a><span class="art-more-date">2026-12-17</span></li><li><a href="../llm-taigi-2026-12/">AI 模型的台語考試（2026 年 12 月）</a><span class="art-more-date">2026-12-15</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

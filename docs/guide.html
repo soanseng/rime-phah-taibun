@@ -120,6 +120,11 @@
     }
   </script>
   <script data-cfasync="false">
+    // 文章徙去文章專區（/articles/<slug>/）：舊的 #/articles/<slug> 連結轉過去
+    (function () {
+      var m = location.hash.match(/^#\/articles\/([\w-]+?)(?:\.md)?(?:[?#].*)?$/);
+      if (m) location.replace('/articles/' + m[1] + '/');
+    })();
     window.$docsify = {
       name: '寫台文 Siá Tâi-bûn',
       logo: 'assets/img/brand-88.webp',

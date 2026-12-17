@@ -44,6 +44,7 @@
 - 漢羅⇄台羅／白話字轉換：https://taigi.anatomind.com/convert/
 - 台語詞彙查詢：https://taigi.anatomind.com/vocab/
 - 台語文法筆記：https://taigi.anatomind.com/grammar/
+- 文章（輸入法技術、語料、AI 台文測試）：https://taigi.anatomind.com/articles/
 - 台文寫作檢查（TL／POJ／漢羅）：https://taigi.anatomind.com/check/
 - 台語檢定練習總覽：https://taigi.anatomind.com/study/
 - 聽寫練習（教典例句原音）：https://taigi.anatomind.com/try/#listen

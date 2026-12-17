@@ -14,5 +14,4 @@
 - [Windows 安裝包](packaged-installers.md)
 - [Android 部署](android.md)
 - [研究與資料來源](research.md)
-- 文章
-  - [AI 模型的台語考試（2026-12）](articles/llm-taigi-2026-12.md)
+- [文章專區](/articles/ ":ignore :target=_self")

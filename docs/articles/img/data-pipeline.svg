@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img" aria-labelledby="t d">
+  <title id="t">寫台文字典的資料管線</title>
+  <desc id="d">辭典資料佮七份語料入來。語料先抽詞頻，辭典轉做主字典、算權重。閣補術語、地名、讀文章、國教院審核過的詞，加詞組佮輕聲，照審核表統一用字，保證長詞不敗。驗證過關才產生字典、搭配表、同字異音提示佮網頁精簡字典。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .name { font-size: 19px; font-weight: 700; }
+    .note { font-size: 15px; fill: #343840; }
+    .tag { font-size: 14px; font-weight: 700; fill: #084d3c; }
+  </style>
+
+  <!-- sources -->
+  <rect x="24" y="16" width="290" height="128" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/>
+  <text x="42" y="46" class="name">辭典</text>
+  <text x="42" y="72" class="note">教典、台華線頂、台日大辭典、</text>
+  <text x="42" y="96" class="note">甘字典（ChhoeTaigi 整理）</text>
+  <rect x="326" y="16" width="290" height="128" rx="12" fill="#f5f7f5" stroke="#e3e7e4"/>
+  <text x="344" y="46" class="name">語料 7 份</text>
+  <text x="344" y="72" class="note">iCorpus、楊允言、課本、</text>
+  <text x="344" y="96" class="note">900 例句、國教院、</text>
+  <text x="344" y="120" class="note">NMTL、教典例句</text>
+
+  <g stroke="#9aa49f" stroke-width="2" fill="none">
+    <path d="M471 146 V164"/><path d="M465 158 L471 166 L477 158"/>
+    <path d="M169 146 V246"/><path d="M163 240 L169 248 L175 240"/>
+    <path d="M471 230 V246"/><path d="M465 240 L471 248 L477 240"/>
+    <path d="M320 334 V356"/><path d="M314 350 L320 358 L326 350"/>
+    <path d="M320 434 V456"/><path d="M314 450 L320 458 L326 450"/>
+    <path d="M320 534 V556"/><path d="M314 550 L320 558 L326 550"/>
+    <path d="M320 634 V656"/><path d="M314 650 L320 658 L326 650"/>
+    <path d="M320 734 V756"/><path d="M314 750 L320 758 L326 750"/>
+  </g>
+
+  <rect x="326" y="168" width="290" height="60" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="344" y="196" class="name">抽詞頻</text>
+  <text x="344" y="218" class="note">逐份算詞出現幾擺</text>
+
+  <rect x="24" y="250" width="592" height="82" rx="12" fill="#fff" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="42" y="282" class="name" fill="#0b6f55">轉主字典、算權重</text>
+  <text x="42" y="310" class="note">來源基底 × 字數 × 幾个來源有收 × 語料詞頻</text>
+
+  <rect x="24" y="360" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="390" class="name">補詞</text>
+  <text x="42" y="416" class="note">學科術語、地名、讀文章官方讀音、國教院審核過的詞</text>
+
+  <rect x="24" y="460" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="490" class="name">詞組、輕聲</text>
+  <text x="42" y="516" class="note">語料捌連做伙出現 5 擺以上的，加做詞組</text>
+
+  <rect x="24" y="560" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="590" class="name">統一用字、長詞不敗</text>
+  <text x="42" y="616" class="note">照審核表換推薦寫法；整詞權重 ≥ 1.2 × 拆開加起來</text>
+
+  <rect x="24" y="660" width="592" height="72" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="690" class="name">驗證</text>
+  <text x="42" y="716" class="note">格式、白話字對應、必要的拼音；袂過就停，毋出貨</text>
+
+  <rect x="24" y="760" width="592" height="124" rx="12" fill="#e7f2ee" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="42" y="792" class="name">出貨</text>
+  <g class="tag">
+    <rect x="42" y="808" width="170" height="30" rx="15" fill="#fff" stroke="#b9d8cd"/>
+    <text x="127" y="828" text-anchor="middle">主字典 21.6 萬詞</text>
+    <rect x="222" y="808" width="120" height="30" rx="15" fill="#fff" stroke="#b9d8cd"/>
+    <text x="282" y="828" text-anchor="middle">搭配表</text>
+    <rect x="352" y="808" width="160" height="30" rx="15" fill="#fff" stroke="#b9d8cd"/>
+    <text x="432" y="828" text-anchor="middle">同字異音提示</text>
+    <rect x="42" y="846" width="170" height="30" rx="15" fill="#fff" stroke="#b9d8cd"/>
+    <text x="127" y="866" text-anchor="middle">網頁精簡字典</text>
+    <rect x="222" y="846" width="160" height="30" rx="15" fill="#fff" stroke="#b9d8cd"/>
+    <text x="302" y="866" text-anchor="middle">轉換頁詞典</text>
+  </g>
+</svg>

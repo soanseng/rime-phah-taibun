@@ -31,6 +31,10 @@ TOOL_PAGES = ["convert", "vocab", "grammar", "check", "pronounce", "read"]
 STUDY_PAGES = ["iongji", "hoa2tai", "sandhi", "review", "worksheet"]
 for _s in STUDY_PAGES:
     PAGES[f"docs/study/{_s}/index.html"] = SITE + f"study/{_s}/"
+# 文章專區 (scripts/build_articles.py 產生): 列表頁佮逐篇文章
+PAGES["docs/articles/index.html"] = SITE + "articles/"
+for _a in sorted((ROOT / "docs/articles").glob("*/index.html")):
+    PAGES[str(_a.relative_to(ROOT))] = SITE + f"articles/{_a.parent.name}/"
 
 
 class _NavLinks(HTMLParser):
@@ -79,6 +83,7 @@ def test_header_nav_is_identical_on_every_page():
         *(f"{t}/" for t in TOOL_PAGES),
         "study/",
         *(f"study/{s}/" for s in STUDY_PAGES),
+        "articles/",
     ]:
         assert SITE + path in urls, f"首頁導覽愛有 {path}"
     for page in PAGES:

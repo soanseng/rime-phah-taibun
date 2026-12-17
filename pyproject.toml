@@ -16,6 +16,7 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "pypdf>=6.21.0",
+    "markdown-it-py>=4.4.0",
 ]
 
 [tool.ruff]

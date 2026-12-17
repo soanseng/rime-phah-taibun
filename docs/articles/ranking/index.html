@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>候選按怎排：權重、長詞不敗、學習｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="拍一个拼音，頭一个候選是按怎來--ê？寫台文ê排序分四層：做字典ê時算權重、保證長詞不敗；拍字ê時用搭配表組句、Lua koh小調整。Tsit篇講逐層ê規則kah阮按怎調。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/ranking/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="候選按怎排：權重、長詞不敗、學習｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="拍一个拼音，頭一个候選是按怎來--ê？寫台文ê排序分四層：做字典ê時算權重、保證長詞不敗；拍字ê時用搭配表組句、Lua koh小調整。Tsit篇講逐層ê規則kah阮按怎調。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/ranking/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="候選按怎排：權重、長詞不敗、學習｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="拍一个拼音，頭一个候選是按怎來--ê？寫台文ê排序分四層：做字典ê時算權重、保證長詞不敗；拍字ê時用搭配表組句、Lua koh小調整。Tsit篇講逐層ê規則kah阮按怎調。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/ranking/",
+  "url": "https://taigi.anatomind.com/articles/ranking/",
+  "headline": "候選按怎排：權重、長詞不敗、學習",
+  "description": "拍一个拼音，頭一个候選是按怎來--ê？寫台文ê排序分四層：做字典ê時算權重、保證長詞不敗；拍字ê時用搭配表組句、Lua koh小調整。Tsit篇講逐層ê規則kah阮按怎調。",
+  "datePublished": "2026-12-17",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "候選按怎排：權重、長詞不敗、學習",
+        "item": "https://taigi.anatomind.com/articles/ranking/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>候選按怎排：權重、長詞不敗、學習</h1>
+          <p class="art-meta"><time datetime="2026-12-17">2026-12-17</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">拍一个拼音，頭一个候選是按怎來--ê？寫台文ê排序分四層：做字典ê時算權重、保證長詞不敗；拍字ê時用搭配表組句、Lua koh小調整。Tsit篇講逐層ê規則kah阮按怎調。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>排序分四層</h2>
+<p class="fig"><a href="/articles/img/ranking.svg"><img loading="lazy" decoding="async" src="/articles/img/ranking.svg" alt="候選排序ê四層" /></a></p>
+<p>頭兩層tī做字典ê時就決定，寫入字典ê權重欄。後兩層tī你拍字ê時tsiah算。</p>
+<h2>第一層：字典權重</h2>
+<p>逐个詞一个整數權重，愈大愈頭前：</p>
+<blockquote>
+<p>權重 ＝ 來源基底 × 字數 × 1.1^(來源數−1) × (1 + 0.3·log₁₀(1+語料次數))</p>
+</blockquote>
+<ul>
+<li><strong>來源基底</strong>：教典 1500、教典ê台羅 700、台華線頂 500、甘字典 250、台日大辭典 200。教典上kuân，因為伊是官方ê推薦用字。</li>
+<li><strong>字數</strong>：兩三字ê詞乘 1.2，單字乘 0.8，四字以上乘 0.9。單字khah低，連拍ê時tsiah bē一直切做單字。</li>
+<li><strong>來源數</strong>：幾若份辭典lóng有收ê詞，khah有可能是常用詞。</li>
+<li><strong>語料次數</strong>：七份語料內底出現ê次數，用對數，出現一萬擺mā kan-na加到兩倍左右，bē hōo一份語料主宰。</li>
+</ul>
+<h3>詞身份 ＝ 漢字＋讀音</h3>
+<p>「重」讀 tîng（重複）kah讀 tāng（真重）是兩个詞。阮規定：漢字kah正規化ê台羅讀音做伙，tsiah是一个詞ê身份。去重、算詞頻、推薦、學習，lóng用tsit个身份，bē kā兩个讀音混做一个。</p>
+<p>語料若有漢字對齊，就算「漢字＋讀音」ê次數，同音詞ē-tàng分高低，親像「人」kah「膿」lóng是 <code>lang5</code>。</p>
+<h2>第二層：長詞不敗</h2>
+<p>連拍 <code>tng-lai</code>，若「轉」kah「來」兩个單字加起來ê權重比「轉來」khah kuân，引擎就ē切做兩个單字。所以阮規定：</p>
+<blockquote>
+<p>整詞權重 ≥ 1.2 × 拆開加起來ê權重</p>
+</blockquote>
+<p>拆開有兩款算法，取khah大ê：逐字上kuân ê權重加起來，iah是上好ê「切兩半」（兩半lóng是字典有ê詞）加起來。親像「轉來」是 ceil(1.2 × (500 + 600)) = 1320。</p>
+<p>提kuân ê時，仝一个拼音ê詞lóng加仝一个數，本底ê高低順序bē變。輕聲ê <code>--</code> 詞另外有上限：bē使比本來ê詞khah kuân，上少差 100。</p>
+<h2>第三層：組句、搭配表</h2>
+<p>拍規句ê時，script_translator kā音節切做詞、組做一句，用權重揀。kan-na看權重，<code>am-si</code> 永遠是「暗示」，頭前寫siánn-mih lóng無差。</p>
+<p>所以阮加搭配表：同音詞lóng提來比（<code>max_homophones: 7</code>），前後字bat做伙出現就加分。詳細看<a href="/articles/octagram/">組句搭配表 octagram</a>。</p>
+<h2>第四層：Lua 小調整</h2>
+<p>候選出來了後，Lua 篩選器koh調一寡。重點是「小」：lóng有上限，bē kā字典ê順序翻過--來。</p>
+<ul>
+<li><strong>免調單字</strong>：拍 <code>lim</code>，拍到上尾ê完整音節「林」排第一，m̄ hōo <code>li</code>＋<code>m</code> 兩个縮寫切碎。</li>
+<li><strong>推薦用字 ◆★</strong>：LKK 推薦ê徙khah頭前 3 格，教育部 700 字徙khah頭前 1 格。m̄是加分，是限定格數。因為 Rime ê filter bē照分數重排，字典ê候選mā無分數，kan-na ē-tàng徙位。整句ê候選bē hōo徙過。</li>
+<li><strong>長詞提前</strong>：頭前 3 个無動，第 4 个以後若有比第一个khah長ê詞，上濟提 2 个起來。</li>
+<li><strong>學習</strong>：你揀過ê詞，記tī <code>phah_taibun_learning.tsv</code>。</li>
+</ul>
+<p>學習ê加分án-ne算：</p>
+<blockquote>
+<p>加分 ＝ 2.0 × min(1, 揀ê次數 ÷ 40) × 0.5^(過幾工 ÷ 30)</p>
+</blockquote>
+<p>揀 40 擺就到上限，bē一直加起--去；30 工無用，加分減一半。án-ne一个詞bē因為你揀過幾擺就永遠霸佔第一，mā ē tuè你近來ê習慣。</p>
+<p>Rime 本底ê使用者字典ē記「揀過ê詞」，m̄-koh伊ê衰減寫死tī程式內底，方案bē-tàng調，所以阮另外用 Lua 做。方案mā kā <code>enable_encoder</code> 關掉：kan-na學你揀過ê詞，bē對你拍過ê字家己造新詞。</p>
+<h2>按怎知影有變好</h2>
+<p>排序ê代誌，靠感覺bē準。阮用幾套固定ê句，逐擺改lóng用真ê Rime 引擎拍：</p>
+<ul>
+<li><strong>國教院打字基準</strong>：國教院語料抽出來ê句，免調連拍，看第一个候選規句全對ê比率。</li>
+<li><strong>整句基準（只進bē退）</strong>：一批句ê排名記--落來，kan-na ē-tàng進步，bē使退步。退步就ài講清楚原因，人同意tsiah重訂。</li>
+<li><strong>文法筆記例句、讀文章</strong>：網站頂kuân ê例句，拍出來ê排名mā lóng記leh。</li>
+</ul>
+<p>「只進bē退」ê意思是：分數ē-tàng升，bē-tàng靜靜仔降。改一个權重，若有一句退步，測試就失敗，阮就ài揣原因：是規則有問題，iah是tsit句本底就是例外。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ime-architecture/">寫台文按怎組起來：對一个按鍵到一个字</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：資料管線kah人工審核</a><span class="art-more-date">2026-12-17</span></li><li><a href="../llm-taigi-2026-12/">AI 模型的台語考試（2026 年 12 月）</a><span class="art-more-date">2026-12-15</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

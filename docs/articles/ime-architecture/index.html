@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>寫台文按怎組起來：對一个按鍵到一个字｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文無家己寫引擎，是用 Rime 加方案、字典kah 23 个 Lua 模組組起來。Tsit篇對一个按鍵行到送出，講逐層leh做siánn-mih，koh講仝一套按怎用tī電腦、手機、網頁。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/ime-architecture/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="寫台文按怎組起來：對一个按鍵到一个字｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文無家己寫引擎，是用 Rime 加方案、字典kah 23 个 Lua 模組組起來。Tsit篇對一个按鍵行到送出，講逐層leh做siánn-mih，koh講仝一套按怎用tī電腦、手機、網頁。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/ime-architecture/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="寫台文按怎組起來：對一个按鍵到一个字｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文無家己寫引擎，是用 Rime 加方案、字典kah 23 个 Lua 模組組起來。Tsit篇對一个按鍵行到送出，講逐層leh做siánn-mih，koh講仝一套按怎用tī電腦、手機、網頁。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/ime-architecture/",
+  "url": "https://taigi.anatomind.com/articles/ime-architecture/",
+  "headline": "寫台文按怎組起來：對一个按鍵到一个字",
+  "description": "寫台文無家己寫引擎，是用 Rime 加方案、字典kah 23 个 Lua 模組組起來。Tsit篇對一个按鍵行到送出，講逐層leh做siánn-mih，koh講仝一套按怎用tī電腦、手機、網頁。",
+  "datePublished": "2026-12-17",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "寫台文按怎組起來：對一个按鍵到一个字",
+        "item": "https://taigi.anatomind.com/articles/ime-architecture/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>寫台文按怎組起來：對一个按鍵到一个字</h1>
+          <p class="art-meta"><time datetime="2026-12-17">2026-12-17</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">寫台文無家己寫引擎，是用 Rime 加方案、字典kah 23 个 Lua 模組組起來。Tsit篇對一个按鍵行到送出，講逐層leh做siánn-mih，koh講仝一套按怎用tī電腦、手機、網頁。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>無家己寫引擎</h2>
+<p>寫台文是 <a href="https://rime.im/">Rime（中州韻）</a> 輸入法引擎ê一个「方案」。引擎是 Rime ê，阮做ê是三項物件：</p>
+<ul>
+<li><strong>方案</strong>（<code>phah_taibun.schema.yaml</code>）：規定按鍵按怎處理、拼音按怎對、候選按怎排。</li>
+<li><strong>字典</strong>（<code>phah_taibun.dict.yaml</code>）：21.6 萬詞，逐詞有漢字、台羅讀音、權重。</li>
+<li><strong>Lua 模組</strong>：23 个，逐个做一項代誌，親像漢羅轉換、推薦用字、學習。</li>
+</ul>
+<p>決定無家己寫引擎，是因為 Rime 已經tī Linux、Windows、macOS、Android lóng有人維護。阮ê工課就ē-tàng囥tī台語本身：字典、拼音、排序。</p>
+<h2>一个按鍵行過ê路</h2>
+<p class="fig"><a href="/articles/img/architecture.svg"><img loading="lazy" decoding="async" src="/articles/img/architecture.svg" alt="寫台文一个按鍵到一个字ê流程" /></a></p>
+<h3>處理按鍵</h3>
+<p>頭一關是 processor。寫台文家己ê <code>phah_taibun_input</code> 先看：大寫字母、Tab 揀字、Ctrl+Shift+P／L／M 切換白話字、全羅、漢羅。賰ê tsiah交hōo Rime 內建ê處理器。</p>
+<h3>拼字規則：TL kah POJ lóng ē使</h3>
+<p>字典內底kan-na存台羅 TL，聲調用數字，親像 <code>a2 bo5</code>。白話字是 speller 用規則對應出來ê：</p>
+<ul>
+<li><code>ts</code> mā ē使拍 <code>ch</code>，<code>tsh</code> mā ē使拍 <code>chh</code>。</li>
+<li><code>ua</code>／<code>oa</code>、<code>ue</code>／<code>oe</code>、<code>ing</code>／<code>eng</code>、<code>ik</code>／<code>ek</code>、<code>oo</code>／<code>ou</code>，兩款lóng認。</li>
+<li>聲調ē-tàng省：有拍就照拍--ê，無拍就lóng提來比。</li>
+<li>腔口ê差：<code>j</code> mā ē使拍 <code>l</code>，尾 <code>h</code> ē-tàng省。</li>
+</ul>
+<p>因為仝一个詞kan-na存一擺，TL kah POJ 揣tio̍h ê是仝一个詞、仝一个權重，bē因為你用佗一套就有無仝ê結果。</p>
+<p>免調連拍有一个陷阱：<code>siataibun</code> ē-tàng切做 <code>sia|tai|bun</code>，mā ē-tàng切做 <code>si|a|tai|bun</code>。阮用兩步ê abbrev 規則：免調ê形式ài經過一个拍bē出來ê中間形，逐步降一寡信心，hōo完整ê音節贏。</p>
+<h3>查字典、組句</h3>
+<p>translator 對字典揣詞。若是整句ê詞字典無，script_translator ē家己kā音節切做詞、組做一句。</p>
+<p>組句kan-na看權重ê時，<code>am-si</code> 永遠是「暗示」。所以阮加<a href="/articles/octagram/">搭配表 octagram</a>：同音詞lóng提來比，前後字bat做伙出現就加分。</p>
+<h3>篩選、排序：16 个 filter</h3>
+<p>候選出來了後，koh ài經過 16 个篩選器。順序真要緊，因為後一个看tio̍h ê是前一个處理過ê結果。幾个重要--ê：</p>
+<ul>
+<li><strong>輕聲</strong>：照規則加 <code>--</code> ê變體，排tī本來ê詞後壁。</li>
+<li><strong>免調單字</strong>：拍 <code>lim</code>，整个音節ê「林」先，m̄ hōo <code>li</code>＋<code>m</code> 切碎。</li>
+<li><strong>漢羅／全羅</strong>：照你ê設定換做漢羅iah是全羅，koh加拼音註解。</li>
+<li><strong>推薦用字</strong>：教育部推薦用字、LKK 用字加 ◆★，koh小可仔徙khah頭前。</li>
+<li><strong>學習</strong>：你揀過ê詞，下擺khah頭前。</li>
+<li><strong>同字異音提示</strong>：「作」有 tsok kah tsoh，註解ē提醒另外一个讀音kah例詞。</li>
+</ul>
+<h3>送出</h3>
+<p>揀好了後，<code>phah_taibun_commit</code> 處理送出。全羅模式免調拍--ê，送出ê時ē補聲調kah詞內ê連字號，親像拍 <code>tai-gi</code> 送出 <code>Tâi-gí</code>。</p>
+<h2>仝一套，四个所在用</h2>
+<p>方案、字典、Lua lóng仝一套，換ê kan-na是外殼：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>所在</th>
+<th>引擎</th>
+<th>字典</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電腦（Linux、Windows、macOS）</td>
+<td>系統ê Rime（fcitx5／ibus、小狼毫、鼠鬚管）</td>
+<td>完整 21.6 萬詞</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Trime</td>
+<td>完整</td>
+</tr>
+<tr>
+<td>網頁試拍</td>
+<td>My RIME，Rime 編譯做 WebAssembly</td>
+<td>精簡版，約 4.5 萬詞</td>
+</tr>
+<tr>
+<td>瀏覽器擴充功能</td>
+<td>kah網頁試拍仝一个 WebAssembly</td>
+<td>精簡版</td>
+</tr>
+</tbody>
+</table></div>
+<p>網頁逐擺開lóng ài下載，所以字典kah搭配表lóng用khah細ê版本。其他規則、Lua 模組lóng仝款，網頁試拍拍ē出來ê，裝好ê寫台文mā拍ē出--來。</p>
+<h2>一寡心得</h2>
+<ul>
+<li><strong>測試ài用真引擎</strong>：Lua 模組ē-tàng用假ê Rime 物件測，m̄-koh組句、切音節只有真ê librime tsiah知。阮有一套真引擎ê測試，ē編譯一个小程式、部署規个字典，用真ê按鍵拍字、看候選。</li>
+<li><strong>Lua 模組ài家己 require 資料</strong>：Rime 有兩款載入 Lua ê方式。有一擺推薦用字ê ◆★ 規批無去，因為模組讀ê是舊方式tsiah有ê全域變數，新方式無報錯，靜靜仔失效。tsit-má規定逐个模組lóng家己 <code>require</code>。</li>
+<li><strong>改一項，量一項</strong>：排序ê代誌靠感覺bē準。逐擺改權重iah是規則，lóng用固定ê句去拍，看規句對幾句，數字bē使退步。</li>
+</ul>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../octagram/">組句搭配表 octagram：有伊kah無伊差tī佗</a><span class="art-more-date">2026-12-17</span></li><li><a href="../data-pipeline/">21 萬詞ê字典按怎做出來：資料管線kah人工審核</a><span class="art-more-date">2026-12-17</span></li><li><a href="../ranking/">候選按怎排：權重、長詞不敗、學習</a><span class="art-more-date">2026-12-17</span></li><li><a href="../llm-taigi-2026-12/">AI 模型的台語考試（2026 年 12 月）</a><span class="art-more-date">2026-12-15</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

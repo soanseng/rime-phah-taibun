@@ -1,6 +1,9 @@
-# AI 模型的台語考試（2026 年 12 月）
-
-> 2026-12-15・用 [taigi-check](agent.md) 的台語能力小考，考 6 个 AI 模型。
+---
+title: AI 模型的台語考試（2026 年 12 月）
+date: 2026-12-15
+tags: [AI, 語料資料]
+summary: 用 taigi-check 的台語能力小考，考 6 个 AI 模型的標音佮羅馬字轉漢字，看佗一款工作會當交予 AI、佗一款愛靠工具。
+---
 
 叫 AI 寫台文進前，愛先知影伊的台語有偌好。這擺用 taigi-check 的「台語能力小考」考 6 个模型，逐个模型答仝一份 60 題的考卷。
 
@@ -63,7 +66,7 @@
 
 ## 家己考你的 agent
 
-裝好 [taigi-check](agent.md) 了後，共 agent 講：
+裝好 [taigi-check](/guide.html#/agent) 了後，共 agent 講：
 
 > 用 taigi-check 考你的台語，報分數予我。
 

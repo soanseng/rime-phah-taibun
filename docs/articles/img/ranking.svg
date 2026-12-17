@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="t d">
+  <title id="t">候選排序的四層</title>
+  <desc id="d">候選的順序分四層決定。第一層字典權重，照來源、字數、來源數、語料詞頻算。第二層長詞不敗，整詞權重至少是拆開的 1.2 倍。第三層組句的時用搭配表加分。第四層 Lua 篩選器做小調整：免調單字、推薦用字、學習、長詞提前。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .name { font-size: 19px; font-weight: 700; }
+    .note { font-size: 15px; fill: #343840; }
+    .when { font-size: 13px; font-weight: 700; fill: #084d3c; }
+  </style>
+
+  <g stroke="#9aa49f" stroke-width="2" fill="none">
+    <path d="M320 134 V156"/><path d="M314 150 L320 158 L326 150"/>
+    <path d="M320 262 V284"/><path d="M314 278 L320 286 L326 278"/>
+    <path d="M320 390 V412"/><path d="M314 406 L320 414 L326 406"/>
+    <path d="M320 518 V540"/><path d="M314 534 L320 542 L326 534"/>
+  </g>
+
+  <rect x="24" y="16" width="592" height="116" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="40" class="when">做字典的時</text>
+  <text x="42" y="68" class="name">字典權重</text>
+  <text x="42" y="96" class="note">來源基底（教典 1500、台華線頂 500…）× 字數</text>
+  <text x="42" y="120" class="note">× 1.1^(來源數−1) × (1 + 0.3·log₁₀(1+語料次數))</text>
+
+  <rect x="24" y="160" width="592" height="100" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="184" class="when">做字典的時</text>
+  <text x="42" y="212" class="name">長詞不敗</text>
+  <text x="42" y="240" class="note">整詞權重 ≥ 1.2 × 拆開加起來的權重，連拍袂予單字切碎</text>
+
+  <rect x="24" y="288" width="592" height="100" rx="12" fill="#fff" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="42" y="312" class="when">拍字的時</text>
+  <text x="42" y="340" class="name" fill="#0b6f55">組句、搭配表</text>
+  <text x="42" y="368" class="note">同音詞攏提來比，前後字捌做伙出現就加分</text>
+
+  <rect x="24" y="416" width="592" height="100" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="42" y="440" class="when">拍字的時</text>
+  <text x="42" y="468" class="name">Lua 小調整</text>
+  <text x="42" y="496" class="note">免調單字、推薦用字徙頭前、學習你揀過的、長詞提前</text>
+
+  <rect x="24" y="544" width="592" height="80" rx="12" fill="#e7f2ee" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="42" y="576" class="name">候選單</text>
+  <text x="42" y="604" class="note">頭一个就是你上可能欲拍的</text>
+</svg>

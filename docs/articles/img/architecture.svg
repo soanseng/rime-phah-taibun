@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820" role="img" aria-labelledby="t d">
+  <title id="t">寫台文一个按鍵到一个字的流程</title>
+  <desc id="d">拍 kin-a-jit-am-si。按鍵先經過處理器、拼字規則、翻譯器、篩選器，才變做候選單，揀了送出。仝一套方案、字典、Lua 模組，桌面、Android、網頁試拍、瀏覽器擴充功能攏用。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .name { font-size: 20px; font-weight: 700; }
+    .en { font-size: 15px; fill: #5b6560; }
+    .note { font-size: 16px; fill: #343840; }
+    .small { font-size: 15px; }
+  </style>
+
+  <!-- input -->
+  <rect x="200" y="16" width="240" height="44" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+  <text x="320" y="45" text-anchor="middle" class="mono" font-size="19">kin-a-jit-am-si</text>
+
+  <g stroke="#9aa49f" stroke-width="2" fill="none">
+    <path d="M320 62 V84"/><path d="M314 78 L320 86 L326 78"/>
+    <path d="M320 182 V204"/><path d="M314 198 L320 206 L326 198"/>
+    <path d="M320 302 V324"/><path d="M314 318 L320 326 L326 318"/>
+    <path d="M320 422 V444"/><path d="M314 438 L320 446 L326 438"/>
+    <path d="M320 542 V564"/><path d="M314 558 L320 566 L326 558"/>
+  </g>
+
+  <!-- stage rows: box left, notes right -->
+  <rect x="24" y="88" width="592" height="92" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="44" y="122" class="name">處理按鍵</text>
+  <text x="44" y="146" class="en">processor</text>
+  <text x="220" y="122" class="note">大寫、Tab 揀字、Ctrl+Shift 切換模式</text>
+  <text x="220" y="150" class="note muted">Lua：phah_taibun_input</text>
+
+  <rect x="24" y="208" width="592" height="92" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="44" y="242" class="name">拼字規則</text>
+  <text x="44" y="266" class="en">speller</text>
+  <text x="220" y="242" class="note">字典內底是台羅 TL；白話字用規則對應</text>
+  <text x="220" y="270" class="note">（ch→ts、oa→ua）；聲調會當省</text>
+
+  <rect x="24" y="328" width="592" height="92" rx="12" fill="#fff" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="44" y="362" class="name" fill="#0b6f55">查字典、組句</text>
+  <text x="44" y="386" class="en">translator</text>
+  <text x="220" y="362" class="note">22 萬詞的字典；切音節、組做一句</text>
+  <text x="220" y="390" class="note">搭配表（octagram）揀同音詞</text>
+
+  <rect x="24" y="448" width="592" height="92" rx="12" fill="#fff" stroke="#c9d0cb"/>
+  <text x="44" y="482" class="name">篩選、排序</text>
+  <text x="44" y="506" class="en">filter × 16</text>
+  <text x="220" y="482" class="note">漢羅／全羅、拼音註解、推薦用字</text>
+  <text x="220" y="510" class="note">學習、同字異音提示、輕聲</text>
+
+  <rect x="24" y="568" width="592" height="92" rx="12" fill="#e7f2ee" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="44" y="602" class="name">候選單 → 送出</text>
+  <text x="44" y="626" class="en">menu · commit</text>
+  <text x="300" y="604" class="note" font-size="22" font-weight="700">今仔日暗時</text>
+  <text x="300" y="632" class="note muted">全羅送出：補聲調、連字號</text>
+
+  <!-- surfaces -->
+  <line x1="24" y1="692" x2="616" y2="692" stroke="#e3e7e4"/>
+  <text x="24" y="726" class="small muted">仝一套方案、字典、Lua 模組，四个所在攏用：</text>
+  <g class="small">
+    <rect x="24" y="742" width="138" height="52" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+    <text x="93" y="765" text-anchor="middle">電腦</text>
+    <text x="93" y="785" text-anchor="middle" class="muted" font-size="13">Linux・Win・Mac</text>
+    <rect x="174" y="742" width="138" height="52" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+    <text x="243" y="765" text-anchor="middle">Android</text>
+    <text x="243" y="785" text-anchor="middle" class="muted" font-size="13">Trime</text>
+    <rect x="324" y="742" width="138" height="52" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+    <text x="393" y="765" text-anchor="middle">網頁試拍</text>
+    <text x="393" y="785" text-anchor="middle" class="muted" font-size="13">WebAssembly</text>
+    <rect x="474" y="742" width="142" height="52" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+    <text x="545" y="765" text-anchor="middle">瀏覽器擴充</text>
+    <text x="545" y="785" text-anchor="middle" class="muted" font-size="13">Chrome・Firefox</text>
+  </g>
+</svg>
