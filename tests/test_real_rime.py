@@ -123,11 +123,16 @@ def _build_and_run(
     *,
     smoke_args: tuple[str, ...] = (),
     custom_patch: dict | None = None,
+    emoji_markers: dict[str, str] | None = None,
 ) -> dict[str, dict[str, object]]:
     """Compile the schemas + smoke binary in a fresh tmp user dir, run, parse.
 
     Extra `smoke_args` are appended after LUA_PLUGIN SHARED_DATA USER_DATA.
     `custom_patch` is written as phah_taibun.custom.yaml before deployment.
+    `emoji_markers` swaps the emoji of the named words in the copied
+    opencc/emoji_taigi.txt for a unique marker, so a test can tell "this
+    whole-phrase candidate got its own emoji" apart from emoji that rime-emoji
+    attaches to a prefix word (咖啡 → ☕️).
     """
     compiler = shutil.which("g++")
     if compiler is None:
@@ -151,6 +156,13 @@ def _build_and_run(
         )
     if (ROOT / "opencc").is_dir():
         shutil.copytree(ROOT / "opencc", user_data / "opencc")
+    if emoji_markers:
+        taigi_emoji = user_data / "opencc" / "emoji_taigi.txt"
+        lines = []
+        for line in taigi_emoji.read_text(encoding="utf-8").splitlines():
+            word = line.split("\t", 1)[0]
+            lines.append(f"{word}\t{word} {emoji_markers[word]}" if word in emoji_markers else line)
+        taigi_emoji.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Stage the ~ 注音反查 closure from shared data and compile it into the
     # user build dir, mirroring a first deployment on Trime/Android: the smoke
@@ -326,6 +338,40 @@ def test_wildcard_lists_syllables_with_counts_and_picks_one(real_rime_states):
     picked = real_rime_states["wildcard_iah_picked"]
     assert picked["preedit"] == "tsiah", picked
     assert any(c["text"] == "食" for c in picked["candidates"]), picked["candidates"]
+
+
+def _taigi_compounds() -> dict[str, str]:
+    """審核表裡「組合=」的詞 → 拍法。"""
+    rows = {}
+    for line in (ROOT / "scripts" / "taigi_emoji.tsv").read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or "組合=" not in line:
+            continue
+        fields = line.split("\t")
+        typing = next(f[len("拍=") :] for f in fields if f.startswith("拍="))
+        rows[fields[0]] = typing
+    return rows
+
+
+@pytest.fixture(scope="session")
+def real_rime_taigi_compounds(tmp_path_factory):
+    """每个組合詞用獨特記號替換 emoji，掠全頁候選；記號出現 = 整詞 candidate 有拄著伊家己的 emoji。"""
+    compounds = _taigi_compounds()
+    markers = {word: chr(0xF0001 + i) for i, word in enumerate(compounds)}
+    corpus = tmp_path_factory.mktemp("taigi-emoji") / "compounds.tsv"
+    corpus.write_text("".join(f"emoji_{w}\t{w}\t{k}\tallpages\n" for w, k in compounds.items()), encoding="utf-8")
+    states = _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(corpus),), emoji_markers=markers)
+    return compounds, markers, states
+
+
+def test_taigi_compound_words_get_their_own_emoji(real_rime_taigi_compounds):
+    """組合詞（咖啡店＝咖啡＋店）整詞出現的時，emoji 愛綴佇整詞 candidate；
+    毋是借部件（咖啡 → ☕️）的。算「整詞有出現」佇某一頁，才算數。"""
+    compounds, markers, states = real_rime_taigi_compounds
+    for word in compounds:
+        pages = {k: v for k, v in states.items() if k == f"emoji_{word}" or k.startswith(f"emoji_{word}#")}
+        texts = [c["text"] for page in pages.values() for c in page["candidates"]]
+        assert word in texts, f"{word} 無出現佇候選（拍法 {compounds[word]}）"  # noqa: RUF001
+        assert markers[word] in texts, f"{word} 出現矣，毋過伊家己的 emoji 無綴著"  # noqa: RUF001
 
 
 def test_taigi_words_get_emoji_candidates(real_rime_states):

@@ -37,15 +37,19 @@ SUFFIXES = {"家", "店", "場", "員", "師", "器"}
 def read_source() -> list[tuple[str, list[str], bool, list[str]]]:
     """(詞, emoji, 免查教育部詞目)。備註欄寫「常用詞組」的是辭典無獨立詞目的常用組合（食飯、好食）；
     寫「華台對照」的是教育部辭典無收、但盧廣誠《華台對照詞典》佮《新編華台語對照典》（國教院公開查詢）有的詞；
-    寫「組合=甲+乙」的是辭典無獨立詞目、由兩个有收的部件組成的詞（科學家＝科學＋家），部件逐个驗。"""
+    寫「組合=甲+乙」的是辭典無獨立詞目、由兩个有收的部件組成的詞（咖啡店＝咖啡＋店），部件逐个驗；
+    組合詞愛閣寫「拍=拍法」，tests/test_real_rime 用真引擎、用獨特記號替換 emoji，確認整个詞出現佇候選的時 emoji 有綴著
+    （部件 emoji 無算，Emoji 干焦會比對單一 candidate 的全文）。"""
     rows: list[tuple[str, list[str], bool, list[str]]] = []
     seen: set[str] = set()
     for line in SOURCE.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         word, emoji, *rest = line.split("\t")
-        note = rest[1] if len(rest) > 1 else ""
-        parts = note.split("組合=", 1)[1].split("+") if "組合=" in note else []
+        note = "\t".join(rest[1:])
+        parts = note.split("組合=", 1)[1].split("\t")[0].split("+") if "組合=" in note else []
+        if parts and "拍=" not in note:
+            raise SystemExit(f"組合詞愛寫「拍=拍法」（tests/test_real_rime 靠這驗證整詞 emoji 有出現）：{word}")
         if parts and "".join(parts) != word:
             raise SystemExit(f"組合部件接起來毋是這个詞：{word} ≠ {'+'.join(parts)}")
         if word in seen:
@@ -92,6 +96,7 @@ def build() -> tuple[str, list[str]]:
     lines: list[str] = []
     for word, emoji, phrase, parts in read_source():
         if word in skip:
+            problems.append(f"{word}：rime-emoji 已經有（審核表免重複，請刪掉這行）")
             continue
         if parts:
             # 組合詞：辭典無獨立詞目，但引擎會用兩个部件組句拍出來；部件愛攏有收

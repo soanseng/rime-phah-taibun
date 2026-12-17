@@ -44,3 +44,19 @@ def test_taigi_only_words_are_covered():
         "石距",
     }
     assert wanted <= generated
+
+
+def test_review_table_has_no_duplicates_with_rime_emoji():
+    """審核表干焦留 rime-emoji 無的詞；重複的 build 會報錯，免得表愈積愈雜。"""
+    upstream = taigi.upstream_keys()
+    words = [w for w, _, _, _ in taigi.read_source()]
+    assert not [w for w in words if w in upstream]
+    assert len(words) == len(set(words))
+
+
+def test_compound_words_carry_a_typing_so_the_real_engine_can_check_them():
+    """組合詞愛寫「拍=」，tests/test_real_rime 才有法度驗整詞 emoji 有出現。"""
+    text = taigi.SOURCE.read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if "組合=" in line:
+            assert "\t拍=" in line, line
