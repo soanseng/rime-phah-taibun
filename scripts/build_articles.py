@@ -36,6 +36,7 @@ DOCS = ROOT / "docs"
 ARTICLES = DOCS / "articles"
 SITEMAP = DOCS / "sitemap.xml"
 SITE = "https://taigi.anatomind.com/"
+ARTS_TITLE = "台語輸入法文章：開發筆記、比較、語料｜寫台文 Siá Tâi-bûn"
 
 # 標籤照這个順序排; 新標籤愛先加佇遮 (打毋著的標籤會分出一个新分類)
 TAGS = ["技術分享", "輸入法", "語料資料", "AI"]
@@ -239,13 +240,13 @@ def render_index(arts: list[Article]) -> str:
         f'<p class="art-summary">{esc(a.summary)}</p></li>'
         for a in arts
     )
-    desc = "寫台文ê文章：台語輸入法按怎做、語料按怎整理、演算法按怎調，kah AI 寫台文ê測試。"
+    desc = "台語輸入法開發筆記：寫台文按怎做、佮其他台語輸入法比較、語料按怎整理、選字排序按怎調，kah AI 寫台文ê測試。"
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "@id": f"{SITE}articles/",
         "url": f"{SITE}articles/",
-        "name": "文章｜寫台文 Siá Tâi-bûn",
+        "name": ARTS_TITLE,
         "inLanguage": "nan",
         "description": desc,
         "isPartOf": {"@id": f"{SITE}#website"},
@@ -253,7 +254,7 @@ def render_index(arts: list[Article]) -> str:
         "hasPart": [{"@type": "BlogPosting", "headline": a.title, "url": a.url} for a in arts],
     }
     page = head(
-        title="文章｜寫台文 Siá Tâi-bûn",
+        title=ARTS_TITLE,
         description=desc,
         url=f"{SITE}articles/",
         prefix="../",
