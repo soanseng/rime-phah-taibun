@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>台語發音・語音合成：共台語文字唸出來｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文轉換頁的台語語音合成：使用 Meta MMS-TTS 台灣台語模型在瀏覽器本機唸出台文，說明限制與授權。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/manual/tts/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="台語發音・語音合成：共台語文字唸出來｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文轉換頁的台語語音合成：使用 Meta MMS-TTS 台灣台語模型在瀏覽器本機唸出台文，說明限制與授權。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/manual/tts/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="台語發音・語音合成：共台語文字唸出來｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文轉換頁的台語語音合成：使用 Meta MMS-TTS 台灣台語模型在瀏覽器本機唸出台文，說明限制與授權。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://taigi.anatomind.com/manual/tts/",
+  "url": "https://taigi.anatomind.com/manual/tts/",
+  "headline": "台語發音・語音合成：共台語文字唸出來",
+  "description": "寫台文轉換頁的台語語音合成：使用 Meta MMS-TTS 台灣台語模型在瀏覽器本機唸出台文，說明限制與授權。",
+  "inLanguage": "zh-Hant-TW",
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/manual/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "使用說明",
+        "item": "https://taigi.anatomind.com/manual/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "台語發音・語音合成：共台語文字唸出來",
+        "item": "https://taigi.anatomind.com/manual/tts/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">使用說明</a></p>
+          <h1>台語發音・語音合成：共台語文字唸出來</h1>
+          <p class="lead">寫台文轉換頁的台語語音合成：使用 Meta MMS-TTS 台灣台語模型在瀏覽器本機唸出台文，說明限制與授權。</p>
+          <nav class="art-filters" aria-label="使用說明目錄"><a class="art-filter" href="../quickstart-card/">寫台文快速上手小卡</a><a class="art-filter" href="../user-guide/">寫台文 Siá Tâi-bûn 使用說明</a><a class="art-filter" href="../packaged-installers/">Windows 安裝包</a><a class="art-filter" href="../android/">Android 部署（同文 / fcitx5-android）</a><a class="art-filter" href="../tools/">網頁工具：轉換、寫作檢查、詞彙、文法、檢定練習</a><a class="art-filter" href="../tts/" aria-current="true">台語發音・語音合成：共台語文字唸出來</a><a class="art-filter" href="../agent/">AI agent 台文檢查（taigi-check）</a><a class="art-filter" href="../research/">研究與資料來源</a></nav>
+          <p>互動版（含搜尋）：<a href="../../guide.html#/tts">在使用說明頁開啟</a></p>
+          
+        </header>
+        <div class="prose container art-narrow">
+<p><a href="https://taigi.anatomind.com/convert/#tts">漢羅轉換・台語發音</a>頁會使共台語文字<strong>唸出來</strong>：貼漢羅、台羅（TL）、白話字（POJ）抑是數字調攏會使，台語語音合成照讀音一句一句抑是規篇唸予你聽。語音佇你的瀏覽器本機合成，免安裝、免註冊、免費。</p>
+<h3>按怎用</h3>
+<ol>
+<li>開<a href="https://taigi.anatomind.com/convert/#tts">轉換頁</a>，貼文章（親像：<code>我是台灣人，我愛講台語。</code>、<code>guá sī tâi-uân-lâng</code>、<code>Góa sī Tâi-oân-lâng</code>）。</li>
+<li>勾「🔊 唸予我聽」（<strong>預設關</strong>；毋勾就毋會下載任何模型）。</li>
+<li>撳「▶ 唸全篇」；抑是撳轉換結果逐句右上角的細 ▶，干焦唸彼句（漢→羅的 TL／POJ 輸出、羅→漢的漢字輸出攏有；羅→漢唸的是你原本輸入的羅馬字）。唸中閣撳就停。</li>
+<li>唸的時陣，轉換結果內底這馬唸到的詞會光起來。時間是推算的：照逐段短語實際的聲音長度，按字母數分予逐詞，逐段短語重新對齊，所以可能略仔早抑略仔慢。顯示的詞佮唸的詞對袂齊（親像詞典揣無的字）就光規句。</li>
+<li>多音字讀毋著？佇轉換結果點彼个字換讀音，唸法會綴咧改。</li>
+</ol>
+<p>斷句照句尾標點（。？！；. ? ! ;）佮換行；逗號、頓號、冒號是句內的短停，毋算一句。文章長（超過 12 句）建議一句一句唸：「唸全篇」會一路合成落去，較食電腦。</p>
+<h3>下載佮儲存</h3>
+<ul>
+<li>頭一擺撳唸會下載語音模型：預設<strong>細版約 30 MB</strong>，會使換做<strong>原版約 58 MB</strong>；閣有語音引擎（ONNX Runtime Web，對 jsDelivr 載）約 11 MB。</li>
+<li>模型存佇你的瀏覽器（Cache Storage），後擺通常免閣下載。清除網站資料、抑是瀏覽器空間無夠回收快取，就愛重新下載。換模型會清掉另一版的快取，免得兩版加起來 88 MB 佔空間。</li>
+<li>欲清掉：瀏覽器設定 → 清除這个網站（taigi.anatomind.com）的資料。</li>
+</ul>
+<h3>原理（技術）</h3>
+<ul>
+<li><strong>模型</strong>：Meta <a href="https://huggingface.co/facebook/mms-tts-nan" target="_blank" rel="noopener">MMS-TTS 台灣台語模型（白話字 POJ）</a>（VITS 神經網路語音合成，單一聲音）。</li>
+<li><strong>執行</strong>：<a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a>（WebAssembly）佇瀏覽器本機合成（背景 worker，合成的時網頁袂頓），<strong>文字毋會傳去伺服器</strong>。</li>
+<li><strong>文字前處理</strong>：模型認得的拼寫是白話字，所以文字先用本站的轉換核心（佮輸入法仝一套詞典）轉做白話字本調，閣照句讀切句，逐句合成、頭一句好就先放。</li>
+<li><strong>模型縮細</strong>：權重改存細版 int8（約 30 MB）抑是原版 fp16（約 58 MB），載入了照 fp32 計算。初步客觀量測（MFCC＋DTW 距離，單擺比較）兩版佮原始 fp32 模型的差異小，音質猶未經聽感評估；切塊放佇網站（主機單檔上限 25 MiB）。</li>
+</ul>
+<h3>授權</h3>
+<p>語音模型是 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC 4.0</a>（<strong>非商業用途</strong>）；ONNX 轉換出自 <a href="https://huggingface.co/willwade/mms-tts-multilingual-models-onnx" target="_blank" rel="noopener">willwade/mms-tts-multilingual-models-onnx</a>。本工具非商業用途，僅作台語學習教育之用。</p>
+<h3>限制</h3>
+<ul>
+<li>干焦一種聲；MMS 系列模型用聖經朗讀錄音訓練，口氣可能較像讀經（音質猶未系統評估）。</li>
+<li>變調由模型家己處理，毋一定準。</li>
+<li>白話字鼻化符號 ⁿ 模型無支援，會唸做無鼻化。</li>
+<li>詞典揣無讀音的字會略過，閣列出來予你看。</li>
+</ul>
+
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

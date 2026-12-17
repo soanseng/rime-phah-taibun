@@ -88,7 +88,10 @@ def parse(path: Path) -> Article:
 
 
 def render_body(markdown: str) -> str:
-    out = _md.render(markdown)
+    return finish_html(_md.render(markdown))
+
+
+def finish_html(out: str) -> str:
     # 闊表格佇手機愛會當橫拖
     out = out.replace("<table>", '<div class="tbl-wrap"><table>').replace("</table>", "</table></div>")
     # 圖攏延後載, 免佮內文搶頻寬; 單獨一張的圖連去原檔, 手機會當放大看

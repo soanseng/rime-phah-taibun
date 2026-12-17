@@ -114,6 +114,7 @@ rime-phah-taibun/
 │   ├── build_listen_data.py       # 聽寫：教典例句文字＋原音（Range 讀 MOE zip，轉 32 kbps）→ docs/study/data/listen.json、docs/study/audio/
 │   ├── build_grammar_page.py      # 文法筆記：grammar-notes.json → docs/grammar/index.html 靜態 HTML（SEO／LCP；改 JSON 後重跑，--check 測仝步）
 │   ├── build_articles.py          # 文章專區：docs/articles/*.md（front matter：title/date/tags/summary/order）→ docs/articles/index.html＋<slug>/index.html＋sitemap；改文章後重跑，--check 測仝步
+│   ├── build_guide_pages.py       # 使用說明靜態頁：docs/*.md（Docsify 內容）→ docs/manual/<slug>/index.html＋sitemap；標題 id 照 Docsify 算法，#章節舊連結猶會通；改 md 後重跑，--check 測仝步（tests/test_guide_pages.py）
 │   ├── build_pronounce_data.py    # 拼音發音教學：教育部《學拼音有撇步》(refs/ PDF，版權所有毋 commit，無就自動下載) → docs/pronounce/data/lessons.json；音檔連官方網址毋轉存；入聲表第 8 調照渲染頁面人工對（uv run --with pdfplumber）
 │   ├── build_article_data.py      # 讀文章：教育部《讀文章蓋趣味》01、02 59 篇 → docs/read/data/articles.json＋docs/read/audio/（32 kbps）；文字用 OpenTaigi 抽好的版面行（毋重抽 PDF）、音檔用 Lan-Lai-Oh-Taigi，兩个攏釘 commit；說明文「閩南語」→「台語」，引用刊名照原文
 │   │                               #   全文羅馬字：bun scripts/thak/article-roman.mjs → docs/read/data/roman.json（括號官方讀音優先，其他轉換詞典自動轉）

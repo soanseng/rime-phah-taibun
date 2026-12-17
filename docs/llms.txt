@@ -56,6 +56,9 @@
 - 變調練習：https://taigi.anatomind.com/study/sandhi/
 - 弱點複習：https://taigi.anatomind.com/study/review/
 - 學習單列印：https://taigi.anatomind.com/study/worksheet/
-- 使用說明：https://taigi.anatomind.com/guide
+- 使用說明（純 HTML 版，內容完整）：https://taigi.anatomind.com/manual/
+- 完整使用說明：https://taigi.anatomind.com/manual/user-guide/
+- 快速上手：https://taigi.anatomind.com/manual/quickstart-card/
+- 使用說明（互動版，含搜尋）：https://taigi.anatomind.com/guide
 - 原始碼：https://github.com/soanseng/rime-phah-taibun
 - 下載：https://github.com/soanseng/rime-phah-taibun/releases

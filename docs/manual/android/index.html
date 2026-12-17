@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Android 部署（同文 / fcitx5-android）｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文 Android 部署：同文 Trime 或 fcitx5-android 安裝台語輸入法、匯入 Trime 一鍵包、重新部署與更新。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/manual/android/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="Android 部署（同文 / fcitx5-android）｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文 Android 部署：同文 Trime 或 fcitx5-android 安裝台語輸入法、匯入 Trime 一鍵包、重新部署與更新。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/manual/android/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Android 部署（同文 / fcitx5-android）｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文 Android 部署：同文 Trime 或 fcitx5-android 安裝台語輸入法、匯入 Trime 一鍵包、重新部署與更新。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://taigi.anatomind.com/manual/android/",
+  "url": "https://taigi.anatomind.com/manual/android/",
+  "headline": "Android 部署（同文 / fcitx5-android）",
+  "description": "寫台文 Android 部署：同文 Trime 或 fcitx5-android 安裝台語輸入法、匯入 Trime 一鍵包、重新部署與更新。",
+  "inLanguage": "zh-Hant-TW",
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/manual/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "使用說明",
+        "item": "https://taigi.anatomind.com/manual/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Android 部署（同文 / fcitx5-android）",
+        "item": "https://taigi.anatomind.com/manual/android/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">使用說明</a></p>
+          <h1>Android 部署（同文 / fcitx5-android）</h1>
+          <p class="lead">寫台文 Android 部署：同文 Trime 或 fcitx5-android 安裝台語輸入法、匯入 Trime 一鍵包、重新部署與更新。</p>
+          <nav class="art-filters" aria-label="使用說明目錄"><a class="art-filter" href="../quickstart-card/">寫台文快速上手小卡</a><a class="art-filter" href="../user-guide/">寫台文 Siá Tâi-bûn 使用說明</a><a class="art-filter" href="../packaged-installers/">Windows 安裝包</a><a class="art-filter" href="../android/" aria-current="true">Android 部署（同文 / fcitx5-android）</a><a class="art-filter" href="../tools/">網頁工具：轉換、寫作檢查、詞彙、文法、檢定練習</a><a class="art-filter" href="../tts/">台語發音・語音合成：共台語文字唸出來</a><a class="art-filter" href="../agent/">AI agent 台文檢查（taigi-check）</a><a class="art-filter" href="../research/">研究與資料來源</a></nav>
+          <p>互動版（含搜尋）：<a href="../../guide.html#/android">在使用說明頁開啟</a></p>
+          <nav class="manual-toc" aria-label="本頁目錄"><h2>本頁目錄</h2><ol><li><a href="#客製-apk：寫台文-trime（最省事）">客製 APK：寫台文 Trime（最省事）</a></li><li><a href="#一鍵包：phahtaibun-trimezip／phahtaibun-trime-liurzip">一鍵包：PhahTaiBun-Trime.zip／PhahTaiBun-Trime-liur.zip</a></li><li><a href="#最快路徑（逐檔手動）">最快路徑（逐檔手動）</a></li><li><a href="#使用者資料夾在哪">使用者資料夾在哪</a></li><li><a href="#要複製哪些檔">要複製哪些檔</a></li><li><a href="#註冊方案">註冊方案</a></li><li><a href="#可選：注音反查-">可選：注音反查 ~</a></li><li><a href="#android-按鍵與排版">Android 按鍵與排版</a></li><li><a href="#更新-1">更新</a></li><li><a href="#限制">限制</a></li></ol></nav>
+        </header>
+        <div class="prose container art-narrow">
+<p>寫台文是標準 Rime 方案，<strong>不必改 schema 或 Lua</strong>。Windows 有安裝包；macOS／Linux 用指令或複製檔案；Android 有<strong>兩條路</strong>：裝客製 APK「寫台文 Trime」（最省事，見下），或把發行包裡的方案檔放進現成的 Rime 前端再重新部署。</p>
+<p>要留在官方 Trime／fcitx5-android 的話：下載 Releases 的 <strong><code>PhahTaiBun-Trime.zip</code> 一鍵包</strong>（寫台文＋注音，含 <code>~</code> 反查依賴），解壓到 Rime 使用者資料夾後重新部署；想逐檔自己控制就往下看「最快路徑」。</p>
+<p>兩個前端都內建 <strong>librime-lua</strong>（拼音註解、漢羅、Telex 都靠它）：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>前端</th>
+<th>性質</th>
+<th>下載</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/osfans/trime">同文 Trime</a></td>
+<td>完整 Rime 前端，鍵盤主題可自訂</td>
+<td><a href="https://f-droid.org/packages/com.osfans.trime">F-Droid</a>（可自動更新）、<a href="https://github.com/osfans/trime/releases">Releases</a>（下載 APK 手動裝）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fcitx5-android/fcitx5-android">fcitx5-android</a> + <strong>RIME 外掛</strong></td>
+<td>小企鵝輸入法 5，Rime 是外掛</td>
+<td>主程式與 <code>org.fcitx.fcitx5.android.plugin.rime</code> 都要裝；<a href="https://fcitx5-android.github.io/faq/">說明</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>社群手動部署，不是官方支援等級。第一次部署會編譯約 5 MB 主字典，可能要數分鐘，不要把 App 滑掉。</p>
+<hr />
+<h2 id="客製-apk：寫台文-trime（最省事）">客製 APK：寫台文 Trime（最省事）</h2>
+<p><a href="https://github.com/soanseng/rime-trime-taigi">soanseng/rime-trime-taigi</a> 是同文（Trime）的客製版：<strong>寫台文＋注音＋嘸蝦米全部預裝</strong>，裝完即用——不必找檔案、不必重新部署。介面繁體台灣化；<strong>點候選直接上屏</strong>；長按中文（方案）鍵彈出<strong>寫台文面板</strong>（上頁／下頁、羅、刪音節、TL/POJ、漢羅/全羅、方案選單）；兩種主題——「寫台文·數字列」（40 鍵，數字列直打聲調）與「寫台文·精簡」（26 鍵，長按符號、上滑數字）。</p>
+<p>只發佈在 <strong>GitHub Releases</strong>——沒有官方 APK：F-Droid、Google Play 都沒有上架，只有這個客製版。</p>
+<h3 id="下載安裝（手動）">下載安裝（手動）</h3>
+<ol>
+<li>到 <a href="https://github.com/soanseng/rime-trime-taigi/releases/latest">Releases</a> 下載對應手機架構的 APK——大多數手機是 <code>arm64-v8a</code>，電腦模擬器用 <code>x86_64</code>。</li>
+<li>點開 APK → 系統要求允許「安裝未知應用程式」→ 允許後安裝。</li>
+<li>系統設定 → 語言與輸入法 → 啟用 <strong>寫台文 Trime</strong>，並把預設輸入法切成它。</li>
+<li>直接打 <code>gua beh khi tshit tho</code> →「我欲去𨑨迌」。方案已預選；模式切換用長按中文鍵的寫台文面板。</li>
+</ol>
+<p>與官方同文<strong>可並存</strong>（套件名不同：<code>com.soanseng.phahtaibun</code>），兩個都裝也行。使用者資料夾在 <code>Android/data/com.soanseng.phahtaibun/files/rime</code>。</p>
+<h3 id="obtainium（自動追蹤更新）">Obtainium（自動追蹤更新）</h3>
+<p><a href="https://github.com/ImranR98/Obtainium">Obtainium</a> 專門追蹤「只發 GitHub Releases」的 App，本 APK 就是這種：</p>
+<ol>
+<li>先裝 Obtainium（它本身在 <a href="https://f-droid.org/packages/dev.imranr.obtainium.fdroid/">F-Droid</a>）。</li>
+<li>右下 ＋ → App Source URL 填 <code>https://github.com/soanseng/rime-trime-taigi</code> → Add。</li>
+<li>一個 Release 有 4 個架構的 APK：保持 <strong>Filter APKs by CPU Architecture</strong> 開啟（預設）會自動挑對，或用 Additional settings 的 APK filter regexp（如 <code>arm64-v8a</code>）固定。</li>
+<li>之後有新 Release，Obtainium 會自動提醒更新。</li>
+</ol>
+<h3 id="更新">更新</h3>
+<p>手動：下載新版 APK 直接覆蓋安裝（設定與詞庫保留）。Obtainium：列表點更新即可。</p>
+<h3 id="自行-build">自行 build</h3>
+<pre><code class="language-bash">git clone https://github.com/soanseng/rime-trime-taigi.git
+cd rime-trime-taigi
+git submodule update --init --recursive
+./gradlew assembleDebug
+</code></pre>
+<p>需要 Android SDK＋NDK；上游 lua patch 會自動套用。產出在 <code>app/build/outputs/apk/</code>（debug 可直接安裝；release 要自備簽章設定）。</p>
+<hr />
+<h2 id="一鍵包：phahtaibun-trimezip／phahtaibun-trime-liurzip">一鍵包：<code>PhahTaiBun-Trime.zip</code>／<code>PhahTaiBun-Trime-liur.zip</code></h2>
+<p class="fig"><a href="/assets/img/guide/android-deploy.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/android-deploy.svg" alt="Android 一鍵包動畫：裝前端並啟用、下載一鍵包、解壓到 Rime 使用者資料夾、在 App 裡重新部署、在方案清單選寫台文" /></a></p>
+<p>先用下表裝好一個前端——<strong>同文 Trime 不是手機內建，要自己安裝</strong>：在 <a href="https://f-droid.org/packages/com.osfans.trime">F-Droid</a> 安裝可以自動更新，或到 <a href="https://github.com/osfans/trime/releases">同文自己的 Releases</a> 下載 APK 手動裝；裝完在系統設定啟用該輸入法。</p>
+<p>然後從 <a href="https://github.com/soanseng/rime-phah-taibun/releases">Releases</a> 下載其中一種包，解壓到 <strong>Rime 使用者資料夾</strong>根目錄（見下節），再在 App 裡重新部署。<strong>兩種包，自己選</strong>：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>包</th>
+<th>內容</th>
+<th>大小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PhahTaiBun-Trime.zip</code></td>
+<td>寫台文（漢羅＋Telex）＋注音 <code>bopomofo_tw</code>＋<code>~</code> 反查依賴</td>
+<td>約 3.5 MB</td>
+</tr>
+<tr>
+<td><code>PhahTaiBun-Trime-liur.zip</code></td>
+<td>再加嘸蝦米 <code>liur</code>（含 <code>easy_en</code> 英文詞庫）</td>
+<td>約 20 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>共同內容：</p>
+<ul>
+<li><code>default.custom.yaml</code> 以 <code>@next</code> 追加方案，不動前端內建清單（嘸蝦米版多註冊 <code>liur</code>／<code>easy_en</code>）</li>
+<li><code>THIRD-PARTY-NOTICES.txt</code>＋<code>licenses/</code>（LGPL-3.0／GPL-3.0 全文）＋<code>LICENSE-PhahTaiBun.txt</code>：terra_pinyin 與 bopomofo 為 LGPL-3.0，隨包附授權全文與逐檔來源</li>
+<li><code>trime.custom.yaml</code>（<strong>預設生效</strong>：候選拼音註解＋寫台文鍵盤與長按面板）與 <code>INSTALL-Trime.md</code> 逐步說明</li>
+</ul>
+<p><strong>不含</strong>字體與使用者詞庫。</p>
+<p><strong>嘸蝦米版的來源標示</strong>：檔案集來自 <a href="https://github.com/soanseng/rime-liur-arch">soanseng/rime-liur-arch</a>（fork 自 <code>ryanwuson/rime-liur</code>）。上游未附具名授權檔，README 宣告「本專案基於開源授權發佈，歡迎使用和改進」；本專案依該宣告隨包散布，並以包內 <code>LIUR-PROVENANCE.txt</code> 記錄來源 repo、commit 與此宣告。若上游日後補上正式授權條款，以其條款為準。不想用嘸蝦米就下載輕量版。</p>
+<p>已經有自己的 <code>default.custom.yaml</code> 或 <code>rime.lua</code> 時先備份，不要整檔覆蓋（見「註冊方案」與「更新」）。</p>
+<hr />
+<h2 id="最快路徑（逐檔手動）">最快路徑（逐檔手動）</h2>
+<ol>
+<li>裝同文，<strong>或</strong>小企鵝 + RIME 外掛，並在系統設定啟用該輸入法。</li>
+<li>從 <a href="https://github.com/soanseng/rime-phah-taibun/releases">Releases</a> 下載 <code>PhahTaiBun-source.zip</code>，解壓。</li>
+<li>把 zip 裡的 <code>schema/</code> 檔案（<code>default.custom.yaml</code> 除外）、<code>lua/</code>、<code>rime.lua</code> 複製到該前端的 <strong>Rime 使用者資料夾</strong>（見下節）。<code>lua/</code> 維持子目錄。</li>
+<li>註冊方案（見「註冊方案」）。不要整檔覆蓋已有的 <code>default.custom.yaml</code> / <code>rime.lua</code>。</li>
+<li><strong>在 App 裡重新部署</strong>（同文選單 → 重新部署；小企鵝 Rime 設定 → Deploy）。</li>
+<li>系統輸入法選同文或小企鵝，再<strong>在 App 的方案清單</strong>選「寫台文(台)」。Android <strong>不是</strong>按 <code>F4</code>。</li>
+</ol>
+<p>測試：<code>gua beh khi tshit tho</code> →「我欲去𨑨迌」。點候選即可，沒有選字模式。</p>
+<p><code>~</code> 注音反查是可選功能；<strong>一鍵包已內含</strong>所需檔案。逐檔手動複製時不含 terra_pinyin / bopomofo，沒另拷那些檔時 <code>~</code> 不會有反應，主打字仍可用。見「可選：注音反查」。</p>
+<hr />
+<h2 id="使用者資料夾在哪">使用者資料夾在哪</h2>
+<p>用 App 自己顯示的路徑，不要猜絕對路徑（工作資料夾、Android 版本都會變）。</p>
+<p><strong>同文 Trime</strong>：來源是 <code>getExternalFilesDir(null)/rime</code>，一般是</p>
+<p><code>Android/data/com.osfans.trime/files/rime</code></p>
+<p>Android 11+ 多數檔案總管<strong>進不了</strong> <code>Android/data</code>。用電腦 USB/MTP、同文內建檔案管理，或能存取該目錄的工具。</p>
+<p><strong>fcitx5-android</strong>：輸入法設定 → <strong>輸入法 → Rime</strong> → 齒輪 → <strong>User data dir</strong>。自訂方案放在該目錄下的 <code>data/rime</code>（維護者：<a href="https://github.com/fcitx5-android/fcitx5-android/discussions/808">discussion #808</a>）。也可用系統檔案總管側欄「小企鵝輸入法5」。不要硬記 <code>/sdcard/Android/data/...</code>。</p>
+<p>GitHub / F-Droid / Jenkins 的小企鵝簽名相同；<strong>Google Play 版簽名不同</strong>，不能和外掛混裝。</p>
+<hr />
+<h2 id="要複製哪些檔">要複製哪些檔</h2>
+<p>zip / repo 對應 Linux 安裝器會鋪的內容：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>來源</th>
+<th>放到使用者資料夾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema/phah_taibun.schema.yaml</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/phah_taibun_telex.schema.yaml</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/phah_taibun.dict.yaml</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/phah_taibun.wordlist</code></td>
+<td>根目錄（全羅整句詞界格式需要）</td>
+</tr>
+<tr>
+<td><code>schema/hanlo_rules.yaml</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/lighttone_rules.json</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/moe700.yaml</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>schema/hoabun_map.txt</code></td>
+<td>根目錄</td>
+</tr>
+<tr>
+<td><code>lua/phah_taibun_*.lua</code></td>
+<td><code>lua/</code> 子目錄（只覆蓋這些檔）</td>
+</tr>
+<tr>
+<td><code>rime.lua</code></td>
+<td>根目錄：沒有就複製；已有就<strong>追加合併</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>schema/default.custom.yaml</code>：<strong>不要直接覆蓋</strong>既有檔。見下一節。</p>
+<p>自訂詞庫 <code>phah_taibun.custom.dict.yaml</code>、<code>phah_taibun.phrase.dict.yaml</code> 若已存在就保留。</p>
+<hr />
+<h2 id="註冊方案">註冊方案</h2>
+<p>編輯使用者資料夾的 <code>default.custom.yaml</code>。</p>
+<p><strong>還沒有這個檔</strong>：複製 <code>schema/default.custom.yaml</code>。</p>
+<p><strong>已經有</strong>：在既有 <code>patch:</code> 底下追加（不要另開第二個 <code>patch:</code> 根）。若檔裡已是完整 <code>schema_list:</code> 陣列，在末尾加兩項：</p>
+<pre><code class="language-yaml">patch:
+  schema_list:
+    - schema: luna_pinyin          # 你原本的方案，保留
+    - schema: phah_taibun
+    - schema: phah_taibun_telex
+</code></pre>
+<p>若用 <code>@next</code> 附加、不想重寫清單：</p>
+<pre><code class="language-yaml">patch:
+  schema_list/@next:
+    schema: phah_taibun
+  schema_list/@next 1:
+    schema: phah_taibun_telex
+  switcher/save_options/@before 0: poj_mode
+  switcher/save_options/@next: full_romanization
+</code></pre>
+<p><code>poj_mode</code> / <code>full_romanization</code> 讓漢羅／全羅、TL／POJ 會記住。檔裡已有就不必再加。</p>
+<p>切方案：同文的方案選單，或小企鵝 Rime 狀態列／設定。不是桌面的 <code>F4</code>。</p>
+<hr />
+<h2 id="可選：注音反查-">可選：注音反查 <code>~</code></h2>
+<p>主打字<strong>不需要</strong>這一步。schema 的 <code>~</code> 反查讀的是檔案，不是「前端有沒有注音鍵盤」：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>用途</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terra_pinyin.dict.yaml</code></td>
+<td><code>reverse_lookup.dictionary</code></td>
+<td><a href="https://github.com/rime/rime-terra-pinyin">rime/rime-terra-pinyin</a></td>
+</tr>
+<tr>
+<td><code>bopomofo_tw.schema.yaml</code>（及其依賴的 bopomofo 方案檔）</td>
+<td><code>reverse_lookup.prism</code></td>
+<td><a href="https://github.com/rime/rime-bopomofo">rime/rime-bopomofo</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>放到<strong>同一個</strong> Rime 使用者資料夾後重新部署。沒拷這些檔時，<code>~</code> 會沒反應，看起來像壞掉。</p>
+<p>前端差異：</p>
+<ul>
+<li><strong>fcitx5-android</strong> 的 Rime 外掛共享資料有 <strong>luna_pinyin</strong>，<strong>沒有</strong> terra_pinyin / bopomofo。<code>~</code> 仍要自己拷上表。</li>
+<li><strong>同文</strong> 也不會自動帶 terra_pinyin / bopomofo_tw。一樣要拷。luna_pinyin 對 <code>~</code> 不夠。</li>
+</ul>
+<hr />
+<h2 id="android-按鍵與排版">Android 按鍵與排版</h2>
+<p>桌面快捷鍵在手機上不存在，但功能都在。寫台文方案（主方案與 Telex）配的是<strong>上游版面＋長按面板</strong>：</p>
+<ul>
+<li><strong>長按中文（方案）鍵</strong> → 寫台文面板（兩列，4＋5 鍵）：<code>上頁</code>／<code>下頁</code>（＝<code>[</code>／<code>]</code>）、<code>羅</code>（＝<code>\</code>：手動漢羅下把該詞輸出成羅馬字）、<code>刪音節</code>、<code>TL/POJ</code>、<code>漢羅/全羅</code>、<code>自動/手動漢羅</code>（模式切換，跨 session 記憶，鍵面顯示目前狀態）、方案選單、返回。選字直接點候選；26 鍵主題上滑出的數字在寫台文(台) 是聲調，在 Telex 方案是選字。</li>
+<li><strong>兩種主題</strong>：「寫台文·數字列」40 鍵（數字列直打聲調 1–8）、「寫台文·精簡」26 鍵（長按符號、上滑數字）。切換主題不會失去面板。</li>
+<li><strong>點候選直接上屏</strong>，不必再多按一次空白；<code>a</code> 長按＝全選；「…」面板可開設定（寫台文說明頁）。</li>
+<li><strong>手勢</strong>：退格鍵左滑＝刪一個音節、上滑＝取消整段組字；組字中的 Enter 鍵面標「羅馬字」，送出照打的羅馬字（帶調號）。中文鍵面改標「台文／西文」。</li>
+<li>翻頁以<strong>面板的上頁／下頁</strong>為準（候選列滑動在手機上不可靠，實測如此）。</li>
+<li>其他方案（嘸蝦米、注音）完全用上游鍵盤，零改動。</li>
+</ul>
+<p>其他入口照舊：<code>?</code>（萬用查字）＝長按 <code>/</code>，<code>~</code>（<strong>華語注音反查</strong>）＝長按 <code>b</code>，<code>`</code>（符號選單）＝長按 <code>z</code>；<code>;</code>、<code>'</code>（上屏後同音選字）、<code>,</code>、<code>.</code> 是直鍵。完整對照表見一鍵包內的 <code>INSTALL-Trime.md</code>。</p>
+<p>候選註解（拼音＋推薦標記）預設開啟：右側註解 13sp、候選列高 30（對齊桌面版「漢字＋拼音」）。窄螢幕想改註解置頂整列（<code>comment_position: top</code>）：<code>candidate_view_height</code> 要同時容納 22sp 候選字與註解列，<strong>48 只是保守起點、非保證</strong>（預設數值是 right 模式的，搭 top 幾乎一定不足），改完上機確認沒有裁切再重新部署。</p>
+<hr />
+<h2 id="更新-1">更新</h2>
+<p><strong>客製 APK</strong>：從 <a href="https://github.com/soanseng/rime-trime-taigi/releases/latest">rime-trime-taigi Releases</a> 下載新版 APK 覆蓋安裝，或用 Obtainium 自動更新（見上）。<strong>一鍵包／逐檔</strong>：每次發新版：</p>
+<ol>
+<li>下載最新 <code>PhahTaiBun-Trime.zip</code>（一鍵包）覆蓋，或再下載 <code>PhahTaiBun-source.zip</code> 逐檔更新。</li>
+<li>覆蓋正式的 <code>phah_taibun*</code> schema、主字典、規則檔與 <code>lua/phah_taibun_*.lua</code>；嘸蝦米是你自己裝的，一鍵包不會動它。</li>
+<li><strong>不要</strong>覆蓋 <code>phah_taibun.custom.dict.yaml</code>、<code>phah_taibun.phrase.dict.yaml</code>、你改過的 <code>default.custom.yaml</code> / <code>rime.lua</code>。</li>
+<li>在 App 裡重新部署。</li>
+</ol>
+<hr />
+<h2 id="限制">限制</h2>
+<ul>
+<li><strong>主專案不出 APK</strong>；客製 APK 由姊妹 repo <a href="https://github.com/soanseng/rime-trime-taigi">rime-trime-taigi</a> 發佈（見開頭）。裝一鍵包的場合：系統層選同文或小企鵝，再在 Rime 方案清單選寫台文。</li>
+<li><strong>虛擬鍵盤 ≠ 桌面快捷鍵。</strong> 點候選直接上屏；方案與模式在長按面板切。fcitx5-android 鍵盤目前不能自訂佈局。</li>
+<li><strong>Lua 必須在。</strong> 候選沒拼音註解、漢羅沒轉：先看 <code>lua/phah_taibun_*.lua</code> 是否在 <code>lua/</code>，再部署。</li>
+<li>同文芫荽字體可放使用者資料夾 <code>fonts/</code>，再於主題指定：<a href="https://github.com/ButTaiwan/iansui">iansui</a>。</li>
+<li>依公開文件整理，<strong>未做官方真機簽核</strong>。路徑以 App 內顯示為準。</li>
+</ul>
+<p>打字方式見<a href="https://taigi.anatomind.com/guide.html#/quickstart-card">快速上手小卡</a>與<a href="https://taigi.anatomind.com/guide.html">完整使用說明</a>。</p>
+
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

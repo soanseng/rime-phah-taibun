@@ -362,3 +362,17 @@
   display: block;
   cursor: zoom-in;
 }
+
+/* 使用說明靜態頁: 本頁目錄 */
+.manual-toc {
+  margin: 1.25rem 0 0;
+}
+.manual-toc h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.manual-toc ol {
+  columns: 2 14rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}

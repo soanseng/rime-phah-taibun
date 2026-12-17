@@ -233,11 +233,18 @@ def test_study_data_files_are_not_gitignored():
     assert r.stdout.strip() == "", f"予 .gitignore 擋著: {r.stdout}"
 
 
+MANUAL_SLUGS = ["user-guide", "quickstart-card", "packaged-installers", "android", "tools", "tts", "agent", "research"]
+
 # 公開網址 -> 檔案 (sitemap 逐條攏愛對著一頁, .md 是 guide 的 Docsify 內容, 另外處理)
-INDEXABLE = {canonical: page for page, canonical in PAGES.items() if page != "docs/poj.html"} | {
-    SITE + "poj": "docs/poj.html",
-    SITE + "guide": "docs/guide.html",
-}
+INDEXABLE = (
+    {canonical: page for page, canonical in PAGES.items() if page != "docs/poj.html"}
+    | {
+        SITE + "poj": "docs/poj.html",
+        SITE + "guide": "docs/guide.html",
+        SITE + "manual/": "docs/manual/index.html",
+    }
+    | {f"{SITE}manual/{slug}/": f"docs/manual/{slug}/index.html" for slug in MANUAL_SLUGS}
+)
 
 
 def _sitemap_locs() -> list[str]:

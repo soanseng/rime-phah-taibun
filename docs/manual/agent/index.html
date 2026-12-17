@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI agent 台文檢查（taigi-check）｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="taigi-check：讓 AI agent（Claude、Codex 等）檢查與修正台語文的 Skill 與 MCP 伺服器，說明安裝、指令與台語能力小考。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/manual/agent/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="AI agent 台文檢查（taigi-check）｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="taigi-check：讓 AI agent（Claude、Codex 等）檢查與修正台語文的 Skill 與 MCP 伺服器，說明安裝、指令與台語能力小考。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/manual/agent/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI agent 台文檢查（taigi-check）｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="taigi-check：讓 AI agent（Claude、Codex 等）檢查與修正台語文的 Skill 與 MCP 伺服器，說明安裝、指令與台語能力小考。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://taigi.anatomind.com/manual/agent/",
+  "url": "https://taigi.anatomind.com/manual/agent/",
+  "headline": "AI agent 台文檢查（taigi-check）",
+  "description": "taigi-check：讓 AI agent（Claude、Codex 等）檢查與修正台語文的 Skill 與 MCP 伺服器，說明安裝、指令與台語能力小考。",
+  "inLanguage": "zh-Hant-TW",
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/manual/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "使用說明",
+        "item": "https://taigi.anatomind.com/manual/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI agent 台文檢查（taigi-check）",
+        "item": "https://taigi.anatomind.com/manual/agent/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">使用說明</a></p>
+          <h1>AI agent 台文檢查（taigi-check）</h1>
+          <p class="lead">taigi-check：讓 AI agent（Claude、Codex 等）檢查與修正台語文的 Skill 與 MCP 伺服器，說明安裝、指令與台語能力小考。</p>
+          <nav class="art-filters" aria-label="使用說明目錄"><a class="art-filter" href="../quickstart-card/">寫台文快速上手小卡</a><a class="art-filter" href="../user-guide/">寫台文 Siá Tâi-bûn 使用說明</a><a class="art-filter" href="../packaged-installers/">Windows 安裝包</a><a class="art-filter" href="../android/">Android 部署（同文 / fcitx5-android）</a><a class="art-filter" href="../tools/">網頁工具：轉換、寫作檢查、詞彙、文法、檢定練習</a><a class="art-filter" href="../tts/">台語發音・語音合成：共台語文字唸出來</a><a class="art-filter" href="../agent/" aria-current="true">AI agent 台文檢查（taigi-check）</a><a class="art-filter" href="../research/">研究與資料來源</a></nav>
+          <p>互動版（含搜尋）：<a href="../../guide.html#/agent">在使用說明頁開啟</a></p>
+          <nav class="manual-toc" aria-label="本頁目錄"><h2>本頁目錄</h2><ol><li><a href="#會當做啥">會當做啥</a></li><li><a href="#揀寫法">揀寫法</a></li><li><a href="#三種裝法">三種裝法</a></li><li><a href="#逐个-agent-的設定">逐个 agent 的設定</a></li><li><a href="#按怎共-agent-講">按怎共 agent 講</a></li><li><a href="#台語能力小考">台語能力小考</a></li><li><a href="#mcp-工具">MCP 工具</a></li><li><a href="#cli">CLI</a></li><li><a href="#愛注意的">愛注意的</a></li></ol></nav>
+        </header>
+        <div class="prose container art-narrow">
+<p>予 AI agent 檢查佮修正台文。Agent 寫好的文章、Word、簡報、社群發文，交出去進前先檢查一擺：拼寫、推薦用字、華語直譯、華語句式，攏會列出來，大部分附建議寫法。</p>
+<p>規則佮詞典佮網站的<a href="https://taigi.anatomind.com/check/">寫作檢查</a>仝一份，網站改，agent 嘛綴咧改。</p>
+<p class="fig"><a href="/agent-card.png"><img loading="lazy" decoding="async" src="/agent-card.png" alt="taigi-check 一頁說明" /></a></p>
+<h2 id="會當做啥">會當做啥</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>檢查</td>
+<td>列出逐條問題：第幾逝、第幾字、分類、說明、建議寫法</td>
+</tr>
+<tr>
+<td>修正</td>
+<td>套用建議，會使干焦套用指定的分類</td>
+</tr>
+<tr>
+<td>漢羅 → 羅馬字</td>
+<td>漢字轉台羅（TL）佮白話字（POJ）</td>
+</tr>
+<tr>
+<td>羅馬字 → 漢羅</td>
+<td>實驗性，同音詞愛人檢查</td>
+</tr>
+<tr>
+<td>台語能力小考</td>
+<td>考 agent 家己的台語：華語→台語、漢字→台羅、台羅→漢字，改分了後講哪一種工作愛靠工具</td>
+</tr>
+</tbody>
+</table></div>
+<p>會當處理的內容：Markdown、純文字、Word（.docx）、PowerPoint（.pptx）、社群發文、agent 家己生成的台文。Word 佮 PowerPoint 愛有 <a href="https://github.com/iOfficeAI/OfficeCli">officecli</a>，agent 會用伊提文字、改原文，字型格式袂走。</p>
+<h2 id="揀寫法">揀寫法</h2>
+<p>共 agent 講你欲用佗一款寫法，伊會照彼款檢查。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>寫法</th>
+<th>參數</th>
+<th>檢查標準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漢字為主（預設）</td>
+<td><code>hanji</code></td>
+<td>教育部推薦用字</td>
+</tr>
+<tr>
+<td>漢羅混寫</td>
+<td><code>hanlo</code></td>
+<td>李江却基金會（LKK）漢羅用字：虛詞、無適當漢字的詞寫羅馬字</td>
+</tr>
+<tr>
+<td>全羅・台羅</td>
+<td><code>tl</code></td>
+<td>羅馬字統一做台羅；文中的漢字建議改做台羅</td>
+</tr>
+<tr>
+<td>全羅・白話字</td>
+<td><code>poj</code></td>
+<td>羅馬字統一做白話字；文中的漢字建議改做白話字</td>
+</tr>
+</tbody>
+</table></div>
+<p>例：「我欲去食飯」用 <code>tl</code> 檢查，建議改做「Guá-beh khì tsia̍h-pn̄g」；用 <code>poj</code> 是「Góa-beh khì chia̍h-pn̄g」。</p>
+<h2 id="三種裝法">三種裝法</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>裝法</th>
+<th>適合</th>
+<th>愛有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>離線包</strong> <code>taigi-check.zip</code></td>
+<td>claude.ai、ChatGPT 等網頁版 agent（Skill 上傳）；無網路的電腦</td>
+<td>無；規則佮詞典攏包佇內底（約 2.4 MB）</td>
+</tr>
+<tr>
+<td><strong>Skill 資料夾</strong></td>
+<td>Claude Code、Codex、Gemini CLI 等會當跑指令的 agent</td>
+<td>Node.js 20.19+ 抑是 Bun</td>
+</tr>
+<tr>
+<td><strong>MCP server</strong></td>
+<td>Claude Desktop、Cursor、VS Code、Codex 等支援 MCP 的程式</td>
+<td>Node.js 20.19+</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>離線包：佇 <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest">GitHub Releases</a> 下載 <code>taigi-check.zip</code>。嘛會使家己做：<code>node agent/taigi-check/scripts/taigi.mjs bundle dist/taigi-check</code>。</li>
+<li>Skill 資料夾：干焦複製 repo 內底的 <code>agent/taigi-check/</code>。頭一擺執行會對 taigi.anatomind.com 下載規則佮詞典（約 10 MB）到 <code>~/.cache/taigi-check/</code>，了後一工上濟檢查一擺有更新無。</li>
+<li>免費：下載的是網站的靜態檔，無收費；MCP 佮檢查攏佇你家己的電腦跑，無經過任何伺服器。</li>
+</ul>
+<p>下面的 <code>/路徑/taigi-check</code> 換做你囥 taigi-check 資料夾的完整路徑（JSON 設定檔袂認 <code>~</code>）。Windows 路徑寫做 <code>C:\\Users\\你\\taigi-check\\scripts\\mcp.mjs</code>。</p>
+<h2 id="逐个-agent-的設定">逐个 agent 的設定</h2>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code class="language-bash"># Skill（建議）
+cp -r agent/taigi-check ~/.claude/skills/taigi-check
+
+# 抑是 MCP
+claude mcp add taigi-check -- node ~/.claude/skills/taigi-check/scripts/mcp.mjs
+</code></pre>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>設定 → Developer → Edit Config，佇 <code>claude_desktop_config.json</code> 加：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;taigi-check&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/路徑/taigi-check/scripts/mcp.mjs&quot;]
+    }
+  }
+}
+</code></pre>
+<p>重開 Claude Desktop。</p>
+<h3 id="claudeai（網頁版）">claude.ai（網頁版）</h3>
+<ol>
+<li>下載離線包 <code>taigi-check.zip</code>。</li>
+<li>Customize → Skills → 上傳 zip。需要 Pro、Max、Team 抑是 Enterprise 方案，而且愛開「程式碼執行」（code execution）。</li>
+<li>對話內底講「用 taigi-check 檢查這篇台文」。</li>
+</ol>
+<h3 id="chatgpt">ChatGPT</h3>
+<ul>
+<li><strong>網頁版／手機</strong>：Skill 上傳干焦 Business、Enterprise、Edu 方案有。Plugins → Skills → Add → Upload from your computer，上傳離線包 <code>taigi-check.zip</code>。</li>
+<li><strong>網頁版的 MCP connector</strong> 干焦接受網路上的 HTTPS 伺服器。本專案無提供（Cloudflare 免費方案跑袂起來），所以網頁版請用 Skill，抑是直接用<a href="https://taigi.anatomind.com/check/">寫作檢查網頁</a>。</li>
+<li><strong>ChatGPT 桌面版的 Codex、Codex CLI</strong>：看下面 Codex。</li>
+</ul>
+<h3 id="codex（cli、ide、chatgpt-桌面版）">Codex（CLI、IDE、ChatGPT 桌面版）</h3>
+<pre><code class="language-bash"># Skill
+mkdir -p ~/.agents/skills &amp;&amp; cp -r agent/taigi-check ~/.agents/skills/taigi-check
+</code></pre>
+<p>MCP 佇 <code>~/.codex/config.toml</code> 加：</p>
+<pre><code class="language-toml">[mcp_servers.taigi-check]
+command = &quot;node&quot;
+args = [&quot;/路徑/taigi-check/scripts/mcp.mjs&quot;]
+</code></pre>
+<h3 id="cursor">Cursor</h3>
+<p><code>~/.cursor/mcp.json</code>（全部專案）抑是專案內的 <code>.cursor/mcp.json</code>：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;taigi-check&quot;: { &quot;command&quot;: &quot;node&quot;, &quot;args&quot;: [&quot;/路徑/taigi-check/scripts/mcp.mjs&quot;] }
+  }
+}
+</code></pre>
+<h3 id="vs-code（github-copilot-agent-模式）">VS Code（GitHub Copilot agent 模式）</h3>
+<p>專案內的 <code>.vscode/mcp.json</code>：</p>
+<pre><code class="language-json">{
+  &quot;servers&quot;: {
+    &quot;taigi-check&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;node&quot;, &quot;args&quot;: [&quot;/路徑/taigi-check/scripts/mcp.mjs&quot;] }
+  }
+}
+</code></pre>
+<h3 id="gemini-cli">Gemini CLI</h3>
+<p>Skill 複製到 <code>~/.gemini/skills/taigi-check</code>（抑是 <code>~/.agents/skills/</code>）。MCP 佇 <code>~/.gemini/settings.json</code> 加：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;taigi-check&quot;: { &quot;command&quot;: &quot;node&quot;, &quot;args&quot;: [&quot;/路徑/taigi-check/scripts/mcp.mjs&quot;] }
+  }
+}
+</code></pre>
+<h3 id="meta-muse">Meta Muse</h3>
+<ul>
+<li><strong>Muse Code</strong>：Skill 囥佇 <code>.agents/skills/taigi-check/</code>；伊嘛會當對 <code>.claude/skills/</code> 匯入已經裝佇 Claude Code 的 skill。</li>
+<li><strong>Muse App</strong>：connector 愛網路上的 MCP 網址，本專案無提供；請用 Muse Code，抑是<a href="https://taigi.anatomind.com/check/">寫作檢查網頁</a>。</li>
+</ul>
+<h3 id="其他-agent">其他 agent</h3>
+<ul>
+<li>支援 MCP stdio 的（Windsurf、Cline、omp 等）：指令攏仝款，<code>node /路徑/taigi-check/scripts/mcp.mjs</code>。</li>
+<li>支援 <code>SKILL.md</code> 的：共 <code>taigi-check/</code> 資料夾囥入去伊的 skills 目錄。</li>
+<li>干焦會當跑指令的：叫伊執行下面的 CLI。</li>
+<li>攏袂當裝的：共台文貼佇<a href="https://taigi.anatomind.com/check/">寫作檢查網頁</a>。</li>
+</ul>
+<h2 id="按怎共-agent-講">按怎共 agent 講</h2>
+<p>裝好了後，用一般的話講就好：</p>
+<ul>
+<li>「這篇 Markdown 用 taigi-check 檢查，拼寫佮用字直接改，華語句式列予我看。」</li>
+<li>「共 簡報.pptx 的台文檢查一擺，用漢羅混寫的標準。」</li>
+<li>「這份 Word 改做全羅白話字。」</li>
+<li>「幫我寫一篇台語 FB 發文，寫好先用 taigi-check 檢查才予我。」</li>
+</ul>
+<p>Agent 會：提文字 → 檢查 → 拼寫、用字這款機械的錯誤直接改 → 華語痕跡（文法、直譯）列出來予你決定 → 報告改幾條、略過啥物。</p>
+<h2 id="台語能力小考">台語能力小考</h2>
+<p>用進前，會當先考 agent 的台語，知影伊寫的台文會當偌信任：</p>
+<ul>
+<li>「用 taigi-check 考你的台語，報分數予我。」</li>
+<li>「用 seed abc 考你的台語，每種 10 題。」（仝 seed 仝題目，會當佮別个 agent 比）</li>
+</ul>
+<p>題目對教育部台語辭典的例句抽，三種題：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>題</th>
+<th>考啥</th>
+<th>按怎算分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> 漢字→台羅</td>
+<td>讀音佮聲調</td>
+<td>音節正確率（另外列無算聲調的）</td>
+</tr>
+<tr>
+<td><code>c</code> 台羅→漢字</td>
+<td>看羅馬字寫漢字</td>
+<td>字正確率</td>
+</tr>
+<tr>
+<td><code>h</code> 華語→台語漢字</td>
+<td>會曉講台語，抑是華語換字</td>
+<td><strong>無評分</strong>：列答案、教典參考答案佮華語痕跡提示，愛人判讀</td>
+</tr>
+</tbody>
+</table></div>
+<p>總分干焦算 <code>r</code>、<code>c</code> 兩項。華語→台語無評分，因為工具干焦會揣華語痕跡，看袂出意思著毋著：一句無關的台語，嘛會揣無痕跡。所以這份小考<strong>證明袂出 agent 的台語翻譯可信</strong>，翻譯愛家己看。</p>
+<p>Agent 愛用家己的智識作答，毋通用檢查、轉換工具。改分了後會列出毋著的題目佮教典答案，閣講哪一種工作愛靠工具（例：標音低分 → 一律用 <code>roman</code> 轉，莫予 agent 家己標）。</p>
+<p>幾个 AI 模型實際考的結果，見文章<a href="/articles/llm-taigi-2026-12/">AI 模型的台語考試</a>。</p>
+<h2 id="mcp-工具">MCP 工具</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>參數</th>
+<th>回傳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>taigi_check</code></td>
+<td><code>text</code>、<code>style</code>（hanji／hanlo／tl／poj）、<code>markdown</code>、<code>apply_fixes</code>、<code>cats</code></td>
+<td>問題清單；<code>apply_fixes</code> 時閣有改好的全文</td>
+</tr>
+<tr>
+<td><code>taigi_convert</code></td>
+<td><code>text</code>、<code>to</code>（roman／han）</td>
+<td>台羅＋白話字，抑是漢羅</td>
+</tr>
+<tr>
+<td><code>taigi_quiz</code></td>
+<td><code>n</code>（每種題數，預設 5）、<code>seed</code></td>
+<td>小考題目佮作答說明（無答案）</td>
+</tr>
+<tr>
+<td><code>taigi_quiz_score</code></td>
+<td><code>quiz_id</code>、<code>answers</code>（{題號: 答案}）</td>
+<td>標音、羅→漢的分數、逐題教典答案、建議；華語→台語干焦列參考</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cli">CLI</h2>
+<pre><code class="language-bash">T=/路徑/taigi-check/scripts/taigi.mjs
+node $T check 文章.md                       # 列問題
+node $T check 文章.md --style tl --json     # 全羅台羅標準，JSON 輸出
+node $T fix 文章.md --cats spelling,hanji --write   # 套用指定分類，寫回原檔
+echo '我欲去食飯' | node $T roman           # 漢羅 → 台羅＋白話字
+echo 'Guá beh khì tsia̍h-pn̄g' | node $T han  # 羅馬字 → 漢羅（實驗性）
+node $T quiz --n 10 --seed abc              # 台語能力小考：出題
+node $T quiz --score 答案.json              # 改分（{&quot;quiz_id&quot;:…,&quot;answers&quot;:{題號:答案}}）
+</code></pre>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--style hanji|hanlo|tl|poj</code></td>
+<td>寫法（見頂面）</td>
+</tr>
+<tr>
+<td><code>--md</code></td>
+<td>Markdown：略過程式碼、網址、HTML（<code>.md</code> 檔自動）</td>
+</tr>
+<tr>
+<td><code>--cats a,b</code></td>
+<td><code>fix</code> 干焦套用遮的分類</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td><code>check</code>、<code>quiz</code> 輸出 JSON</td>
+</tr>
+<tr>
+<td><code>--write</code></td>
+<td><code>fix</code> 寫回原檔</td>
+</tr>
+<tr>
+<td><code>--refresh</code></td>
+<td>馬上對網站更新規則佮詞典</td>
+</tr>
+</tbody>
+</table></div>
+<p>分類：<code>style</code> 寫法（全羅）、<code>spelling</code> 拼寫、<code>syllable</code> 音節、<code>hyphen</code> 連字符、<code>hanji</code> 用字、<code>calque</code> 華語直譯／輕聲、<code>hoabun</code> 華語用字、<code>grammar</code> 華語句式、<code>legacy</code> 舊式寫法（干焦提醒）。</p>
+<h2 id="愛注意的">愛注意的</h2>
+<ul>
+<li>網址、email、@帳號自動略過。英文詞（see、API）會報做「音節」問題，agent 會略過。</li>
+<li>華語句式、華語直譯是提醒，毋是一定錯：引用、專有名詞、刁故意寫華語的，莫改。</li>
+<li>全羅的讀音用詞典預設讀音；多音字（例：欲 beh／io̍k）會列佇說明，愛人確認。</li>
+<li>羅馬字 → 漢羅是實驗性的，同音詞（si：是、時、死）愛檢查。</li>
+<li>詞典佮網站轉換工具仝一份，有包含非商用授權（CC BY-NC-SA，例：台日大辭典）的來源，<strong>限非商業用途</strong>。來源佮授權見<a href="/manual/research/">研究與資料來源</a>佮 <a href="https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE">LICENSE</a>。</li>
+</ul>
+
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../guide.html">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>
