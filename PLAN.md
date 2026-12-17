@@ -788,3 +788,64 @@ build 後對成品字典執行固定查詢集（如 `chi2`、`tsiah8`、`tai5`�
 - `data/` legacy 目錄已補 `.source-revision` 標記（值＝download_resources.sh pinned revision；ChhoeTaigiDatabase 9 CSV 內容已對上游 pinned revision 逐一 sha256 驗證），`download_resources.sh` 現可全程冪等完跑。
 
 - **Identity-bigram 挖礦上線＋歧義 guard 實驗（撤回）**：`extract_identity_freq --bigram-output` 從 iCorpus 平行檔萃取相鄰 (漢字, 讀音) 對（192,897 組），`build_phrases --identity-bigrams` 以**實證身份**發射詞組（同鍵時 identity 優先、heuristic 以 existing_keys 聯集去重；撕裂 token 音節過濾；聲調 1-9）。嚴格歧義 guard（無調碼多漢字即跳過）實測**撤回**：抑制 13,532 條 heuristic 詞組後，liantua top-1 8/10→7/10、900例句 roundtrip 5%→3%——heuristic 詞組攜帶的斷詞訊號價值高於其偽造風險（`keh8一`/`le̍h講` 類混字偽詞為已知殘留問題，待更多語料有 identity 證據後再議）。roundtrip 基準 5%→4% 重設：唯一翻轉列 roundtrip_008 是「的工課」（identity 實證 ×10，本輪新詞）整詞命中使 的+工課 合併為單一 commit token——覆蓋改善被 exact-token 指標懲罰，證據見 test_sentence_roundtrip_word_boundaries docstring。
+
+### 9-7. 向 TaigiKeyboard 學習（2026-12-17）
+
+對照 [TaigiKeyboard 台語齒盤](https://github.com/taigikeyboard/taigikeyboard)（`549ca7f`，Rust 引擎＋各平台原生輸入法，Apache-2.0）的原始碼與文件後，整理值得借鏡的項目。比較結果已寫入 `docs/user-guide.md` §十九與文章 `docs/articles/taigikeyboard.md`。定位不變：寫台文維持 Rime 方案（9-4 Non-goals 不動）；不用 Rime 或主要用手機的使用者，文件直接推薦 TaigiKeyboard。
+
+已經做到、不需再學：資料管線閘（POJ 完整性 9-2F、known-keys 9-2G、鍵集 release-diff 9-2H）、行為不變量清單（9-3I）、詞身份 (漢字, TL)（9-1D）——TaigiKeyboard 有同樣設計（`dictionary/README.md`、`docs/architecture/behavioral-invariants.md`），互相印證。
+
+#### L. 使用者資料備份與換機（文件）
+
+**借鏡**：TaigiKeyboard 有單一備份檔匯出，匯入時「合併、不取代」（`docs/engine/custom-dictionary.md`）。
+**我們**：Rime 已內建「同步用戶資料」（`installation.yaml` 的 `sync_dir`，同步時合併各機器的使用者詞庫），但使用說明完全沒寫。
+**做法**：使用說明加一節「備份與換機」：各平台的同步指令位置、`sync_dir` 設定、`phah_taibun.userdb` 與 `phah_taibun_custom` 自訂詞的位置；Android（Trime）匯出路徑。
+**驗收**：在 Linux 實際同步一次、換使用者資料夾後選過的詞仍在第一候選。
+
+#### M. 不變量清單 CI 閘
+
+**借鏡**：TaigiKeyboard 的 `invariants.yml` 要求文件列出的每個 `INVARIANT_*` 都有測試。
+**我們**：`tests/invariants.md` 的「測試」欄是手寫的，測試改名後會變成死連結。
+**做法**：新增測試：解析清單中 `tests/xxx.py::name` 形式的參照，斷言檔案與函式（或類別）存在；系列寫法（「telex 系列」）至少要有一個同前綴的測試。
+**驗收**：故意改錯一個名稱，測試變紅。
+
+#### N. 「漢字 (羅馬字)」括號注音輸出
+
+**借鏡**：TaigiKeyboard 的 Annotate in Brackets 會送出 `台語 (tâi-gí)`（`behavioral-invariants.md` §42、:535）。
+**我們**：輸出只有漢羅、全羅 × TL/POJ；候選雖然顯示讀音，送出後讀音就不見了。寫教材、學習單、給初學者看的文章常需要「漢字＋讀音」。
+**做法**：`phah_taibun_filter` 加第三種輸出（漢字後接全形括號讀音，跟著 TL/POJ 開關），用 switcher 切換並記憶；括號格式（半形／全形、詞為單位或句為單位）實作前先問使用者。
+**驗收**：真引擎測試：`tsiah8-png7` 送出 `食飯（tsia̍h-pn̄g）`；POJ 模式送 `食飯（chia̍h-pn̄g）`；全羅模式不受影響。
+
+#### O. 每鍵延遲預算
+
+**借鏡**：TaigiKeyboard 在 `e2e/budgets.json` 訂引擎每次請求 p95 20 ms、最大 50 ms。
+**我們**：23 個 Lua 模組串在同一條管線，目前沒有任何延遲量測；低階 Android 手機最容易感到卡。
+**做法**：`tests/rime_smoke.cpp` 加計時模式，跑固定鍵序（含長句連打、全羅、注音反查），輸出每鍵 p50/p95；先記錄基線，再訂棘輪（只准變快或在容許範圍內）。
+**驗收**：基線數字寫入 fixture；人為在 filter 加延遲時測試變紅。
+
+#### P. 安裝說明逐平台圖文
+
+**借鏡**：TaigiKeyboard 的 `docs/INSTALL.md` 逐平台列系統版本、步驟、已知問題（例：Wayland＋GNOME 上 Fcitx5 候選框位置、未簽章安裝檔的警告）。
+**我們**：Android（Trime）手動部署是最大門檻；Windows 安裝包同樣未簽章。
+**做法**：`docs/android.md`、Windows 章節補「最低版本」「常見警告畫面怎麼處理」；只寫實測過的平台。
+
+#### Q. 使用者學習飽和與衰減（既有 9-1B，維持 P3）
+
+TaigiKeyboard 已實作同一公式 `min(1+0.1·n, 5)·exp(−age/30d)`（`docs/engine/continuous-input-ranking.md`），證實方向可行；但 librime 的學習權重不可調，仍需等 Lua 排序 boost 時一起做，不提前。
+
+#### R. 下一詞預測（評估，P3）
+
+TaigiKeyboard 手機版有下一詞預測（語料 bigram＋使用者學習，`docs/engine/nextword.md`）。Rime 本體沒有這個介面；librime-predict 外掛可提供，但各前端（小狼毫、鼠鬚管、Trime、fcitx5-rime）是否內建需先查證。評估後再決定是否立項。
+
+#### 不學的部分
+
+- 原生 App、商店上架、方音符號輸入：維持 9-4 Non-goals；這些需求直接推薦 TaigiKeyboard。
+- 自研引擎：Rime 方案的價值正是「和嘸蝦米、注音等方案共用一個輸入法」與 Lua 可擴充性。
+
+#### 優先序
+
+| 批次 | 項目 | 理由 |
+|------|------|------|
+| P1 | L、M | 純文件／純測試，成本低 |
+| P2 | N、O、P | 使用者看得到的改善；N 需先確認格式 |
+| P3 | Q、R | 受 librime 限制，先評估 |

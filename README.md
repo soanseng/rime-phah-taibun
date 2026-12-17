@@ -184,6 +184,8 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 | 華→台反查 | 有 | 無 | 無 |
 | 網頁工具 | 試拍、練習、聽寫、轉換、寫作檢查、詞彙、文法、檢定練習 | 無 | 無 |
 
+另外推薦 [TaigiKeyboard 台語齒盤](https://taigikeyboard.tw)：開源、iPhone／Android／桌機／瀏覽器攏有正式版，做了真用心；無用 Rime、抑是主要用手機拍字的人，揀伊上直接。寫台文的特色是 Rime 方案：已經用 Rime 拍嘸蝦米、注音的人，免閣加裝輸入法，佇仝一个 Rime 內底切換就好。詳細比較看[使用說明](docs/user-guide.md#寫台文與-taigikeyboard-台語齒盤)。
+
 ## AI agent 台文檢查（Skill／MCP）
 
 予 Claude、ChatGPT、Codex、Cursor、Gemini CLI 等 agent 檢查佮修正台文（Markdown、Word、簡報、社群發文、AI 生成的內容）。規則佮[寫作檢查](https://taigi.anatomind.com/check/)仝一份：拼寫、音節、連字符、推薦用字（教育部／LKK）、華語直譯佮華語句式，會使指定寫法（漢字為主、漢羅混寫、全羅台羅、全羅白話字），閣有漢羅⇄羅馬字轉換。
@@ -356,6 +358,8 @@ tai uan                →  臺灣 / 台灣
 | **Emoji** | 內建 [rime-emoji](https://github.com/rime/rime-emoji)（LGPL-3.0）：詞語附加候選＋分類瀏覽（含 🇹🇼） | 無 | 有 |
 | **英文候選** | 未內建；按 `Ctrl+Space` 切至英文模式 | 無 | 無 |
 | **網頁工具** | 試打、練習、聽寫、轉換、寫作檢查、詞彙、文法、檢定練習 | 無 | 無 |
+
+另外推薦 [TaigiKeyboard 台語齒盤](https://taigikeyboard.tw)：開源、iPhone／Android／桌機／瀏覽器都有正式版本，做得非常用心；不用 Rime 或主要用手機打字的人，選它最直接。寫台文的特色是 Rime 方案：已經用 Rime 打嘸蝦米、注音的人，不必再裝輸入法，在同一個 Rime 裡切換就好。詳細比較見[使用說明](docs/user-guide.md#寫台文與-taigikeyboard-台語齒盤)。
 
 ### 疑難排解
 
