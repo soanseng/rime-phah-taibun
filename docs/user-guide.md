@@ -7,6 +7,11 @@
 
 第一次使用可以先看[快速上手小卡](quickstart-card.md)：安裝、第一句練習、常用快捷鍵和基本排錯都整理在一頁。
 
+<picture>
+  <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我 beh 去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+</picture>
+
 <video src="demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video>
 
 ---
@@ -378,7 +383,7 @@ ziahv pngw     # 寫台文(Telex)：再加 ts 簡寫
 
 注意：
 
-- 數字調在 Telex 方案同樣有效：`tai5` ≡ `taid`。
+- Telex 方案的數字 `1`–`8` 是選字鍵，不接受數字調（`chhia1` 請打 `chhiax`）；見下方「選字、改調、英文」。
 - `f` 在 Telex 方案是音節連字符；`f` 沒有 `ph` 模糊功能（台語 `ph` 讀如英文的 p），「寫台文(台)」要連音節直接按 `-`。連按兩個 `f`（或 `f` 接 `-`）得 `--` 手動輕聲連字，與主方案連按兩個 `-` 相同（`suivffah` → 「Súi--ah!」）。
 - 詞典、使用者詞庫與漢羅／全羅輸出兩個方案完全相同；只換輸入鍵位，換來換去都不會亂。
 
@@ -509,7 +514,7 @@ Ctrl+Enter → 送出原始輸入（不組字）
 
 上面的 `Enter` 直接送出只在全羅模式有效。若你在**預設的漢羅模式**，又想打一個字典沒有的詞（人名、地名、新詞），不必切換模式——
 
-候選清單的**最後永遠有一個「羅馬字原文」候選**，把你輸入的音轉成帶調符的羅馬字，按 `Tab` 後按它前面的數字選它即可：
+候選清單的**最後永遠有一個「羅馬字原文」候選**，把你輸入的音轉成帶調符的羅馬字，按它前面的選字鍵（寫台文：`q w d f z x v y`；Telex：數字）選它即可：
 
 ```
 漢羅模式輸入: tsng-kio5  → 候選最後： Tsng-kiô 〔羅馬字原文〕
@@ -1080,7 +1085,7 @@ o͘  ⁿ
 
 | 功能 | 寫台文 |
 |------|--------|
-| 候選選字 | 按 `Tab` 後按數字（1-9、0）選字 |
+| 候選選字 | 按候選前的字母 `q w d f z x v y` 隨時選字（聲調打好後也可按數字） |
 | 數字鍵 | 保留給聲調輸入 |
 | 模式切換 | 按 `F4` 或 `` Ctrl+` `` 開 Rime 方案選單，切換漢羅/全羅、TL/POJ |
 | 符號選單 | 按 `` ` `` 開啟台文符號選單 |

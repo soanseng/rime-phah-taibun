@@ -9,7 +9,7 @@
   - [詞彙查詢](https://taigi.anatomind.com/vocab/)
   - [文法筆記](https://taigi.anatomind.com/grammar/)
   - [工具原理佮名詞說明](tools.md)
-- [快速上手小卡](quickstart-card.md)
+- [一分鐘快速上手](quickstart-card.md)
 - [完整使用說明](user-guide.md)
 - [Windows 安裝包](packaged-installers.md)
 - [Android 部署](android.md)

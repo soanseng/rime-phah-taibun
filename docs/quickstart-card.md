@@ -2,6 +2,11 @@
 
 這張小卡給第一次安裝、第一次打台文的人。先照這張打得出來，再看[完整使用說明](user-guide.md)。
 
+<picture>
+  <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我 beh 去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+</picture>
+
 ---
 
 ## 先裝起來
@@ -65,7 +70,7 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 | 斜 | `zhiahv` | 斜 [tshia̍h] |
 | 食飯 | `ziahv pngw` | 食飯 |
 
-數字調在 Telex 方案同樣有效：`tai5` ≡ `taid`。第 1／4 調不必按（`x` 可顯式標示）。歷史與鍵位理由見[完整使用說明](user-guide.md#進階：寫台文telex-調鍵輸入)。
+Telex 方案的數字 `1`–`8` 是選字鍵，不是聲調（`chhia1` 請打 `chhiax`）。同一個調鍵連按兩次取消聲調，換別的調鍵就改調。第 1／4 調不必按（`x` 可顯式標示）。歷史與鍵位理由見[完整使用說明](user-guide.md#進階：寫台文telex-調鍵輸入)。
 
 ---
 

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" role="img" aria-labelledby="t d">
+  <title id="t">一分鐘上手：電腦和 Android 怎麼打台文</title>
+  <desc id="d">一分鐘上手寫台文。三步：一、選「寫台文」：電腦按 F4 開方案選單，Android 在同文 Trime 選方案。二、免聲調直接拍 gua beh khi。三、選字送出：電腦按空白鍵送出第一個候選「我 beh 去」，q w d f z x v y 選第 1 到 8 個候選，Enter 送羅馬字，單按 Shift 切英文；Android 點候選直接上屏，長按台文鍵開面板切漢羅／全羅、TL／POJ，退格鍵左滑刪一個音節。</desc>
+  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .title { font-size: 32px; font-weight: 700; }
+    .chip { font-size: 17px; font-weight: 700; } .chipn { font-size: 17px; font-weight: 700; }
+    .plat { font-size: 24px; font-weight: 700; fill: #0b6f55; }
+    .sub { font-size: 16px; fill: #5b6560; }
+    .pre { font-size: 26px; fill: #0b6f55; } .doc { font-size: 26px; }
+    .cand { font-size: 21px; } .gloss { font-size: 16px; fill: #5b6560; } .ck { font-size: 15px; font-weight: 700; }
+    .muted { fill: #5b6560; }
+    .cap { font-size: 20px; font-weight: 700; }
+    .tipk { font-size: 17px; font-weight: 700; fill: #0b6f55; } .tipb { font-size: 17px; font-weight: 700; fill: #0b6f55; } .tip { font-size: 17px; }
+    .ppre { font-size: 20px; fill: #0b6f55; text-decoration: underline; } .pdoc { font-size: 22px; }
+    .pc { font-size: 17px; } .pgl { font-size: 14px; fill: #5b6560; } .pk { font-size: 13px; }
+    .a { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .hs { opacity: 0; }
+    .tap { transform-box: fill-box; transform-origin: center; animation-name: tap; }
+    @keyframes tap { 0%, 58.5% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(0.6); } 64%, 100% { opacity: 0; transform: scale(1.5); } }
+        @keyframes c0bg { 0%, 0.5% { fill: #f5f7f5; } 2%, 17% { fill: #0b6f55; } 18.5%, 100% { fill: #f5f7f5; } }
+    @keyframes c0fg { 0%, 0.5% { fill: #1a1f1d; } 2%, 17% { fill: #fff; } 18.5%, 100% { fill: #1a1f1d; } }
+    @keyframes c1bg { 0%, 17.5% { fill: #f5f7f5; } 19%, 57% { fill: #0b6f55; } 58.5%, 100% { fill: #f5f7f5; } }
+    @keyframes c1fg { 0%, 17.5% { fill: #1a1f1d; } 19%, 57% { fill: #fff; } 58.5%, 100% { fill: #1a1f1d; } }
+    @keyframes c2bg { 0%, 57.5% { fill: #f5f7f5; } 59%, 92% { fill: #0b6f55; } 93.5%, 100% { fill: #f5f7f5; } }
+    @keyframes c2fg { 0%, 57.5% { fill: #1a1f1d; } 59%, 92% { fill: #fff; } 93.5%, 100% { fill: #1a1f1d; } }
+    @keyframes v0 { 0%, 18.5% { opacity: 0; } 20%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+    @keyframes v1 { 0%, 28.5% { opacity: 0; } 30%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+    @keyframes v2 { 0%, 38.5% { opacity: 0; } 40%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+    @keyframes v3 { 0%, 18.5% { opacity: 0; } 20%, 29% { opacity: 1; } 30.5%, 100% { opacity: 0; } }
+    @keyframes v4 { 0%, 28.5% { opacity: 0; } 30%, 39% { opacity: 1; } 40.5%, 100% { opacity: 0; } }
+    @keyframes v5 { 0%, 62.5% { opacity: 0; } 64%, 92% { opacity: 1; } 93.5%, 100% { opacity: 0; } }
+    @keyframes v6 { 0%, 42.5% { opacity: 0; } 44%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+    @keyframes v7 { 0%, 3.5% { opacity: 0; } 5%, 17% { opacity: 1; } 18.5%, 100% { opacity: 0; } }
+    @keyframes v8 { 0%, 1.5% { opacity: 0; } 3%, 17% { opacity: 1; } 18.5%, 100% { opacity: 0; } }
+    @keyframes v9 { 0%, 38.5% { opacity: 0; } 40%, 57% { opacity: 1; } 58.5%, 100% { opacity: 0; } }
+    @keyframes v10 { 0%, 57.5% { opacity: 0; } 59%, 92% { opacity: 1; } 93.5%, 100% { opacity: 0; } }
+    @keyframes v11 { 0%, 18.5% { opacity: 0; } 20%, 57% { opacity: 1; } 58.5%, 100% { opacity: 0; } }
+    @keyframes p0 { 0%, 32.0% { opacity: 0; } 32.5%, 33.7% { opacity: 1; } 35.1%, 100% { opacity: 0; } }
+    @keyframes p1 { 0%, 22.0% { opacity: 0; } 22.5%, 23.7% { opacity: 1; } 25.1%, 100% { opacity: 0; } }
+    @keyframes p2 { 0%, 44.5% { opacity: 0; } 45%, 46.2% { opacity: 1; } 47.6%, 100% { opacity: 0; } }
+    @keyframes p3 { 0%, 24.5% { opacity: 0; } 25%, 26.2% { opacity: 1; } 27.6%, 100% { opacity: 0; } }
+    @keyframes p4 { 0%, 19.5% { opacity: 0; } 20%, 21.2% { opacity: 1; } 22.6%, 100% { opacity: 0; } }
+    @keyframes p5 { 0%, 34.5% { opacity: 0; } 35%, 36.2% { opacity: 1; } 37.6%, 100% { opacity: 0; } }
+    @keyframes p6 { 0%, 42.0% { opacity: 0; } 42.5%, 43.7% { opacity: 1; } 45.1%, 100% { opacity: 0; } }
+    @keyframes p7 { 0%, 39.5% { opacity: 0; } 40%, 41.2% { opacity: 1; } 42.6%, 100% { opacity: 0; } }
+    @keyframes p8 { 0%, 29.5% { opacity: 0; } 30%, 31.2% { opacity: 1; } 32.6%, 100% { opacity: 0; } }
+        .v0 { animation-name: v0; }
+    .v1 { animation-name: v1; }
+    .v2 { animation-name: v2; }
+    .v3 { animation-name: v3; }
+    .v4 { animation-name: v4; }
+    .v5 { animation-name: v5; }
+    .v6 { animation-name: v6; }
+    .v7 { animation-name: v7; }
+    .v8 { animation-name: v8; }
+    .v9 { animation-name: v9; }
+    .v10 { animation-name: v10; }
+    .v11 { animation-name: v11; }
+        .p0 { animation-name: p0; }
+    .p1 { animation-name: p1; }
+    .p2 { animation-name: p2; }
+    .p3 { animation-name: p3; }
+    .p4 { animation-name: p4; }
+    .p5 { animation-name: p5; }
+    .p6 { animation-name: p6; }
+    .p7 { animation-name: p7; }
+    .p8 { animation-name: p8; }
+        .c0bg { animation-name: c0bg; } .c0fg { animation-name: c0fg; }
+    .c1bg { animation-name: c1bg; } .c1fg { animation-name: c1fg; }
+    .c2bg { animation-name: c2bg; } .c2fg { animation-name: c2fg; }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
+  </style>
+  <rect width="960" height="700" rx="20" fill="#fff"/>
+<text x="40" y="54" class="title">一分鐘上手</text>
+<g><rect x="360" y="26" width="178" height="40" rx="20" class="a c0bg" fill="#f5f7f5" stroke="#e3e7e4"/><text x="378" y="53" class="chipn a c0fg">1</text><text x="400" y="53" class="chip a c0fg">選「寫台文」</text></g>
+<g><rect x="548" y="26" width="178" height="40" rx="20" class="a c1bg" fill="#f5f7f5" stroke="#e3e7e4"/><text x="566" y="53" class="chipn a c1fg">2</text><text x="588" y="53" class="chip a c1fg">免聲調直接打</text></g>
+<g><rect x="736" y="26" width="150" height="40" rx="20" class="a c2bg" fill="#f5f7f5" stroke="#e3e7e4"/><text x="754" y="53" class="chipn a c2fg">3</text><text x="776" y="53" class="chip a c2fg">選字送出</text></g><g transform="translate(40 110)">
+<text x="0" y="26" class="plat">電腦</text><text x="64" y="26" class="sub">Windows · macOS · Linux</text>
+<rect x="0" y="44" width="520" height="262" rx="12" fill="#fff" stroke="#c9d0cb"/>
+<path d="M0 74 V56 a12 12 0 0 1 12 -12 H508 a12 12 0 0 1 12 12 V74 Z" fill="#f5f7f5"/><path d="M0 74 H520" stroke="#e3e7e4"/>
+<circle cx="20" cy="59" r="5" fill="#d9ddda"/><circle cx="37" cy="59" r="5" fill="#d9ddda"/><circle cx="54" cy="59" r="5" fill="#d9ddda"/>
+<g class="a v0"><text x="28" y="124" class="pre mono">gua</text></g>
+<g class="a v1"><text x="84" y="124" class="pre mono">beh</text></g>
+<g class="a v2"><text x="140" y="124" class="pre mono">khi</text><path d="M28 132 H186" stroke="#0b6f55" stroke-width="2"/></g>
+<path d="M28 132 H0" stroke="#0b6f55" stroke-width="2" class="a v3 hs"/>
+<path d="M28 132 H130" stroke="#0b6f55" stroke-width="2" class="a v4 hs"/>
+<text x="28" y="124" class="doc a v5 hs">我 beh 去</text>
+<g class="a v6"><rect x="28" y="142" width="360" height="138" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/><rect x="34" y="148" width="348" height="40" rx="7" fill="#e6f2ed"/>
+<rect x="44" y="156" width="24" height="26" rx="5" fill="#0b6f55" stroke="#0b6f55"/><text x="56" y="175" text-anchor="middle" class="ck mono" fill="#fff">q</text><text x="80" y="176" class="cand">我 beh 去</text><text x="232" y="176" class="gloss">[guá beh khì]</text>
+<rect x="44" y="198" width="24" height="26" rx="5" fill="#f5f7f5" stroke="#e3e7e4"/><text x="56" y="217" text-anchor="middle" class="ck mono" fill="#1a1f1d">w</text><text x="80" y="218" class="cand">我 beh</text><text x="232" y="218" class="gloss">[guá beh]</text>
+<rect x="44" y="240" width="24" height="26" rx="5" fill="#f5f7f5" stroke="#e3e7e4"/><text x="56" y="259" text-anchor="middle" class="ck mono" fill="#1a1f1d">d</text><text x="80" y="260" class="cand">我</text><text x="232" y="260" class="gloss">[guá]</text>
+</g>
+<g class="a v7 hs"><rect x="28" y="88" width="250" height="146" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/><text x="44" y="114" class="gloss">方案選單</text><rect x="36" y="126" width="234" height="36" rx="7" fill="#e6f2ed"/><text x="48" y="151" class="cand">寫台文(台)</text><text x="48" y="189" class="cand muted">寫台文(Telex)</text><text x="48" y="222" class="cand muted">注音</text></g>
+<text x="0" y="354" class="sub">按</text><rect x="30" y="324" width="132" height="46" rx="9" fill="#f5f7f5" stroke="#c9d0cb"/><path d="M36 370 H156" stroke="#c9d0cb" stroke-width="3"/>
+<text x="96" y="355" text-anchor="middle" class="cap mono a v8 hs">F4</text>
+<text x="96" y="355" text-anchor="middle" class="cap mono a v3 hs">gua</text>
+<text x="96" y="355" text-anchor="middle" class="cap mono a v4 hs">beh</text>
+<text x="96" y="355" text-anchor="middle" class="cap mono a v9 hs">khi</text>
+<text x="96" y="355" text-anchor="middle" class="cap mono a v10">Space</text>
+<text x="180" y="354" class="sub a v8 hs">開方案選單（或 Ctrl+`）</text>
+<text x="180" y="354" class="sub a v11 hs">免打聲調，連續打</text>
+<text x="180" y="354" class="sub a v10">送出反白的候選</text>
+<text x="0" y="414" class="tipk mono">q w d f z x v y</text><text x="168" y="414" class="tip">選第 1–8 個候選</text>
+<text x="0" y="446" class="tipk mono">Enter</text><text x="168" y="446" class="tip">送出照打的羅馬字</text>
+<text x="0" y="478" class="tipk">單按 Shift</text><text x="168" y="478" class="tip">切換台文／英文</text>
+</g><g transform="translate(660 110)">
+<text x="0" y="26" class="plat">Android</text><text x="112" y="26" class="sub">同文 Trime</text>
+<rect x="6" y="44" width="244" height="424" rx="30" fill="#fff" stroke="#1a1f1d" stroke-width="3"/>
+<rect x="98" y="54" width="60" height="6" rx="3" fill="#d9ddda"/>
+<rect x="22" y="76" width="212" height="70" rx="10" fill="#f5f7f5"/>
+<text x="36" y="118" class="ppre mono a v0">gua</text>
+<text x="76" y="118" class="ppre mono a v1">beh</text>
+<text x="116" y="118" class="ppre mono a v2">khi</text>
+<text x="36" y="118" class="pdoc a v5 hs">我 beh 去</text>
+<g class="a v7 hs"><rect x="28" y="170" width="200" height="112" rx="10" fill="#fff" stroke="#c9d0cb" filter="url(#sh)"/><text x="42" y="194" class="pgl">方案</text><rect x="34" y="204" width="188" height="34" rx="7" fill="#e6f2ed"/><text x="44" y="227" class="pc">寫台文(台)</text><text x="44" y="266" class="pc muted">注音</text></g>
+<rect x="18" y="292" width="220" height="40" fill="#f5f7f5"/>
+<g class="a v6"><rect x="22" y="296" width="96" height="32" rx="7" fill="#e6f2ed"/><text x="70" y="319" text-anchor="middle" class="pc">我 beh 去</text><text x="160" y="319" text-anchor="middle" class="pc">我 beh</text><text x="216" y="319" text-anchor="middle" class="pc">我</text></g>
+<circle cx="70" cy="312" r="18" fill="#0b6f55" fill-opacity="0.25" stroke="#0b6f55" stroke-width="2" class="a tap hs"/>
+<rect x="20.0" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="29.8" y="358" text-anchor="middle" class="pk mono">q</text>
+<rect x="41.8" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="51.6" y="358" text-anchor="middle" class="pk mono">w</text>
+<rect x="63.6" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="63.6" y="340" width="19.6" height="26" rx="4" fill="#efc84a" class="a p0 hs"/>
+<text x="73.4" y="358" text-anchor="middle" class="pk mono">e</text>
+<rect x="85.4" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="95.2" y="358" text-anchor="middle" class="pk mono">r</text>
+<rect x="107.2" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="117.0" y="358" text-anchor="middle" class="pk mono">t</text>
+<rect x="129.0" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="138.8" y="358" text-anchor="middle" class="pk mono">y</text>
+<rect x="150.8" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="150.8" y="340" width="19.6" height="26" rx="4" fill="#efc84a" class="a p1 hs"/>
+<text x="160.6" y="358" text-anchor="middle" class="pk mono">u</text>
+<rect x="172.6" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="172.6" y="340" width="19.6" height="26" rx="4" fill="#efc84a" class="a p2 hs"/>
+<text x="182.4" y="358" text-anchor="middle" class="pk mono">i</text>
+<rect x="194.4" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="204.2" y="358" text-anchor="middle" class="pk mono">o</text>
+<rect x="216.2" y="340" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="226.0" y="358" text-anchor="middle" class="pk mono">p</text>
+<rect x="30.8" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="30.8" y="370" width="19.6" height="26" rx="4" fill="#efc84a" class="a p3 hs"/>
+<text x="40.6" y="388" text-anchor="middle" class="pk mono">a</text>
+<rect x="52.6" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="62.4" y="388" text-anchor="middle" class="pk mono">s</text>
+<rect x="74.4" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="84.2" y="388" text-anchor="middle" class="pk mono">d</text>
+<rect x="96.2" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="106.0" y="388" text-anchor="middle" class="pk mono">f</text>
+<rect x="118.0" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="118.0" y="370" width="19.6" height="26" rx="4" fill="#efc84a" class="a p4 hs"/>
+<text x="127.8" y="388" text-anchor="middle" class="pk mono">g</text>
+<rect x="139.8" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="139.8" y="370" width="19.6" height="26" rx="4" fill="#efc84a" class="a p5 hs"/>
+<rect x="139.8" y="370" width="19.6" height="26" rx="4" fill="#efc84a" class="a p6 hs"/>
+<text x="149.6" y="388" text-anchor="middle" class="pk mono">h</text>
+<rect x="161.6" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="171.4" y="388" text-anchor="middle" class="pk mono">j</text>
+<rect x="183.4" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="183.4" y="370" width="19.6" height="26" rx="4" fill="#efc84a" class="a p7 hs"/>
+<text x="193.2" y="388" text-anchor="middle" class="pk mono">k</text>
+<rect x="205.2" y="370" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="215.0" y="388" text-anchor="middle" class="pk mono">l</text>
+<rect x="63.4" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="73.2" y="418" text-anchor="middle" class="pk mono">z</text>
+<rect x="85.2" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="95.0" y="418" text-anchor="middle" class="pk mono">x</text>
+<rect x="107.0" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="116.8" y="418" text-anchor="middle" class="pk mono">c</text>
+<rect x="128.8" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="138.6" y="418" text-anchor="middle" class="pk mono">v</text>
+<rect x="150.6" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<rect x="150.6" y="400" width="19.6" height="26" rx="4" fill="#efc84a" class="a p8 hs"/>
+<text x="160.4" y="418" text-anchor="middle" class="pk mono">b</text>
+<rect x="172.4" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="182.2" y="418" text-anchor="middle" class="pk mono">n</text>
+<rect x="194.2" y="400" width="19.6" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/>
+<text x="204.0" y="418" text-anchor="middle" class="pk mono">m</text>
+<rect x="20" y="430" width="48" height="26" rx="4" fill="#e6f2ed" stroke="#0b6f55"/><text x="44" y="448" text-anchor="middle" class="pk" fill="#0b6f55">台文</text><rect x="72" y="430" width="112" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/><rect x="188" y="430" width="48" height="26" rx="4" fill="#f5f7f5" stroke="#e3e7e4"/><text x="212" y="448" text-anchor="middle" class="pk">⏎</text>
+<text x="0" y="504" class="tip"><tspan class="tipb">點候選</tspan>　直接上屏</text>
+<text x="0" y="534" class="tip"><tspan class="tipb">長按「台文」鍵</tspan>　漢羅／全羅、TL／POJ</text>
+<text x="0" y="564" class="tip"><tspan class="tipb">退格鍵左滑</tspan>　刪一個音節</text>
+</g>
+</svg>
