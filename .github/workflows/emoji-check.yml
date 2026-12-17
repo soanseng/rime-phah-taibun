@@ -1,0 +1,58 @@
+name: Taigi emoji check
+
+# 改審核表（scripts/taigi_emoji.tsv）、產生的檔、字典或 Lua 的時，push／PR 就先擋：
+# 表佮 opencc/emoji_taigi.txt 愛仝步，組合詞（咖啡店）愛用真 librime 驗過「整詞拍會出來、emoji 有綴著」。
+# 教育部辭典詞目的查證（data/ 無進 repo）干焦本機有，CI 無做；CI 擋的是仝步、字典有收、真引擎拍會出來。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/taigi_emoji.tsv'
+      - 'scripts/build_taigi_emoji.py'
+      - 'opencc/**'
+      - 'schema/**'
+      - 'lua/**'
+      - 'rime.lua'
+      - 'tests/test_real_rime.py'
+      - 'tests/rime_smoke.cpp'
+      - '.github/workflows/emoji-check.yml'
+  pull_request:
+    paths:
+      - 'scripts/taigi_emoji.tsv'
+      - 'scripts/build_taigi_emoji.py'
+      - 'opencc/**'
+      - 'schema/**'
+      - 'lua/**'
+      - 'rime.lua'
+      - 'tests/test_real_rime.py'
+      - 'tests/rime_smoke.cpp'
+      - '.github/workflows/emoji-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  emoji-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      # librime-dev + g++: 真引擎 harness（tests/test_real_rime.py）愛 rime_api.h 佮 g++ 編譯 rime_smoke.cpp
+      - name: Install real Rime runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            librime-bin librime-dev librime-plugin-lua librime-plugin-octagram rime-prelude \
+            rime-data-bopomofo rime-data-terra-pinyin g++
+
+      - name: Check the Taigi emoji table and verify compounds on the real engine
+        run: |
+          uv sync --locked
+          uv run python scripts/build_taigi_emoji.py --check

@@ -660,3 +660,17 @@ def test_release_workflow_installs_what_the_emoji_engine_gate_needs():
     for package in ("librime-dev", "librime-bin", "librime-plugin-lua", "librime-plugin-octagram", "g++"):
         assert package in commands, package
     assert "scripts/build_taigi_emoji.py --check" in commands
+
+
+def test_emoji_gate_workflow_runs_on_push_and_pr_with_the_engine():
+    """Editing the Taigi emoji table must be caught on push/PR, not only at release time."""
+    workflow = yaml.safe_load(read(".github/workflows/emoji-check.yml"))
+    triggers = workflow[True]  # PyYAML reads the key `on` as True
+    for event in ("push", "pull_request"):
+        paths = triggers[event]["paths"]
+        assert "scripts/taigi_emoji.tsv" in paths and "opencc/**" in paths, event
+    steps = workflow["jobs"]["emoji-gate"]["steps"]
+    commands = "\n".join(step.get("run", "") for step in steps)
+    for package in ("librime-dev", "librime-bin", "librime-plugin-lua", "librime-plugin-octagram", "g++"):
+        assert package in commands, package
+    assert "scripts/build_taigi_emoji.py --check" in commands
