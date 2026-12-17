@@ -30,20 +30,28 @@ MAIN_DICT = ROOT / "schema" / "phah_taibun.dict.yaml"
 MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTaigi_KauiokpooTaigiSutian.csv"
 
 
-def read_source() -> list[tuple[str, list[str], bool]]:
+# 組合詞的單字尾（科學＋家、咖啡＋店）：只准這幾个當單字部件，免得任何字串攏湊會成
+SUFFIXES = {"家", "店", "場", "員", "師", "器"}
+
+
+def read_source() -> list[tuple[str, list[str], bool, list[str]]]:
     """(詞, emoji, 免查教育部詞目)。備註欄寫「常用詞組」的是辭典無獨立詞目的常用組合（食飯、好食）；
-    寫「華台對照」的是教育部辭典無收、但盧廣誠《華台對照詞典》佮《新編華台語對照典》（國教院公開查詢）有的詞。"""
-    rows: list[tuple[str, list[str], bool]] = []
+    寫「華台對照」的是教育部辭典無收、但盧廣誠《華台對照詞典》佮《新編華台語對照典》（國教院公開查詢）有的詞；
+    寫「組合=甲+乙」的是辭典無獨立詞目、由兩个有收的部件組成的詞（科學家＝科學＋家），部件逐个驗。"""
+    rows: list[tuple[str, list[str], bool, list[str]]] = []
     seen: set[str] = set()
     for line in SOURCE.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         word, emoji, *rest = line.split("\t")
         note = rest[1] if len(rest) > 1 else ""
+        parts = note.split("組合=", 1)[1].split("+") if "組合=" in note else []
+        if parts and "".join(parts) != word:
+            raise SystemExit(f"組合部件接起來毋是這个詞：{word} ≠ {'+'.join(parts)}")
         if word in seen:
             raise SystemExit(f"重複的詞：{word}")
         seen.add(word)
-        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note))
+        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note, parts))
     return rows
 
 
@@ -82,8 +90,15 @@ def build() -> tuple[str, list[str]]:
     moe = moe_words()
     problems: list[str] = []
     lines: list[str] = []
-    for word, emoji, phrase in read_source():
+    for word, emoji, phrase, parts in read_source():
         if word in skip:
+            continue
+        if parts:
+            # 組合詞：辭典無獨立詞目，但引擎會用兩个部件組句拍出來；部件愛攏有收
+            for part in parts:
+                if part not in have or (len(part) < 2 and part not in SUFFIXES):
+                    problems.append(f"{word}：部件「{part}」主字典無收（或單字毋是准用的詞尾）")
+            lines.append(f"{word}\t{word} {' '.join(emoji)}")
             continue
         if word not in have:
             problems.append(f"{word}：主字典無這个詞（引擎拍袂出來）")
