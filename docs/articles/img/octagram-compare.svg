@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">有搭配表佮無搭配表的對照動畫</title>
+  <desc id="d">拍 kin-a-jit-am-si。am-si 免拍調有「暗示」佮「暗時」兩个。干焦看詞頻，暗示權重 18,495 較懸，出「今仔日暗示」，毋著。加搭配表，「日暗時」佇語料出現 18 擺，暗時加分超過暗示，出「今仔日暗時」，著。長條是示意，毋是實際分數。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1a1f1d; }
+    .muted { fill: #5b6560; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 19px; }
+    .word { font-size: 22px; font-weight: 600; }
+    .lane { font-size: 15px; font-weight: 700; }
+    .note { font-size: 14px; }
+    .num { font-size: 13px; fill: #5b6560; font-variant-numeric: tabular-nums; }
+    .out { font-size: 24px; font-weight: 700; }
+    .green { fill: #0b6f55; }
+
+    /* 動畫：10 秒一輪。預設（無動畫）就是上尾的畫面。 */
+    .a { animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .bar { transform-box: fill-box; transform-origin: left center; }
+    .s0 { animation-name: s0; } .s1 { animation-name: s1; } .s2 { animation-name: s2; }
+    .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    .hint { animation-name: hint; }
+    .grow { animation-name: grow; }
+    .nums { animation-name: nums; }
+    .showA { animation-name: showA; }
+    .bonus { animation-name: bonus; }
+    .bonusLbl { animation-name: bonusLbl; }
+    .showB { animation-name: showB; }
+    @keyframes s0 { 0%, 2% { opacity: 0; } 4%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 5% { opacity: 0; } 7%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 8% { opacity: 0; } 10%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 11% { opacity: 0; } 13%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 14% { opacity: 0; } 16%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes hint { 0%, 17% { opacity: 0; } 20%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes grow { 0%, 20% { transform: scaleX(0); } 30%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+    @keyframes nums { 0%, 26% { opacity: 0; } 30%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes showA { 0%, 34% { opacity: 0; } 38%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes bonus { 0%, 42% { transform: scaleX(0); } 54%, 92% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+    @keyframes bonusLbl { 0%, 50% { opacity: 0; } 54%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes showB { 0%, 58% { opacity: 0; } 62%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
+  </style>
+
+  <!-- input, typed syllable by syllable -->
+  <text x="40" y="52" class="note muted">拍</text>
+  <rect x="66" y="26" width="236" height="40" rx="10" fill="#f5f7f5" stroke="#e3e7e4"/>
+  <text x="84" y="53" class="mono a s0">kin-</text>
+  <text x="129.6" y="53" class="mono a s1">a-</text>
+  <text x="152.4" y="53" class="mono a s2">jit-</text>
+  <text x="198" y="53" class="mono a s3">am-</text>
+  <text x="232.2" y="53" class="mono a s4">si</text>
+  <text x="324" y="52" class="note muted a hint">免拍調：am-si 有「暗示 àm-sī」佮「暗時 àm-sî」</text>
+
+  <!-- lane A: frequency only -->
+  <text x="40" y="118" class="lane muted">干焦看詞頻</text>
+  <rect x="40" y="134" width="112" height="52" rx="10" fill="#fff" stroke="#c9d0cb"/>
+  <text x="96" y="168" text-anchor="middle" class="word">今仔日</text>
+  <path d="M158 160 H182" stroke="#9aa49f" stroke-width="2"/>
+  <path d="M178 154 L186 160 L178 166" fill="none" stroke="#9aa49f" stroke-width="2"/>
+
+  <rect x="192" y="129" width="398" height="34" rx="8" fill="none" stroke="#1a1f1d" stroke-width="1.5" class="a showA"/>
+  <text x="200" y="154" class="word">暗示</text>
+  <text x="258" y="151" class="num a nums">18,495</text>
+  <rect x="320" y="137" width="260" height="18" rx="4" fill="#c9d0cb" class="a grow bar"/>
+  <text x="200" y="190" class="word">暗時</text>
+  <text x="258" y="187" class="num a nums">11,144</text>
+  <rect x="320" y="173" width="157" height="18" rx="4" fill="#c9d0cb" class="a grow bar"/>
+
+  <g class="a showA">
+    <text x="640" y="170" class="out muted">今仔日暗示</text>
+    <circle cx="842" cy="162" r="15" fill="#fbe9e6"/>
+    <path d="M836 156 L848 168 M848 156 L836 168" stroke="#d7442e" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <line x1="40" y1="226" x2="840" y2="226" stroke="#e3e7e4"/>
+
+  <!-- lane B: with collocations -->
+  <text x="40" y="270" class="lane green">加搭配表（octagram）</text>
+  <rect x="40" y="286" width="112" height="52" rx="10" fill="#fff" stroke="#0b6f55" stroke-width="1.5"/>
+  <text x="96" y="320" text-anchor="middle" class="word">今仔日</text>
+  <path d="M158 312 H182" stroke="#0b6f55" stroke-width="2"/>
+  <path d="M178 306 L186 312 L178 318" fill="none" stroke="#0b6f55" stroke-width="2"/>
+
+  <text x="200" y="306" class="word">暗示</text>
+  <text x="258" y="303" class="num a nums">18,495</text>
+  <rect x="320" y="289" width="260" height="18" rx="4" fill="#c9d0cb" class="a grow bar"/>
+
+  <rect x="192" y="317" width="434" height="34" rx="8" fill="#e7f2ee" stroke="#0b6f55" stroke-width="1.5" class="a showB"/>
+  <text x="200" y="342" class="word">暗時</text>
+  <text x="258" y="339" class="num a nums">11,144</text>
+  <rect x="320" y="325" width="157" height="18" rx="4" fill="#c9d0cb" class="a grow bar"/>
+  <rect x="477" y="325" width="140" height="18" rx="4" fill="#0b6f55" class="a bonus bar"/>
+  <text x="477" y="376" class="note green a bonusLbl">＋搭配表：「日暗時」語料出現 18 擺</text>
+
+  <g class="a showB">
+    <text x="640" y="322" class="out">今仔日暗時</text>
+    <circle cx="842" cy="314" r="15" fill="#e7f2ee"/>
+    <path d="M835 314 L840 320 L850 307" fill="none" stroke="#0b6f55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
