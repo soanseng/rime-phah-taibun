@@ -71,7 +71,7 @@ Windows PowerShell 指令是互動式的：問你欲裝寫台文、嘸蝦米（`
 聲調免拍，TL 佮 POJ 會當混拍：
 
 ```text
-gua beh khi tshit tho  →  我 beh 去 tshit-thô
+gua beh khi tshit tho  →  我欲去𨑨迌
 tsiah png              →  食飯
 chiah png              →  食飯
 tai uan                →  臺灣 / 台灣
@@ -111,7 +111,7 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 - **漢羅混寫**：照 LKK 李江却用字規範，自動輸出漢字＋羅馬字；嘛有「手動漢羅」，家己用 `↑↓` 反白、`\` 標佗一个詞寫羅馬字
 - **POJ／TL 攏會通**：`tsiah`（TL）、`chiah`（POJ）攏揣會著「食」
-- **聲調會當省**：拍 `gua beh khi` 就揣會著「我 beh 去」
+- **聲調會當省**：拍 `gua beh khi` 就揣會著「我欲去」
 - **整句拍、一擺送**：規句羅馬字拍了按空白鍵送出，半中途嘛會當直接按候選頭前的字母揀字
 - **候選標讀音**：邊拍邊學；◆ 推薦漢字、★ 推薦羅馬字（LKK 規範、教育部 700 字）
 - **四種輸出**：漢羅 TL、漢羅 POJ、全羅 TL、全羅 POJ，`F4` 切換
@@ -127,10 +127,10 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 | 模式 | 輸出 |
 |------|------|
-| 漢羅 TL | 我 beh 去 tshit-thô |
-| 漢羅 POJ | 我 beh 去 chhit-thô |
-| 全羅 TL | guá beh khì tshit-thô |
-| 全羅 POJ | góa beh khì chhit-thô |
+| 漢羅 TL | 我欲去𨑨迌 |
+| 漢羅 POJ | 我欲去𨑨迌 |
+| 全羅 TL | Guá-beh-khì-tshit-thô |
+| 全羅 POJ | Góa-beh-khì-chhit-thô |
 
 全羅模式按 `Enter` 會照你拍的音直接送出帶調符的羅馬字（保留 `-`、`--`），適合人名、地名。調符位置照[教育部台羅拼音方案使用手冊](https://language.moe.gov.tw/001/Upload/FileUpload/3677-15601/Documents/tshiutsheh_1081017.pdf)；POJ 照 POJ 慣例（gōa、hōe、koán、khòaⁿ）。
 
@@ -308,7 +308,7 @@ Windows PowerShell 指令為互動式：詢問要裝寫台文、嘸蝦米（`rim
 不用打聲調，TL 與 POJ 可以混打：
 
 ```text
-gua beh khi tshit tho  →  我 beh 去 tshit-thô
+gua beh khi tshit tho  →  我欲去𨑨迌
 tsiah png              →  食飯
 chiah png              →  食飯
 tai uan                →  臺灣 / 台灣
@@ -334,7 +334,7 @@ tai uan                →  臺灣 / 台灣
 
 - **漢羅混寫**：依 LKK 李江却用字規範自動輸出漢字＋羅馬字；另有「手動漢羅」，用 `↑↓` 反白、`\` 自行標記哪個詞寫羅馬字
 - **POJ／TL 雙系統**：`tsiah`（TL）、`chiah`（POJ）都能找到「食」
-- **聲調可省略**：打 `gua beh khi` 就能找到「我 beh 去」
+- **聲調可省略**：打 `gua beh khi` 就能找到「我欲去」
 - **整句輸入**：整句羅馬字打完按空白鍵送出，中途可用 `Tab` 選字
 - **候選標示讀音**：邊打邊學；◆ 推薦漢字、★ 推薦羅馬字（LKK 規範、教育部 700 字）
 - **注音反查（華→台）**：用注音打華語，選字後自動轉成台語候選（內建 7.7 萬筆華台對照）

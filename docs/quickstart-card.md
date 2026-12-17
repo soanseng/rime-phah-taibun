@@ -35,7 +35,7 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 | 想打 | 輸入 | 會看到 |
 |------|------|--------|
-| 我 beh 去 tshit-thô | `gua beh khi tshit tho` | 我 beh 去 tshit-thô |
+| 我欲去𨑨迌 | `gua beh khi tshit tho` | 我欲去𨑨迌 |
 | 食飯 | `tsiah png` | 食飯 |
 | 食飯 | `chiah png` | 食飯 |
 | 台灣 / 臺灣 | `tai uan` | 臺灣、台灣 |
@@ -89,7 +89,7 @@ Telex 方案的數字 `1`–`8` 是選字鍵，不是聲調（`chhia1` 請打 `c
 
 鍵盤輸入使用 ASCII：POJ 的點右音 `o͘` 請打 `oo`，上標鼻音 `ⁿ` 請打 `nn`；正式輸出仍會顯示 `o͘`、`ⁿ`。
 
-可以混打，例如 `goa beh khi` 一樣能找到「我 beh 去」。
+可以混打，例如 `goa beh khi` 一樣能找到「我欲去」。
 
 連字符可以直接打：`tsng-kio5` 會保留音節連字符，`kio3--i` 會保留輕聲標記 `--`。
 
