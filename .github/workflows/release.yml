@@ -90,6 +90,9 @@ jobs:
       - name: Build and verify the Trime overlay zips
         run: |
           uv sync --locked
+          # 台語 Emoji 表：檔案愛佮審核表仝步，組合詞（咖啡店）愛用真引擎驗過；
+          # 本 job 有 librime + lua + octagram，毋是 verify job（伊無裝引擎）。
+          uv run python scripts/build_taigi_emoji.py --check
           RIME_SMOKE_REQUIRED=1 uv run pytest tests/test_android_package.py
           uv run python scripts/build_trime_package.py
           uv run python scripts/build_trime_package.py --with-liur
