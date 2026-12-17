@@ -260,13 +260,19 @@ end
 -- Keep env.raw (the letters as typed) in step with the composition. Keys this
 -- module passes on reach the speller unchanged, so an input that grew past
 -- what we last saw grew by those very letters; anything else (BackSpace,
--- caret moves) resyncs to the composition itself.
+-- caret moves) resyncs to the composition, with each tone digit turned back
+-- into its tone key (tai5 → taid) so a restored word never carries digits.
+local DIGIT_LETTER = { ["1"] = "x", ["2"] = "v", ["3"] = "y", ["4"] = "x",
+                       ["5"] = "d", ["7"] = "w", ["8"] = "v", ["9"] = "q" }
+
 local function sync_raw(env, input)
   if input == env.seen then return end
   if env.seen ~= "" and input:sub(1, #env.seen) == env.seen then
     env.raw = env.raw .. input:sub(#env.seen + 1)
   else
-    env.raw = input
+    env.raw = input:gsub("(%a)([1-9])", function(letter, digit)
+      return letter .. (DIGIT_LETTER[digit] or digit)
+    end)
   end
   env.seen = input
 end
