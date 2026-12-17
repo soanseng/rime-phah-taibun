@@ -168,7 +168,7 @@ PHAH_OPENCC_FILES = [
     "emoji_category.txt",
 ]
 
-# 本專案自己的 opencc 資料（非 rime-emoji）：台語詞 → Emoji，來源見 scripts/taigi_emoji.tsv
+# 本專案自己的 opencc 資料 (非 rime-emoji): 台語詞 -> Emoji, 來源見 scripts/taigi_emoji.tsv
 PHAH_OWN_OPENCC_FILES = ["emoji_taigi.txt", "phah_emoji.json"]
 
 # LGPL-3.0 來源: rime-emoji (opencc 資料檔)

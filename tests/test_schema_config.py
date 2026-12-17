@@ -251,7 +251,7 @@ def test_emoji_opencc_assets_are_vendored_with_attribution():
     opencc = Path("opencc")
     for name in ("emoji.json", "emoji_word.txt", "emoji_category.txt"):
         assert (opencc / name).is_file(), name
-    # 台語詞 → Emoji 是本專案資料；schema 用 phah_emoji.json 同時載入兩份，rime-emoji 原檔維持原樣
+    # 台語詞 -> Emoji 是本專案資料; schema 用 phah_emoji.json 同時載入兩份, rime-emoji 原檔維持原樣
     for name in ("phah_emoji.json", "emoji_taigi.txt"):
         assert (opencc / name).is_file(), name
     for schema in ("phah_taibun", "phah_taibun_telex"):
