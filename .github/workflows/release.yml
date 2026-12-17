@@ -75,12 +75,13 @@ jobs:
           python-version: "3.11"
           enable-cache: true
 
+      # librime-dev + g++: tests/test_real_rime.py 的引擎 harness 愛 rime_api.h 佮 g++ 編譯 rime_smoke.cpp
       - name: Install real Rime runtime and reverse-lookup data
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            librime-bin librime-plugin-lua librime-plugin-octagram rime-prelude \
-            rime-data-bopomofo rime-data-terra-pinyin
+            librime-bin librime-dev librime-plugin-lua librime-plugin-octagram rime-prelude \
+            rime-data-bopomofo rime-data-terra-pinyin g++
 
       - name: Fetch the boshiamy (rime-liur-arch) checkout, pinned for reproducibility
         run: |

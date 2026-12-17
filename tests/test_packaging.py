@@ -649,3 +649,14 @@ def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path)
     assert calls == [] and "JUST=false" in out
     out, calls = results["has"]
     assert calls == [] and "揣無" not in out
+
+
+def test_release_workflow_installs_what_the_emoji_engine_gate_needs():
+    """build_taigi_emoji.py --check uses the real engine harness: it needs rime_api.h (librime-dev),
+    g++, the lua plugin and the octagram plugin, not just the runtime."""
+    workflow = yaml.safe_load(read(".github/workflows/release.yml"))
+    steps = workflow["jobs"]["package-android"]["steps"]
+    commands = "\n".join(step.get("run", "") for step in steps)
+    for package in ("librime-dev", "librime-bin", "librime-plugin-lua", "librime-plugin-octagram", "g++"):
+        assert package in commands, package
+    assert "scripts/build_taigi_emoji.py --check" in commands
