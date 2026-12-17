@@ -569,6 +569,92 @@ html.js .wl-row.inview .wl-fill {
   margin-top: 0.3rem;
 }
 
+/* Articles */
+
+.home-articles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.home-articles a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 1px 2px var(--color-shadow);
+  padding: 1.15rem 1.3rem 1.3rem;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.home-articles a:hover {
+  border-color: var(--color-green);
+  box-shadow: 0 10px 24px var(--color-shadow);
+}
+
+.home-articles a:focus-visible {
+  outline: 3px solid rgba(11, 111, 85, 0.45);
+  outline-offset: 3px;
+}
+
+.home-articles time {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: #eef4f1;
+  color: var(--color-green-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 0.2rem 0.7rem;
+}
+
+.home-article-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.home-article-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--color-muted);
+  font-family: "Iansui", var(--font-body);
+  font-size: 0.95rem;
+}
+
+.home-articles-more {
+  margin: 1.4rem 0 0;
+  text-align: center;
+}
+
+.creator-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .home-articles {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
 /* Install */
 
 .install-tabs {

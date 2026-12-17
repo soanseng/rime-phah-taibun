@@ -366,9 +366,32 @@ def render_sitemap(xml: str, arts: list[Article]) -> str:
     return pattern.sub(lambda m: f"{m.group(1)}{block}\n{m.group(2)}", xml, count=1)
 
 
+HOME = DOCS / "index.html"
+HOME_COUNT = 3
+
+
+def render_home(html_text: str, arts: list[Article]) -> str:
+    """首頁「文章」區: 上新的幾篇 + 所有文章的連結."""
+    items = "\n".join(
+        f'            <li><a href="articles/{a.slug}/"><time datetime="{a.date.isoformat()}">{a.date.isoformat()}</time>'
+        f'<span class="home-article-title">{esc(a.title)}</span>'
+        f'<span class="home-article-summary">{esc(a.summary)}</span></a></li>'
+        for a in arts[:HOME_COUNT]
+    )
+    block = (
+        f'          <ol class="home-articles">\n{items}\n          </ol>\n'
+        f'          <p class="home-articles-more"><a class="text-link" href="articles/">看所有文章（{len(arts)} 篇）</a></p>\n'
+    )
+    pattern = re.compile(r"(<!-- articles-home:begin -->\n).*?([ \t]*<!-- articles-home:end -->)", re.S)
+    if not pattern.search(html_text):
+        raise SystemExit(f"{HOME.relative_to(ROOT)}: 揣無 <!-- articles-home:begin/end --> 標記")
+    return pattern.sub(lambda m: f"{m.group(1)}{block}{m.group(2)}", html_text, count=1)
+
+
 def outputs() -> dict[Path, str]:
     arts = load_articles()
     out = {ARTICLES / "index.html": render_index(arts)}
+    out[HOME] = render_home(HOME.read_text(encoding="utf-8"), arts)
     for a in arts:
         out[ARTICLES / a.slug / "index.html"] = render_article(a, arts)
     out[SITEMAP] = render_sitemap(SITEMAP.read_text(encoding="utf-8"), arts)
@@ -388,7 +411,7 @@ def main() -> int:
     for p in stale:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(out[p], encoding="utf-8")
-    print(f"文章 {len(out) - 2} 篇；寫入 {len(stale)} 个檔案")
+    print(f"文章 {len(out) - 3} 篇；寫入 {len(stale)} 个檔案")
     return 0
 
 
