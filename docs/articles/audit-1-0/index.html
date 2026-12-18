@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.0 進前ê大檢查：五个方向、一百外項問題｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="發 1.0 進前，阮用五个 AI 審查員分頭檢查輸入法、安裝程式、網站、網頁引擎kah文件，揣著一百外項問題。Tsit篇講按怎檢查、揣著啥物、按怎用真 librime 驗證，koh有猶未做ê。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/audit-1-0/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="1.0 進前ê大檢查：五个方向、一百外項問題｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="發 1.0 進前，阮用五个 AI 審查員分頭檢查輸入法、安裝程式、網站、網頁引擎kah文件，揣著一百外項問題。Tsit篇講按怎檢查、揣著啥物、按怎用真 librime 驗證，koh有猶未做ê。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/audit-1-0/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="1.0 進前ê大檢查：五个方向、一百外項問題｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="發 1.0 進前，阮用五个 AI 審查員分頭檢查輸入法、安裝程式、網站、網頁引擎kah文件，揣著一百外項問題。Tsit篇講按怎檢查、揣著啥物、按怎用真 librime 驗證，koh有猶未做ê。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/audit-1-0/",
+  "url": "https://taigi.anatomind.com/articles/audit-1-0/",
+  "headline": "1.0 進前ê大檢查：五个方向、一百外項問題",
+  "description": "發 1.0 進前，阮用五个 AI 審查員分頭檢查輸入法、安裝程式、網站、網頁引擎kah文件，揣著一百外項問題。Tsit篇講按怎檢查、揣著啥物、按怎用真 librime 驗證，koh有猶未做ê。",
+  "datePublished": "2026-12-19",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "1.0 進前ê大檢查：五个方向、一百外項問題",
+        "item": "https://taigi.anatomind.com/articles/audit-1-0/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>1.0 進前ê大檢查：五个方向、一百外項問題</h1>
+          <p class="art-meta"><time datetime="2026-12-19">2026-12-19</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">發 1.0 進前，阮用五个 AI 審查員分頭檢查輸入法、安裝程式、網站、網頁引擎kah文件，揣著一百外項問題。Tsit篇講按怎檢查、揣著啥物、按怎用真 librime 驗證，koh有猶未做ê。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>為啥物ài檢查</h2>
+<p>0.21 ê時，維護者家己拍字已經感覺順矣。M̄-koh一个人ê拍字習慣有限：有ê人用 Telex、有ê人用全羅、有ê人tī Mac 裝、有ê人kan-na用網頁。家己用bē著ê路，就揣bē著問題。</p>
+<p>所以發 1.0 進前，阮kā工作分做五份，hōo五个 AI 審查員同時檢查：</p>
+<ol>
+<li>輸入法本體（Rime 方案kah Lua 程式）</li>
+<li>安裝程式、拍包kah發版流程</li>
+<li>網站ê使用體驗</li>
+<li>網頁引擎kah瀏覽器擴充功能</li>
+<li>文件kah程式有一致無</li>
+</ol>
+<p>審查員kan-na讀、無改。每一項問題ài附證據（檔案kah行數），koh盡量實際重現。</p>
+<h2>用真 librime 重現</h2>
+<p>輸入法ê問題上歹講清楚，「感覺排序怪怪」無法度修。所以審查員用真ê librime 1.13.1（kah librime-lua、librime-octagram）部署規套方案，一鍵一鍵拍，看候選kah送出ê字。</p>
+<p>譬如推薦標記ê問題，就是 tsit款方法量出來ê：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>拍法</th>
+<th>有推薦標記</th>
+<th>關掉推薦標記</th>
+<th>修好了後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常用 400 个雙音節詞無調拍，想beh ê詞排第一</td>
+<td>301</td>
+<td>387</td>
+<td>383</td>
+</tr>
+<tr>
+<td>仝款 400 个，羅馬字排第一</td>
+<td>52</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>666 个常用詞有調拍，第一个候選kan-na涵蓋一部份</td>
+<td>74</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>有數字，tsiah知影問題有偌大、修了有效無。</p>
+<h2>揣著啥物</h2>
+<p><strong>拍字ē出錯ê</strong>：</p>
+<ul>
+<li>Telex 拍 <code>khuann</code> 按空白送出英文字母（少 <code>iann</code>、<code>uann</code> 兩个韻母）。</li>
+<li>全羅模式揀tio̍h部份候選，後壁ê拼音無--去。</li>
+<li>推薦標記一字一字比對，羅馬字ê一部份mā提來比，hōo羅馬字kah無關ê詞搶頭前。</li>
+<li>候選處理用新候選取代原本ê候選，Rime suah bē記你揀過ê詞，<code>Tab</code> mā徙bē振動。</li>
+</ul>
+<p><strong>安裝</strong>：Linux／macOS 一个 <code>grep</code> 規則跳脫字元寫m̄著，有ke注音iah是嘸蝦米ê時，設定檔ē濫出第二个 <code>patch:</code>，寫台文就對方案清單消失。Tsit个問題對 0.8 就有--矣。</p>
+<p><strong>網站</strong>：手機開選單kan-na看ē-tio̍h一半ê連結；舊訪客ê網頁試拍，因為引擎檔快取ê時間無仝，ē啟動失敗。</p>
+<p><strong>擴充功能</strong>：無tī組字ê時陣按空白，空白ē hōo食掉。</p>
+<h2>修了按怎驗證</h2>
+<p>逐項修改照 TDD：先寫一个ē失敗ê測試，tsiah修。修了後跑：</p>
+<ul>
+<li>日常測試 1,071 條</li>
+<li>真 librime 整合測試 129 條（部署 21 萬詞條ê字典，大約 40 分鐘）</li>
+<li>真 Chromium ê網頁 e2e 22 條</li>
+</ul>
+<p>整合ê時，真引擎測試koh揣tio̍h兩个新問題：揀過一擺「橋」，下擺拍 <code>kio5-tiann2</code> 第一个suah變「橋」；混合詞 <code>á無</code> ê <code>á</code> hōo拆做兩个字元。Tsit兩个mā修好--矣。單元測試看bē著ê，真引擎看ē-tio̍h。</p>
+<h2>猶未做ê</h2>
+<ul>
+<li>Windows 安裝腳本無法度tī Linux 實際行，macOS mā無實機試過。</li>
+<li>首頁示範影片kah截圖猶是舊畫面，ài重錄。</li>
+<li>字典內有一寡怪詞條（像 <code>𨑨迌 thit4</code>），ài人工審。</li>
+<li>注音反查 <code>~</code> ê時，注音鍵盤用tio̍h所有字母kah數字，選字鍵無法度揀，ài用空白iah是方向鍵。</li>
+</ul>
+<p>Tsia ê lóng囥tī <a href="https://github.com/soanseng/rime-phah-taibun/blob/main/roadmap.md">roadmap</a> ê「1.0 以後」。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../release-1-0/">寫台文 1.0 正式版：會曉講，就會曉拍</a><span class="art-more-date">2026-12-19</span></li><li><a href="../upgrade-1-0/">升級到 1.0：各平台按怎裝，啥物會保留</a><span class="art-more-date">2026-12-19</span></li><li><a href="../stti-health/">健康教育術語台語按怎講：喙空、齒岸、病媒蠓、喙罨</a><span class="art-more-date">2026-12-19</span></li><li><a href="../stti-pe/">體育術語台語按怎講：跤球、泅水、運動埕、拍風雷</a><span class="art-more-date">2026-12-19</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=3"></script>
+  </body>
+</html>
