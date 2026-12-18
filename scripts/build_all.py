@@ -106,6 +106,10 @@ def main(argv: list[str] | None = None) -> None:
     # 仝款標示出處 (AGENTS.md 外部資料來源表)。
     article_roman_json = Path("docs/read/data/roman.json")
     article_official_entries = data / "moe_article_official_entries.tsv"
+    # 台語台「台語新詞辭庫」(CC BY 4.0): committed 快照 → 來源 TSV。快照由
+    # `scripts/taigitv_words.py fetch` 更新 (發版前先 `check`); 建字典免網路。
+    taigitv_snapshot = Path("scripts/taigitv_words.tsv")
+    taigitv_entries = data / "taigitv_entries.tsv"
     lighttone_output = data / "lighttone_entries.tsv"
     # True only when Step 3 rebuilt the dictionary THIS run. Every tail
     # step that reads or append-writes the dict gates on it, so a failed
@@ -436,6 +440,23 @@ def main(argv: list[str] | None = None) -> None:
         steps_ok &= placename_parsed
     else:
         print(f"SKIP: placename ODT dir not found at {placename_odt_dir}")
+    taigitv_parsed = False
+    if taigitv_snapshot.exists():
+        taigitv_parsed = run_step(
+            "Parse 台語台台語新詞辭庫 snapshot",
+            [
+                python,
+                "scripts/taigitv_words.py",
+                "entries",
+                "--snapshot",
+                str(taigitv_snapshot),
+                "--output",
+                str(taigitv_entries),
+            ],
+        )
+        steps_ok &= taigitv_parsed
+    else:
+        print(f"SKIP: taigitv snapshot not found at {taigitv_snapshot}")
     article_parsed = False
     if article_roman_json.exists():
         article_parsed = run_step(
@@ -484,6 +505,8 @@ def main(argv: list[str] | None = None) -> None:
             moe_sources.append((article_official_entries, 600))
         if naer_reviewed and naer_lexicon_entries.exists() and naer_lexicon_entries.stat().st_size > 0:
             moe_sources.append((naer_lexicon_entries, 600))
+        if taigitv_parsed and taigitv_entries.exists() and taigitv_entries.stat().st_size > 0:
+            moe_sources.append((taigitv_entries, 600))
         if moe_sources:
             # Same duplicate-entry gate as the supplement: a (text, code)
             # row already in the dictionary must never be appended twice.
@@ -510,7 +533,7 @@ def main(argv: list[str] | None = None) -> None:
                             out_f.write(f"{han}\t{code}\t{weight}\n")
                             appended += 1
             print(
-                f"  Appended {appended} MOE terminology/placename/article-official/NAER-reviewed"
+                f"  Appended {appended} MOE terminology/placename/article-official/NAER-reviewed/taigitv"
                 f" entries ({skipped} duplicate rows skipped)"
             )
 
@@ -569,7 +592,11 @@ def main(argv: list[str] | None = None) -> None:
             "--output",
             str(out / "hoabun_map.txt"),
         ]
-        for parsed, extra_tsv in ((stti_parsed, stti_entries), (placename_parsed, placename_entries)):
+        for parsed, extra_tsv in (
+            (stti_parsed, stti_entries),
+            (placename_parsed, placename_entries),
+            (taigitv_parsed, taigitv_entries),
+        ):
             if parsed and extra_tsv.exists() and extra_tsv.stat().st_size > 0:
                 hoabun_cmd.extend(["--extra-tsv", str(extra_tsv)])
         steps_ok &= run_step(

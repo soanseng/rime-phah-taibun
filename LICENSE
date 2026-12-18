@@ -32,6 +32,7 @@ SOFTWARE.
 | phah_taibun.dict.yaml | 台華線頂對照典（CC BY-SA 4.0）；教育部台語辭典 KipSutian/Kauiokpoo（CC BY-ND 3.0 TW）；台日大辭典、甘字典（CC BY-NC-SA 3.0 TW，**非商用**）；教育部臺灣台語輸入法詞庫增補（luke871016，待確認）；教育部學科術語臺灣台語對譯（STTI，開放運用、標示來源）；教育部本土語言標注臺灣地名（CC BY 3.0 TW） | 混合；含 NC 成分 |
 | phah_taibun.wordlist | 由主字典抽取漢字詞與讀音（來源同上） | 混合；含 NC 成分 |
 | （併入主字典）教育部學科術語臺灣台語對譯 | [STTI stti.moe.edu.tw](https://stti.moe.edu.tw/)：教育部[網站資料開放宣告](https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi)：無償、非專屬、可再授權，得重製、改作、編輯、公開傳輸及開發加值衍生物，須註明出處，不得惡意變更原資訊 | 開放運用、標示來源（非標準開源條款；頁尾另有 All rights reserved 字樣，以開放宣告為準） |
+| （併入主字典）公視台語台「台語新詞辭庫」 | [台語台 taigitv.org.tw/taigi-words](https://www.taigitv.org.tw/taigi-words)（專家學者定期討論新興詞彙的台語講法；快照 `scripts/taigitv_words.tsv`，`scripts/taigitv_words.py` 更新） | CC BY 4.0（網站明載文字內容以 CC-BY-4.0 授權開放） |
 | （併入主字典）教育部以本土語言標注臺灣地名 | [語言成果網地名計畫成果](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html)（第1階段站名清單×4＋第2階段地名清單，僅取臺灣台語欄） | CC BY 3.0 TW |
 | （併入主字典）教育部《咱來學臺灣台語 讀文章蓋趣味》01、02 冊官方讀音 | 手冊內文括號讀音＋詞彙學習詞條（`scripts/parse_moe_articles.py`）；文字經 [OpenFormosa/OpenTaigi](https://github.com/OpenFormosa/OpenTaigi) 版面抽取 | 著作權屬教育部（手冊無授權聲明；專案維護者同意標示來源收錄，2026-10-16） |
 | hanlo_rules.yaml | LKK 李江却基金會用字表 | 待確認 |

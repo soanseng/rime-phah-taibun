@@ -109,6 +109,8 @@ class FakeRunner:
             Path(freq).write_text("食\ttsiah8\n", encoding="utf-8")
         if script == "parse_stti.py" and freq:
             Path(freq).write_text("110\t110\tit4 it4 khong3\n", encoding="utf-8")
+        if script == "taigitv_words.py" and freq:
+            Path(freq).write_text("新創\t新創\tsin1 tshong3\n", encoding="utf-8")
         if script == "parse_placenames.py" and freq:
             Path(freq).write_text("左營\t左營\ttso2 iann5\t700\n新地名\t新地名\tsin1 tua7\t650\n", encoding="utf-8")
         return SimpleNamespace(returncode=0)
@@ -336,6 +338,29 @@ class TestMoeSourcesAppend:
         hoabun_cmd = runner.commands[runner.index_of("build_hoabun_map.py")]
         extras = {Path(hoabun_cmd[i + 1]).name for i, arg in enumerate(hoabun_cmd) if arg == "--extra-tsv"}
         assert extras == {"stti_entries.tsv", "placename_entries.tsv"}
+
+    def test_taigitv_snapshot_is_appended_and_feeds_hoabun_map(self, run_build, tmp_path):
+        """台語台新詞辭庫快照 (committed, 免網路) 入主字典佮華語對照。"""
+        data = make_data_dir(tmp_path)
+        (tmp_path / "scripts").mkdir()
+        (tmp_path / "scripts" / "taigitv_words.tsv").write_text("1\t新創\tsin-tshòng\t新創\t\n", encoding="utf-8")
+        out = tmp_path / "schema"
+        runner = run_build(data, out)
+
+        cmd = runner.commands[runner.index_of("taigitv_words.py")]
+        assert cmd[2] == "entries"
+        assert Path(_value_after(cmd, "--output")).name == "taigitv_entries.tsv"
+        # 辭庫新詞佮 NAER 審核同一層 (600)
+        assert "新創\tsin1 tshong3\t600\n" in (out / "phah_taibun.dict.yaml").read_text(encoding="utf-8")
+        hoabun_cmd = runner.commands[runner.index_of("build_hoabun_map.py")]
+        extras = {Path(hoabun_cmd[i + 1]).name for i, arg in enumerate(hoabun_cmd) if arg == "--extra-tsv"}
+        assert "taigitv_entries.tsv" in extras
+
+    def test_taigitv_entry_without_snapshot_is_skipped(self, run_build, tmp_path):
+        data = make_data_dir(tmp_path)
+        runner = run_build(data, tmp_path / "schema")
+        with pytest.raises(AssertionError):
+            runner.index_of("taigitv_words.py")
 
     def test_failed_parse_leaves_stale_tsv_unconsumed(self, run_build, tmp_path):
         data = make_data_dir(tmp_path)

@@ -1,0 +1,30 @@
+name: Taigitv words check
+
+# 台語台「台語新詞辭庫」會定期加新詞。每半年（1 月、7 月初；亦會當手動）比一擺網站佮 scripts/taigitv_words.tsv：
+# 有新增／改動就紅燈（exit 1），提醒執行 `scripts/taigitv_words.py fetch`、審 diff、重建字典。
+# 網站連袂著 = exit 2，嘛是紅燈，但訊息無仝。發版前本機嘛愛跑一擺 `check`。
+
+on:
+  schedule:
+    - cron: '17 3 1 1,7 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Compare the site with the committed snapshot
+        run: |
+          uv sync --locked
+          uv run python scripts/taigitv_words.py check
