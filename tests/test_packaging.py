@@ -651,6 +651,104 @@ def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path)
     assert calls == [] and "揣無" not in out
 
 
+def _run_predict_check(
+    tmp_path, *, interactive: bool, answer: str = "", plugin: bool = False, manager: str = "apt-get"
+):
+    """Run installer_ensure_predict with stubbed tools; every stub logs its arguments.
+
+    PATH holds only stubs and the few real tools the build function needs, so the host's
+    package manager, compiler and network never answer.
+    """
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "calls.log"
+    stubs = {
+        manager: "",
+        "sudo": "",
+        "dpkg-architecture": "echo x86_64-linux-gnu",
+        "nm": 'echo "0000 T PluginManager"',
+        "git": "mkdir -p librime-predict",
+        "curl": "",
+        "g++": "",
+    }
+    for name, extra in stubs.items():
+        stub = bin_dir / name
+        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n{extra}\nexit 0\n')
+        stub.chmod(0o755)
+    for tool in ("bash", "mktemp", "rm", "mkdir", "grep"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    plugin_path = tmp_path / "librime-predict.so"
+    if plugin:
+        plugin_path.write_text("")
+    script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
+    start = script.index("installer_build_predict_plugin() {")
+    body = script[start : script.index("\nPREDICT_JUST_INSTALLED=false", start)]
+    deps = script[script.index("PREDICT_DARTS_URL=") : start]
+    harness = (
+        'YELLOW=""; GREEN=""; NC=""\n'
+        f"PREDICT_PLUGIN_GLOBS={plugin_path}\n"
+        f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
+        "PREDICT_JUST_INSTALLED=false\n"
+        f"{deps}{body}\ninstaller_ensure_predict\necho JUST=$PREDICT_JUST_INSTALLED\n"
+    )
+    env = {**os.environ, "PATH": str(bin_dir)}
+    out = subprocess.run(
+        [str(bin_dir / "bash"), "-c", harness], input=answer, capture_output=True, text=True, env=env, check=True
+    )
+    calls = log.read_text().splitlines() if log.exists() else []
+    return out.stdout, calls
+
+
+def test_linux_installer_builds_predict_plugin_with_librimes_own_darts_on_debian(tmp_path):
+    """Debian/Ubuntu 無打包 librime-predict: 裝編譯工具、對系統 librime-dev 編。
+    darts.h 愛用 librime 的 (darts-clone), 排佇 /usr/include 頭前: Debian 的 darts 套件
+    是原版 Darts (8 bytes/unit), 編出來的外掛讀袂著 predict.db (載入成功, 查詢攏落空)。"""
+    out, calls = _run_predict_check(tmp_path, interactive=True, answer="\n")
+    apt_call = next(c for c in calls if c.startswith("sudo apt-get"))
+    assert apt_call.startswith("sudo apt-get install -y build-essential git curl librime-dev"), calls
+    assert " darts " not in f"{apt_call} "  # the apt `darts` package is the wrong (8-byte) implementation
+    assert any(c.startswith("git clone") and "rime/librime-predict" in c for c in calls), calls
+    assert any(c.startswith("curl") and "rime/librime/" in c and c.endswith("include/darts.h") for c in calls), calls
+    compile_call = next(c for c in calls if c.startswith("g++"))
+    assert compile_call.index("-I ../darts") < compile_call.index("-I /usr/include"), compile_call
+    assert "-lrime" in compile_call and "librime-predict.so" in compile_call
+    assert (
+        calls[-1]
+        == "sudo install -D -m 0644 librime-predict.so /usr/lib/x86_64-linux-gnu/rime-plugins/librime-predict.so"
+    )
+    assert "JUST=true" in out
+
+
+def test_linux_installer_uses_each_distro_package_for_predict(tmp_path):
+    """Fedora、Alpine 有獨立套件; Arch 的 librime 內建; openSUSE 無套件就毋好亂執行 sudo。"""
+    expected = {
+        "dnf": ["sudo dnf install -y librime-predict"],
+        "apk": ["sudo apk add librime-plugin-predict"],
+        "pacman": ["sudo pacman -S --needed librime"],
+        "zypper": [],
+    }
+    for manager, calls_expected in expected.items():
+        (tmp_path / manager).mkdir()
+        out, calls = _run_predict_check(tmp_path / manager, interactive=True, answer="\n", manager=manager)
+        assert calls == calls_expected, (manager, calls, out)
+    assert "rime/librime-predict" in out
+
+
+def test_linux_installer_never_builds_predict_without_a_terminal_or_consent(tmp_path):
+    cases = {"pipe": {"interactive": False}, "no": {"interactive": True, "answer": "n\n"}}
+    cases["has"] = {"interactive": True, "plugin": True}
+    results = {}
+    for name, kwargs in cases.items():
+        (tmp_path / name).mkdir()
+        results[name] = _run_predict_check(tmp_path / name, **kwargs)
+    out, calls = results["pipe"]
+    assert calls == [] and "sudo apt-get install -y" in out
+    out, calls = results["no"]
+    assert calls == [] and "JUST=false" in out
+    out, calls = results["has"]
+    assert calls == [] and "揣無" not in out
+
+
 def test_release_workflow_installs_what_the_emoji_engine_gate_needs():
     """build_taigi_emoji.py --check uses the real engine harness: it needs rime_api.h (librime-dev),
     g++, the lua plugin and the octagram plugin, not just the runtime."""

@@ -696,6 +696,104 @@ installer_ensure_octagram() {
 OCTAGRAM_JUST_INSTALLED=false
 installer_ensure_octagram
 
+# phah_taibun_predict.db（預測下一个詞）需要 librime-predict 外掛；無外掛照常會使，干焦無預測。
+# 各發行版（2026-12 查證）：Fedora 分出 librime-predict；Alpine 分出 librime-plugin-predict；
+# Arch/Manjaro 的 librime 本身就內建；Debian/Ubuntu 無打包，愛對系統的 librime-dev 家己編。
+# 編譯愛用 librime 家己的 darts.h（darts-clone，4 bytes/unit）：Debian 的 darts 套件是原版 Darts
+# （8 bytes/unit），用伊編的外掛讀袂著 predict.db（載入成功，查詢攏落空，也無錯誤訊息）。
+PREDICT_PLUGIN_GLOBS="${PREDICT_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-predict.so /usr/lib/*/rime-plugins/librime-predict.so /usr/lib64/rime-plugins/librime-predict.so /usr/local/lib/rime-plugins/librime-predict.so}"
+PREDICT_DARTS_URL="${PREDICT_DARTS_URL:-https://raw.githubusercontent.com/rime/librime/1.13.1/include/darts.h}"
+PREDICT_SOURCE_URL="${PREDICT_SOURCE_URL:-https://github.com/rime/librime-predict.git}"
+PREDICT_BUILD_DEPS=(build-essential git curl librime-dev libx11-dev libgoogle-glog-dev libgflags-dev
+    libboost-dev libboost-locale-dev libboost-regex-dev libyaml-cpp-dev libleveldb-dev libmarisa-dev libopencc-dev)
+
+installer_build_predict_plugin() {
+    local triplet work
+    triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null || true)"
+    if [ -z "$triplet" ]; then
+        echo -e "  ${YELLOW}[提示]${NC} 無法判斷系統架構（dpkg-architecture），略過編譯 librime-predict"
+        return 1
+    fi
+    sudo apt-get install -y "${PREDICT_BUILD_DEPS[@]}" || return 1
+    # 系統 librime 愛有外掛機制（librime ≥ 1.8）
+    if ! nm -D "/usr/lib/$triplet/librime.so.1" 2>/dev/null | grep -q PluginManager; then
+        echo -e "  ${YELLOW}[提示]${NC} 系統的 librime 傷舊，無支援外掛，略過編譯 librime-predict"
+        return 1
+    fi
+    work="$(mktemp -d)" || return 1
+    (
+        set -e
+        cd "$work"
+        git clone --depth 1 "$PREDICT_SOURCE_URL" librime-predict
+        mkdir darts
+        curl -fsSL -o darts/darts.h "$PREDICT_DARTS_URL"
+        cd librime-predict
+        g++ -shared -fPIC -std=c++17 -O2 -I ../darts -I /usr/include -I src \
+            src/predict_module.cc src/predict_db.cc src/predictor.cc \
+            src/predict_translator.cc src/predict_engine.cc \
+            -L "/usr/lib/$triplet" -lrime -lmarisa -lglog -o librime-predict.so
+        sudo install -D -m 0644 librime-predict.so "/usr/lib/$triplet/rime-plugins/librime-predict.so"
+    )
+    local status=$?
+    rm -rf "$work"
+    return $status
+}
+
+installer_ensure_predict() {
+    local plugin
+    for plugin in $PREDICT_PLUGIN_GLOBS; do
+        [ -f "$plugin" ] && return 0
+    done
+    local -a cmd=()
+    local build=false
+    if command -v apt-get >/dev/null 2>&1; then
+        build=true
+        cmd=(sudo apt-get install -y "${PREDICT_BUILD_DEPS[@]}")
+    elif command -v dnf >/dev/null 2>&1; then
+        cmd=(sudo dnf install -y librime-predict)
+    elif command -v apk >/dev/null 2>&1; then
+        cmd=(sudo apk add librime-plugin-predict)
+    elif command -v pacman >/dev/null 2>&1; then
+        cmd=(sudo pacman -S --needed librime)
+    fi
+    echo -e "  ${YELLOW}[提示]${NC} 揣無 librime-predict 外掛：無「預測下一个詞」（輸入法照常會使）"
+    if [ "${#cmd[@]}" -eq 0 ]; then
+        echo "         這个發行版猶無 predict 套件；欲用愛家己編譯 rime/librime-predict"
+        return 0
+    fi
+    if [ "$build" = true ]; then
+        echo "         Debian/Ubuntu 無打包這个外掛，愛安裝編譯工具了後家己編（約一兩分鐘），"
+        echo "         會執行：${cmd[*]}，閣編譯 rime/librime-predict 裝入系統"
+    fi
+    if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
+        echo "         安裝指令：${cmd[*]}"
+        return 0
+    fi
+    printf '         欲安裝無？需要輸入 sudo 密碼 (Y/n)：'
+    local answer=""
+    read -r answer || true
+    case "$answer" in
+        [nN]*)
+            echo "         略過；後擺欲裝：${cmd[*]}"
+            return 0
+            ;;
+    esac
+    local ok=false
+    if [ "$build" = true ]; then
+        installer_build_predict_plugin && ok=true
+    elif "${cmd[@]}"; then
+        ok=true
+    fi
+    if [ "$ok" = true ]; then
+        PREDICT_JUST_INSTALLED=true
+        echo -e "  ${GREEN}[ok]${NC} librime-predict 已安裝"
+    else
+        echo -e "  ${YELLOW}[提示]${NC} 安裝無成功；輸入法照常會使（無預測），後擺欲裝：${cmd[*]}"
+    fi
+}
+PREDICT_JUST_INSTALLED=false
+installer_ensure_predict
+
 
 # OpenCC 資料（Emoji，rime-emoji LGPL-3.0）到 opencc/ 子目錄
 OPENCC_FILES=(
@@ -989,6 +1087,9 @@ elif [ "$RIME_FRAMEWORK" = "ibus" ]; then
         exit 1
     fi
     echo -e "${GREEN}已重新部署 ibus-rime${NC}"
+fi
+if [ "$PREDICT_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
+    echo -e "${YELLOW}librime-predict 是新裝的：請重開 fcitx5（fcitx5 -r -d）抑是重新登入，預測下一个詞才會生效${NC}"
 fi
 if [ "$OCTAGRAM_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
     # 外掛佇輸入法程序開始的時載入；fcitx5-remote -r 干焦重讀設定
