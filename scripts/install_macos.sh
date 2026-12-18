@@ -71,7 +71,12 @@ else
         # 自動跟隨 GitHub 最新 release（查詢失敗就退回上方固定版本），
         # 之後從固定 tag 逐檔下載，不抓整份來源封存檔：release 資產經
         # objects.githubusercontent.com 轉址，部分網路對它極慢或逾時。
-        latest_tag="$(curl -fsSL --connect-timeout 10 --max-time 15 "https://api.github.com/repos/$GITHUB_REPO/releases/latest" 2>/dev/null | sed -n 's/.*"tag_name": *"\(v[0-9][0-9.]*\)".*/\1/p' | head -1)"
+        # 外層一行指令已經查過的 tag 直接用，毋閣查（中間若拄好發新版，腳本佮檔案會無仝版）
+        if [ -n "${PHAH_TAIBUN_RELEASE_TAG:-}" ]; then
+            latest_tag="$PHAH_TAIBUN_RELEASE_TAG"
+        else
+            latest_tag="$(curl -fsSL --connect-timeout 10 --max-time 15 "https://api.github.com/repos/$GITHUB_REPO/releases/latest" 2>/dev/null | sed -n 's/.*"tag_name": *"\(v[0-9][0-9.]*\)".*/\1/p' | head -1)"
+        fi
         case "$latest_tag" in
             v[0-9]*) RELEASE_VERSION="${latest_tag#v}" ;;
         esac
@@ -85,9 +90,11 @@ else
                 rc=0
                 # stdin 若是 curl 的管線（賰的是本腳本），毋通予內層讀去
                 if [ -t 0 ]; then
-                    PHAH_TAIBUN_RELEASE_SCRIPT=1 HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" || rc=$?
+                    PHAH_TAIBUN_RELEASE_SCRIPT=1 PHAH_TAIBUN_RELEASE_TAG="v$RELEASE_VERSION" \
+                        HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" || rc=$?
                 else
-                    PHAH_TAIBUN_RELEASE_SCRIPT=1 HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" </dev/null || rc=$?
+                    PHAH_TAIBUN_RELEASE_SCRIPT=1 PHAH_TAIBUN_RELEASE_TAG="v$RELEASE_VERSION" \
+                        HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" </dev/null || rc=$?
                 fi
                 exit "$rc"
             fi

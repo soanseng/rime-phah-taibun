@@ -640,6 +640,44 @@ def test_macos_one_liner_always_runs_the_release_own_installer(tmp_path, latest)
     assert "git/trees" not in log
 
 
+def test_macos_one_liner_child_installs_the_tag_the_parent_resolved(tmp_path):
+    """A release published between the parent's and the child's lookup must not mix scripts and files:
+    the child installs exactly the tag whose script it is."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for tool in ("bash", "mktemp", "sed", "head", "cat", "dirname", "rm", "awk"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    child = tmp_path / "child.sh"
+    child.write_text(read("scripts/install_macos.sh"))
+    log, count = tmp_path / "curl.log", tmp_path / "latest.count"
+    (bin_dir / "shasum").write_text("#!/bin/sh\nexit 0\n")
+    (bin_dir / "curl").write_text(
+        "#!/bin/sh\n"
+        f'echo "$@" >> "{log}"\n'
+        'url=""; out=""\n'
+        'while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift 2;; http*) url="$1"; shift;; *) shift;; esac; done\n'
+        'case "$url" in\n'
+        "  */releases/latest)\n"
+        f'    if [ -f "{count}" ]; then echo \'{{"tag_name": "v9.9.10"}}\'; '
+        f'else : > "{count}"; echo \'{{"tag_name": "v9.9.9"}}\'; fi;;\n'
+        f'  */v9.9.9/scripts/install_macos.sh) cat "{child}" > "$out";;\n'
+        "  *) exit 22;;\n"
+        "esac\n"
+    )
+    (bin_dir / "shasum").chmod(0o755)
+    (bin_dir / "curl").chmod(0o755)
+    subprocess.run(
+        [str(bin_dir / "bash"), "-s"],
+        input=read("scripts/install_macos.sh"),
+        capture_output=True,
+        text=True,
+        env={"PATH": str(bin_dir), "HOME": str(tmp_path), "TMPDIR": str(tmp_path)},
+        cwd=tmp_path,
+    )
+    trees = [line for line in log.read_text().splitlines() if "git/trees" in line]
+    assert trees and all("/v9.9.9?" in line for line in trees), trees
+
+
 def test_macos_one_liner_fails_closed_without_the_release_installer(tmp_path):
     proc, log = _run_macos_one_liner(tmp_path, "9.9.9", False)
     assert proc.returncode != 0

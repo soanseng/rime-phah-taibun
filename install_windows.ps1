@@ -337,10 +337,15 @@ if ($ProjectRoot -ne "") {
     # 之後逐檔下載，不抓整份來源封存檔。
     $latestTag = $null
     $versionResolved = $false
-    try {
-        $latestRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$GITHUB_REPO/releases/latest" -Method Get -TimeoutSec 10
-        $latestTag = $latestRelease.tag_name
-    } catch { }
+    # 外層一行指令已經查過的 tag 直接用，毋閣查（中間若拄好發新版，腳本佮檔案會無仝版）
+    if ($env:PHAH_TAIBUN_RELEASE_TAG) {
+        $latestTag = "$env:PHAH_TAIBUN_RELEASE_TAG"
+    } else {
+        try {
+            $latestRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$GITHUB_REPO/releases/latest" -Method Get -TimeoutSec 10
+            $latestTag = $latestRelease.tag_name
+        } catch { }
+    }
     if ($latestTag -notmatch '^v\d+\.\d+\.\d+$') {
         # API 未登入每小時限 60 次，被擋時改讀 /releases/latest 的轉址（不計 API 額度）。
         try {
@@ -371,6 +376,7 @@ if ($ProjectRoot -ne "") {
             [System.IO.File]::WriteAllText($releaseScript, $releaseText, (New-Object System.Text.UTF8Encoding $true))
             Write-Host "改用 v$RELEASE_VERSION 的安裝腳本..."
             $env:PHAH_TAIBUN_RELEASE_SCRIPT = "1"
+            $env:PHAH_TAIBUN_RELEASE_TAG = "v$RELEASE_VERSION"
             & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File $releaseScript
             $releaseCode = $LASTEXITCODE
             Remove-Item $releaseScript -ErrorAction SilentlyContinue
