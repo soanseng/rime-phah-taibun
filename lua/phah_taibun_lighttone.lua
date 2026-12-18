@@ -194,8 +194,16 @@ local function load_rules()
   _rules_list = parse_lighttone_json(content)
 
   -- Build toneless lookup for matching against numeric-tone input
+  -- 排序後才走：pairs 的順序佇每个 Lua 狀態攏無仝（字串雜湊種子），
+  -- 兩个輕聲詞共一个無調鍵（矣／伊 → i）時，變體候選的先後就會逐擺無仝款。
   _toneless_rules = {}
-  for suffix, entries in pairs(_rules_list) do
+  local suffixes = {}
+  for suffix in pairs(_rules_list) do
+    suffixes[#suffixes + 1] = suffix
+  end
+  table.sort(suffixes)
+  for _, suffix in ipairs(suffixes) do
+    local entries = _rules_list[suffix]
     local toneless = strip_diacritics(suffix):lower()
     if not _toneless_rules[toneless] then
       _toneless_rules[toneless] = {}
