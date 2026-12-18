@@ -1,0 +1,15442 @@
+{
+"_source": {
+"name": "公視台語台《台語新詞辭庫》",
+"url": "https://www.taigitv.org.tw/taigi-words",
+"license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.zh-hant)",
+"attribution": "公視台語台（Taigi TV）",
+"fetched": "2026-12-18",
+"note": "只取詞目、讀音、對應華語；僅用來驗證 opencc/emoji_taigi.txt 備註「台語台新詞」的詞。"
+},
+"3": {
+"title": "矽砂",
+"roman": [
+"si̍k-sua"
+],
+"hua": "矽砂"
+},
+"4": {
+"title": "超音波",
+"roman": [
+"tshiau-im-pho"
+],
+"hua": "超音波"
+},
+"13": {
+"title": "口服藥物",
+"roman": [
+"kháu-ho̍k io̍h-bu̍t"
+],
+"hua": "口服藥物"
+},
+"15": {
+"title": "接力走標",
+"roman": [
+"tsiap-li̍k tsáu-pio"
+],
+"hua": "大隊接力"
+},
+"16": {
+"title": "小三通",
+"roman": [
+"sió-sam-thong"
+],
+"hua": "小三通"
+},
+"17": {
+"title": "內容農場",
+"roman": [
+"luē-iông lông-tiûnn"
+],
+"hua": "內容農場"
+},
+"18": {
+"title": "升利息",
+"roman": [
+"sing-lī-sik"
+],
+"hua": "升利息"
+},
+"19": {
+"title": "水豬",
+"roman": [
+"tsuí-ti",
+"tsuí-tu"
+],
+"hua": "水豚"
+},
+"20": {
+"title": "白紙運動",
+"roman": [
+"pe̍h-tsuá-ūn-tōng",
+"pe̍h-tsuá ūn-tōng"
+],
+"hua": "白紙運動"
+},
+"21": {
+"title": "白紙革命",
+"roman": [
+"pe̍h-tsuá kik-bīng"
+],
+"hua": "白紙革命"
+},
+"22": {
+"title": "生湠地",
+"roman": [
+"senn-thuànn-tē",
+"sinn-thuànn-tuē"
+],
+"hua": "棲息地"
+},
+"26": {
+"title": "呼吸道融合病毒",
+"roman": [
+"hoo-khip-tō iông-ha̍p pēnn-to̍k",
+"hoo-khip-tō iông-ha̍p pīnn-to̍k"
+],
+"hua": "呼吸道融合病毒"
+},
+"28": {
+"title": "快時尚",
+"roman": [
+"khuài-sî-siōng"
+],
+"hua": "快時尚"
+},
+"29": {
+"title": "地面攔閘網",
+"roman": [
+"tē-bīn nuâ-tsa̍h-bāng",
+"tuē-bīn nuâ-tsa̍h-bāng"
+],
+"hua": "地面攔截網"
+},
+"30": {
+"title": "肚臍丁",
+"roman": [
+"tōo-tsâi-ting"
+],
+"hua": "肚臍橙"
+},
+"31": {
+"title": "奈米",
+"roman": [
+"nāi-bí"
+],
+"hua": "奈米"
+},
+"32": {
+"title": "法國棍仔麭",
+"roman": [
+"huat-kok kùn-á-pháng"
+],
+"hua": "法國長棍麵包、法式麵包、法國麵包"
+},
+"33": {
+"title": "法國長麭",
+"roman": [
+"huat-kok tn̂g-pháng"
+],
+"hua": "法國長棍麵包、法式麵包、法國麵包"
+},
+"34": {
+"title": "明太子",
+"roman": [
+"bîng-thài-tsí",
+"mê-thài-khòo"
+],
+"hua": "明太子"
+},
+"36": {
+"title": "神波刀",
+"roman": [
+"sîn-pho-to"
+],
+"hua": "神波刀"
+},
+"37": {
+"title": "帕金森症",
+"roman": [
+"Phà-kim-sim-tsìng"
+],
+"hua": "帕金森氏症"
+},
+"38": {
+"title": "埋",
+"roman": [
+"tâi"
+],
+"hua": "掩埋"
+},
+"40": {
+"title": "棲地",
+"roman": [
+"tshe-tē",
+"tshe-tuē"
+],
+"hua": "棲息地"
+},
+"41": {
+"title": "無人機",
+"roman": [
+"bû-jîn-ki",
+"bô-lâng-ki",
+"bû-lîn-ki"
+],
+"hua": "無人機"
+},
+"42": {
+"title": "迒年",
+"roman": [
+"hānn-nî"
+],
+"hua": "跨年"
+},
+"43": {
+"title": "跨年",
+"roman": [
+"khuà-nî"
+],
+"hua": "跨年"
+},
+"44": {
+"title": "人字淺拖",
+"roman": [
+"jîn-jī tshián-thua",
+"lîn-lī tshián-thua"
+],
+"hua": "夾腳拖、人字拖"
+},
+"45": {
+"title": "人字拖仔",
+"roman": [
+"jîn-jī thua-á",
+"lîn-lī thua-á"
+],
+"hua": "夾腳拖、人字拖"
+},
+"46": {
+"title": "羊駱駝",
+"roman": [
+"iûnn-lo̍k-tô"
+],
+"hua": "羊駝"
+},
+"47": {
+"title": "駱駝馬",
+"roman": [
+"lo̍k-tô-bé"
+],
+"hua": "駱馬"
+},
+"52": {
+"title": "禽流感",
+"roman": [
+"khîm-liû-kám"
+],
+"hua": "禽流感"
+},
+"53": {
+"title": "禽鳥類",
+"roman": [
+"khîm-tsiáu-luī"
+],
+"hua": "禽鳥類"
+},
+"54": {
+"title": "影迷",
+"roman": [
+"iánn-bê"
+],
+"hua": "影迷"
+},
+"55": {
+"title": "冊迷",
+"roman": [
+"tsheh-bê"
+],
+"hua": "書迷"
+},
+"56": {
+"title": "玉城丹尼",
+"roman": [
+"Gio̍k-siânn Tan-nî",
+"Gio̍k-siânn Tan-lî"
+],
+"hua": "玉城丹尼"
+},
+"57": {
+"title": "石川佳彥",
+"roman": [
+"Tsio̍h-tshuan Ka-gān"
+],
+"hua": "石川佳彥"
+},
+"58": {
+"title": "多倫多",
+"roman": [
+"To-lûn-to"
+],
+"hua": "多倫多"
+},
+"59": {
+"title": "殕色地帶",
+"roman": [
+"phú-sik tē-tài",
+"phú-sik tuē-tài"
+],
+"hua": "灰色地帶"
+},
+"60": {
+"title": "肌少症",
+"roman": [
+"ki-tsió-tsìng"
+],
+"hua": "肌少症"
+},
+"61": {
+"title": "住宅區",
+"roman": [
+"tsū-the̍h-khu"
+],
+"hua": "住宅區"
+},
+"62": {
+"title": "克流感",
+"roman": [
+"khik-liû-kám"
+],
+"hua": "克流感"
+},
+"63": {
+"title": "冷智識",
+"roman": [
+"líng-tì-sik"
+],
+"hua": "冷知識"
+},
+"64": {
+"title": "沙礫岩",
+"roman": [
+"sua-li̍k-gâm"
+],
+"hua": "沙礫岩"
+},
+"65": {
+"title": "角球",
+"roman": [
+"kak-kiû",
+"khòo-nah"
+],
+"hua": "角球"
+},
+"66": {
+"title": "兩段式倒斡",
+"roman": [
+"nn̄g-tuān-sik tò-uat"
+],
+"hua": "兩段式左轉"
+},
+"67": {
+"title": "河內",
+"roman": [
+"Hô-luē"
+],
+"hua": "河內"
+},
+"68": {
+"title": "拜登",
+"roman": [
+"Pài-ting"
+],
+"hua": "拜登"
+},
+"69": {
+"title": "泉裕泰",
+"roman": [
+"Tsuânn Jū-thài",
+"Tsuânn Lū-thài"
+],
+"hua": "泉裕泰"
+},
+"70": {
+"title": "活取器官",
+"roman": [
+"ua̍h-tshú khì-kuan"
+],
+"hua": "活摘器官"
+},
+"71": {
+"title": "phòng-phuh",
+"roman": [
+"phòng-phuh"
+],
+"hua": "泵浦"
+},
+"72": {
+"title": "耐震係數",
+"roman": [
+"nāi-tsìn hē-sòo"
+],
+"hua": "耐震係數"
+},
+"73": {
+"title": "倫敦",
+"roman": [
+"Lûn-tun"
+],
+"hua": "倫敦"
+},
+"74": {
+"title": "宮城縣",
+"roman": [
+"Kiong-siânn-kuān"
+],
+"hua": "宮城縣"
+},
+"75": {
+"title": "射正",
+"roman": [
+"siā-tsiànn"
+],
+"hua": "射正"
+},
+"76": {
+"title": "庫德族",
+"roman": [
+"Khòo-tik-tso̍k"
+],
+"hua": "庫德族"
+},
+"77": {
+"title": "bok-sìn-gù",
+"roman": [
+"bok-sìn-gù"
+],
+"hua": "拳擊"
+},
+"78": {
+"title": "核子藏水艇",
+"roman": [
+"hi̍k-tsú tshàng-tsuí-thíng"
+],
+"hua": "核子潛艇"
+},
+"79": {
+"title": "核酸檢測",
+"roman": [
+"hi̍k-sng kiám-tshik"
+],
+"hua": "核酸檢測"
+},
+"80": {
+"title": "消磨量",
+"roman": [
+"siau-môo-liōng"
+],
+"hua": "消耗量"
+},
+"81": {
+"title": "脈衝光",
+"roman": [
+"me̍h-tshiong-kng"
+],
+"hua": "脈衝光"
+},
+"82": {
+"title": "龍骨歪斜",
+"roman": [
+"liông-kut uai-tshua̍h",
+"lîng-kut uai-tshua̍h"
+],
+"hua": "脊椎側彎"
+},
+"83": {
+"title": "配套",
+"roman": [
+"phuè-thò",
+"phè-thò"
+],
+"hua": "配套"
+},
+"84": {
+"title": "馬拉松",
+"roman": [
+"ma-lá-sóng"
+],
+"hua": "馬拉松"
+},
+"85": {
+"title": "馬德里",
+"roman": [
+"Má-tik-lí"
+],
+"hua": "馬德里"
+},
+"86": {
+"title": "雙蹄目",
+"roman": [
+"siang-tê-bo̍k",
+"siang-tuê-bo̍k"
+],
+"hua": "偶蹄目"
+},
+"87": {
+"title": "副食品",
+"roman": [
+"hù-si̍t-phín"
+],
+"hua": "副食品"
+},
+"88": {
+"title": "淘汰賽",
+"roman": [
+"tô-thài sài"
+],
+"hua": "淘汰賽"
+},
+"89": {
+"title": "球迷",
+"roman": [
+"kiû-bê"
+],
+"hua": "球迷"
+},
+"90": {
+"title": "莫斯科",
+"roman": [
+"Bo̍k-su-kho"
+],
+"hua": "莫斯科"
+},
+"91": {
+"title": "莫德納",
+"roman": [
+"moo-té-nah"
+],
+"hua": "莫德納"
+},
+"92": {
+"title": "彭博社",
+"roman": [
+"Phênn-phok-siā",
+"Phînn-phok-siā"
+],
+"hua": "彭博社"
+},
+"93": {
+"title": "循環杯",
+"roman": [
+"sûn-khuân-pue"
+],
+"hua": "循環杯"
+},
+"94": {
+"title": "超馬",
+"roman": [
+"tshiau-má"
+],
+"hua": "超馬、超級馬拉松"
+},
+"95": {
+"title": "跑者",
+"roman": [
+"pháu-tsiá"
+],
+"hua": "跑者"
+},
+"96": {
+"title": "羌仔虎",
+"roman": [
+"kiunn-á-hóo"
+],
+"hua": "黃喉貂"
+},
+"97": {
+"title": "黃斑部病變",
+"roman": [
+"n̂g-pan-pōo pēnn-piàn",
+"n̂g-pan-pōo pīnn-piàn"
+],
+"hua": "黃斑部病變"
+},
+"98": {
+"title": "傷停補時",
+"roman": [
+"siong-thîng-póo-sî"
+],
+"hua": "傷停補時"
+},
+"99": {
+"title": "愛國者三型飛彈",
+"roman": [
+"Ài-kok-tsiá Sann-hîng-hui-tuânn",
+"Ài-kok-tsiá Sann-hîng hui-tuânn"
+],
+"hua": "愛國者三型飛彈"
+},
+"100": {
+"title": "K他命",
+"roman": [
+"K tha-bīng"
+],
+"hua": "愷他命"
+},
+"101": {
+"title": "搜救狗",
+"roman": [
+"soo-kiù-káu"
+],
+"hua": "搜救犬"
+},
+"102": {
+"title": "搜揣",
+"roman": [
+"tshiau-tshuē",
+"tshiau-tshē"
+],
+"hua": "搜尋"
+},
+"103": {
+"title": "滅火器",
+"roman": [
+"bia̍t-hué-khì",
+"bia̍t-hé-khì"
+],
+"hua": "滅火器"
+},
+"104": {
+"title": "瑞樂沙",
+"roman": [
+"Suī-lo̍k-sua"
+],
+"hua": "瑞樂沙"
+},
+"105": {
+"title": "葡萄牙",
+"roman": [
+"Phû-tô-gâ"
+],
+"hua": "葡萄牙"
+},
+"106": {
+"title": "路透社",
+"roman": [
+"Lōo-thàu-siā"
+],
+"hua": "路透社"
+},
+"107": {
+"title": "雷根",
+"roman": [
+"Luî-kin",
+"Luî-kun"
+],
+"hua": "雷根"
+},
+"108": {
+"title": "電鍍",
+"roman": [
+"tiān-tōo"
+],
+"hua": "電鍍"
+},
+"109": {
+"title": "水煙火車母",
+"roman": [
+"tsuí-ian hué-tshia-bó",
+"tsuí-ian hé-tshia-bú"
+],
+"hua": "蒸汽火車頭"
+},
+"110": {
+"title": "蒸發型焦眼症",
+"roman": [
+"tsing-huat-hîng ta-gán-tsìng"
+],
+"hua": "蒸發型乾眼症"
+},
+"111": {
+"title": "監視器",
+"roman": [
+"kàm-sī-khì"
+],
+"hua": "監視器"
+},
+"112": {
+"title": "彈劾",
+"roman": [
+"tân-hik"
+],
+"hua": "彈劾"
+},
+"113": {
+"title": "捕殺",
+"roman": [
+"póo-sat"
+],
+"hua": "撲殺"
+},
+"114": {
+"title": "熱帶性低氣壓",
+"roman": [
+"jia̍t-tài-sìng kē-khì-ap",
+"lia̍t-tài-sìng kē-khì-ap"
+],
+"hua": "熱帶性低氣壓"
+},
+"115": {
+"title": "窯烘麭",
+"roman": [
+"iô-hang-pháng"
+],
+"hua": "窯烤麵包"
+},
+"116": {
+"title": "緩衝時間",
+"roman": [
+"uān-tshiong sî-kan"
+],
+"hua": "緩衝時間"
+},
+"117": {
+"title": "豬流感",
+"roman": [
+"ti-liû-kám",
+"tu-liû-kám"
+],
+"hua": "豬流感"
+},
+"118": {
+"title": "質譜快檢技術",
+"roman": [
+"tsit-phóo khuài-kiám ki-su̍t"
+],
+"hua": "質譜快檢技術"
+},
+"119": {
+"title": "a-lú-mih 集塵烌",
+"roman": [
+"a-lú-mih tsi̍p-tîn-hu"
+],
+"hua": "鋁集塵灰"
+},
+"120": {
+"title": "輕銀集塵烌",
+"roman": [
+"khin-gîn tsi̍p-tîn-hu",
+"khin-gûn tsi̍p-tîn-hu"
+],
+"hua": "鋁集塵灰"
+},
+"121": {
+"title": "輝瑞",
+"roman": [
+"Hui-suī"
+],
+"hua": "輝瑞"
+},
+"122": {
+"title": "器官衰竭",
+"roman": [
+"khì-kuan sue-kia̍t"
+],
+"hua": "器官衰竭"
+},
+"123": {
+"title": "積體電路",
+"roman": [
+"tsik-thé tiān-lōo"
+],
+"hua": "積體電路"
+},
+"124": {
+"title": "食食纖維",
+"roman": [
+"tsia̍h-si̍t tshiam-uî"
+],
+"hua": "膳食纖維"
+},
+"125": {
+"title": "駭客",
+"roman": [
+"hái-kheh"
+],
+"hua": "駭客"
+},
+"128": {
+"title": "攔閘",
+"roman": [
+"nuâ-tsa̍h"
+],
+"hua": "攔截"
+},
+"130": {
+"title": "變異株",
+"roman": [
+"piàn-ī-tsu"
+],
+"hua": "變異株"
+},
+"133": {
+"title": "偶像",
+"roman": [
+"ngóo-siōng"
+],
+"hua": "偶像"
+},
+"134": {
+"title": "聖嬰現象",
+"roman": [
+"Sìng-ing Hiān-siōng"
+],
+"hua": "聖嬰現象"
+},
+"135": {
+"title": "負北極振盪",
+"roman": [
+"hū Pak-ki̍k tsín-tōng"
+],
+"hua": "負北極振盪"
+},
+"136": {
+"title": "羽絨衫",
+"roman": [
+"ú-jiông-sann",
+"ú-liông-sann"
+],
+"hua": "羽絨衣"
+},
+"137": {
+"title": "掠夯",
+"roman": [
+"lia̍h-giâ"
+],
+"hua": "抓舉"
+},
+"138": {
+"title": "牚夯",
+"roman": [
+"thènn-giâ",
+"thìnn-giâ"
+],
+"hua": "挺舉"
+},
+"139": {
+"title": "軍閥",
+"roman": [
+"kun-hua̍t"
+],
+"hua": "軍閥"
+},
+"140": {
+"title": "霹靂舞",
+"roman": [
+"phik-li̍k-bú"
+],
+"hua": "霹靂舞"
+},
+"141": {
+"title": "閬位坐",
+"roman": [
+"làng-uī-tsē"
+],
+"hua": "梅花座"
+},
+"142": {
+"title": "蒸餾",
+"roman": [
+"tsing-liū"
+],
+"hua": "蒸餾"
+},
+"143": {
+"title": "停滯性通貨膨脹",
+"roman": [
+"thîng-tù-sìng thong-huè-phòng-tiòng",
+"thîng-tù-sìng thong-huè phòng-tiòng",
+"thîng-tù-sìng thong-hè-phòng-tiòng"
+],
+"hua": "停滯性通貨膨脹、停滯性通膨"
+},
+"144": {
+"title": "三角錐",
+"roman": [
+"sann-kak-tsui"
+],
+"hua": "三角錐"
+},
+"145": {
+"title": "空浮幼粒",
+"roman": [
+"khong-phû iù-lia̍p"
+],
+"hua": "懸浮微粒"
+},
+"146": {
+"title": "火燒山",
+"roman": [
+"hué sio suann",
+"hué-sio-suann",
+"hé sio suann"
+],
+"hua": "森林火災"
+},
+"147": {
+"title": "通貨膨脹",
+"roman": [
+"thong-huè phòng-tiòng",
+"thong-huè-phòng-tiòng",
+"thong-hè-phòng-tiòng"
+],
+"hua": "通貨膨脹"
+},
+"148": {
+"title": "捋仔田",
+"roman": [
+"lua̍h-á-tshân"
+],
+"hua": "梯田"
+},
+"149": {
+"title": "航線",
+"roman": [
+"hâng-suànn"
+],
+"hua": "航線"
+},
+"150": {
+"title": "電扶梯",
+"roman": [
+"tiān-hû-thui"
+],
+"hua": "手扶梯、電扶梯"
+},
+"151": {
+"title": "隔暝醉",
+"roman": [
+"keh-mê-tsuì",
+"keh-mî-tsuì"
+],
+"hua": "宿醉"
+},
+"152": {
+"title": "肇事逃逸",
+"roman": [
+"tiāu-sū tô-i̍k"
+],
+"hua": "肇事逃逸"
+},
+"153": {
+"title": "放予爛",
+"roman": [
+"pàng hōo nuā"
+],
+"hua": "擺爛"
+},
+"154": {
+"title": "鑿花",
+"roman": [
+"tsha̍k-hue"
+],
+"hua": "鑿花"
+},
+"155": {
+"title": "情緒叨撚",
+"roman": [
+"tsîng-sū lo-lián"
+],
+"hua": "情緒勒索"
+},
+"156": {
+"title": "三不等",
+"roman": [
+"sam-put-tíng"
+],
+"hua": "良莠不齊、參差不齊"
+},
+"157": {
+"title": "頭毛試火",
+"roman": [
+"thâu-mn̂g tshì hué",
+"thâu-mn̂g tshì hé"
+],
+"hua": "以身試法"
+},
+"158": {
+"title": "激外外",
+"roman": [
+"kik-guā-guā"
+],
+"hua": "置身事外"
+},
+"159": {
+"title": "空中對唱",
+"roman": [
+"khong-tiong tuì-tshiàng"
+],
+"hua": "隔空交火"
+},
+"160": {
+"title": "斷籬倒壁",
+"roman": [
+"tn̄g-lî tó-piah"
+],
+"hua": "斷垣殘壁"
+},
+"161": {
+"title": "無對等作戰能力",
+"roman": [
+"bô-tuì-tíng tsok-tsiàn lîng-li̍k"
+],
+"hua": "不對稱作戰能力"
+},
+"162": {
+"title": "下頦觳",
+"roman": [
+"ē-hâi-khok"
+],
+"hua": "安全帽顎杯"
+},
+"163": {
+"title": "加熱薰",
+"roman": [
+"ka-jia̍t-hun",
+"ka-lia̍t-hun"
+],
+"hua": "加熱菸"
+},
+"164": {
+"title": "油壓剪",
+"roman": [
+"iû-ap-tsián"
+],
+"hua": "油壓剪"
+},
+"165": {
+"title": "齒仔",
+"roman": [
+"khí-á",
+"gí-á"
+],
+"hua": "齒輪"
+},
+"166": {
+"title": "針織",
+"roman": [
+"tsiam-tsit"
+],
+"hua": "針織"
+},
+"167": {
+"title": "噗仔紙",
+"roman": [
+"phok-á-tsuá"
+],
+"hua": "泡泡紙"
+},
+"168": {
+"title": "隱形缺氧",
+"roman": [
+"ún-hîng khuat-ióng"
+],
+"hua": "隱形缺氧"
+},
+"169": {
+"title": "正齒",
+"roman": [
+"tsiànn-khí"
+],
+"hua": "恆齒"
+},
+"170": {
+"title": "大人齒",
+"roman": [
+"tuā-lâng-khí"
+],
+"hua": "恆齒"
+},
+"171": {
+"title": "軟轎",
+"roman": [
+"nńg-kiō"
+],
+"hua": "擔架"
+},
+"172": {
+"title": "軟轎床",
+"roman": [
+"nńg-kiō-tshn̂g"
+],
+"hua": "擔架床"
+},
+"173": {
+"title": "傳播鍊",
+"roman": [
+"thuân-pò-liān"
+],
+"hua": "傳播鏈"
+},
+"174": {
+"title": "標靶藥物",
+"roman": [
+"piau-pé io̍h-bu̍t"
+],
+"hua": "標靶藥物"
+},
+"175": {
+"title": "類普篩",
+"roman": [
+"luī-phóo-thai"
+],
+"hua": "類普篩"
+},
+"176": {
+"title": "鼻竇炎",
+"roman": [
+"phīnn-tōo-iām"
+],
+"hua": "鼻竇炎"
+},
+"192": {
+"title": "埋糞埽場",
+"roman": [
+"tâi-pùn-sò-tiûnn"
+],
+"hua": "掩埋場"
+},
+"199": {
+"title": "天然痘",
+"roman": [
+"thian-jiân-tōo",
+"thian-liân-tōo"
+],
+"hua": "天花"
+},
+"200": {
+"title": "猴珠",
+"roman": [
+"kâu-tsu"
+],
+"hua": "猴痘"
+},
+"201": {
+"title": "前瞻計畫",
+"roman": [
+"tsiân-tsiam kè-uē"
+],
+"hua": "前瞻計畫"
+},
+"202": {
+"title": "散赤線",
+"roman": [
+"sàn-tshiah-suànn"
+],
+"hua": "貧窮線"
+},
+"203": {
+"title": "鱘龍魚",
+"roman": [
+"sîm-liông-hî",
+"sîm-liông-hû"
+],
+"hua": "鱘魚、鱘龍魚"
+},
+"204": {
+"title": "核分裂",
+"roman": [
+"hi̍k-hun-lia̍t"
+],
+"hua": "核分裂"
+},
+"205": {
+"title": "核融合",
+"roman": [
+"hi̍k-iông-ha̍p"
+],
+"hua": "核融合"
+},
+"206": {
+"title": "燃料棒",
+"roman": [
+"jiân-liāu-pāng",
+"liân-liāu-pāng"
+],
+"hua": "燃料棒"
+},
+"207": {
+"title": "半衰期",
+"roman": [
+"puàn-sue-kî",
+"puànn-sue-kî"
+],
+"hua": "半衰期"
+},
+"208": {
+"title": "狐獴",
+"roman": [
+"hôo-bông"
+],
+"hua": "狐獴"
+},
+"209": {
+"title": "侵蝕",
+"roman": [
+"tshim-si̍t"
+],
+"hua": "侵蝕"
+},
+"210": {
+"title": "葉克膜",
+"roman": [
+"ECMO"
+],
+"hua": "葉克膜"
+},
+"211": {
+"title": "麥當勞",
+"roman": [
+"Be̍h-tong-lô",
+"Bi̍k-tong-lô"
+],
+"hua": "麥當勞"
+},
+"212": {
+"title": "加勒比海",
+"roman": [
+"Ka-li̍k-pí-hái"
+],
+"hua": "加勒比海"
+},
+"213": {
+"title": "銃子篋仔",
+"roman": [
+"tshìng-tsí kheh-á"
+],
+"hua": "彈匣"
+},
+"214": {
+"title": "歇暝",
+"roman": [
+"hioh-mê",
+"hioh-mî"
+],
+"hua": "住宿"
+},
+"215": {
+"title": "起跑點",
+"roman": [
+"khí-pháu-tiám"
+],
+"hua": "起跑點"
+},
+"216": {
+"title": "塔利班",
+"roman": [
+"Thah-lī-pan"
+],
+"hua": "塔利班"
+},
+"217": {
+"title": "壓炒房",
+"roman": [
+"ah tshá-pâng"
+],
+"hua": "打炒房"
+},
+"218": {
+"title": "四角尖碑",
+"roman": [
+"sì-kak-tsiam-pi"
+],
+"hua": "方尖碑"
+},
+"219": {
+"title": "預售厝",
+"roman": [
+"ī-siū-tshù",
+"ū-siū-tshù"
+],
+"hua": "預售屋"
+},
+"220": {
+"title": "肥身症",
+"roman": [
+"puî-sin-tsìng"
+],
+"hua": "肥胖症"
+},
+"221": {
+"title": "電競",
+"roman": [
+"tiān-kīng"
+],
+"hua": "電競"
+},
+"222": {
+"title": "虛擬實況主",
+"roman": [
+"hi-gí si̍t-hóng-tsú"
+],
+"hua": "虛擬實況主"
+},
+"223": {
+"title": "奢華品",
+"roman": [
+"tshia-hua-phín"
+],
+"hua": "奢侈品"
+},
+"224": {
+"title": "戮銃術",
+"roman": [
+"lak-tshìng-su̍t"
+],
+"hua": "刺槍術"
+},
+"225": {
+"title": "監交",
+"roman": [
+"kàm-kau"
+],
+"hua": "監交"
+},
+"226": {
+"title": "thiàn-tòo",
+"roman": [
+"thiàn-tòo"
+],
+"hua": "帳棚"
+},
+"227": {
+"title": "布篷厝",
+"roman": [
+"pòo-phâng-tshù"
+],
+"hua": "帳棚"
+},
+"228": {
+"title": "配送",
+"roman": [
+"phuè-sàng",
+"phè-sàng"
+],
+"hua": "宅配"
+},
+"229": {
+"title": "勗勉典禮",
+"roman": [
+"hiok-bián tián-lé"
+],
+"hua": "勗勉典禮"
+},
+"230": {
+"title": "憂鬱症",
+"roman": [
+"iu-ut-tsìng"
+],
+"hua": "憂鬱症"
+},
+"231": {
+"title": "一夜干",
+"roman": [
+"it-iā-kuann"
+],
+"hua": "一夜干"
+},
+"232": {
+"title": "加碼",
+"roman": [
+"ka-bé"
+],
+"hua": "加碼"
+},
+"233": {
+"title": "驅逐艦",
+"roman": [
+"khu-tio̍k-lām"
+],
+"hua": "驅逐艦"
+},
+"234": {
+"title": "驅逐令",
+"roman": [
+"khu-tio̍k-līng"
+],
+"hua": "驅逐令"
+},
+"235": {
+"title": "歹牢胎",
+"roman": [
+"pháinn-tiâu-the"
+],
+"hua": "受孕困難"
+},
+"236": {
+"title": "花袂牢枝",
+"roman": [
+"hue-bē-tiâu-ki",
+"hue-buē-tiâu-ki"
+],
+"hua": "習慣性流產"
+},
+"237": {
+"title": "子宮肌瘤",
+"roman": [
+"tsú-kiong ki-liû",
+"tsú-kiong-ki-liû"
+],
+"hua": "子宮肌瘤"
+},
+"238": {
+"title": "頓卡",
+"roman": [
+"tǹg-khah"
+],
+"hua": "打卡"
+},
+"239": {
+"title": "魚子醬",
+"roman": [
+"hî-tsí-tsiùnn"
+],
+"hua": "魚子醬"
+},
+"240": {
+"title": "引路人",
+"roman": [
+"ín-lōo-lâng"
+],
+"hua": "嚮導"
+},
+"241": {
+"title": "還稅於民",
+"roman": [
+"hîng-suè-î-bîn",
+"hîng-sè-î-bîn"
+],
+"hua": "還稅於民"
+},
+"242": {
+"title": "考銃",
+"roman": [
+"khó-tshìng"
+],
+"hua": "打靶"
+},
+"243": {
+"title": "強欲絕種",
+"roman": [
+"kiông-beh tse̍h-tsíng",
+"kiông-beh tsua̍t-tsíng"
+],
+"hua": "瀕危、瀕臨絕種"
+},
+"244": {
+"title": "大粒攄",
+"roman": [
+"tuā-lia̍p-lu"
+],
+"hua": "大亨"
+},
+"245": {
+"title": "腹地",
+"roman": [
+"pak-tē",
+"pak-tuē"
+],
+"hua": "腹地"
+},
+"246": {
+"title": "熟似人客",
+"roman": [
+"si̍k-sāi lâng-kheh"
+],
+"hua": "熟客"
+},
+"247": {
+"title": "人陣",
+"roman": [
+"lâng-tīn"
+],
+"hua": "人潮"
+},
+"248": {
+"title": "過路人",
+"roman": [
+"kuè-lōo-lâng"
+],
+"hua": "行人"
+},
+"249": {
+"title": "奶管原位癌",
+"roman": [
+"ling-kńg guân-uī-gâm"
+],
+"hua": "乳管原位癌"
+},
+"250": {
+"title": "焦慮症",
+"roman": [
+"tsiau-lī-tsìng",
+"tsiau-lū-tsìng"
+],
+"hua": "焦慮症"
+},
+"251": {
+"title": "掩身戰機",
+"roman": [
+"iám-sin tsiàn-ki"
+],
+"hua": "匿蹤戰機"
+},
+"252": {
+"title": "匿蹤戰機",
+"roman": [
+"li̍k-tsong tsiàn-ki"
+],
+"hua": "匿蹤戰機"
+},
+"253": {
+"title": "閣揆",
+"roman": [
+"koh-kuî"
+],
+"hua": "閣揆"
+},
+"254": {
+"title": "遊戲",
+"roman": [
+"iû-hì"
+],
+"hua": "遊戲"
+},
+"255": {
+"title": "追劇",
+"roman": [
+"tui-kio̍k"
+],
+"hua": "追劇"
+},
+"256": {
+"title": "追星",
+"roman": [
+"tui-tshenn",
+"tui-tshinn"
+],
+"hua": "追星"
+},
+"257": {
+"title": "坦邊",
+"roman": [
+"thán-pinn"
+],
+"hua": "側面"
+},
+"258": {
+"title": "邊仔面",
+"roman": [
+"pinn--á-bīn"
+],
+"hua": "側面"
+},
+"259": {
+"title": "沉浸式",
+"roman": [
+"tîm-tsìm-sik"
+],
+"hua": "沉浸式"
+},
+"260": {
+"title": "燒膨冷縮",
+"roman": [
+"sio-phòng-líng-sok"
+],
+"hua": "熱脹冷縮"
+},
+"261": {
+"title": "熱脹冷縮",
+"roman": [
+"jia̍t-tiòng-líng-sok",
+"lia̍t-tiòng-líng-sok"
+],
+"hua": "熱脹冷縮"
+},
+"262": {
+"title": "快送",
+"roman": [
+"khuài-sàng"
+],
+"hua": "快遞"
+},
+"263": {
+"title": "樹掛",
+"roman": [
+"tshiū-kuà"
+],
+"hua": "樹掛、霧淞"
+},
+"264": {
+"title": "泅水衫",
+"roman": [
+"siû-tsuí-sann"
+],
+"hua": "泳衣"
+},
+"265": {
+"title": "游泳衫",
+"roman": [
+"iû-íng-sann"
+],
+"hua": "泳衣"
+},
+"266": {
+"title": "泅水池",
+"roman": [
+"siû-tsuí-tî"
+],
+"hua": "游泳池"
+},
+"267": {
+"title": "游泳池",
+"roman": [
+"iû-íng-tî"
+],
+"hua": "游泳池"
+},
+"268": {
+"title": "泅水鏡",
+"roman": [
+"siû-tsuí-kiànn"
+],
+"hua": "泳鏡、蛙鏡"
+},
+"269": {
+"title": "游泳鏡",
+"roman": [
+"iû-íng-kiànn"
+],
+"hua": "泳鏡、蛙鏡"
+},
+"270": {
+"title": "心肌梗塞",
+"roman": [
+"sim-ki kīng-sik"
+],
+"hua": "心肌梗塞"
+},
+"271": {
+"title": "心肌梗窒",
+"roman": [
+"sim-ki kénn-that",
+"sim-ki kínn-that"
+],
+"hua": "心肌梗塞"
+},
+"272": {
+"title": "易科罰金",
+"roman": [
+"i̍k-kho hua̍t-kim"
+],
+"hua": "易科罰金"
+},
+"273": {
+"title": "人工智慧",
+"roman": [
+"jîn-kang tì-huī"
+],
+"hua": "人工智慧"
+},
+"274": {
+"title": "伸勼工時",
+"roman": [
+"tshun-kiu kang-sî"
+],
+"hua": "彈性上下班"
+},
+"275": {
+"title": "彗星",
+"roman": [
+"huī-tshenn",
+"huī-tshinn"
+],
+"hua": "彗星"
+},
+"276": {
+"title": "個資漏洩",
+"roman": [
+"kò-tsu lāu-sia̍p"
+],
+"hua": "個資外洩"
+},
+"277": {
+"title": "石滬",
+"roman": [
+"tsio̍h-hōo"
+],
+"hua": "石滬"
+},
+"278": {
+"title": "海洛因",
+"roman": [
+"hái-lo̍k-in"
+],
+"hua": "海洛因"
+},
+"279": {
+"title": "安非他命",
+"roman": [
+"an-hui-tha-bīng"
+],
+"hua": "安非他命"
+},
+"280": {
+"title": "焚化爐",
+"roman": [
+"hûn-huà-lôo"
+],
+"hua": "焚化爐"
+},
+"281": {
+"title": "牛棚",
+"roman": [
+"gû-pênn",
+"gû-pînn"
+],
+"hua": "牛棚"
+},
+"282": {
+"title": "台積電",
+"roman": [
+"Tâi-tsik-tiān"
+],
+"hua": "台積電"
+},
+"283": {
+"title": "聯合國",
+"roman": [
+"Liân-ha̍p-kok"
+],
+"hua": "聯合國"
+},
+"284": {
+"title": "惡性腫瘤",
+"roman": [
+"ok-sìng tsíng-liû"
+],
+"hua": "惡性腫瘤"
+},
+"285": {
+"title": "淨零排放",
+"roman": [
+"tsīng-lîng pâi-hòng"
+],
+"hua": "淨零排放"
+},
+"286": {
+"title": "溫室氣體",
+"roman": [
+"un-sik khì-thé"
+],
+"hua": "溫室氣體"
+},
+"287": {
+"title": "溫室效應",
+"roman": [
+"un-sik hāu-ìng"
+],
+"hua": "溫室效應"
+},
+"288": {
+"title": "跔厝經濟",
+"roman": [
+"ku-tshù king-tsè"
+],
+"hua": "宅經濟"
+},
+"289": {
+"title": "網紅",
+"roman": [
+"bāng-âng"
+],
+"hua": "網紅"
+},
+"290": {
+"title": "網衝",
+"roman": [
+"bāng-tshìng"
+],
+"hua": "網紅"
+},
+"291": {
+"title": "外役監",
+"roman": [
+"guā-i̍k-kann"
+],
+"hua": "外役監"
+},
+"292": {
+"title": "邊境",
+"roman": [
+"pian-kíng"
+],
+"hua": "邊境"
+},
+"293": {
+"title": "視神經",
+"roman": [
+"sī-sîn-king"
+],
+"hua": "視神經"
+},
+"294": {
+"title": "角膜",
+"roman": [
+"kak-mo̍oh"
+],
+"hua": "角膜"
+},
+"295": {
+"title": "疫情翻箍",
+"roman": [
+"i̍k-tsîng huan-khoo"
+],
+"hua": "疫情再起、疫情復發"
+},
+"296": {
+"title": "疫情轉和",
+"roman": [
+"i̍k-tsîng tńg-hô"
+],
+"hua": "疫情趨緩"
+},
+"297": {
+"title": "疫情較坐",
+"roman": [
+"i̍k-tsîng khah-tsē"
+],
+"hua": "疫情趨緩"
+},
+"298": {
+"title": "游擊隊",
+"roman": [
+"iû-kik-tuī"
+],
+"hua": "游擊隊"
+},
+"299": {
+"title": "製程",
+"roman": [
+"tsè-thîng"
+],
+"hua": "製程"
+},
+"300": {
+"title": "挖人才",
+"roman": [
+"óo jîn-tsâi",
+"óo lîn-tsâi"
+],
+"hua": "挖角"
+},
+"301": {
+"title": "轉翕",
+"roman": [
+"tsuán-hip"
+],
+"hua": "翻拍、翻攝"
+},
+"302": {
+"title": "分析師",
+"roman": [
+"hun-sik-su"
+],
+"hua": "分析師"
+},
+"303": {
+"title": "山友",
+"roman": [
+"suann-iú"
+],
+"hua": "山友"
+},
+"304": {
+"title": "徛槳",
+"roman": [
+"khiā-tsiúnn"
+],
+"hua": "立式划槳、SUP"
+},
+"305": {
+"title": "鋒面",
+"roman": [
+"hong-bīn"
+],
+"hua": "鋒面"
+},
+"306": {
+"title": "大雨特報",
+"roman": [
+"tuā-ú ti̍k-pò"
+],
+"hua": "大雨特報"
+},
+"307": {
+"title": "豪雨特報",
+"roman": [
+"hô-ú ti̍k-pò"
+],
+"hua": "豪雨特報"
+},
+"308": {
+"title": "大豪雨特報",
+"roman": [
+"tuā-hô-ú ti̍k-pò"
+],
+"hua": "大豪雨特報"
+},
+"309": {
+"title": "超大豪雨特報",
+"roman": [
+"tshiau-tuā-hô-ú ti̍k-pò"
+],
+"hua": "超大豪雨特報"
+},
+"310": {
+"title": "大水雨",
+"roman": [
+"tuā-tsuí-hōo"
+],
+"hua": "豪雨、大雨"
+},
+"311": {
+"title": "摧死",
+"roman": [
+"tshui--sí"
+],
+"hua": "勒斃、勒死"
+},
+"312": {
+"title": "糋路",
+"roman": [
+"tsìnn-lōo"
+],
+"hua": "炸物"
+},
+"313": {
+"title": "分道",
+"roman": [
+"pun-tō"
+],
+"hua": "轉轍器"
+},
+"314": {
+"title": "分道喙",
+"roman": [
+"pun-tō-tshuì"
+],
+"hua": "轉轍器"
+},
+"315": {
+"title": "室友",
+"roman": [
+"sik-iú"
+],
+"hua": "室友"
+},
+"316": {
+"title": "阿茲海默症",
+"roman": [
+"A-tsu-hái-bi̍k-tsìng"
+],
+"hua": "阿茲海默症"
+},
+"317": {
+"title": "和絃",
+"roman": [
+"hô-hiân"
+],
+"hua": "和弦"
+},
+"318": {
+"title": "乳突病毒",
+"roman": [
+"jú-tu̍t pēnn-to̍k",
+"lú-tu̍t pīnn-to̍k"
+],
+"hua": "乳突病毒"
+},
+"319": {
+"title": "越位",
+"roman": [
+"ua̍t-uī"
+],
+"hua": "越位"
+},
+"320": {
+"title": "ok-sái",
+"roman": [
+"ok-sái"
+],
+"hua": "越位"
+},
+"321": {
+"title": "影像輔助裁判",
+"roman": [
+"iánn-siōng hú-tsōo tshâi-phuànn"
+],
+"hua": "影像輔助裁判"
+},
+"322": {
+"title": "甲烷",
+"roman": [
+"kah-uân"
+],
+"hua": "甲烷"
+},
+"323": {
+"title": "甲醇",
+"roman": [
+"kah-sûn"
+],
+"hua": "甲醇"
+},
+"324": {
+"title": "崁名者",
+"roman": [
+"Khàm-miâ-tsiá"
+],
+"hua": "匿名者"
+},
+"325": {
+"title": "匿名者",
+"roman": [
+"Li̍k-miâ-tsiá"
+],
+"hua": "匿名者"
+},
+"326": {
+"title": "崁名",
+"roman": [
+"khàm-miâ"
+],
+"hua": "匿名"
+},
+"327": {
+"title": "匿名",
+"roman": [
+"li̍k-miâ"
+],
+"hua": "匿名"
+},
+"328": {
+"title": "鬚鯨類",
+"roman": [
+"tshiu-king-luī"
+],
+"hua": "鬚鯨類"
+},
+"329": {
+"title": "穆斯林",
+"roman": [
+"Bo̍k-su-lîm"
+],
+"hua": "穆斯林"
+},
+"330": {
+"title": "婚外情",
+"roman": [
+"hun-guā-tsîng"
+],
+"hua": "婚外情"
+},
+"331": {
+"title": "外遇",
+"roman": [
+"guā-gū"
+],
+"hua": "外遇"
+},
+"332": {
+"title": "煮食",
+"roman": [
+"tsú-tsia̍h"
+],
+"hua": "烹飪"
+},
+"334": {
+"title": "防呆機制",
+"roman": [
+"hông-tai ki-tsè"
+],
+"hua": "防呆機制"
+},
+"335": {
+"title": "慢性病連續藥單",
+"roman": [
+"bān-sìng-pēnn liân-sio̍k io̍h-tuann"
+],
+"hua": "慢性病連續處方箋、慢箋"
+},
+"336": {
+"title": "置入性行銷",
+"roman": [
+"tì-ji̍p-sìng hîng-siau",
+"tì-li̍p-sìng hîng-siau"
+],
+"hua": "置入性行銷"
+},
+"337": {
+"title": "傭兵",
+"roman": [
+"iông-ping"
+],
+"hua": "傭兵"
+},
+"338": {
+"title": "巡弋飛彈",
+"roman": [
+"sûn-ik hui-tuânn"
+],
+"hua": "巡弋飛彈"
+},
+"339": {
+"title": "機械手骨",
+"roman": [
+"ki-hāi tshiú-kut"
+],
+"hua": "機械手臂"
+},
+"340": {
+"title": "復刻",
+"roman": [
+"ho̍k-khik"
+],
+"hua": "復刻"
+},
+"341": {
+"title": "迷眾頁",
+"roman": [
+"bê-tsiòng-ia̍h"
+],
+"hua": "粉絲專頁"
+},
+"342": {
+"title": "工課場",
+"roman": [
+"khang-khuè-tiûnn"
+],
+"hua": "職場"
+},
+"343": {
+"title": "職場",
+"roman": [
+"tsit-tiûnn"
+],
+"hua": "職場"
+},
+"344": {
+"title": "最低工資法",
+"roman": [
+"Tsuè-kē kang-tsu-huat"
+],
+"hua": "最低工資法"
+},
+"345": {
+"title": "性騷擾",
+"roman": [
+"sìng-so-jiáu"
+],
+"hua": "性騷擾"
+},
+"346": {
+"title": "霸凌",
+"roman": [
+"pà-lîng"
+],
+"hua": "霸凌"
+},
+"347": {
+"title": "充電柱",
+"roman": [
+"tshiong-tiān thiāu"
+],
+"hua": "充電樁"
+},
+"348": {
+"title": "截圖",
+"roman": [
+"tsia̍t-tôo"
+],
+"hua": "截圖"
+},
+"349": {
+"title": "蓄水",
+"roman": [
+"thiok-tsuí"
+],
+"hua": "蓄水"
+},
+"350": {
+"title": "蓄水率",
+"roman": [
+"thiok-tsuí-lu̍t"
+],
+"hua": "蓄水率"
+},
+"351": {
+"title": "蓄水池",
+"roman": [
+"thiok-tsuí-tî"
+],
+"hua": "蓄水池"
+},
+"352": {
+"title": "蓄水量",
+"roman": [
+"thiok-tsuí-liōng"
+],
+"hua": "蓄水量"
+},
+"353": {
+"title": "存檔",
+"roman": [
+"tsûn-tóng"
+],
+"hua": "存檔"
+},
+"354": {
+"title": "太陽能枋",
+"roman": [
+"thài-iông-lîng pang"
+],
+"hua": "太陽能板"
+},
+"355": {
+"title": "寄養家庭",
+"roman": [
+"kià-ióng ka-tîng"
+],
+"hua": "寄養家庭"
+},
+"356": {
+"title": "偵查氣球",
+"roman": [
+"tsing-tsa khì-kiû"
+],
+"hua": "偵查氣球"
+},
+"357": {
+"title": "面大細䫌症",
+"roman": [
+"bīn-tuā-sè-phué-tsìng"
+],
+"hua": "半邊小臉症"
+},
+"358": {
+"title": "小耳症",
+"roman": [
+"sió-hīnn-tsìng"
+],
+"hua": "小耳症"
+},
+"359": {
+"title": "助聽器",
+"roman": [
+"tsōo-thiann-khì"
+],
+"hua": "助聽器"
+},
+"360": {
+"title": "番鼠",
+"roman": [
+"huan-tshí",
+"huan-tshú"
+],
+"hua": "土撥鼠"
+},
+"361": {
+"title": "創傷後壓力症候群",
+"roman": [
+"tshong-siong āu ap-li̍k tsìng-hāu-kûn"
+],
+"hua": "創傷後壓力症候群"
+},
+"362": {
+"title": "公論",
+"roman": [
+"kong-lūn"
+],
+"hua": "輿論"
+},
+"363": {
+"title": "果凍",
+"roman": [
+"kó-tàng"
+],
+"hua": "果凍"
+},
+"364": {
+"title": "共融公園",
+"roman": [
+"kiōng-iông kong-hn̂g"
+],
+"hua": "共融公園"
+},
+"365": {
+"title": "共融遊戲場",
+"roman": [
+"kiōng-iông iû-hì-tiûnn"
+],
+"hua": "共融遊戲場"
+},
+"366": {
+"title": "跤後筋",
+"roman": [
+"kha-āu-kin",
+"kha-āu-kun"
+],
+"hua": "阿基里斯腱"
+},
+"367": {
+"title": "中人",
+"roman": [
+"tiong-lâng"
+],
+"hua": "仲介、房仲"
+},
+"368": {
+"title": "物聯網",
+"roman": [
+"bu̍t-liân-bāng"
+],
+"hua": "物聯網"
+},
+"369": {
+"title": "少子化",
+"roman": [
+"siáu-tsú-huà"
+],
+"hua": "少子化"
+},
+"370": {
+"title": "視網膜",
+"roman": [
+"sī-bāng-mo̍oh"
+],
+"hua": "視網膜"
+},
+"371": {
+"title": "龍骨髓",
+"roman": [
+"liông-kut-tshué",
+"lîng-kut-tshé"
+],
+"hua": "脊髓"
+},
+"372": {
+"title": "鷹派",
+"roman": [
+"ing-phài"
+],
+"hua": "鷹派"
+},
+"373": {
+"title": "鴿派",
+"roman": [
+"kap-phài"
+],
+"hua": "鴿派"
+},
+"374": {
+"title": "瀏覽器",
+"roman": [
+"liû-lám-khì"
+],
+"hua": "瀏覽器"
+},
+"375": {
+"title": "面罩",
+"roman": [
+"bīn-tà"
+],
+"hua": "面罩"
+},
+"376": {
+"title": "級差",
+"roman": [
+"kip-tsha"
+],
+"hua": "級距"
+},
+"377": {
+"title": "掰會",
+"roman": [
+"pué-huē"
+],
+"hua": "澄清"
+},
+"378": {
+"title": "坉海造地",
+"roman": [
+"thūn-hái tsō-tē",
+"thūn-hái tsō-tuē"
+],
+"hua": "填海造地"
+},
+"379": {
+"title": "臍帶",
+"roman": [
+"tsâi-tuà"
+],
+"hua": "臍帶"
+},
+"380": {
+"title": "叨撚批",
+"roman": [
+"lo-lián-phue"
+],
+"hua": "勒索信"
+},
+"381": {
+"title": "口碑",
+"roman": [
+"kháu-pi"
+],
+"hua": "口碑"
+},
+"382": {
+"title": "觱卡",
+"roman": [
+"pi-khah"
+],
+"hua": "嗶卡"
+},
+"383": {
+"title": "焐卡",
+"roman": [
+"ù-khah"
+],
+"hua": "靠卡"
+},
+"384": {
+"title": "鑢卡",
+"roman": [
+"lù-khah"
+],
+"hua": "刷卡"
+},
+"385": {
+"title": "熊市",
+"roman": [
+"hîm-tshī"
+],
+"hua": "熊市"
+},
+"386": {
+"title": "牛市",
+"roman": [
+"gû-tshī"
+],
+"hua": "牛市"
+},
+"387": {
+"title": "帶風向",
+"roman": [
+"tài-hong-hiòng"
+],
+"hua": "帶風向"
+},
+"388": {
+"title": "邊緣人",
+"roman": [
+"pian-iân-jîn"
+],
+"hua": "邊緣人"
+},
+"389": {
+"title": "演算法",
+"roman": [
+"ián-suàn-huat"
+],
+"hua": "演算法"
+},
+"390": {
+"title": "茶米卵",
+"roman": [
+"tê-bí-nn̄g"
+],
+"hua": "茶葉蛋"
+},
+"391": {
+"title": "碳跤跡",
+"roman": [
+"thuànn-kha-jiah",
+"thuànn-kha-liah"
+],
+"hua": "碳足跡"
+},
+"392": {
+"title": "制衡",
+"roman": [
+"tsè-hîng"
+],
+"hua": "制衡"
+},
+"393": {
+"title": "收 khoo-mí-sióng",
+"roman": [
+"siu khoo-mí-sióng"
+],
+"hua": "收回扣"
+},
+"394": {
+"title": "栓窒",
+"roman": [
+"sng-that"
+],
+"hua": "栓塞"
+},
+"395": {
+"title": "血角",
+"roman": [
+"hueh-kak"
+],
+"hua": "栓塞"
+},
+"396": {
+"title": "收烏西錢",
+"roman": [
+"siu oo-se-tsînn"
+],
+"hua": "收賄"
+},
+"397": {
+"title": "收賄",
+"roman": [
+"siu-hué"
+],
+"hua": "收賄"
+},
+"398": {
+"title": "做散工",
+"roman": [
+"tsò suánn-kang",
+"tsuè suánn-kang"
+],
+"hua": "打工"
+},
+"399": {
+"title": "散工換蹛",
+"roman": [
+"suánn-kang uānn-tuà"
+],
+"hua": "打工換宿"
+},
+"400": {
+"title": "揹仔客",
+"roman": [
+"phāinn-á-kheh"
+],
+"hua": "背包客"
+},
+"401": {
+"title": "社畜",
+"roman": [
+"siā-thiok"
+],
+"hua": "社畜"
+},
+"402": {
+"title": "房貸",
+"roman": [
+"pâng-tāi"
+],
+"hua": "房貸"
+},
+"403": {
+"title": "厝貸",
+"roman": [
+"tshù-tāi"
+],
+"hua": "房貸"
+},
+"404": {
+"title": "柴角仔",
+"roman": [
+"tshâ-kak-á"
+],
+"hua": "積木"
+},
+"405": {
+"title": "書迷",
+"roman": [
+"tsu-bê"
+],
+"hua": "書迷"
+},
+"406": {
+"title": "天然氣",
+"roman": [
+"thian-jiân-khì",
+"thian-liân-khì"
+],
+"hua": "天然氣"
+},
+"407": {
+"title": "液化",
+"roman": [
+"i̍k-huà"
+],
+"hua": "液化"
+},
+"408": {
+"title": "澄清",
+"roman": [
+"tîng-tshing"
+],
+"hua": "澄清"
+},
+"409": {
+"title": "人面辨識",
+"roman": [
+"lâng-bīn piān-sik"
+],
+"hua": "人臉辨識"
+},
+"410": {
+"title": "可蘭經",
+"roman": [
+"Khó-lân-king"
+],
+"hua": "可蘭經"
+},
+"411": {
+"title": "大使館",
+"roman": [
+"tāi-sài-kuán"
+],
+"hua": "大使館"
+},
+"412": {
+"title": "失智症",
+"roman": [
+"sit-tì-tsìng"
+],
+"hua": "失智症"
+},
+"413": {
+"title": "伊斯蘭",
+"roman": [
+"I-su-lân"
+],
+"hua": "伊斯蘭"
+},
+"414": {
+"title": "移工",
+"roman": [
+"î-kang"
+],
+"hua": "移工"
+},
+"415": {
+"title": "外籍勞工",
+"roman": [
+"guā-tsi̍k lô-kang"
+],
+"hua": "外籍勞工"
+},
+"416": {
+"title": "冰風暴",
+"roman": [
+"ping-hong-pō"
+],
+"hua": "冰風暴"
+},
+"417": {
+"title": "巡洋艦",
+"roman": [
+"sûn-iûnn-lām"
+],
+"hua": "巡洋艦"
+},
+"418": {
+"title": "閣活節",
+"roman": [
+"Koh-ua̍h-tseh",
+"Koh-ua̍h-tsueh"
+],
+"hua": "復活節"
+},
+"419": {
+"title": "復活節",
+"roman": [
+"Ho̍k-ua̍h-tseh",
+"Ho̍k-ua̍h-tsueh"
+],
+"hua": "復活節"
+},
+"420": {
+"title": "空心磚",
+"roman": [
+"khang-sim-tsng"
+],
+"hua": "空心磚"
+},
+"421": {
+"title": "電鋸",
+"roman": [
+"tiān-kì",
+"tiān-kù"
+],
+"hua": "電鋸"
+},
+"422": {
+"title": "舍利子",
+"roman": [
+"sià-lī-tsú"
+],
+"hua": "舍利子"
+},
+"423": {
+"title": "魁北克",
+"roman": [
+"Khue-pak-khik"
+],
+"hua": "魁北克"
+},
+"424": {
+"title": "營養午餐",
+"roman": [
+"îng-ióng ngóo-tshan"
+],
+"hua": "營養午餐"
+},
+"425": {
+"title": "豁免",
+"roman": [
+"hat-bián"
+],
+"hua": "豁免"
+},
+"426": {
+"title": "網路防火牆",
+"roman": [
+"bāng-lōo hông-hué-tshiûnn",
+"bāng-lōo hông-hé-tshiûnn"
+],
+"hua": "網路防火牆"
+},
+"427": {
+"title": "鼻胃管",
+"roman": [
+"phīnn-uī-kóng"
+],
+"hua": "鼻胃管"
+},
+"428": {
+"title": "共伴效應",
+"roman": [
+"kiōng-phuān hāu-ìng"
+],
+"hua": "共伴效應"
+},
+"429": {
+"title": "入數",
+"roman": [
+"ji̍p-siàu",
+"li̍p-siàu"
+],
+"hua": "入帳"
+},
+"430": {
+"title": "虛擬貨幣",
+"roman": [
+"hi-gí huè-pè",
+"hi-gí hè-pè"
+],
+"hua": "虛擬貨幣"
+},
+"431": {
+"title": "加密貨幣",
+"roman": [
+"ka-bi̍t huè-pè",
+"ka-bi̍t hè-pè"
+],
+"hua": "加密貨幣"
+},
+"432": {
+"title": "人熊",
+"roman": [
+"lâng-hîm"
+],
+"hua": "狒狒"
+},
+"433": {
+"title": "狒狒",
+"roman": [
+"huì-huì"
+],
+"hua": "狒狒"
+},
+"434": {
+"title": "衝鋒銃",
+"roman": [
+"tshiong-hong-tshìng"
+],
+"hua": "衝鋒槍"
+},
+"435": {
+"title": "暗擊",
+"roman": [
+"àm-kik"
+],
+"hua": "狙擊"
+},
+"436": {
+"title": "暗擊手",
+"roman": [
+"àm-kik-tshiú"
+],
+"hua": "狙擊手"
+},
+"437": {
+"title": "暗擊銃",
+"roman": [
+"àm-kik-tshìng"
+],
+"hua": "狙擊槍"
+},
+"438": {
+"title": "諾羅病毒",
+"roman": [
+"Lo̍k-lô pēnn-to̍k",
+"Lo̍k-lô pīnn-to̍k"
+],
+"hua": "諾羅病毒"
+},
+"439": {
+"title": "內輪差",
+"roman": [
+"lāi-lián-tsha"
+],
+"hua": "內輪差"
+},
+"440": {
+"title": "搜索票",
+"roman": [
+"soo-sik-phiò"
+],
+"hua": "搜索票"
+},
+"441": {
+"title": "超級雷暴",
+"roman": [
+"tshiau-kip luî-pō"
+],
+"hua": "超大胞"
+},
+"442": {
+"title": "鎮暴銃",
+"roman": [
+"tìn-pō-tshìng"
+],
+"hua": "鎮暴槍"
+},
+"443": {
+"title": "慢分",
+"roman": [
+"bān-hun"
+],
+"hua": "誤點"
+},
+"444": {
+"title": "搖滾樂",
+"roman": [
+"iô-kún-ga̍k"
+],
+"hua": "搖滾樂"
+},
+"445": {
+"title": "自閉症",
+"roman": [
+"tsū-pì-tsìng"
+],
+"hua": "自閉症"
+},
+"446": {
+"title": "水流屍",
+"roman": [
+"tsuí-lâu-si"
+],
+"hua": "浮屍"
+},
+"447": {
+"title": "熱氣球",
+"roman": [
+"jia̍t-khì-kiû",
+"lia̍t-khì-kiû"
+],
+"hua": "熱氣球"
+},
+"448": {
+"title": "病尾",
+"roman": [
+"pēnn-bué",
+"pēnn-bé"
+],
+"hua": "後遺症"
+},
+"449": {
+"title": "後遺症",
+"roman": [
+"āu-uî-tsìng"
+],
+"hua": "後遺症"
+},
+"450": {
+"title": "人蛇集團",
+"roman": [
+"lâng-tsuâ tsi̍p-thuân"
+],
+"hua": "人蛇集團"
+},
+"451": {
+"title": "斑芝花",
+"roman": [
+"pan-tsi-hue"
+],
+"hua": "木棉花"
+},
+"452": {
+"title": "木棉花",
+"roman": [
+"bo̍k-mî-hue"
+],
+"hua": "木棉花"
+},
+"453": {
+"title": "考古題",
+"roman": [
+"khó-kóo-tê"
+],
+"hua": "考古題"
+},
+"454": {
+"title": "考古",
+"roman": [
+"khó-kóo"
+],
+"hua": "考古"
+},
+"455": {
+"title": "卵白質",
+"roman": [
+"nn̄g-pe̍h-tsit"
+],
+"hua": "蛋白質"
+},
+"456": {
+"title": "bá-tah",
+"roman": [
+"bá-tah"
+],
+"hua": "奶油"
+},
+"457": {
+"title": "khu-lì-mù",
+"roman": [
+"khu-lì-mù"
+],
+"hua": "奶油醬、克林姆"
+},
+"458": {
+"title": "芬多精",
+"roman": [
+"hun-to-tsing"
+],
+"hua": "芬多精"
+},
+"459": {
+"title": "痟狗病",
+"roman": [
+"siáu-káu-pēnn",
+"siáu-káu-pīnn"
+],
+"hua": "狂犬病"
+},
+"460": {
+"title": "痟鹿症",
+"roman": [
+"siáu-lo̍k-tsìng"
+],
+"hua": "狂鹿症"
+},
+"461": {
+"title": "痟牛症",
+"roman": [
+"siáu-gû-tsìng"
+],
+"hua": "狂牛症"
+},
+"462": {
+"title": "街友",
+"roman": [
+"ke-iú",
+"kue-iú"
+],
+"hua": "街友"
+},
+"463": {
+"title": "吐血鯃",
+"roman": [
+"thòo-hueh-ngôo",
+"thòo-huih-ngôo"
+],
+"hua": "小抹香鯨"
+},
+"464": {
+"title": "小抹香鯨",
+"roman": [
+"sió-buah-hiang-king"
+],
+"hua": "小抹香鯨"
+},
+"465": {
+"title": "淋巴",
+"roman": [
+"lîm-pa"
+],
+"hua": "淋巴"
+},
+"466": {
+"title": "幹細胞",
+"roman": [
+"kàn-sè-pau",
+"kàn-suè-pau"
+],
+"hua": "幹細胞"
+},
+"467": {
+"title": "便利貼",
+"roman": [
+"piān-lī-tah"
+],
+"hua": "便條紙、便利貼"
+},
+"468": {
+"title": "蝦皮",
+"roman": [
+"He-phî"
+],
+"hua": "蝦皮"
+},
+"469": {
+"title": "迷客夏",
+"roman": [
+"Bê-kheh-hā"
+],
+"hua": "迷客夏"
+},
+"470": {
+"title": "蒲燒",
+"roman": [
+"pôo-sio"
+],
+"hua": "蒲燒"
+},
+"471": {
+"title": "番麥羹湯",
+"roman": [
+"huan-be̍h kenn-thng",
+"huan-be̍h kinn-thng"
+],
+"hua": "玉米濃湯"
+},
+"472": {
+"title": "徛琴",
+"roman": [
+"khiā-khîm",
+"hah-phuh"
+],
+"hua": "豎琴"
+},
+"473": {
+"title": "拋電龜",
+"roman": [
+"pha-tiān-ku"
+],
+"hua": "焊接"
+},
+"474": {
+"title": "mài-khù",
+"roman": [
+"mài-khù"
+],
+"hua": "麥克風"
+},
+"475": {
+"title": "多巴胺",
+"roman": [
+"to-pa-an"
+],
+"hua": "多巴胺"
+},
+"476": {
+"title": "伺服器",
+"roman": [
+"sù-ho̍k-khì"
+],
+"hua": "伺服器"
+},
+"477": {
+"title": "趨枋",
+"roman": [
+"tshu-pang"
+],
+"hua": "滑板"
+},
+"478": {
+"title": "起泡片",
+"roman": [
+"khí-pho-phìnn"
+],
+"hua": "發泡錠"
+},
+"479": {
+"title": "品勢",
+"roman": [
+"phín-sè"
+],
+"hua": "品勢"
+},
+"480": {
+"title": "夜光粉",
+"roman": [
+"iā-kng-hún"
+],
+"hua": "夜光粉"
+},
+"481": {
+"title": "妥瑞症",
+"roman": [
+"Thò-suī-tsìng"
+],
+"hua": "妥瑞症"
+},
+"482": {
+"title": "電子批",
+"roman": [
+"tiān-tsú-phue",
+"tiān-tsú-phe"
+],
+"hua": "電子郵件"
+},
+"483": {
+"title": "留話",
+"roman": [
+"lâu-uē"
+],
+"hua": "留言"
+},
+"484": {
+"title": "開講室",
+"roman": [
+"khai-káng-sik"
+],
+"hua": "聊天室"
+},
+"485": {
+"title": "頭頁",
+"roman": [
+"thâu-ia̍h"
+],
+"hua": "首頁"
+},
+"486": {
+"title": "鋪文",
+"roman": [
+"phoo-bûn"
+],
+"hua": "貼文"
+},
+"487": {
+"title": "捘卵",
+"roman": [
+"tsūn-nn̄g"
+],
+"hua": "扭蛋、轉蛋"
+},
+"488": {
+"title": "椰果",
+"roman": [
+"iâ-kó"
+],
+"hua": "椰果"
+},
+"489": {
+"title": "真珠奶茶",
+"roman": [
+"tsin-tsu-ling-tê",
+"tsin-tsu-ni-tê"
+],
+"hua": "珍珠奶茶、真珠奶茶"
+},
+"490": {
+"title": "布丁",
+"roman": [
+"pòo-ting"
+],
+"hua": "布丁"
+},
+"491": {
+"title": "俗麭𩛩",
+"roman": [
+"sio̍k-pháng-kauh",
+"sa̋n-tóo-it-tsih"
+],
+"hua": "三明治"
+},
+"492": {
+"title": "俗麭",
+"roman": [
+"sio̍k-pháng"
+],
+"hua": "吐司"
+},
+"493": {
+"title": "和肉佮",
+"roman": [
+"hām-bah-kah"
+],
+"hua": "漢堡"
+},
+"494": {
+"title": "美國割包",
+"roman": [
+"Bí-kok-kuah-pau"
+],
+"hua": "漢堡"
+},
+"495": {
+"title": "馬鈴薯條",
+"roman": [
+"má-lîng-tsî-tiâu",
+"má-lîng-tsû-tiâu"
+],
+"hua": "薯條"
+},
+"496": {
+"title": "馬鈴薯餅",
+"roman": [
+"má-lîng-tsî-piánn",
+"má-lîng-tsû-piánn"
+],
+"hua": "薯餅"
+},
+"497": {
+"title": "串仔卵餅",
+"roman": [
+"tshǹg-á nn̄g-piánn"
+],
+"hua": "鮪魚蛋餅"
+},
+"498": {
+"title": "檸檬紅茶",
+"roman": [
+"lê-bóng âng-tê"
+],
+"hua": "檸檬紅茶"
+},
+"499": {
+"title": "雞肉塊",
+"roman": [
+"ke-bah-tè",
+"kue-bah-tè"
+],
+"hua": "雞塊"
+},
+"500": {
+"title": "大杯冰奶茶",
+"roman": [
+"tuā-pue ping-ling-tê"
+],
+"hua": "大冰奶"
+},
+"501": {
+"title": "手摵杯",
+"roman": [
+"tshiú-tshi̍k-pue"
+],
+"hua": "手搖杯"
+},
+"502": {
+"title": "手摵茶",
+"roman": [
+"tshiú-tshi̍k-tê"
+],
+"hua": "手搖飲"
+},
+"503": {
+"title": "食甲飽",
+"roman": [
+"tsia̍h-kah-pá"
+],
+"hua": "吃到飽"
+},
+"504": {
+"title": "普洱茶",
+"roman": [
+"phóo-ní-tê"
+],
+"hua": "普洱茶"
+},
+"505": {
+"title": "臭殕茶",
+"roman": [
+"tshàu-phú-tê"
+],
+"hua": "普洱茶"
+},
+"506": {
+"title": "油鯃",
+"roman": [
+"iû-ngôo"
+],
+"hua": "虎鯨、殺人鯨"
+},
+"507": {
+"title": "虎鯨",
+"roman": [
+"hóo-king"
+],
+"hua": "虎鯨、殺人鯨"
+},
+"508": {
+"title": "子宮喙癌",
+"roman": [
+"tsú-kiong-tshuì-gâm"
+],
+"hua": "子宮頸癌"
+},
+"509": {
+"title": "子宮頭癌",
+"roman": [
+"tsú-kiong-thâu-gâm"
+],
+"hua": "子宮頸癌"
+},
+"510": {
+"title": "番麥枝",
+"roman": [
+"huan-be̍h-ki"
+],
+"hua": "玉米棒"
+},
+"511": {
+"title": "顏智",
+"roman": [
+"Gân-tì"
+],
+"hua": "甘地"
+},
+"512": {
+"title": "甘地",
+"roman": [
+"Kam-tī"
+],
+"hua": "甘地"
+},
+"513": {
+"title": "手摵茶飲料店",
+"roman": [
+"tshiú-tshi̍k-tê ím-liāu-tiàm"
+],
+"hua": "手搖杯飲料店"
+},
+"514": {
+"title": "紋斑",
+"roman": [
+"bûn-pan"
+],
+"hua": "櫻花鉤吻鮭"
+},
+"515": {
+"title": "櫻花鉤吻鮭",
+"roman": [
+"ing-hue-koo-bún-kui"
+],
+"hua": "櫻花鉤吻鮭"
+},
+"516": {
+"title": "蓄能設施",
+"roman": [
+"thiok-lîng siat-si"
+],
+"hua": "儲能設施"
+},
+"517": {
+"title": "蓄電設施",
+"roman": [
+"thiok-tiān siat-si"
+],
+"hua": "儲電設施"
+},
+"518": {
+"title": "相踏事件",
+"roman": [
+"sio-ta̍h sū-kiānn"
+],
+"hua": "踩踏事件"
+},
+"519": {
+"title": "斑腿青虳",
+"roman": [
+"pan-thuí tshenn-ioh"
+],
+"hua": "斑腿樹蛙"
+},
+"520": {
+"title": "斑腿樹蛤仔",
+"roman": [
+"pan-thuí tshiū-kap-á"
+],
+"hua": "斑腿樹蛙"
+},
+"521": {
+"title": "爵士樂",
+"roman": [
+"tsiok-sū-ga̍k"
+],
+"hua": "爵士樂"
+},
+"522": {
+"title": "jazz樂",
+"roman": [
+"jiah-sū-ga̍k"
+],
+"hua": "爵士樂"
+},
+"523": {
+"title": "蓮苞頭",
+"roman": [
+"liân-pau-thâu"
+],
+"hua": "蓮蓬頭"
+},
+"524": {
+"title": "siáu-uah",
+"roman": [
+"siáu-uah"
+],
+"hua": "蓮蓬頭"
+},
+"525": {
+"title": "跨欄",
+"roman": [
+"khuà-lân"
+],
+"hua": "跨欄"
+},
+"526": {
+"title": "生成式",
+"roman": [
+"sing-sîng-sik"
+],
+"hua": "生成式"
+},
+"527": {
+"title": "滯洪池",
+"roman": [
+"tī-hông-tî"
+],
+"hua": "滯洪池"
+},
+"528": {
+"title": "惡地",
+"roman": [
+"ok-tē"
+],
+"hua": "惡地"
+},
+"529": {
+"title": "桌頂遊戲",
+"roman": [
+"toh-tíng iû-hì"
+],
+"hua": "桌上遊戲"
+},
+"530": {
+"title": "桌遊",
+"roman": [
+"toh-iû"
+],
+"hua": "桌遊"
+},
+"531": {
+"title": "拗式手機",
+"roman": [
+"áu-sik tshiú-ki"
+],
+"hua": "折疊手機"
+},
+"532": {
+"title": "拗式跤踏車",
+"roman": [
+"áu-sik kha-ta̍h-tshia"
+],
+"hua": "折疊腳踏車"
+},
+"533": {
+"title": "弄舌",
+"roman": [
+"lāng-tsi̍h"
+],
+"hua": "饒舌"
+},
+"534": {
+"title": "盤舌",
+"roman": [
+"puânn-tsi̍h"
+],
+"hua": "饒舌"
+},
+"535": {
+"title": "泛舟",
+"roman": [
+"huàn-tsiu"
+],
+"hua": "泛舟"
+},
+"536": {
+"title": "熨錫筆",
+"roman": [
+"ut-siah-pit"
+],
+"hua": "電烙鐵、電焊筆"
+},
+"537": {
+"title": "黏錫筆",
+"roman": [
+"liâm-siah-pit"
+],
+"hua": "電烙鐵、電焊筆"
+},
+"538": {
+"title": "僻智識",
+"roman": [
+"phiah-tì-sik"
+],
+"hua": "冷知識"
+},
+"539": {
+"title": "歕觱仔人",
+"roman": [
+"pûn-pi-á-lâng"
+],
+"hua": "吹哨者"
+},
+"542": {
+"title": "bé-khòng",
+"roman": [
+"bé-khòng"
+],
+"hua": "培根"
+},
+"543": {
+"title": "馬卡龍",
+"roman": [
+"ma-khá-lóng"
+],
+"hua": "馬卡龍"
+},
+"695": {
+"title": "鱸魚",
+"roman": [
+"lôo-hî",
+"lôo-hû"
+],
+"hua": "鱸魚"
+},
+"696": {
+"title": "豆雞",
+"roman": [
+"tāu-ke",
+"tāu-kue"
+],
+"hua": "素雞"
+},
+"697": {
+"title": "芳料",
+"roman": [
+"phang-liāu"
+],
+"hua": "香料"
+},
+"698": {
+"title": "烏胡椒",
+"roman": [
+"oo-hôo-tsio"
+],
+"hua": "黑胡椒"
+},
+"699": {
+"title": "大骨",
+"roman": [
+"tuā-kut"
+],
+"hua": "大骨"
+},
+"700": {
+"title": "鐵卵",
+"roman": [
+"thih-nn̄g"
+],
+"hua": "鐵蛋"
+},
+"701": {
+"title": "雞跤",
+"roman": [
+"ke-kha",
+"kue-kha"
+],
+"hua": "雞爪"
+},
+"702": {
+"title": "雞胘",
+"roman": [
+"ke-kiān",
+"kue-kiān"
+],
+"hua": "雞胗"
+},
+"703": {
+"title": "大骨湯",
+"roman": [
+"tuā-kut-thng"
+],
+"hua": "豚骨湯"
+},
+"704": {
+"title": "牛腱子",
+"roman": [
+"gû kiàn-tsí"
+],
+"hua": "牛腱"
+},
+"705": {
+"title": "粉腸",
+"roman": [
+"hún-tshiâng"
+],
+"hua": "粉腸（一種香腸）"
+},
+"706": {
+"title": "粉腸（仔）",
+"roman": [
+"hún-tn̂g(-á)"
+],
+"hua": "粉腸（豬十二指腸）"
+},
+"707": {
+"title": "粉肝",
+"roman": [
+"hún-kuann"
+],
+"hua": "粉肝"
+},
+"708": {
+"title": "斷食",
+"roman": [
+"tn̄g-si̍t"
+],
+"hua": "斷食"
+},
+"709": {
+"title": "酥油",
+"roman": [
+"soo-iû"
+],
+"hua": "酥油"
+},
+"710": {
+"title": "肉桂",
+"roman": [
+"jio̍k-kuì",
+"lio̍k-kuì"
+],
+"hua": "肉桂"
+},
+"711": {
+"title": "桔仔",
+"roman": [
+"kiat-á"
+],
+"hua": "金桔"
+},
+"712": {
+"title": "金棗",
+"roman": [
+"kim-tsó"
+],
+"hua": "金棗"
+},
+"713": {
+"title": "棗仔",
+"roman": [
+"tsó-á"
+],
+"hua": "蜜棗"
+},
+"714": {
+"title": "豆腐麵",
+"roman": [
+"tāu-hū-mī"
+],
+"hua": "豆腐麵"
+},
+"715": {
+"title": "煎餅",
+"roman": [
+"tsian-piánn"
+],
+"hua": "煎餅"
+},
+"716": {
+"title": "tshì-sù",
+"roman": [
+"tshì-sù"
+],
+"hua": "乳酪、起司"
+},
+"717": {
+"title": "tshì-sìr",
+"roman": [
+"tshì-sìr"
+],
+"hua": "乳酪、起司"
+},
+"718": {
+"title": "ma-su-kha-phóng",
+"roman": [
+"ma-su-kha-phóng"
+],
+"hua": "馬斯卡彭起司"
+},
+"719": {
+"title": "咖哩",
+"roman": [
+"ka-lí"
+],
+"hua": "咖哩"
+},
+"720": {
+"title": "抹匙",
+"roman": [
+"buah-sî"
+],
+"hua": "抹刀"
+},
+"721": {
+"title": "果汁機",
+"roman": [
+"kó-tsiap-ki"
+],
+"hua": "果汁機"
+},
+"722": {
+"title": "熱量",
+"roman": [
+"jia̍t-liōng",
+"lia̍t-liōng"
+],
+"hua": "熱量"
+},
+"723": {
+"title": "脂肪",
+"roman": [
+"tsi-hong"
+],
+"hua": "脂肪"
+},
+"724": {
+"title": "碳水化合物",
+"roman": [
+"thuànn-tsuí huà-ha̍p-bu̍t"
+],
+"hua": "碳水化合物"
+},
+"725": {
+"title": "醣類",
+"roman": [
+"thn̂g-luī"
+],
+"hua": "醣類"
+},
+"726": {
+"title": "鈉含量",
+"roman": [
+"nà-hâm-liōng"
+],
+"hua": "鈉含量"
+},
+"727": {
+"title": "麩質",
+"roman": [
+"hu-tsit"
+],
+"hua": "麩質"
+},
+"728": {
+"title": "葉黃素",
+"roman": [
+"ia̍p-hông-sòo"
+],
+"hua": "葉黃素"
+},
+"729": {
+"title": "杏仁凍",
+"roman": [
+"hīng-jîn-tàng",
+"hīng-lîn-tàng"
+],
+"hua": "杏仁凍"
+},
+"730": {
+"title": "tsioo-kóo-lè-tòo",
+"roman": [
+"tsioo-kóo-lè-tòo"
+],
+"hua": "巧克力"
+},
+"731": {
+"title": "杏仁粉",
+"roman": [
+"hīng-jîn-hún",
+"hīng-lîn-hún"
+],
+"hua": "杏仁粉"
+},
+"732": {
+"title": "I-tá-lih 冰淇淋",
+"roman": [
+"I-tá-lih ping-kî-lîm"
+],
+"hua": "義式冰淇淋"
+},
+"733": {
+"title": "馬花糋",
+"roman": [
+"bé-hue-tsìnn"
+],
+"hua": "雙胞胎"
+},
+"734": {
+"title": "西洋萵仔菜",
+"roman": [
+"se-iûnn ue-á-tshài",
+"se-iûnn e-á-tshài"
+],
+"hua": "萵苣"
+},
+"735": {
+"title": "八角",
+"roman": [
+"peh-kak",
+"pueh-kak"
+],
+"hua": "八角"
+},
+"736": {
+"title": "艾",
+"roman": [
+"hiānn"
+],
+"hua": "艾草"
+},
+"737": {
+"title": "蕨貓",
+"roman": [
+"kueh-niau",
+"keh-niau"
+],
+"hua": "過溝菜蕨、過貓"
+},
+"738": {
+"title": "菇類麵",
+"roman": [
+"koo-luī-mī"
+],
+"hua": "蕈菇麵"
+},
+"739": {
+"title": "菇類湯",
+"roman": [
+"koo-luī-thng"
+],
+"hua": "蕈菇湯"
+},
+"740": {
+"title": "菇類醬",
+"roman": [
+"koo-luī-tsiùnn"
+],
+"hua": "蕈菇醬"
+},
+"741": {
+"title": "粿仔",
+"roman": [
+"kué/ké-á",
+"ké-á"
+],
+"hua": "河粉"
+},
+"742": {
+"title": "咖啡因",
+"roman": [
+"ka-pi-in"
+],
+"hua": "咖啡因"
+},
+"743": {
+"title": "回沖",
+"roman": [
+"huê-tshiong",
+"hê-tshiong"
+],
+"hua": "回沖"
+},
+"744": {
+"title": "金萱茶",
+"roman": [
+"kim-suan-tê"
+],
+"hua": "金萱茶"
+},
+"745": {
+"title": "二七仔",
+"roman": [
+"jī-tshit-á",
+"lī-tshit-á"
+],
+"hua": "金萱茶"
+},
+"746": {
+"title": "鐵觀音",
+"roman": [
+"thih-kuan-im"
+],
+"hua": "鐵觀音"
+},
+"747": {
+"title": "可可仔",
+"roman": [
+"khoo-khóo-ah"
+],
+"hua": "可可亞"
+},
+"748": {
+"title": "紅醬",
+"roman": [
+"âng-tsiùnn"
+],
+"hua": "紅醬"
+},
+"749": {
+"title": "青醬",
+"roman": [
+"tshenn-tsiùnn",
+"tshinn-tsiùnn"
+],
+"hua": "青醬"
+},
+"750": {
+"title": "鹹酥雞",
+"roman": [
+"kiâm-soo-ke",
+"kiâm-soo-kue"
+],
+"hua": "鹽酥雞、鹹酥雞"
+},
+"751": {
+"title": "王梨蝦球",
+"roman": [
+"ông-lâi hê-kiû"
+],
+"hua": "鳳梨蝦球"
+},
+"752": {
+"title": "菜頭簽餅",
+"roman": [
+"tshài-thâu-tshiam-piánn"
+],
+"hua": "蘿蔔絲餅"
+},
+"753": {
+"title": "烘焙",
+"roman": [
+"hang-puē",
+"hang-pē"
+],
+"hua": "烘焙"
+},
+"754": {
+"title": "果子乾",
+"roman": [
+"kué-tsí-kuann",
+"ké-tsí-kuann"
+],
+"hua": "果乾"
+},
+"755": {
+"title": "素肉",
+"roman": [
+"sòo-bah"
+],
+"hua": "素肉"
+},
+"756": {
+"title": "全麥",
+"roman": [
+"tsuân-be̍h"
+],
+"hua": "全麥"
+},
+"757": {
+"title": "炊飯",
+"roman": [
+"tshue-pn̄g",
+"tshe-pn̄g"
+],
+"hua": "炊飯"
+},
+"758": {
+"title": "果膠",
+"roman": [
+"kó-ka"
+],
+"hua": "果膠"
+},
+"759": {
+"title": "色素",
+"roman": [
+"sik-sòo"
+],
+"hua": "色素"
+},
+"760": {
+"title": "酥皮",
+"roman": [
+"soo-phuê",
+"soo-phê"
+],
+"hua": "酥皮"
+},
+"761": {
+"title": "𠕇仁",
+"roman": [
+"tīng-jîn",
+"tīng-lîn"
+],
+"hua": "堅果"
+},
+"762": {
+"title": "腰果",
+"roman": [
+"io-kó"
+],
+"hua": "腰果"
+},
+"763": {
+"title": "烏麥",
+"roman": [
+"oo-be̍h"
+],
+"hua": "裸麥"
+},
+"764": {
+"title": "豆包",
+"roman": [
+"tāu-pau"
+],
+"hua": "豆包"
+},
+"765": {
+"title": "印度烘餅",
+"roman": [
+"Ìn-tōo hang-piánn"
+],
+"hua": "印度烤餅"
+},
+"766": {
+"title": "ma-sá-lah",
+"roman": [
+"ma-sá-lah"
+],
+"hua": "瑪薩拉"
+},
+"767": {
+"title": "調味料",
+"roman": [
+"tiâu-bī-liāu"
+],
+"hua": "調味料"
+},
+"768": {
+"title": "鍋貼",
+"roman": [
+"ko-tah"
+],
+"hua": "鍋貼"
+},
+"769": {
+"title": "火龍果",
+"roman": [
+"hué-liông-kó",
+"hé-lîng-kó"
+],
+"hua": "火龍果"
+},
+"770": {
+"title": "藍莓",
+"roman": [
+"nâ-m̂"
+],
+"hua": "藍莓"
+},
+"771": {
+"title": "哈密瓜",
+"roman": [
+"ha-bi̍t-kue"
+],
+"hua": "哈密瓜"
+},
+"772": {
+"title": "網仔瓜",
+"roman": [
+"bāng-á-kue"
+],
+"hua": "網紋哈密瓜"
+},
+"773": {
+"title": "洋芳瓜",
+"roman": [
+"iûnn-phang-kue"
+],
+"hua": "洋香瓜"
+},
+"774": {
+"title": "me-lóng",
+"roman": [
+"me-lóng"
+],
+"hua": "香瓜類"
+},
+"775": {
+"title": "猴頭果",
+"roman": [
+"kâu-thâu-kó"
+],
+"hua": "奇異果"
+},
+"776": {
+"title": "梅仔",
+"roman": [
+"muê-á",
+"m̂-á"
+],
+"hua": "酸梅"
+},
+"777": {
+"title": "洋刺波 ",
+"roman": [
+"iûnn-tshì-pho"
+],
+"hua": "覆盆子"
+},
+"778": {
+"title": "無花果",
+"roman": [
+"bû-hua-kó"
+],
+"hua": "無花果"
+},
+"779": {
+"title": "山竹",
+"roman": [
+"suann-tik"
+],
+"hua": "山竹"
+},
+"780": {
+"title": "仙楂",
+"roman": [
+"sian-tsa"
+],
+"hua": "仙楂"
+},
+"781": {
+"title": "豆皮",
+"roman": [
+"tāu-phuê",
+"tāu-phê"
+],
+"hua": "豆皮"
+},
+"782": {
+"title": "豆枝",
+"roman": [
+"tāu-ki"
+],
+"hua": "腐竹"
+},
+"783": {
+"title": "百頁豆腐",
+"roman": [
+"pah-ia̍h tāu-hū"
+],
+"hua": "百頁豆腐"
+},
+"784": {
+"title": "火腿",
+"roman": [
+"hué-thuí",
+"hé-thuí"
+],
+"hua": "火腿"
+},
+"785": {
+"title": "há-muh",
+"roman": [
+"há-muh"
+],
+"hua": "洋火腿"
+},
+"786": {
+"title": "美國煙腸",
+"roman": [
+"Bí-kok ian-tshiâng"
+],
+"hua": "熱狗"
+},
+"787": {
+"title": "hóo-tok",
+"roman": [
+"hóo-tok"
+],
+"hua": "熱狗"
+},
+"788": {
+"title": "德國煙腸",
+"roman": [
+"Tik-kok ian-tshiâng"
+],
+"hua": "德國香腸"
+},
+"789": {
+"title": "沙拉",
+"roman": [
+"sa-la"
+],
+"hua": "沙拉"
+},
+"790": {
+"title": "總匯",
+"roman": [
+"tsóng-huē"
+],
+"hua": "總匯"
+},
+"791": {
+"title": "餅𩛩",
+"roman": [
+"piánn-kauh"
+],
+"hua": "捲餅"
+},
+"792": {
+"title": "馬鈴薯泥",
+"roman": [
+"má-lîng-tsî-nî",
+"má-lîng-tsû-nî"
+],
+"hua": "馬鈴薯泥"
+},
+"793": {
+"title": "煎包",
+"roman": [
+"tsian-pau"
+],
+"hua": "生煎包"
+},
+"794": {
+"title": "水煎包",
+"roman": [
+"tsuí-tsian-pau"
+],
+"hua": "水煎包"
+},
+"795": {
+"title": "oo-mú 卵",
+"roman": [
+"oo-mú-nn̄g"
+],
+"hua": "歐姆蛋"
+},
+"796": {
+"title": "班尼迪克卵",
+"roman": [
+"pan-nî-ti̍k-khik-nn̄g"
+],
+"hua": "班尼迪克蛋"
+},
+"797": {
+"title": "半熟卵",
+"roman": [
+"puànn-si̍k-nn̄g"
+],
+"hua": "半熟蛋"
+},
+"798": {
+"title": "粿仔卵餅",
+"roman": [
+"kué-á-nn̄g-piánn",
+"ké-á-nn̄g-piánn"
+],
+"hua": "河粉蛋餅"
+},
+"799": {
+"title": "粉漿卵餅",
+"roman": [
+"hún-tsiunn-nn̄g-piánn"
+],
+"hua": "粉漿蛋餅"
+},
+"800": {
+"title": "卵白霜",
+"roman": [
+"nn̄g-pe̍h-song"
+],
+"hua": "蛋白霜"
+},
+"801": {
+"title": "khu-lì-mù tshì-sù",
+"roman": [
+"khu-lì-mù tshì-sù"
+],
+"hua": "奶油乳酪"
+},
+"802": {
+"title": "khu-lì-mù tshì-sìr",
+"roman": [
+"khu-lì-mù tshì-sìr"
+],
+"hua": "奶油乳酪"
+},
+"803": {
+"title": "沙沙醬",
+"roman": [
+"sa-sa-tsiùnn"
+],
+"hua": "沙沙醬、莎莎醬"
+},
+"804": {
+"title": "佛卡夏",
+"roman": [
+"hoo-khá-tshiah"
+],
+"hua": "佛卡夏"
+},
+"805": {
+"title": "橐袋仔餅",
+"roman": [
+"lak-tē-á-piánn"
+],
+"hua": "口袋餅"
+},
+"806": {
+"title": "熱壓俗麭",
+"roman": [
+"jia̍t-ap sio̍k-pháng",
+"lia̍t-ap sio̍k-pháng"
+],
+"hua": "熱壓吐司"
+},
+"807": {
+"title": "涼麵",
+"roman": [
+"liâng-mī"
+],
+"hua": "涼麵"
+},
+"808": {
+"title": "冷麵",
+"roman": [
+"líng-mī"
+],
+"hua": "冷麵"
+},
+"809": {
+"title": "西洋燜飯",
+"roman": [
+"se-iûnn būn-pn̄g"
+],
+"hua": "燉飯"
+},
+"810": {
+"title": "西班牙燜飯",
+"roman": [
+"Se-pan-gâ būn-pn̄g"
+],
+"hua": "西班牙燉飯"
+},
+"811": {
+"title": "I-tá-lih 燜飯",
+"roman": [
+"I-tá-lih būn-pn̄g"
+],
+"hua": "義式燉飯、意式燉飯"
+},
+"812": {
+"title": "酸薟湯",
+"roman": [
+"sng-hiam-thng"
+],
+"hua": "酸辣湯"
+},
+"813": {
+"title": "湯餃",
+"roman": [
+"thng-kiáu"
+],
+"hua": "湯餃"
+},
+"814": {
+"title": "烘雞",
+"roman": [
+"hang-ke",
+"hang-kue"
+],
+"hua": "烤雞"
+},
+"815": {
+"title": "sia̍k-siú-khah",
+"roman": [
+"sia̍k-siú-khah"
+],
+"hua": "沙卡蔬卡、北非蛋"
+},
+"816": {
+"title": "氣糋鍋",
+"roman": [
+"khì-tsìnn-ko"
+],
+"hua": "氣炸鍋"
+},
+"817": {
+"title": "微波爐",
+"roman": [
+"bî-pho-lôo"
+],
+"hua": "微波爐"
+},
+"818": {
+"title": "電磁爐",
+"roman": [
+"tiān-tsû-lôo"
+],
+"hua": "電磁爐"
+},
+"819": {
+"title": "gá-suh 爐",
+"roman": [
+"gá-suh-lôo"
+],
+"hua": "瓦斯爐"
+},
+"820": {
+"title": "保鮮膜",
+"roman": [
+"pó-sian-mo̍oh"
+],
+"hua": "保鮮膜"
+},
+"821": {
+"title": "烘箱紙",
+"roman": [
+"hang-siunn-tsuá"
+],
+"hua": "烘焙紙、烤盤紙"
+},
+"822": {
+"title": "烘箱",
+"roman": [
+"hang-siunn"
+],
+"hua": "烤箱"
+},
+"823": {
+"title": "鋁箔紙",
+"roman": [
+"lī-po̍h-tsuá",
+"lū-po̍h-tsuá"
+],
+"hua": "鋁箔紙"
+},
+"824": {
+"title": "軟剾匙",
+"roman": [
+"nńg-khau-sî"
+],
+"hua": "烘焙刮刀、橡皮刮刀"
+},
+"825": {
+"title": "網仔篩",
+"roman": [
+"bāng-á-thai"
+],
+"hua": "篩網"
+},
+"826": {
+"title": "拍卵器",
+"roman": [
+"phah-nn̄g-khì"
+],
+"hua": "打蛋器"
+},
+"827": {
+"title": "調理棒",
+"roman": [
+"tiâu-lí-pāng"
+],
+"hua": "調理棒、手持攪拌器"
+},
+"828": {
+"title": "生酮飲食",
+"roman": [
+"sing-tông ím-si̍t"
+],
+"hua": "生酮飲食"
+},
+"829": {
+"title": "低醣飲食",
+"roman": [
+"kē-thn̂g ím-si̍t"
+],
+"hua": "低醣飲食"
+},
+"830": {
+"title": "飽和脂肪",
+"roman": [
+"pá-hô tsi-hong"
+],
+"hua": "飽和脂肪"
+},
+"831": {
+"title": "反式脂肪",
+"roman": [
+"huán-sik tsi-hong"
+],
+"hua": "反式脂肪"
+},
+"832": {
+"title": "益生菌",
+"roman": [
+"ik-sing-khún"
+],
+"hua": "益生菌"
+},
+"833": {
+"title": "優格",
+"roman": [
+"iu-keh"
+],
+"hua": "優格、酸奶"
+},
+"834": {
+"title": "優格奶",
+"roman": [
+"iu-keh-ling"
+],
+"hua": "優酪乳"
+},
+"835": {
+"title": "翻糖",
+"roman": [
+"huan-thn̂g"
+],
+"hua": "翻糖"
+},
+"836": {
+"title": "phián-khè-khò",
+"roman": [
+"phián-khè-khò"
+],
+"hua": "美式鬆餅"
+},
+"837": {
+"title": "uá-hòo",
+"roman": [
+"uá-hòo"
+],
+"hua": "格子鬆餅"
+},
+"838": {
+"title": "牛奶酥",
+"roman": [
+"gû-ling-soo",
+"gû-ni-soo"
+],
+"hua": "奶酥"
+},
+"839": {
+"title": "khú-khih餅",
+"roman": [
+"khú-khih-piánn"
+],
+"hua": "曲奇餅乾"
+},
+"840": {
+"title": "提拉米蘇",
+"roman": [
+"thī-lā-mī-sú"
+],
+"hua": "提拉米蘇"
+},
+"841": {
+"title": "芋泥",
+"roman": [
+"ōo-nî"
+],
+"hua": "芋泥"
+},
+"842": {
+"title": "牛奶凍",
+"roman": [
+"gû-ling-tàng",
+"gû-ni-tàng"
+],
+"hua": "奶酪"
+},
+"843": {
+"title": "檸檬塔",
+"roman": [
+"lê-bóng-thah"
+],
+"hua": "檸檬塔"
+},
+"844": {
+"title": "磅雞卵糕",
+"roman": [
+"pōng-ke-nn̄g-ko",
+"pōng-kue-nn̄g-ko"
+],
+"hua": "磅蛋糕"
+},
+"845": {
+"title": "si-hong雞卵糕",
+"roman": [
+"si-hong ke-nn̄g-ko",
+"si-hong kue-nn̄g-ko"
+],
+"hua": "戚風蛋糕"
+},
+"846": {
+"title": "Pa-sú-khù tshì-sìr 雞卵糕",
+"roman": [
+"Pa-sú-khù tshì-sìr ke-nn̄g-ko",
+"Pa-sú-khù tshì-sìr kue-nn̄g-ko"
+],
+"hua": "巴斯克乳酪蛋糕"
+},
+"847": {
+"title": "Pa-sú-khù tshì-sù 雞卵糕",
+"roman": [
+"Pa-sú-khù tshì-sù ke-nn̄g-ko",
+"Pa-sú-khù tshì-sù kue-nn̄g-ko"
+],
+"hua": "巴斯克乳酪蛋糕"
+},
+"848": {
+"title": "厚 tshì-sìr",
+"roman": [
+"kāu tshì-sìr"
+],
+"hua": "重乳酪"
+},
+"849": {
+"title": "厚 tshì-sù",
+"roman": [
+"kāu tshì-sù"
+],
+"hua": "重乳酪"
+},
+"850": {
+"title": "薄 tshì-sìr",
+"roman": [
+"po̍h tshì-sìr"
+],
+"hua": "輕乳酪"
+},
+"851": {
+"title": "薄 tshì-sù",
+"roman": [
+"po̍h tshì-sù"
+],
+"hua": "輕乳酪"
+},
+"852": {
+"title": "敆餡餅",
+"roman": [
+"kap-ānn-piánn"
+],
+"hua": "夾心餅乾"
+},
+"853": {
+"title": "hah-sìr 酥",
+"roman": [
+"hah-sìr-soo"
+],
+"hua": "威化餅、夾心酥"
+},
+"854": {
+"title": "hah-suh 酥",
+"roman": [
+"hah-suh-soo"
+],
+"hua": "威化餅、夾心酥"
+},
+"855": {
+"title": "hah-sìr 條",
+"roman": [
+"hah-sìr-tiâu"
+],
+"hua": "哈士條"
+},
+"856": {
+"title": "hah-suh 條",
+"roman": [
+"hah-suh-tiâu"
+],
+"hua": "哈士條"
+},
+"857": {
+"title": "軟餅",
+"roman": [
+"nńg-piánn"
+],
+"hua": "軟餅乾"
+},
+"858": {
+"title": "可麗露",
+"roman": [
+"khó-lē-lōo"
+],
+"hua": "可麗露"
+},
+"859": {
+"title": "牛奶霜",
+"roman": [
+"gû-ling-song",
+"gû-ni-song"
+],
+"hua": "奶霜"
+},
+"860": {
+"title": "牛奶泡 ",
+"roman": [
+"gû-ling-phàu",
+"gû-ni-phàu"
+],
+"hua": "奶泡"
+},
+"861": {
+"title": "霜淇淋",
+"roman": [
+"sng-kî-lîm"
+],
+"hua": "霜淇淋"
+},
+"862": {
+"title": "虎皮雞卵糕",
+"roman": [
+"hóo-phuê ke-nn̄g-ko",
+"hóo-phê kue-nn̄g-ko"
+],
+"hua": "虎皮蛋糕"
+},
+"863": {
+"title": "瑞士捲",
+"roman": [
+"Suī-sū-kńg"
+],
+"hua": "瑞士捲"
+},
+"864": {
+"title": "鮮奶捲",
+"roman": [
+"tshinn-ling-kńg",
+"tshinn-ni-kńg"
+],
+"hua": "生乳捲"
+},
+"865": {
+"title": "生tsioo-kóo-lè-tòo",
+"roman": [
+"tshenn-tsioo-kóo-lè-tòo",
+"tshinn-tsioo-kóo-lè-tòo"
+],
+"hua": "生巧克力"
+},
+"866": {
+"title": "牛奶膏",
+"roman": [
+"gû-ling-ko",
+"gû-ni-ko"
+],
+"hua": "煉乳"
+},
+"867": {
+"title": "布朗尼",
+"roman": [
+"pu-láu-nih"
+],
+"hua": "布朗尼"
+},
+"868": {
+"title": "軟糖",
+"roman": [
+"nńg-thn̂g"
+],
+"hua": "軟糖"
+},
+"869": {
+"title": "脆球",
+"roman": [
+"tshè-kiû"
+],
+"hua": "脆球"
+},
+"870": {
+"title": "印度脆球餅",
+"roman": [
+"Ìn-tōo tshè-kiû-piánn"
+],
+"hua": "印度脆球餅"
+},
+"871": {
+"title": "方塊酥",
+"roman": [
+"hong-tè-soo"
+],
+"hua": "方塊酥"
+},
+"872": {
+"title": "赤砂",
+"roman": [
+"tshiah-sua"
+],
+"hua": "二砂、紅砂糖"
+},
+"873": {
+"title": "冰糖",
+"roman": [
+"ping-thn̂g"
+],
+"hua": "冰糖"
+},
+"874": {
+"title": "糖霜",
+"roman": [
+"thn̂g-sng"
+],
+"hua": "冰糖"
+},
+"875": {
+"title": "可樂餅",
+"roman": [
+"khó-lo̍k-piánn"
+],
+"hua": "可樂餅"
+},
+"876": {
+"title": "卵塔",
+"roman": [
+"nn̄g-thah"
+],
+"hua": "蛋塔"
+},
+"877": {
+"title": "棉仔糖",
+"roman": [
+"mî-á-thn̂g"
+],
+"hua": "棉花糖"
+},
+"878": {
+"title": "紐結糖",
+"roman": [
+"niú-kat-thn̂g"
+],
+"hua": "牛軋糖"
+},
+"879": {
+"title": "芥藍仔",
+"roman": [
+"kè-nâ-á",
+"kè-nê-á"
+],
+"hua": "芥藍菜"
+},
+"880": {
+"title": "hu-lìng-gah",
+"roman": [
+"hu-lìng-gah"
+],
+"hua": "牛粒、台式馬卡龍"
+},
+"881": {
+"title": "茯苓糕",
+"roman": [
+"ho̍k-lîng-ko"
+],
+"hua": "茯苓糕"
+},
+"882": {
+"title": "九重粿",
+"roman": [
+"káu-tîng-kué",
+"káu-tîng-ké"
+],
+"hua": "九層粄"
+},
+"883": {
+"title": "九層炊",
+"roman": [
+"káu-tsàn-tshue",
+"káu-tsàn-tshe"
+],
+"hua": "九層粄"
+},
+"884": {
+"title": "泔模粿",
+"roman": [
+"ám-bôo-kué",
+"ám-bôo-ké"
+],
+"hua": "九層粄"
+},
+"885": {
+"title": "茶凍",
+"roman": [
+"tê-tàng"
+],
+"hua": "茶凍"
+},
+"886": {
+"title": "蘋果派",
+"roman": [
+"phōng-kó-phài"
+],
+"hua": "蘋果派"
+},
+"887": {
+"title": "lìn-gòo派",
+"roman": [
+"lìn-gòo-phài"
+],
+"hua": "蘋果派"
+},
+"888": {
+"title": "泡芙",
+"roman": [
+"phàu-hû"
+],
+"hua": "泡芙"
+},
+"889": {
+"title": "舒芙蕾",
+"roman": [
+"su-hu-lé"
+],
+"hua": "舒芙蕾"
+},
+"890": {
+"title": "瑪德蓮",
+"roman": [
+"má-tik-liân"
+],
+"hua": "瑪德蓮"
+},
+"891": {
+"title": "費南雪",
+"roman": [
+"huì-lâm-seh"
+],
+"hua": "費南雪"
+},
+"892": {
+"title": "麻仔葉",
+"roman": [
+"muâ-á-hio̍h"
+],
+"hua": "芝麻葉"
+},
+"893": {
+"title": "雪堡",
+"roman": [
+"seh-pó"
+],
+"hua": "雪酪、冰糕"
+},
+"894": {
+"title": "雪花冰",
+"roman": [
+"seh-hue-ping"
+],
+"hua": "雪花冰"
+},
+"895": {
+"title": "冰沙",
+"roman": [
+"ping-sua"
+],
+"hua": "冰沙"
+},
+"896": {
+"title": "甜箍仔",
+"roman": [
+"tinn-khoo-á"
+],
+"hua": "甜甜圈"
+},
+"897": {
+"title": "肉桂捲",
+"roman": [
+"jio̍k-kuì-kńg",
+"lio̍k-kuì-kńg"
+],
+"hua": "肉桂捲"
+},
+"898": {
+"title": "牛角麭",
+"roman": [
+"gû-kak-pháng"
+],
+"hua": "牛角麵包"
+},
+"899": {
+"title": "糖餡餅",
+"roman": [
+"thn̂g-ānn-piánn"
+],
+"hua": "糖餅"
+},
+"900": {
+"title": "潛艇堡",
+"roman": [
+"tsiâm-thíng-pó"
+],
+"hua": "潛艇堡"
+},
+"901": {
+"title": "潛艇割包",
+"roman": [
+"tsiâm-thíng kuah-pau"
+],
+"hua": "潛艇堡"
+},
+"902": {
+"title": "米和肉佮",
+"roman": [
+"bí-hām-bah-kah"
+],
+"hua": "米漢堡"
+},
+"903": {
+"title": "米割包",
+"roman": [
+"bí-kuah-pau"
+],
+"hua": "米漢堡"
+},
+"904": {
+"title": "胡桃",
+"roman": [
+"ôo-thô"
+],
+"hua": "胡桃"
+},
+"905": {
+"title": "核桃",
+"roman": [
+"hu̍t-thô"
+],
+"hua": "核桃"
+},
+"906": {
+"title": "毛豆",
+"roman": [
+"môo-tāu"
+],
+"hua": "毛豆"
+},
+"907": {
+"title": "枝豆",
+"roman": [
+"ki-tāu"
+],
+"hua": "毛豆"
+},
+"908": {
+"title": "接骨木",
+"roman": [
+"tsiap-kut-bo̍k"
+],
+"hua": "接骨木"
+},
+"909": {
+"title": "薰衫草",
+"roman": [
+"hun-sann-tsháu"
+],
+"hua": "薰衣草"
+},
+"910": {
+"title": "迷迭香",
+"roman": [
+"bê-tia̍t-hiang"
+],
+"hua": "迷迭香"
+},
+"911": {
+"title": "新娘衫",
+"roman": [
+"sin-niû-sann"
+],
+"hua": "迷迭香"
+},
+"912": {
+"title": "洋九層塔",
+"roman": [
+"iûnn-káu-tsàn-thah"
+],
+"hua": "甜羅勒"
+},
+"913": {
+"title": "栗子",
+"roman": [
+"la̍t-tsí"
+],
+"hua": "栗子"
+},
+"914": {
+"title": "燕麥",
+"roman": [
+"iàn-be̍h"
+],
+"hua": "燕麥"
+},
+"915": {
+"title": "花椒",
+"roman": [
+"hua-tsio",
+"hue-tsio"
+],
+"hua": "花椒"
+},
+"916": {
+"title": "青耆",
+"roman": [
+"tshenn-kî",
+"tshinn-kî"
+],
+"hua": "黃耆"
+},
+"917": {
+"title": "香茅",
+"roman": [
+"hiang-m̂",
+"hiong-hm̂",
+"hiunn-mâu"
+],
+"hua": "香茅"
+},
+"918": {
+"title": "水蓮",
+"roman": [
+"tsuí-liân"
+],
+"hua": "水蓮"
+},
+"919": {
+"title": "橄欖",
+"roman": [
+"kan-ná"
+],
+"hua": "橄欖"
+},
+"920": {
+"title": "草橄仔",
+"roman": [
+"tshó-kan-á"
+],
+"hua": "甘草橄欖"
+},
+"921": {
+"title": "甜菜",
+"roman": [
+"tinn-tshài"
+],
+"hua": "甜菜"
+},
+"922": {
+"title": "青稞",
+"roman": [
+"tshenn-kho",
+"tshinn-kho"
+],
+"hua": "青稞"
+},
+"923": {
+"title": "大麥",
+"roman": [
+"tuā-be̍h"
+],
+"hua": "大麥"
+},
+"924": {
+"title": "烏秫米",
+"roman": [
+"oo-tsu̍t-bí"
+],
+"hua": "紫米、黑糯米"
+},
+"925": {
+"title": "烏糙米",
+"roman": [
+"oo-tshò-bí"
+],
+"hua": "黑米、黑糙米"
+},
+"926": {
+"title": "松露",
+"roman": [
+"siông-lōo"
+],
+"hua": "松露"
+},
+"927": {
+"title": "水浸粿",
+"roman": [
+"tsuí-tsìm-kué"
+],
+"hua": "蒟蒻"
+},
+"928": {
+"title": "khőng-niá-kuh",
+"roman": [
+"khőng-niá-kuh"
+],
+"hua": "蒟蒻"
+},
+"929": {
+"title": "笑豆",
+"roman": [
+"tshiò-tāu"
+],
+"hua": "開心果"
+},
+"930": {
+"title": "米線",
+"roman": [
+"bí-suànn"
+],
+"hua": "米線"
+},
+"931": {
+"title": "粑粑絲",
+"roman": [
+"pa-pa-si"
+],
+"hua": "粑粑絲"
+},
+"932": {
+"title": "抹茶",
+"roman": [
+"buah-tê"
+],
+"hua": "抹茶"
+},
+"933": {
+"title": "má-tsiah",
+"roman": [
+"má-tsiah"
+],
+"hua": "抹茶"
+},
+"934": {
+"title": "焙茶",
+"roman": [
+"puē-tê",
+"pē-tê"
+],
+"hua": "焙茶"
+},
+"935": {
+"title": "泰式綠奶茶",
+"roman": [
+"thài-sik li̍k-ling-tê",
+"thài-sik li̍k-ni-tê"
+],
+"hua": "泰式奶綠"
+},
+"936": {
+"title": "綠奶茶",
+"roman": [
+"li̍k-ling-tê",
+"li̍k-ni-tê"
+],
+"hua": "奶綠、綠奶茶"
+},
+"937": {
+"title": "青奶茶",
+"roman": [
+"tshenn-ling-tê",
+"tshinn-ni-tê"
+],
+"hua": "奶青、青奶茶"
+},
+"938": {
+"title": "泰式奶茶",
+"roman": [
+"thài-sik ling-tê",
+"thài-sik ni-tê"
+],
+"hua": "泰式奶茶"
+},
+"939": {
+"title": "紅玉紅茶",
+"roman": [
+"âng-gi̍k âng-tê"
+],
+"hua": "紅玉紅茶"
+},
+"940": {
+"title": "奶泡",
+"roman": [
+"ling-pho",
+"ni-pho"
+],
+"hua": "奶泡"
+},
+"941": {
+"title": "養樂多",
+"roman": [
+"Ióng-lo̍k-to"
+],
+"hua": "養樂多"
+},
+"942": {
+"title": "燕麥奶",
+"roman": [
+"iàn-be̍h-ling",
+"iàn-be̍h-ni"
+],
+"hua": "燕麥奶"
+},
+"943": {
+"title": "椰子奶",
+"roman": [
+"iâ-tsí-ling",
+"iâ-tsí-ni"
+],
+"hua": "椰奶"
+},
+"944": {
+"title": "椰漿",
+"roman": [
+"iâ-tsiunn"
+],
+"hua": "椰漿"
+},
+"945": {
+"title": "奶酒",
+"roman": [
+"ling-tsiú",
+"ni-tsiú"
+],
+"hua": "奶酒"
+},
+"946": {
+"title": "Uí-sū-kih",
+"roman": [
+"Uí-sū-kih"
+],
+"hua": "威士忌"
+},
+"947": {
+"title": "Uí-sīr-kih",
+"roman": [
+"Uí-sīr-kih"
+],
+"hua": "威士忌"
+},
+"948": {
+"title": "拿鐵",
+"roman": [
+"la-thé"
+],
+"hua": "拿鐵"
+},
+"949": {
+"title": "卡布奇諾",
+"roman": [
+"kha-pu-tshí-nooh"
+],
+"hua": "卡布奇諾"
+},
+"950": {
+"title": "烏咖啡",
+"roman": [
+"oo-ka-pi"
+],
+"hua": "黑咖啡"
+},
+"951": {
+"title": "拿鐵咖啡",
+"roman": [
+"la-thé ka-pi"
+],
+"hua": "拿鐵咖啡"
+},
+"952": {
+"title": "西西里咖啡",
+"roman": [
+"si-si-lí ka-pi"
+],
+"hua": "西西里咖啡"
+},
+"953": {
+"title": "檸檬咖啡",
+"roman": [
+"lê-bóng ka-pi"
+],
+"hua": "檸檬咖啡"
+},
+"954": {
+"title": "濃縮咖啡",
+"roman": [
+"lông-sok ka-pi"
+],
+"hua": "濃縮咖啡"
+},
+"955": {
+"title": "隨溶咖啡",
+"roman": [
+"suî-iûnn ka-pi"
+],
+"hua": "即溶咖啡"
+},
+"956": {
+"title": "濾掛咖啡",
+"roman": [
+"lī-kuà ka-pi",
+"lū-kuà ka-pi"
+],
+"hua": "濾掛咖啡"
+},
+"957": {
+"title": "掛耳咖啡",
+"roman": [
+"kuà-hīnn ka-pi",
+"kuà-hī ka-pi"
+],
+"hua": "掛耳咖啡"
+},
+"958": {
+"title": "摩卡咖啡",
+"roman": [
+"môo-khah ka-pi"
+],
+"hua": "摩卡咖啡"
+},
+"959": {
+"title": "瑪奇朵咖啡",
+"roman": [
+"ma-khiá-tooh ka-pi"
+],
+"hua": "瑪奇朵咖啡"
+},
+"960": {
+"title": "虹吸式咖啡",
+"roman": [
+"hông-khip-sik ka-pi"
+],
+"hua": "虹吸式咖啡"
+},
+"961": {
+"title": "sa̋i-hóng 咖啡",
+"roman": [
+"sa̋i-hóng ka-pi"
+],
+"hua": "賽風咖啡"
+},
+"962": {
+"title": "麝香貓咖啡",
+"roman": [
+"siā-hiunn-niau ka-pi"
+],
+"hua": "麝香貓咖啡"
+},
+"963": {
+"title": "咖啡濾紙",
+"roman": [
+"ka-pi lī-tsuá",
+"ka-pi lū-tsuá"
+],
+"hua": "咖啡濾紙"
+},
+"964": {
+"title": "塔塔醬",
+"roman": [
+"thah-thah-tsiùnn"
+],
+"hua": "塔塔醬、韃靼醬"
+},
+"965": {
+"title": "和風醬",
+"roman": [
+"hô-hong-tsiùnn"
+],
+"hua": "和風醬"
+},
+"966": {
+"title": "粉紅醬",
+"roman": [
+"hún-âng-tsiùnn"
+],
+"hua": "粉紅醬"
+},
+"967": {
+"title": "白醬",
+"roman": [
+"pe̍h-tsiùnn"
+],
+"hua": "白醬"
+},
+"968": {
+"title": "甜薟醬",
+"roman": [
+"tinn-hiam-tsiùnn"
+],
+"hua": "甜辣醬"
+},
+"969": {
+"title": "海山醬",
+"roman": [
+"hái-san-tsiùnn"
+],
+"hua": "海山醬"
+},
+"970": {
+"title": "千島醬",
+"roman": [
+"tshian-tó-tsiùnn"
+],
+"hua": "千島醬"
+},
+"971": {
+"title": "馬鈴薯片",
+"roman": [
+"má-lîng-tsî-phìnn",
+"má-lîng-tsû-phìnn"
+],
+"hua": "洋芋片"
+},
+"972": {
+"title": "氣糋",
+"roman": [
+"khì-tsìnn"
+],
+"hua": "氣炸"
+},
+"973": {
+"title": "番薯球",
+"roman": [
+"han-tsî-kiû",
+"han-tsû-kiû"
+],
+"hua": "地瓜球"
+},
+"974": {
+"title": "焙果",
+"roman": [
+"puē-kó",
+"pē-kó"
+],
+"hua": "貝果、焙果"
+},
+"975": {
+"title": "酸種麭",
+"roman": [
+"sng-tsíng-pháng"
+],
+"hua": "酸種麵包"
+},
+"976": {
+"title": "鹼水麭",
+"roman": [
+"kinn-tsuí-pháng"
+],
+"hua": "鹼水麵包"
+},
+"977": {
+"title": "細粒圓麭",
+"roman": [
+"sè lia̍p înn-pháng"
+],
+"hua": "小圓麵包"
+},
+"978": {
+"title": "酵母",
+"roman": [
+"kànn-bó",
+"kànn-bú"
+],
+"hua": "酵母"
+},
+"979": {
+"title": "椒麻雞",
+"roman": [
+"tsio-bâ-ke",
+"tsio-bâ-kue"
+],
+"hua": "椒麻雞"
+},
+"980": {
+"title": "浸油",
+"roman": [
+"tsìm-iû"
+],
+"hua": "油漬"
+},
+"981": {
+"title": "酸豆",
+"roman": [
+"sng-tāu"
+],
+"hua": "酸豆"
+},
+"982": {
+"title": "中國割包",
+"roman": [
+"Tiong-kok kuah-pau"
+],
+"hua": "肉夾饃"
+},
+"983": {
+"title": "沖泡飲品",
+"roman": [
+"tshiong-phàu ím-phín"
+],
+"hua": "沖泡飲品"
+},
+"984": {
+"title": "螺螄粉",
+"roman": [
+"lê-sai-hún"
+],
+"hua": "螺螄粉"
+},
+"985": {
+"title": "明膠",
+"roman": [
+"bîng-ka"
+],
+"hua": "明膠"
+},
+"986": {
+"title": "冰磚",
+"roman": [
+"ping-tsng"
+],
+"hua": "冰磚"
+},
+"987": {
+"title": "咖啡磚",
+"roman": [
+"ka-pi-tsng"
+],
+"hua": "咖啡磚"
+},
+"988": {
+"title": "麥片",
+"roman": [
+"be̍h-phìnn"
+],
+"hua": "麥片"
+},
+"989": {
+"title": "麥角",
+"roman": [
+"be̍h-kak"
+],
+"hua": "麥片"
+},
+"990": {
+"title": "膠質",
+"roman": [
+"ka-tsit"
+],
+"hua": "膠質"
+},
+"991": {
+"title": "薰雞",
+"roman": [
+"hun-ke",
+"hun-kue"
+],
+"hua": "燻雞"
+},
+"992": {
+"title": "煙雞",
+"roman": [
+"ian-ke",
+"ian-kue"
+],
+"hua": "燻雞"
+},
+"993": {
+"title": "tshì-sìr餅",
+"roman": [
+"tshì-sìr-piánn"
+],
+"hua": "乳酪餅"
+},
+"994": {
+"title": "tshì-sù餅",
+"roman": [
+"tshì-sù-piánn"
+],
+"hua": "乳酪餅"
+},
+"995": {
+"title": "卡啦雞腿堡",
+"roman": [
+"khah-lah ke-thuí-pó"
+],
+"hua": "卡啦雞腿堡"
+},
+"996": {
+"title": "籠床仔包",
+"roman": [
+"lâng-sn̂g-á-pau"
+],
+"hua": "小籠包"
+},
+"997": {
+"title": "羅宋湯",
+"roman": [
+"lô-sòng-thng"
+],
+"hua": "羅宋湯"
+},
+"1012": {
+"title": "趖蟲類",
+"roman": [
+"sô-thâng-luī"
+],
+"hua": "爬蟲類"
+},
+"1013": {
+"title": "槓桿原理",
+"roman": [
+"kǹg-kuáinn guân-lí"
+],
+"hua": "槓桿原理"
+},
+"1014": {
+"title": "平板電腦",
+"roman": [
+"pênn-pán-tiān-náu",
+"pînn-pán-tiān-náu"
+],
+"hua": "平板電腦"
+},
+"1015": {
+"title": "遮光窗仔簾",
+"roman": [
+"jia-kng thang-á-lî"
+],
+"hua": "遮光窗簾"
+},
+"1016": {
+"title": "遮光kha-tián",
+"roman": [
+"jia-kng kha-tián"
+],
+"hua": "遮光窗簾"
+},
+"1017": {
+"title": "資料鋏仔",
+"roman": [
+"tsu-liāu giap-á"
+],
+"hua": "資料夾"
+},
+"1018": {
+"title": "儲存容量",
+"roman": [
+"tû-tsûn iông-liōng"
+],
+"hua": "儲存容量"
+},
+"1019": {
+"title": "筋肉放冗劑",
+"roman": [
+"kin-bah pàng-līng-tse"
+],
+"hua": "肌肉鬆弛劑"
+},
+"1020": {
+"title": "榴彈炮",
+"roman": [
+"liû-tuânn-phàu"
+],
+"hua": "榴彈砲"
+},
+"1021": {
+"title": "蠓仔電",
+"roman": [
+"báng-á-tiān"
+],
+"hua": "電蚊拍"
+},
+"1022": {
+"title": "蝶仔䘼",
+"roman": [
+"ia̍h-á-ńg"
+],
+"hua": "蝴蝶袖"
+},
+"1023": {
+"title": "翕隨有",
+"roman": [
+"hip-suî-ū"
+],
+"hua": "拍立得、即可拍"
+},
+"1024": {
+"title": "仙人掌",
+"roman": [
+"sian-jîn-tsióng",
+"sian-lîn-tsióng"
+],
+"hua": "仙人掌"
+},
+"1025": {
+"title": "水上警察",
+"roman": [
+"tsuí-siōng kíng-tshat"
+],
+"hua": "水上警察"
+},
+"1026": {
+"title": "龍船",
+"roman": [
+"lîng-tsûn",
+"liông-tsûn"
+],
+"hua": "龍舟"
+},
+"1027": {
+"title": "運動攀登",
+"roman": [
+"ūn-tōng phan-ting"
+],
+"hua": "運動攀登"
+},
+"1028": {
+"title": "攀岩",
+"roman": [
+"phan-giâm"
+],
+"hua": "攀岩"
+},
+"1029": {
+"title": "夯石碾",
+"roman": [
+"giâ-tsio̍h-lián"
+],
+"hua": "舉重"
+},
+"1030": {
+"title": "輕艇掣流",
+"roman": [
+"khin-thíng tshuah-lâu"
+],
+"hua": "輕艇激流"
+},
+"1031": {
+"title": "輕艇競速",
+"roman": [
+"khin-thíng kīng-sok"
+],
+"hua": "輕艇競速"
+},
+"1032": {
+"title": "輕艇水球",
+"roman": [
+"khin-thíng tsuí-kiû"
+],
+"hua": "輕艇水球"
+},
+"1033": {
+"title": "卡巴迪",
+"roman": [
+"kha-pá-tih"
+],
+"hua": "卡巴迪"
+},
+"1034": {
+"title": "phi̋n-phóng",
+"roman": [
+"phi̋n-phóng"
+],
+"hua": "桌球、乒乓球"
+},
+"1035": {
+"title": "桌球",
+"roman": [
+"toh-kiû"
+],
+"hua": "桌球、乒乓球"
+},
+"1036": {
+"title": "曲棍球",
+"roman": [
+"khiok-kùn-kiû"
+],
+"hua": "曲棍球"
+},
+"1037": {
+"title": "há-khih",
+"roman": [
+"há-khih"
+],
+"hua": "曲棍球"
+},
+"1038": {
+"title": "冰上曲棍球",
+"roman": [
+"ping-siōng khiok-kùn-kiû"
+],
+"hua": "冰上曲棍球"
+},
+"1039": {
+"title": "冰上 há-khih",
+"roman": [
+"ping-siōng há-khih"
+],
+"hua": "冰上曲棍球"
+},
+"1040": {
+"title": "草埔曲棍球",
+"roman": [
+"tsháu-poo khiok-kùn-kiû"
+],
+"hua": "草地曲棍球"
+},
+"1041": {
+"title": "草埔 há-khih",
+"roman": [
+"tsháu-poo há-khih"
+],
+"hua": "草地曲棍球"
+},
+"1042": {
+"title": "水上運動",
+"roman": [
+"tsuí-siōng ūn-tōng"
+],
+"hua": "水上運動"
+},
+"1043": {
+"title": "馬拉松游泳",
+"roman": [
+"ma-lá-sóng iû-íng"
+],
+"hua": "馬拉松游泳"
+},
+"1044": {
+"title": "馬拉松泅水",
+"roman": [
+"ma-lá-sóng siû-tsuí"
+],
+"hua": "馬拉松游泳"
+},
+"1045": {
+"title": "田徑",
+"roman": [
+"tiân-kìng"
+],
+"hua": "田徑"
+},
+"1046": {
+"title": "鏈球",
+"roman": [
+"liān-kiû"
+],
+"hua": "鏈球"
+},
+"1047": {
+"title": "鉛球",
+"roman": [
+"iân-kiû"
+],
+"hua": "鉛球"
+},
+"1048": {
+"title": "競行",
+"roman": [
+"kīng-kiânn",
+"kìng-kiânn"
+],
+"hua": "競走"
+},
+"1049": {
+"title": "跳遠",
+"roman": [
+"thiàu-hn̄g"
+],
+"hua": "跳遠"
+},
+"1050": {
+"title": "牚篙跳",
+"roman": [
+"thènn-ko-thiàu",
+"thìnn-ko-thiàu"
+],
+"hua": "撐竿跳"
+},
+"1051": {
+"title": "標槍",
+"roman": [
+"pio-tshiunn"
+],
+"hua": "標槍"
+},
+"1052": {
+"title": "鐵餅",
+"roman": [
+"thih-piánn"
+],
+"hua": "鐵餅"
+},
+"1053": {
+"title": "自由車",
+"roman": [
+"tsū-iû-tshia"
+],
+"hua": "自由車"
+},
+"1054": {
+"title": "登山自由車",
+"roman": [
+"ting-san tsū-iû-tshia"
+],
+"hua": "登山自由車"
+},
+"1055": {
+"title": "公路自由車",
+"roman": [
+"kong-lōo tsū-iû-tshia"
+],
+"hua": "公路自由車"
+},
+"1056": {
+"title": "場地自由車",
+"roman": [
+"tiûnn-tē tsū-iû-tshia",
+"tiûnn-tuē tsū-iû-tshia"
+],
+"hua": "場地自由車"
+},
+"1057": {
+"title": "競速細輪車",
+"roman": [
+"kīng-sok-sè-lián-tshia",
+"kìng-sok-suè-lián-tshia"
+],
+"hua": "競速小輪車、BMX"
+},
+"1058": {
+"title": "相偃",
+"roman": [
+"sio-ián"
+],
+"hua": "角力、摔角"
+},
+"1059": {
+"title": "自由式相偃",
+"roman": [
+"tsū-iû-sik sio-ián"
+],
+"hua": "自由式角力"
+},
+"1060": {
+"title": "希羅式相偃",
+"roman": [
+"Hi-Lô-sik sio-ián"
+],
+"hua": "希羅式角力"
+},
+"1061": {
+"title": "武術",
+"roman": [
+"bú-su̍t"
+],
+"hua": "武術"
+},
+"1062": {
+"title": "長拳",
+"roman": [
+"tn̂g-kûn"
+],
+"hua": "長拳"
+},
+"1063": {
+"title": "太極拳",
+"roman": [
+"thài-ki̍k-kûn"
+],
+"hua": "太極拳"
+},
+"1064": {
+"title": "太極劍",
+"roman": [
+"thài-ki̍k-kiàm"
+],
+"hua": "太極劍"
+},
+"1065": {
+"title": "南拳",
+"roman": [
+"lâm-kûn"
+],
+"hua": "南拳"
+},
+"1066": {
+"title": "南棍",
+"roman": [
+"lâm-kùn"
+],
+"hua": "南棍"
+},
+"1067": {
+"title": "南刀",
+"roman": [
+"lâm-to"
+],
+"hua": "南刀"
+},
+"1068": {
+"title": "刀術",
+"roman": [
+"to-su̍t"
+],
+"hua": "刀術"
+},
+"1069": {
+"title": "劍術",
+"roman": [
+"kiàm-su̍t"
+],
+"hua": "劍術"
+},
+"1070": {
+"title": "槍術",
+"roman": [
+"tshiunn-su̍t"
+],
+"hua": "槍術（武術）"
+},
+"1071": {
+"title": "套路",
+"roman": [
+"thò-lōo"
+],
+"hua": "套路（武術）"
+},
+"1072": {
+"title": "行拳",
+"roman": [
+"kiânn-kûn"
+],
+"hua": "拳術套路"
+},
+"1073": {
+"title": "散打",
+"roman": [
+"sàn-tánn"
+],
+"hua": "散打（武術）"
+},
+"1074": {
+"title": "棍術",
+"roman": [
+"kùn-su̍t"
+],
+"hua": "棍術"
+},
+"1075": {
+"title": "柔術",
+"roman": [
+"jiû-su̍t"
+],
+"hua": "柔術"
+},
+"1076": {
+"title": "柔道",
+"roman": [
+"jiû-tō"
+],
+"hua": "柔道"
+},
+"1077": {
+"title": "武藝運動",
+"roman": [
+"bú-gē ūn-tōng"
+],
+"hua": "武藝運動"
+},
+"1078": {
+"title": "khu-la-sí 相偃",
+"roman": [
+"khu-la-sí sio-ián"
+],
+"hua": "克拉術、克柔術"
+},
+"1079": {
+"title": "空手道",
+"roman": [
+"khang-tshiú-tō"
+],
+"hua": "空手道"
+},
+"1080": {
+"title": "型",
+"roman": [
+"hîng"
+],
+"hua": "型（空手道）"
+},
+"1081": {
+"title": "組手",
+"roman": [
+"tsoo-tshiú"
+],
+"hua": "組手（空手道）"
+},
+"1082": {
+"title": "對拍",
+"roman": [
+"tuì-phah"
+],
+"hua": "對打"
+},
+"1083": {
+"title": "對拍一支",
+"roman": [
+"tuì-phah tsi̍t-ki"
+],
+"hua": "一本組手"
+},
+"1084": {
+"title": "自由組手",
+"roman": [
+"tsū-iû tsoo-tshiú"
+],
+"hua": "自由組手"
+},
+"1085": {
+"title": "射箭",
+"roman": [
+"siā-tsìnn"
+],
+"hua": "射箭"
+},
+"1086": {
+"title": "複合弓",
+"roman": [
+"ho̍k-ha̍p king"
+],
+"hua": "複合弓"
+},
+"1087": {
+"title": "反曲弓",
+"roman": [
+"huán-khiok king"
+],
+"hua": "反曲弓"
+},
+"1088": {
+"title": "飛靶射擊",
+"roman": [
+"hui-pé siā-kik"
+],
+"hua": "飛靶射擊"
+},
+"1089": {
+"title": "射擊",
+"roman": [
+"siā-kik"
+],
+"hua": "射擊"
+},
+"1090": {
+"title": "短銃射擊",
+"roman": [
+"té-tshìng siā-kik"
+],
+"hua": "手槍射擊"
+},
+"1091": {
+"title": "步銃射擊",
+"roman": [
+"pōo-tshìng siā-kik"
+],
+"hua": "步槍射擊"
+},
+"1092": {
+"title": "馬術",
+"roman": [
+"bé-su̍t"
+],
+"hua": "馬術"
+},
+"1093": {
+"title": "場地障礙賽",
+"roman": [
+"tiûnn-tē tsiòng-gāi-sài",
+"tiûnn-tuē tsiòng-gāi-sài"
+],
+"hua": "場地障礙賽"
+},
+"1094": {
+"title": "馬場馬術",
+"roman": [
+"bé-tiûnn bé-su̍t"
+],
+"hua": "馬場馬術"
+},
+"1095": {
+"title": "盛裝舞步",
+"roman": [
+"sīng-tsong-bú-pōo"
+],
+"hua": "盛裝舞步（馬術）"
+},
+"1096": {
+"title": "排球",
+"roman": [
+"pâi-kiû"
+],
+"hua": "排球"
+},
+"1097": {
+"title": "野球",
+"roman": [
+"iá-kiû"
+],
+"hua": "棒球"
+},
+"1098": {
+"title": "棒球",
+"roman": [
+"pāng-kiû"
+],
+"hua": "棒球"
+},
+"1099": {
+"title": "壘球",
+"roman": [
+"luí-kiû"
+],
+"hua": "壘球"
+},
+"1100": {
+"title": "籃球",
+"roman": [
+"nâ-kiû"
+],
+"hua": "籃球"
+},
+"1101": {
+"title": "跤球",
+"roman": [
+"kha-kiû"
+],
+"hua": "足球"
+},
+"1102": {
+"title": "羽毛球",
+"roman": [
+"ú-môo-kiû"
+],
+"hua": "羽毛球、羽球"
+},
+"1103": {
+"title": "goo-lú-huh",
+"roman": [
+"goo-lú-huh"
+],
+"hua": "高爾夫"
+},
+"1104": {
+"title": "山球",
+"roman": [
+"suann-kiû"
+],
+"hua": "高爾夫"
+},
+"1105": {
+"title": "橄欖球",
+"roman": [
+"kan-ná-kiû"
+],
+"hua": "橄欖球"
+},
+"1106": {
+"title": "智力運動",
+"roman": [
+"tì-li̍k ūn-tōng"
+],
+"hua": "智力運動"
+},
+"1107": {
+"title": "橋牌",
+"roman": [
+"kiô-pâi"
+],
+"hua": "橋藝、橋牌"
+},
+"1108": {
+"title": "西洋棋",
+"roman": [
+"se-iûnn-kî"
+],
+"hua": "西洋棋、國際象棋"
+},
+"1109": {
+"title": "圍棋",
+"roman": [
+"uî-kî"
+],
+"hua": "圍棋"
+},
+"1110": {
+"title": "象棋",
+"roman": [
+"tshiūnn-kî"
+],
+"hua": "象棋"
+},
+"1111": {
+"title": "軍棋",
+"roman": [
+"kun-kî"
+],
+"hua": "象棋"
+},
+"1112": {
+"title": "跆拳道",
+"roman": [
+"tâi-kûn-tō"
+],
+"hua": "跆拳道"
+},
+"1113": {
+"title": "lòo-suh",
+"roman": [
+"lòo-suh"
+],
+"hua": "里肌肉"
+},
+"1114": {
+"title": "花式趨冰",
+"roman": [
+"hua-sik tshu-ping"
+],
+"hua": "花式滑冰"
+},
+"1115": {
+"title": "花式溜冰",
+"roman": [
+"hua-sik liu-ping"
+],
+"hua": "花式溜冰"
+},
+"1116": {
+"title": "趨輪運動",
+"roman": [
+"tshu-lián ūn-tōng"
+],
+"hua": "滑輪運動"
+},
+"1117": {
+"title": "趨輪趨冰",
+"roman": [
+"tshu-lián tshu-ping"
+],
+"hua": "滑輪溜冰"
+},
+"1118": {
+"title": "競速趨輪",
+"roman": [
+"kīng-sok tshu-lián"
+],
+"hua": "競速滑輪"
+},
+"1119": {
+"title": "競速溜冰",
+"roman": [
+"kīng-sok liu-ping"
+],
+"hua": "競速溜冰"
+},
+"1120": {
+"title": "競速趨冰",
+"roman": [
+"kīng-sok tshu-ping"
+],
+"hua": "競速滑冰"
+},
+"1121": {
+"title": "自由式趨輪",
+"roman": [
+"tsū-iû-sik tshu-lián"
+],
+"hua": "自由式輪滑"
+},
+"1122": {
+"title": "趨輪枋",
+"roman": [
+"tshu-lián-pang"
+],
+"hua": "滑輪板"
+},
+"1123": {
+"title": "公園式趨枋",
+"roman": [
+"kong-hn̂g-sik tshu-pang"
+],
+"hua": "公園式滑板"
+},
+"1124": {
+"title": "碗池趨枋",
+"roman": [
+"uánn-tî tshu-pang"
+],
+"hua": "碗池滑板"
+},
+"1125": {
+"title": "運動舞蹈",
+"roman": [
+"ūn-tōng bú-tō"
+],
+"hua": "運動舞蹈"
+},
+"1126": {
+"title": "快打旋風5",
+"roman": [
+"Khuài-tánn Suân-hong 5"
+],
+"hua": "快打旋風5"
+},
+"1127": {
+"title": "絕地求生",
+"roman": [
+"Tsua̍t-tē Kiû-sing",
+"Tsua̍t-tuē Kiû-sing"
+],
+"hua": "絕地求生"
+},
+"1128": {
+"title": "傳說對決",
+"roman": [
+"Thuân-suat Tuì-kuat"
+],
+"hua": "傳說對決"
+},
+"1129": {
+"title": "英雄聯盟",
+"roman": [
+"Ing-hiông Liân-bîng"
+],
+"hua": "英雄聯盟"
+},
+"1130": {
+"title": "軟式網球",
+"roman": [
+"nńg-sik bāng-kiû"
+],
+"hua": "軟式網球"
+},
+"1131": {
+"title": "擊劍",
+"roman": [
+"kik-kiàm"
+],
+"hua": "擊劍"
+},
+"1132": {
+"title": "鈍劍",
+"roman": [
+"tun-kiàm"
+],
+"hua": "鈍劍"
+},
+"1133": {
+"title": "利劍",
+"roman": [
+"lāi-kiàm"
+],
+"hua": "銳劍"
+},
+"1134": {
+"title": "軍刀",
+"roman": [
+"kun-to"
+],
+"hua": "軍刀"
+},
+"1135": {
+"title": "三對三籃球",
+"roman": [
+"sann tuì sann nâ-kiû"
+],
+"hua": "三對三籃球"
+},
+"1136": {
+"title": "五對五籃球",
+"roman": [
+"gōo tuì gōo nâ-kiû"
+],
+"hua": "五對五籃球"
+},
+"1137": {
+"title": "體操",
+"roman": [
+"thé-tshau"
+],
+"hua": "體操"
+},
+"1138": {
+"title": "地板",
+"roman": [
+"tē-pán",
+"tuē-pán"
+],
+"hua": "地板"
+},
+"1139": {
+"title": "自由體操",
+"roman": [
+"tsū-iû thé-tshau"
+],
+"hua": "自由體操"
+},
+"1140": {
+"title": "吊環",
+"roman": [
+"tiàu-khuân"
+],
+"hua": "吊環"
+},
+"1141": {
+"title": "單槓",
+"roman": [
+"tan-kǹg",
+"kha-ná-bóo"
+],
+"hua": "單槓"
+},
+"1142": {
+"title": "雙槓",
+"roman": [
+"siang-kǹg"
+],
+"hua": "雙槓"
+},
+"1143": {
+"title": "跳馬",
+"roman": [
+"thiàu-bé"
+],
+"hua": "跳馬"
+},
+"1144": {
+"title": "鞍馬",
+"roman": [
+"uann-bé"
+],
+"hua": "鞍馬"
+},
+"1145": {
+"title": "懸低槓",
+"roman": [
+"kuân-kē-kǹg"
+],
+"hua": "高低槓"
+},
+"1146": {
+"title": "平衡木",
+"roman": [
+"pîng-hîng-bo̍k"
+],
+"hua": "平衡木"
+},
+"1147": {
+"title": "划船",
+"roman": [
+"kò-tsûn"
+],
+"hua": "划船"
+},
+"1148": {
+"title": "網球",
+"roman": [
+"bāng-kiû",
+"the-ní-suh"
+],
+"hua": "網球"
+},
+"1149": {
+"title": "競技體操",
+"roman": [
+"kīng-ki thé-tshau"
+],
+"hua": "競技體操"
+},
+"1150": {
+"title": "水上 oo-tóo-bái",
+"roman": [
+"tsuí-siōng oo-tóo-bái"
+],
+"hua": "水上摩托車"
+},
+"1151": {
+"title": "水上飛行機",
+"roman": [
+"tsuí-siōng hui-lîng-ki"
+],
+"hua": "水上飛機"
+},
+"1152": {
+"title": "水上活動",
+"roman": [
+"tsuí-siōng ua̍h-tāng",
+"tsuí-siōng ua̍h-tōng"
+],
+"hua": "水上活動"
+},
+"1153": {
+"title": "趨冰",
+"roman": [
+"tshu-ping"
+],
+"hua": "滑冰"
+},
+"1154": {
+"title": "趨水",
+"roman": [
+"tshu-tsuí"
+],
+"hua": "滑水"
+},
+"1155": {
+"title": "跤扒泅",
+"roman": [
+"kha-pê-siû"
+],
+"hua": "蹼泳"
+},
+"1156": {
+"title": "有氧體操",
+"roman": [
+"iú-ióng thé-tshau"
+],
+"hua": "有氧體操"
+},
+"1157": {
+"title": "冬季兩項",
+"roman": [
+"tang-kuì nn̄g-hāng"
+],
+"hua": "冬季兩項"
+},
+"1158": {
+"title": "雪車",
+"roman": [
+"seh-tshia"
+],
+"hua": "雪車"
+},
+"1159": {
+"title": "越野趨雪",
+"roman": [
+"ua̍t-iá tshu-seh"
+],
+"hua": "越野滑雪"
+},
+"1160": {
+"title": "冰壺",
+"roman": [
+"ping-ôo"
+],
+"hua": "冰壺"
+},
+"1161": {
+"title": "雪橇",
+"roman": [
+"seh-khiau"
+],
+"hua": "雪橇"
+},
+"1162": {
+"title": "釘鞋",
+"roman": [
+"ting-ê",
+"ting-uê",
+"su-pái-kù"
+],
+"hua": "釘鞋"
+},
+"1163": {
+"title": "水底有氧運動",
+"roman": [
+"tsuí-té iú-ióng ūn-tōng",
+"tsuí-tué iú-ióng ūn-tōng"
+],
+"hua": "水中有氧運動"
+},
+"1164": {
+"title": "有氧運動",
+"roman": [
+"iú-ióng ūn-tōng"
+],
+"hua": "有氧運動"
+},
+"1165": {
+"title": "飛輪",
+"roman": [
+"hui-lûn"
+],
+"hua": "飛輪"
+},
+"1166": {
+"title": "現代五項",
+"roman": [
+"hiān-tāi gōo-hāng"
+],
+"hua": "現代五項"
+},
+"1167": {
+"title": "健美",
+"roman": [
+"kiān-bí"
+],
+"hua": "健美"
+},
+"1168": {
+"title": "鐵人三項",
+"roman": [
+"thih-lâng sann-hāng"
+],
+"hua": "鐵人三項"
+},
+"1169": {
+"title": "三項全能",
+"roman": [
+"sann-hāng tsuân-lîng"
+],
+"hua": "三項全能"
+},
+"1170": {
+"title": "競技性比賽",
+"roman": [
+"kīng-ki-sìng pí-sài"
+],
+"hua": "競技性比賽"
+},
+"1171": {
+"title": "球類比賽",
+"roman": [
+"kiû-luī pí-sài"
+],
+"hua": "球類比賽"
+},
+"1172": {
+"title": "對抗性比賽",
+"roman": [
+"tuì-khòng-sìng pí-sài"
+],
+"hua": "對抗性比賽"
+},
+"1173": {
+"title": "帆船",
+"roman": [
+"phâng-tsûn"
+],
+"hua": "帆船"
+},
+"1174": {
+"title": "水上芭蕾",
+"roman": [
+"tsuí-siōng pa-lé"
+],
+"hua": "水上芭蕾"
+},
+"1175": {
+"title": "水上比賽",
+"roman": [
+"tsuí-siōng pí-sài"
+],
+"hua": "水上比賽"
+},
+"1176": {
+"title": "水球",
+"roman": [
+"tsuí-kiû"
+],
+"hua": "水球"
+},
+"1177": {
+"title": "跳水",
+"roman": [
+"thiàu-tsuí"
+],
+"hua": "跳水"
+},
+"1178": {
+"title": "跳板跳水",
+"roman": [
+"thiàu-pán thiáu-tsuí"
+],
+"hua": "跳板跳水"
+},
+"1179": {
+"title": "跳台跳水",
+"roman": [
+"thiàu-tâi thiàu-tsuí"
+],
+"hua": "跳台跳水"
+},
+"1180": {
+"title": "三日賽",
+"roman": [
+"sann-ji̍t-sài",
+"sann-li̍t-sài"
+],
+"hua": "三日賽（馬術）"
+},
+"1181": {
+"title": "三項賽",
+"roman": [
+"sann-hāng-sài"
+],
+"hua": "三項賽（馬術）"
+},
+"1182": {
+"title": "越野障礙賽",
+"roman": [
+"ua̍t-iá tsiòng-gāi-sài"
+],
+"hua": "越野障礙賽、越野賽"
+},
+"1183": {
+"title": "飛行傘",
+"roman": [
+"hui-hîng-suànn"
+],
+"hua": "飛行傘"
+},
+"1184": {
+"title": "沙埔排球",
+"roman": [
+"sua-poo pâi-kiû"
+],
+"hua": "沙灘排球"
+},
+"1185": {
+"title": "保齡球",
+"roman": [
+"pó-lîng-kiû"
+],
+"hua": "保齡球"
+},
+"1186": {
+"title": "手球",
+"roman": [
+"tshiú-kiû"
+],
+"hua": "手球"
+},
+"1187": {
+"title": "壁球",
+"roman": [
+"piah-kiû"
+],
+"hua": "壁球"
+},
+"1188": {
+"title": "板球",
+"roman": [
+"pán-kiû"
+],
+"hua": "板球"
+},
+"1189": {
+"title": "撞球",
+"roman": [
+"tōng-kiû"
+],
+"hua": "撞球"
+},
+"1190": {
+"title": "挵球",
+"roman": [
+"lòng-kiû"
+],
+"hua": "撞球"
+},
+"1191": {
+"title": "藤球",
+"roman": [
+"tîn-kiû"
+],
+"hua": "藤球"
+},
+"1192": {
+"title": "街式趨枋",
+"roman": [
+"ke-sik tshu-pang"
+],
+"hua": "街式滑板"
+},
+"1193": {
+"title": "韻律體操",
+"roman": [
+"ūn-lu̍t thé-tshau"
+],
+"hua": "韻律體操"
+},
+"1194": {
+"title": "跳床",
+"roman": [
+"thiàu-tshn̂g"
+],
+"hua": "彈翻床"
+},
+"1195": {
+"title": "拳法",
+"roman": [
+"kûn-huat"
+],
+"hua": "拳法"
+},
+"1196": {
+"title": "腿法",
+"roman": [
+"thuí-huat"
+],
+"hua": "腿法"
+},
+"1197": {
+"title": "摔法",
+"roman": [
+"siak-huat"
+],
+"hua": "摔法"
+},
+"1198": {
+"title": "合氣道",
+"roman": [
+"ha̍p-khì-tō"
+],
+"hua": "合氣道"
+},
+"1199": {
+"title": "泰拳",
+"roman": [
+"Thài-kûn"
+],
+"hua": "泰拳"
+},
+"1200": {
+"title": "踢拳",
+"roman": [
+"that-kûn"
+],
+"hua": "踢拳道"
+},
+"1201": {
+"title": "露式相偃",
+"roman": [
+"Lōo-sik sio-ián"
+],
+"hua": "桑搏"
+},
+"1202": {
+"title": "越武道",
+"roman": [
+"Ua̍t-bú-tō"
+],
+"hua": "越武道"
+},
+"1203": {
+"title": "空氣短銃",
+"roman": [
+"khong-khì té-tshìng"
+],
+"hua": "空氣手槍"
+},
+"1204": {
+"title": "ió-gà",
+"roman": [
+"ió-gà"
+],
+"hua": "瑜伽"
+},
+"1205": {
+"title": "飛盤",
+"roman": [
+"hui-puânn"
+],
+"hua": "飛盤"
+},
+"1206": {
+"title": "定向運動",
+"roman": [
+"tīng-hiòng ūn-tōng"
+],
+"hua": "定向運動"
+},
+"1207": {
+"title": "定向越野",
+"roman": [
+"tīng-hiòng ua̍t-iá"
+],
+"hua": "定向越野"
+},
+"1208": {
+"title": "搝大索",
+"roman": [
+"khiú-tuā-soh"
+],
+"hua": "拔河"
+},
+"1209": {
+"title": "拔大索",
+"roman": [
+"pue̍h-tuā-soh"
+],
+"hua": "拔河"
+},
+"1210": {
+"title": "空架雪車",
+"roman": [
+"khang-kè seh-tshia"
+],
+"hua": "空架雪車"
+},
+"1211": {
+"title": "健身房",
+"roman": [
+"kiān-sin pâng"
+],
+"hua": "健身房"
+},
+"1212": {
+"title": "重量訓練",
+"roman": [
+"tāng-liōng hùn-liān"
+],
+"hua": "重量訓練"
+},
+"1213": {
+"title": "TRX吊掛訓練",
+"roman": [
+"TRX tiàu-kuà hùn-liān"
+],
+"hua": "TRX懸吊訓練"
+},
+"1216": {
+"title": "輕鐵",
+"roman": [
+"khin-thih"
+],
+"hua": "輕軌"
+},
+"1230": {
+"title": "早晝頓",
+"roman": [
+"tsá-tàu-tǹg"
+],
+"hua": "早午餐"
+},
+"1231": {
+"title": "草莓醬",
+"roman": [
+"tsháu-m̂-tsiùnn"
+],
+"hua": "草莓醬"
+},
+"1232": {
+"title": "塗豆醬",
+"roman": [
+"thôo-tāu-tsiùnn"
+],
+"hua": "花生醬"
+},
+"1233": {
+"title": "tsioo-kóo-lè-tòo 醬",
+"roman": [
+"tsioo-kóo-lè-tòo-tsiùnn"
+],
+"hua": "巧克力醬"
+},
+"1234": {
+"title": "馬鈴薯球",
+"roman": [
+"má-lîng-tsî-kiû"
+],
+"hua": "薯球"
+},
+"1235": {
+"title": "阿華田",
+"roman": [
+"A-huâ-tiân"
+],
+"hua": "阿華田"
+},
+"1236": {
+"title": "好立克",
+"roman": [
+"Hó-li̍p-khik"
+],
+"hua": "好立克"
+},
+"1237": {
+"title": "鮮奶",
+"roman": [
+"tshinn-ling"
+],
+"hua": "鮮奶"
+},
+"1238": {
+"title": "核心肌群",
+"roman": [
+"hi̍k-sim ki-kûn"
+],
+"hua": "核心肌群"
+},
+"1239": {
+"title": "健力",
+"roman": [
+"kiān-li̍k"
+],
+"hua": "健力"
+},
+"1240": {
+"title": "合球",
+"roman": [
+"ha̍p-kiû"
+],
+"hua": "合球"
+},
+"1241": {
+"title": "木球",
+"roman": [
+"bo̍k-kiû"
+],
+"hua": "木球"
+},
+"1242": {
+"title": "huí-sū-toh 球",
+"roman": [
+"huí-sū-toh-kiû"
+],
+"hua": "浮士德球"
+},
+"1243": {
+"title": "槌球",
+"roman": [
+"thuî-kiû"
+],
+"hua": "槌球"
+},
+"1244": {
+"title": "法式輾球",
+"roman": [
+"huat-sik liàn-kiû",
+"huat-sik lìn-kiû"
+],
+"hua": "法式滾球"
+},
+"1245": {
+"title": "巧固球",
+"roman": [
+"khá-kòo-kiû"
+],
+"hua": "巧固球"
+},
+"1246": {
+"title": "船桮",
+"roman": [
+"tsûn-pue",
+"tsûn-pe"
+],
+"hua": "船槳"
+},
+"1247": {
+"title": "船槳",
+"roman": [
+"tsûn-tsiúnn"
+],
+"hua": "船槳"
+},
+"1248": {
+"title": "櫓",
+"roman": [
+"lóo"
+],
+"hua": "櫓"
+},
+"1249": {
+"title": "側旋踢",
+"roman": [
+"tshik-suân-that"
+],
+"hua": "側旋踢"
+},
+"1250": {
+"title": "後旋踢",
+"roman": [
+"āu-suân-that"
+],
+"hua": "後旋踢"
+},
+"1251": {
+"title": "極限運動",
+"roman": [
+"ki̍k-hān ūn-tōng"
+],
+"hua": "極限運動"
+},
+"1252": {
+"title": "跑酷",
+"roman": [
+"pháu-khok"
+],
+"hua": "跑酷"
+},
+"1253": {
+"title": "直排輪",
+"roman": [
+"ti̍t-pâi-lián"
+],
+"hua": "直排輪"
+},
+"1254": {
+"title": "落崎障礙賽",
+"roman": [
+"lo̍h-kiā tsiòng-gāi sài"
+],
+"hua": "下坡障礙賽（滑輪運動）"
+},
+"1255": {
+"title": "落崎賽",
+"roman": [
+"lo̍h-kiā-sài"
+],
+"hua": "下坡賽（滑輪運動）"
+},
+"1256": {
+"title": "街舞",
+"roman": [
+"ke-bú",
+"kue-bú"
+],
+"hua": "街舞"
+},
+"1257": {
+"title": "機械舞",
+"roman": [
+"ki-hāi-bú"
+],
+"hua": "機械舞"
+},
+"1258": {
+"title": "鎖舞",
+"roman": [
+"só-bú"
+],
+"hua": "鎖舞"
+},
+"1259": {
+"title": "龍獅運動",
+"roman": [
+"liông-sai ūn-tōng",
+"lîng-sai ūn-tōng"
+],
+"hua": "龍獅運動"
+},
+"1260": {
+"title": "單打",
+"roman": [
+"tan-tánn"
+],
+"hua": "單打"
+},
+"1261": {
+"title": "雙打",
+"roman": [
+"siang-tánn"
+],
+"hua": "雙打"
+},
+"1262": {
+"title": "團體",
+"roman": [
+"thuân-thé"
+],
+"hua": "團體"
+},
+"1263": {
+"title": "得分",
+"roman": [
+"tit-hun"
+],
+"hua": "得分（R）"
+},
+"1264": {
+"title": "黃牌",
+"roman": [
+"n̂g-pâi"
+],
+"hua": "黃牌"
+},
+"1265": {
+"title": "紅牌",
+"roman": [
+"âng-pâi"
+],
+"hua": "紅牌"
+},
+"1266": {
+"title": "中線",
+"roman": [
+"tiong-suànn"
+],
+"hua": "中線"
+},
+"1267": {
+"title": "假動作",
+"roman": [
+"ké tōng-tsok"
+],
+"hua": "假動作"
+},
+"1268": {
+"title": "回合",
+"roman": [
+"huê-ha̍p",
+"hê-ha̍p"
+],
+"hua": "回合"
+},
+"1269": {
+"title": "硩線",
+"roman": [
+"teh-suànn"
+],
+"hua": "壓線"
+},
+"1270": {
+"title": "犯規",
+"roman": [
+"huān-kui"
+],
+"hua": "犯規"
+},
+"1271": {
+"title": "晉級",
+"roman": [
+"tsìn-kip"
+],
+"hua": "晉級"
+},
+"1272": {
+"title": "決賽",
+"roman": [
+"kuat-sài"
+],
+"hua": "決賽"
+},
+"1273": {
+"title": "準決賽",
+"roman": [
+"tsún-kuat-sài"
+],
+"hua": "準決賽"
+},
+"1274": {
+"title": "積分賽",
+"roman": [
+"tsik-hun sài"
+],
+"hua": "積分賽"
+},
+"1275": {
+"title": "紀錄保持人",
+"roman": [
+"kì-lo̍k pó-tshî-jîn",
+"kì-lio̍k pó-tshî-lîn"
+],
+"hua": "紀錄保持人"
+},
+"1276": {
+"title": "擊球",
+"roman": [
+"kik-kiû"
+],
+"hua": "擊球"
+},
+"1277": {
+"title": "排名賽",
+"roman": [
+"pâi-miâ-sài"
+],
+"hua": "排名賽"
+},
+"1278": {
+"title": "個人賽",
+"roman": [
+"kò-jîn-sài",
+"kò-lîn-sài"
+],
+"hua": "個人賽"
+},
+"1279": {
+"title": "團體賽",
+"roman": [
+"thuân-thé-sài"
+],
+"hua": "團體賽"
+},
+"1280": {
+"title": "最佳紀錄",
+"roman": [
+"tsuè-ka kì-lo̍k",
+"tsuè-ka kì-lio̍k"
+],
+"hua": "最佳紀錄"
+},
+"1281": {
+"title": "中場歇睏",
+"roman": [
+"tiông-tiûnn hioh-khùn"
+],
+"hua": "中場休息"
+},
+"1282": {
+"title": "混合雙打",
+"roman": [
+"hūn-ha̍p siang-tánn"
+],
+"hua": "混合雙打"
+},
+"1283": {
+"title": "聽牌",
+"roman": [
+"thiann-pâi"
+],
+"hua": "聽牌"
+},
+"1284": {
+"title": "賽末點",
+"roman": [
+"sài-bua̍t-tiám"
+],
+"hua": "賽末點"
+},
+"1285": {
+"title": "發球權",
+"roman": [
+"huat-kiû-khuân",
+"huat-kiû-kuân"
+],
+"hua": "發球權"
+},
+"1286": {
+"title": "磕網",
+"roman": [
+"kha̍p-bāng"
+],
+"hua": "觸網"
+},
+"1287": {
+"title": "lé-tooh",
+"roman": [
+"lé-tooh"
+],
+"hua": "開球觸網"
+},
+"1288": {
+"title": "五戰三勝",
+"roman": [
+"gōo-tsiàn sann-sìng"
+],
+"hua": "五戰三勝"
+},
+"1289": {
+"title": "七戰四勝",
+"roman": [
+"tshit-tsiàn sì-sìng"
+],
+"hua": "七戰四勝"
+},
+"1290": {
+"title": "頂半場",
+"roman": [
+"tíng-puànn-tiûnn"
+],
+"hua": "上半場"
+},
+"1291": {
+"title": "下半場",
+"roman": [
+"ē-puànn-tiûnn"
+],
+"hua": "下半場"
+},
+"1292": {
+"title": "內線跑道",
+"roman": [
+"lāi-suànn pháu-tō"
+],
+"hua": "內圈跑道"
+},
+"1293": {
+"title": "外線跑道",
+"roman": [
+"guā-suànn pháu-tō"
+],
+"hua": "外圈跑道"
+},
+"1294": {
+"title": "起跑線",
+"roman": [
+"khí-pháu-suànn"
+],
+"hua": "起跑線"
+},
+"1295": {
+"title": "中長跑",
+"roman": [
+"tiong-tn̂g-pháu"
+],
+"hua": "中長跑"
+},
+"1296": {
+"title": "長跑",
+"roman": [
+"tn̂g-pháu"
+],
+"hua": "長跑"
+},
+"1297": {
+"title": "短跑",
+"roman": [
+"té-pháu"
+],
+"hua": "短跑"
+},
+"1298": {
+"title": "半馬",
+"roman": [
+"puànn-má"
+],
+"hua": "半馬、半程馬拉松"
+},
+"1299": {
+"title": "全馬",
+"roman": [
+"tsuân-má"
+],
+"hua": "全馬、全程馬拉松"
+},
+"1300": {
+"title": "拚勢衝",
+"roman": [
+"piànn-sè-tshiong",
+"piànn-sì-tshiong"
+],
+"hua": "衝刺"
+},
+"1301": {
+"title": "拍拚衝",
+"roman": [
+"phah-piànn-tshiong"
+],
+"hua": "衝刺"
+},
+"1302": {
+"title": "中鋒",
+"roman": [
+"tiong-hong"
+],
+"hua": "中鋒"
+},
+"1303": {
+"title": "中場（跤球）",
+"roman": [
+"tiong-tiûnn"
+],
+"hua": "中場（足球）"
+},
+"1304": {
+"title": "守門員",
+"roman": [
+"siú-mn̂g-uân"
+],
+"hua": "守門員"
+},
+"1305": {
+"title": "門將",
+"roman": [
+"mn̂g-tsiòng"
+],
+"hua": "門將"
+},
+"1306": {
+"title": "射門",
+"roman": [
+"siā-mn̂g"
+],
+"hua": "射門"
+},
+"1307": {
+"title": "揹摔",
+"roman": [
+"phāinn-siak"
+],
+"hua": "揹過"
+},
+"1308": {
+"title": "摔技",
+"roman": [
+"siak-ki"
+],
+"hua": "摔技"
+},
+"1309": {
+"title": "壓制",
+"roman": [
+"ap-tsè"
+],
+"hua": "壓制"
+},
+"1310": {
+"title": "一勝",
+"roman": [
+"it-sìng"
+],
+"hua": "一勝"
+},
+"1311": {
+"title": "半勝",
+"roman": [
+"puànn-sìng"
+],
+"hua": "半勝"
+},
+"1312": {
+"title": "開弓",
+"roman": [
+"khui-king"
+],
+"hua": "開弓"
+},
+"1313": {
+"title": "放箭",
+"roman": [
+"pàng-tsìnn"
+],
+"hua": "放箭"
+},
+"1314": {
+"title": "箭靶",
+"roman": [
+"tsìnn-pé"
+],
+"hua": "箭靶"
+},
+"1315": {
+"title": "靶心",
+"roman": [
+"pé-sim"
+],
+"hua": "靶心"
+},
+"1316": {
+"title": "耐力賽",
+"roman": [
+"nāi-li̍k-sài"
+],
+"hua": "耐力賽"
+},
+"1317": {
+"title": "開球",
+"roman": [
+"khui-kiû"
+],
+"hua": "開球"
+},
+"1318": {
+"title": "發球",
+"roman": [
+"huat-kiû"
+],
+"hua": "發球"
+},
+"1319": {
+"title": "殺球",
+"roman": [
+"sat-kiû"
+],
+"hua": "殺球"
+},
+"1320": {
+"title": "界內球",
+"roman": [
+"kài-lāi-kiû"
+],
+"hua": "界內球"
+},
+"1321": {
+"title": "界外球",
+"roman": [
+"kài-guā-kiû"
+],
+"hua": "界外球"
+},
+"1322": {
+"title": "sa̋n-sín",
+"roman": [
+"sa̋n-sín"
+],
+"hua": "三振"
+},
+"1323": {
+"title": "局",
+"roman": [
+"kio̍k"
+],
+"hua": "局"
+},
+"1324": {
+"title": "su-too-lài-khuh",
+"roman": [
+"su-too-lài-khuh"
+],
+"hua": "好球"
+},
+"1325": {
+"title": "好球",
+"roman": [
+"hó-kiû"
+],
+"hua": "好球"
+},
+"1326": {
+"title": "bòo-lù",
+"roman": [
+"bòo-lù"
+],
+"hua": "壞球"
+},
+"1327": {
+"title": "歹球",
+"roman": [
+"pháinn-kiû"
+],
+"hua": "壞球"
+},
+"1328": {
+"title": "保養品",
+"roman": [
+"pó-ióng-phín"
+],
+"hua": "保養品"
+},
+"1329": {
+"title": "保溼",
+"roman": [
+"pó-sip"
+],
+"hua": "保溼"
+},
+"1330": {
+"title": "油水平衡",
+"roman": [
+"iû-tsuí pîng-hîng"
+],
+"hua": "油水平衡"
+},
+"1331": {
+"title": "去角質",
+"roman": [
+"khì kak-tsit"
+],
+"hua": "去角質"
+},
+"1332": {
+"title": "淡斑",
+"roman": [
+"tām-pan"
+],
+"hua": "淡斑"
+},
+"1333": {
+"title": "淡化𤶃仔痕",
+"roman": [
+"tām-huà thiāu-á-hûn"
+],
+"hua": "淡化痘疤"
+},
+"1334": {
+"title": "收束毛管空",
+"roman": [
+"siu-sok mn̂g-kńg-khang"
+],
+"hua": "縮小毛孔"
+},
+"1335": {
+"title": "擋皺",
+"roman": [
+"tòng-jiâu",
+"tòng-liâu"
+],
+"hua": "抗皺"
+},
+"1336": {
+"title": "擋老化",
+"roman": [
+"tòng-nóo-huà"
+],
+"hua": "抗老"
+},
+"1337": {
+"title": "抗𤶃仔",
+"roman": [
+"khòng thiāu-á"
+],
+"hua": "抗痘"
+},
+"1338": {
+"title": "釉皮",
+"roman": [
+"iu-phuê",
+"iu-phê"
+],
+"hua": "亮膚"
+},
+"1339": {
+"title": "美白",
+"roman": [
+"bí-pe̍h"
+],
+"hua": "美白"
+},
+"1340": {
+"title": "光面",
+"roman": [
+"kng-bīn"
+],
+"hua": "亮面"
+},
+"1341": {
+"title": "霧面",
+"roman": [
+"bū-bīn"
+],
+"hua": "霧面"
+},
+"1342": {
+"title": "珠光",
+"roman": [
+"tsu-kng"
+],
+"hua": "珠光"
+},
+"1343": {
+"title": "金滑感",
+"roman": [
+"kim-ku̍t-kám"
+],
+"hua": "光澤感"
+},
+"1344": {
+"title": "金屬感",
+"roman": [
+"kim-sio̍k-kám"
+],
+"hua": "金屬感"
+},
+"1345": {
+"title": "眼霜",
+"roman": [
+"gán-song"
+],
+"hua": "眼霜"
+},
+"1346": {
+"title": "保溼噴霧",
+"roman": [
+"pó-sip phùn-bū"
+],
+"hua": "保濕噴霧"
+},
+"1347": {
+"title": "護手霜",
+"roman": [
+"hōo-tshiú-song"
+],
+"hua": "護手霜"
+},
+"1348": {
+"title": "乳液",
+"roman": [
+"jú-i̍k",
+"lú-i̍k"
+],
+"hua": "乳液"
+},
+"1349": {
+"title": "身軀乳液",
+"roman": [
+"sin-khu jú-i̍k",
+"sin-khu lú-i̍k"
+],
+"hua": "身體乳液"
+},
+"1350": {
+"title": "凝露",
+"roman": [
+"gîng-lōo"
+],
+"hua": "凝露"
+},
+"1351": {
+"title": "凝霜",
+"roman": [
+"gîng-song"
+],
+"hua": "凝霜"
+},
+"1352": {
+"title": "蘆薈凝膠",
+"roman": [
+"lôo-huē gîng-ka",
+"lôo-hē gîng-ka"
+],
+"hua": "蘆薈凝膠"
+},
+"1353": {
+"title": "化妝水",
+"roman": [
+"huà-tsong-tsuí"
+],
+"hua": "化妝水、調理液"
+},
+"1354": {
+"title": "精華液",
+"roman": [
+"tsing-huâ-i̍k"
+],
+"hua": "精華液"
+},
+"1355": {
+"title": "面霜",
+"roman": [
+"bīn-song"
+],
+"hua": "面霜"
+},
+"1356": {
+"title": "mù-sìr",
+"roman": [
+"mù-sìr"
+],
+"hua": "慕斯"
+},
+"1357": {
+"title": "面膜",
+"roman": [
+"bīn-mo̍oh"
+],
+"hua": "面膜"
+},
+"1358": {
+"title": "眼膜",
+"roman": [
+"gán-mo̍oh"
+],
+"hua": "眼膜"
+},
+"1359": {
+"title": "酒精棉片",
+"roman": [
+"tsiú-tsing mî-phìnn"
+],
+"hua": "酒精棉片"
+},
+"1360": {
+"title": "嬰仔油",
+"roman": [
+"enn-á-iû",
+"inn-á-iû"
+],
+"hua": "嬰兒油"
+},
+"1361": {
+"title": "火薰妝",
+"roman": [
+"hué-hun-tsong",
+"hé-hun-tsong"
+],
+"hua": "煙燻妝"
+},
+"1362": {
+"title": "薄妝",
+"roman": [
+"po̍h-tsong"
+],
+"hua": "淡妝"
+},
+"1363": {
+"title": "厚妝",
+"roman": [
+"kāu-tsong"
+],
+"hua": "濃妝"
+},
+"1364": {
+"title": "全妝",
+"roman": [
+"tsuân-tsong"
+],
+"hua": "全妝"
+},
+"1365": {
+"title": "素顏",
+"roman": [
+"sòo-gân"
+],
+"hua": "素顏"
+},
+"1366": {
+"title": "特效化妝",
+"roman": [
+"ti̍k-hāu huà-tsong"
+],
+"hua": "特效化妝"
+},
+"1367": {
+"title": "老妝",
+"roman": [
+"lāu-tsong"
+],
+"hua": "老妝"
+},
+"1368": {
+"title": "歐美妝",
+"roman": [
+"Au-Bí-tsong"
+],
+"hua": "歐美妝"
+},
+"1369": {
+"title": "日系妝",
+"roman": [
+"Ji̍t-hē-tsong",
+"Li̍t-hē-tsong"
+],
+"hua": "日系妝"
+},
+"1370": {
+"title": "韓系妝",
+"roman": [
+"Hân-hē-tsong"
+],
+"hua": "韓系妝"
+},
+"1371": {
+"title": "素顏霜",
+"roman": [
+"sòo-gân-song"
+],
+"hua": "素顏霜"
+},
+"1372": {
+"title": "隔離霜",
+"roman": [
+"keh-lī-song"
+],
+"hua": "隔離霜"
+},
+"1373": {
+"title": "妝前乳 ",
+"roman": [
+"tsong-tsîng-jú",
+"tsong-tsîng-lú"
+],
+"hua": "妝前乳"
+},
+"1374": {
+"title": "拍底乳",
+"roman": [
+"phah-té-jú",
+"phah-tué-lú"
+],
+"hua": "飾底乳"
+},
+"1375": {
+"title": "防曝乳",
+"roman": [
+"hông-pha̍k-jú",
+"hông-pha̍k-lú"
+],
+"hua": "防曬乳"
+},
+"1376": {
+"title": "防曝係數",
+"roman": [
+"hông-pha̍k hē-sòo"
+],
+"hua": "防曬係數"
+},
+"1377": {
+"title": "BB霜",
+"roman": [
+"BB-song"
+],
+"hua": "BB霜"
+},
+"1378": {
+"title": "CC霜",
+"roman": [
+"CC-song"
+],
+"hua": "CC霜"
+},
+"1379": {
+"title": "漸層",
+"roman": [
+"tsiām-tsân"
+],
+"hua": "漸層"
+},
+"1380": {
+"title": "疊",
+"roman": [
+"tha̍h"
+],
+"hua": "疊擦"
+},
+"1381": {
+"title": "𪐞染",
+"roman": [
+"tòo-ní"
+],
+"hua": "暈染"
+},
+"1382": {
+"title": "𪐞染液",
+"roman": [
+"tòo-ní-i̍k"
+],
+"hua": "暈染液"
+},
+"1383": {
+"title": "𪐞染筅",
+"roman": [
+"tòo-ní-tshíng"
+],
+"hua": "暈染刷"
+},
+"1384": {
+"title": "抾",
+"roman": [
+"khioh"
+],
+"hua": "修整"
+},
+"1385": {
+"title": "抾線",
+"roman": [
+"khioh-suànn"
+],
+"hua": "邊緣修整"
+},
+"1386": {
+"title": "ì",
+"roman": [
+"ì"
+],
+"hua": "點壓"
+},
+"1387": {
+"title": "揤",
+"roman": [
+"tshi̍h"
+],
+"hua": "點壓"
+},
+"1388": {
+"title": "搭粉",
+"roman": [
+"tah-hún"
+],
+"hua": "補粉"
+},
+"1389": {
+"title": "頓粉",
+"roman": [
+"tǹg-hún"
+],
+"hua": "上粉"
+},
+"1390": {
+"title": "尪仔粉",
+"roman": [
+"ang-á-hún"
+],
+"hua": "粉彩、腮紅"
+},
+"1391": {
+"title": "粉底",
+"roman": [
+"hún-té",
+"hún-tué"
+],
+"hua": "粉底"
+},
+"1392": {
+"title": "拍粉底",
+"roman": [
+"phah hún-té"
+],
+"hua": "打粉底"
+},
+"1393": {
+"title": "抹粉底",
+"roman": [
+"buah hún-té"
+],
+"hua": "打粉底"
+},
+"1394": {
+"title": "抹面",
+"roman": [
+"buah-bīn"
+],
+"hua": "打粉底"
+},
+"1395": {
+"title": "抹粉",
+"roman": [
+"buah-hún"
+],
+"hua": "打粉底"
+},
+"1396": {
+"title": "粉底液",
+"roman": [
+"hún-té-i̍k"
+],
+"hua": "粉底液"
+},
+"1397": {
+"title": "水粉膏",
+"roman": [
+"tsuí-hún-ko"
+],
+"hua": "粉底液"
+},
+"1398": {
+"title": "崁斑膏",
+"roman": [
+"khàm-pan-ko"
+],
+"hua": "遮瑕膏"
+},
+"1399": {
+"title": "美妝卵",
+"roman": [
+"bí-tsong-nn̄g"
+],
+"hua": "美妝蛋"
+},
+"1400": {
+"title": "粉撲仔",
+"roman": [
+"hún-phok-á"
+],
+"hua": "粉撲"
+},
+"1401": {
+"title": "粉拭仔",
+"roman": [
+"hún-tshit-á"
+],
+"hua": "粉撲"
+},
+"1402": {
+"title": "粉條",
+"roman": [
+"hún-tiâu"
+],
+"hua": "粉條、打底棒"
+},
+"1403": {
+"title": "粉膏",
+"roman": [
+"hún-ko"
+],
+"hua": "粉膏"
+},
+"1404": {
+"title": "粉餅",
+"roman": [
+"hún-piánn"
+],
+"hua": "粉餅"
+},
+"1405": {
+"title": "氣墊粉餅",
+"roman": [
+"khì-tiām hún-piánn"
+],
+"hua": "氣墊粉餅"
+},
+"1406": {
+"title": "水粉餅",
+"roman": [
+"tsuí-hún-piánn"
+],
+"hua": "兩用粉餅"
+},
+"1407": {
+"title": "持妝",
+"roman": [
+"tshî-tsong"
+],
+"hua": "持妝"
+},
+"1408": {
+"title": "落妝",
+"roman": [
+"lak-tsong"
+],
+"hua": "脫妝"
+},
+"1409": {
+"title": "浮粉",
+"roman": [
+"phû-hún"
+],
+"hua": "浮粉"
+},
+"1410": {
+"title": "卡粉",
+"roman": [
+"kha̍h-hún"
+],
+"hua": "卡粉"
+},
+"1411": {
+"title": "染目眉",
+"roman": [
+"ní ba̍k-bâi"
+],
+"hua": "染眉"
+},
+"1412": {
+"title": "刺目眉",
+"roman": [
+"tshiah ba̍k-bâi"
+],
+"hua": "紋眉"
+},
+"1413": {
+"title": "霧目眉",
+"roman": [
+"bū-ba̍k-bâi"
+],
+"hua": "霧眉"
+},
+"1414": {
+"title": "飄目眉",
+"roman": [
+"phiau-ba̍k-bâi"
+],
+"hua": "飄眉"
+},
+"1415": {
+"title": "目眉膠",
+"roman": [
+"ba̍k-bâi-ka"
+],
+"hua": "眉膠"
+},
+"1416": {
+"title": "目眉筆",
+"roman": [
+"ba̍k-bâi-pit"
+],
+"hua": "眉筆"
+},
+"1417": {
+"title": "目眉粉",
+"roman": [
+"ba̍k-bâi-hún"
+],
+"hua": "眉粉"
+},
+"1418": {
+"title": "染眉膏",
+"roman": [
+"ní-bâi-ko"
+],
+"hua": "染眉膏"
+},
+"1419": {
+"title": "修眉刀",
+"roman": [
+"siu-bâi-to"
+],
+"hua": "修眉刀"
+},
+"1420": {
+"title": "烏目眉",
+"roman": [
+"oo-ba̍k-bâ"
+],
+"hua": "濃眉"
+},
+"1421": {
+"title": "烏鶖目",
+"roman": [
+"oo-tshiu-ba̍k"
+],
+"hua": "濃眉大眼"
+},
+"1422": {
+"title": "接目睫毛",
+"roman": [
+"tsiap ba̍k-tsiah-mn̂g",
+"tsiap ba̍k-tsiap-mn̂g"
+],
+"hua": "接睫毛"
+},
+"1423": {
+"title": "頂目睫毛",
+"roman": [
+"tíng ba̍k-tsiah-mn̂g",
+"tíng ba̍k-tsiap-mn̂g"
+],
+"hua": "上睫毛"
+},
+"1424": {
+"title": "下目睫毛",
+"roman": [
+"ē ba̍k-tsiah-mn̂g",
+"ē ba̍k-tsiap-mn̂g"
+],
+"hua": "下睫毛"
+},
+"1425": {
+"title": "目睫毛鋏仔",
+"roman": [
+"ba̍k-tsiah-mn̂g giap-á",
+"ba̍k-tsiap-mn̂g giap-á"
+],
+"hua": "睫毛夾"
+},
+"1426": {
+"title": "目睫毛膏",
+"roman": [
+"ba̍k-tsiah-mn̂g-ko",
+"ba̍k-tsiap-mn̂g-ko"
+],
+"hua": "睫毛膏"
+},
+"1427": {
+"title": "假目睫毛",
+"roman": [
+"ké-ba̍k-tsiah-mn̂g",
+"ké-ba̍k-tsiap-mn̂g"
+],
+"hua": "假睫毛"
+},
+"1428": {
+"title": "鬥目睫毛",
+"roman": [
+"tàu ba̍k-tsiah-mn̂g",
+"tàu ba̍k-tsiap-mn̂g"
+],
+"hua": "裝假睫毛"
+},
+"1429": {
+"title": "目睫毛膠",
+"roman": [
+"ba̍k-tsiah-mn̂g-ka",
+"ba̍k-tsiap-mn̂g-ka"
+],
+"hua": "睫毛膠"
+},
+"1430": {
+"title": "無重巡",
+"roman": [
+"bô tîng-sûn"
+],
+"hua": "單眼皮"
+},
+"1431": {
+"title": "單巡",
+"roman": [
+"tuann-sûn"
+],
+"hua": "單眼皮"
+},
+"1432": {
+"title": "重巡",
+"roman": [
+"tîng-sûn"
+],
+"hua": "雙眼皮"
+},
+"1433": {
+"title": "內重巡",
+"roman": [
+"lāi-tîng-sûn"
+],
+"hua": "內雙眼皮"
+},
+"1434": {
+"title": "重巡貼",
+"roman": [
+"tîng-sûn-tah"
+],
+"hua": "雙眼皮貼"
+},
+"1435": {
+"title": "重巡膠",
+"roman": [
+"tîng-sûn-ka"
+],
+"hua": "雙眼皮膠"
+},
+"1436": {
+"title": "目墘線",
+"roman": [
+"ba̍k-kînn-suànn"
+],
+"hua": "眼線"
+},
+"1437": {
+"title": "目墘線筆",
+"roman": [
+"ba̍k-kînn-suànn-pit"
+],
+"hua": "眼線筆"
+},
+"1438": {
+"title": "目墘膠筆",
+"roman": [
+"ba̍k-kînn-ka-pit"
+],
+"hua": "眼線膠筆"
+},
+"1439": {
+"title": "目墘線液",
+"roman": [
+"ba̍k-kînn-suànn-i̍k"
+],
+"hua": "眼線液"
+},
+"1440": {
+"title": "目彩",
+"roman": [
+"ba̍k-tshái"
+],
+"hua": "眼影"
+},
+"1441": {
+"title": "眼影",
+"roman": [
+"gán-iánn"
+],
+"hua": "眼影"
+},
+"1442": {
+"title": "目彩盤",
+"roman": [
+"ba̍k-tshái-puânn"
+],
+"hua": "眼影盤"
+},
+"1443": {
+"title": "眼影盤",
+"roman": [
+"gán-iánn-puânn"
+],
+"hua": "眼影盤"
+},
+"1444": {
+"title": "薄喙脣",
+"roman": [
+"po̍h tshuì-tûn"
+],
+"hua": "薄脣"
+},
+"1445": {
+"title": "厚喙脣",
+"roman": [
+"kāu tshuì-tûn"
+],
+"hua": "厚脣"
+},
+"1446": {
+"title": "喙脣痕",
+"roman": [
+"tshuì-tûn-hûn"
+],
+"hua": "脣紋"
+},
+"1447": {
+"title": "護脣膏",
+"roman": [
+"hōo-tûn-ko"
+],
+"hua": "護脣膏"
+},
+"1448": {
+"title": "胭脂筆",
+"roman": [
+"ian-tsi-pit"
+],
+"hua": "脣筆"
+},
+"1449": {
+"title": "喙脣蜜",
+"roman": [
+"tshuì-tûn-bi̍t"
+],
+"hua": "脣蜜"
+},
+"1450": {
+"title": "喙脣彩",
+"roman": [
+"tshuì-tûn-tshái"
+],
+"hua": "脣彩"
+},
+"1451": {
+"title": "喙脣膏",
+"roman": [
+"tshuì-tûn-ko"
+],
+"hua": "脣膏"
+},
+"1452": {
+"title": "脣線筆",
+"roman": [
+"tûn-suànn-pit"
+],
+"hua": "脣線筆"
+},
+"1453": {
+"title": "染脣液",
+"roman": [
+"ní-tûn-i̍k"
+],
+"hua": "染脣液"
+},
+"1454": {
+"title": "喙脣膜",
+"roman": [
+"tshuì-tûn-mo̍oh"
+],
+"hua": "脣膜"
+},
+"1455": {
+"title": "胭脂",
+"roman": [
+"ian-tsi"
+],
+"hua": "口紅"
+},
+"1456": {
+"title": "喙脣膏盤",
+"roman": [
+"tshuì-tûn-ko-puânn"
+],
+"hua": "脣膏盤"
+},
+"1457": {
+"title": "喙䫌胭脂",
+"roman": [
+"tshuì-phué ian-tsi"
+],
+"hua": "脣頰霜"
+},
+"1458": {
+"title": "尪仔粉筅",
+"roman": [
+"ang-á-hún-tshíng"
+],
+"hua": "腮紅刷"
+},
+"1459": {
+"title": "尪仔粉盤",
+"roman": [
+"ang-á-hún-puânn"
+],
+"hua": "腮紅盤"
+},
+"1460": {
+"title": "尪仔粉條",
+"roman": [
+"ang-á-hún-tiâu"
+],
+"hua": "腮紅棒"
+},
+"1461": {
+"title": "尪仔粉膏",
+"roman": [
+"ang-á-hún-ko"
+],
+"hua": "腮紅膏"
+},
+"1462": {
+"title": "暗影",
+"roman": [
+"àm-iánn"
+],
+"hua": "陰影"
+},
+"1463": {
+"title": "修容",
+"roman": [
+"siu-iông"
+],
+"hua": "修容"
+},
+"1464": {
+"title": "拍暗影",
+"roman": [
+"phah-àm-iánn"
+],
+"hua": "打陰影"
+},
+"1465": {
+"title": "鼻暗影",
+"roman": [
+"phīnn-àm-iánn"
+],
+"hua": "鼻影"
+},
+"1466": {
+"title": "畫鼻影",
+"roman": [
+"uē-phīnn-iánn"
+],
+"hua": "畫鼻影"
+},
+"1467": {
+"title": "修容條",
+"roman": [
+"siu-iông-tiâu"
+],
+"hua": "修容棒"
+},
+"1468": {
+"title": "修容粉餅",
+"roman": [
+"siu-iông hún-piánn"
+],
+"hua": "修容粉餅"
+},
+"1469": {
+"title": "修容霜",
+"roman": [
+"siu-iông-song"
+],
+"hua": "修容霜"
+},
+"1470": {
+"title": "古銅粉",
+"roman": [
+"kóo-tâng-hún"
+],
+"hua": "古銅粉"
+},
+"1471": {
+"title": "喙䫌骨",
+"roman": [
+"tshuì-phué-kut"
+],
+"hua": "顴骨"
+},
+"1472": {
+"title": "T字部位",
+"roman": [
+"T-jī pōo-uī"
+],
+"hua": "T字部位"
+},
+"1473": {
+"title": "蘋果肌",
+"roman": [
+"phōng-kó-ki"
+],
+"hua": "蘋果肌"
+},
+"1474": {
+"title": "蘋果光",
+"roman": [
+"phōng-kó-kng"
+],
+"hua": "蘋果光"
+},
+"1475": {
+"title": "拍光粉餅",
+"roman": [
+"phah-kng hún-piánn"
+],
+"hua": "打亮粉餅"
+},
+"1476": {
+"title": "拍光條",
+"roman": [
+"phah-kng-tiâu"
+],
+"hua": "打亮棒"
+},
+"1477": {
+"title": "拍光膏",
+"roman": [
+"phah-kng-ko"
+],
+"hua": "打亮膏"
+},
+"1478": {
+"title": "拍光盤",
+"roman": [
+"phah-kng-puânn"
+],
+"hua": "打亮盤"
+},
+"1479": {
+"title": "拍光粉",
+"roman": [
+"phah-kng-hún"
+],
+"hua": "打亮粉"
+},
+"1480": {
+"title": "金粉",
+"roman": [
+"kim-hún"
+],
+"hua": "亮粉"
+},
+"1481": {
+"title": "定妝",
+"roman": [
+"tīng-tsong"
+],
+"hua": "定妝"
+},
+"1482": {
+"title": "膨粉",
+"roman": [
+"phòng-hún"
+],
+"hua": "蜜粉"
+},
+"1483": {
+"title": "膨粉餅",
+"roman": [
+"phòng-hún-piánn"
+],
+"hua": "蜜粉餅"
+},
+"1484": {
+"title": "定妝噴霧",
+"roman": [
+"tīng-tsong phùn-bū"
+],
+"hua": "定妝噴霧"
+},
+"1485": {
+"title": "卸妝",
+"roman": [
+"sià-tsong"
+],
+"hua": "卸妝"
+},
+"1486": {
+"title": "洗面乳",
+"roman": [
+"sé-bīn-jú"
+],
+"hua": "洗面乳"
+},
+"1487": {
+"title": "卸妝油",
+"roman": [
+"sià-tsong-iû"
+],
+"hua": "卸妝油"
+},
+"1488": {
+"title": "卸妝乳",
+"roman": [
+"sià-tsong-jú"
+],
+"hua": "卸妝乳"
+},
+"1489": {
+"title": "卸妝水",
+"roman": [
+"sià-tsong-tsuí"
+],
+"hua": "卸妝水"
+},
+"1490": {
+"title": "吸油面紙",
+"roman": [
+"khip-iû bīn-tsuá"
+],
+"hua": "吸油面紙"
+},
+"1491": {
+"title": "粉刺鋏",
+"roman": [
+"hún-tshì-giap"
+],
+"hua": "粉刺夾"
+},
+"1492": {
+"title": "化妝台",
+"roman": [
+"huà-tsong-tâi"
+],
+"hua": "化妝台"
+},
+"1493": {
+"title": "梳妝台",
+"roman": [
+"se-tsng-tâi",
+"sue-tsng-tâi"
+],
+"hua": "梳妝台"
+},
+"1494": {
+"title": "化妝鏡",
+"roman": [
+"huà-tsong-kiànn"
+],
+"hua": "化妝鏡"
+},
+"1495": {
+"title": "梳妝鏡",
+"roman": [
+"se-tsng-kiànn",
+"sue-tsng-kiànn"
+],
+"hua": "梳妝鏡"
+},
+"1496": {
+"title": "化妝棉",
+"roman": [
+"huà-tsong-mî"
+],
+"hua": "化妝棉"
+},
+"1497": {
+"title": "化妝筅",
+"roman": [
+"huà-tsong-tshíng"
+],
+"hua": "化妝刷具"
+},
+"1498": {
+"title": "筅仔清潔劑",
+"roman": [
+"tshíng-á tshing-kiat-tse"
+],
+"hua": "刷具清潔劑"
+},
+"1499": {
+"title": "目眉筅",
+"roman": [
+"ba̍k-bâi-tshíng"
+],
+"hua": "眉刷"
+},
+"1500": {
+"title": "目睫毛筅",
+"roman": [
+"ba̍k-tsiah-mn̂g-tshíng"
+],
+"hua": "睫毛刷"
+},
+"1501": {
+"title": "趨角筅",
+"roman": [
+"tshu-kak-tshíng"
+],
+"hua": "斜角刷"
+},
+"1502": {
+"title": "平頭筅",
+"roman": [
+"pênn-thâu-tshíng",
+"pînn-thâu-tshíng"
+],
+"hua": "平頭刷"
+},
+"1503": {
+"title": "扇形筅",
+"roman": [
+"sìnn-hîng-tshíng"
+],
+"hua": "扇形刷"
+},
+"1504": {
+"title": "捲螺筅",
+"roman": [
+"kńg-lê-tshíng"
+],
+"hua": "螺旋刷"
+},
+"1505": {
+"title": "海綿筅",
+"roman": [
+"hái-mî-tshíng"
+],
+"hua": "海綿刷"
+},
+"1506": {
+"title": "毛筅",
+"roman": [
+"mn̂g-tshíng"
+],
+"hua": "毛刷"
+},
+"1507": {
+"title": "si-lí-khóng 筅",
+"roman": [
+"si-lí-khóng-tshíng"
+],
+"hua": "矽膠刷"
+},
+"1508": {
+"title": "粉尾筅",
+"roman": [
+"hún-bué-tshíng",
+"hún-bé-tshíng"
+],
+"hua": "餘粉刷"
+},
+"1509": {
+"title": "抾面筅",
+"roman": [
+"khioh-bīn-tshíng"
+],
+"hua": "修飾刷"
+},
+"1510": {
+"title": "崁斑筅",
+"roman": [
+"khàm-pan-tshíng"
+],
+"hua": "遮瑕刷"
+},
+"1511": {
+"title": "拍光筅",
+"roman": [
+"phah-kng-tshíng"
+],
+"hua": "打亮刷"
+},
+"1512": {
+"title": "目墘線筅",
+"roman": [
+"ba̍k-kînn-suànn-tshíng"
+],
+"hua": "眼線刷"
+},
+"1513": {
+"title": "粉底筅",
+"roman": [
+"hún-té-tshíng",
+"hún-tué-tshíng"
+],
+"hua": "粉底刷"
+},
+"1514": {
+"title": "鼻影筅",
+"roman": [
+"phīnn-iánn-tshíng"
+],
+"hua": "鼻影刷"
+},
+"1515": {
+"title": "眼影筅",
+"roman": [
+"gán-iánn-tshíng"
+],
+"hua": "眼影刷"
+},
+"1516": {
+"title": "目彩筅",
+"roman": [
+"ba̍k-tshái-tshíng"
+],
+"hua": "眼影刷"
+},
+"1517": {
+"title": "膨粉筅",
+"roman": [
+"phòng-hún tshíng"
+],
+"hua": "蜜粉刷"
+},
+"1518": {
+"title": "下目箍",
+"roman": [
+"ē-ba̍k-khoo"
+],
+"hua": "臥蠶"
+},
+"1519": {
+"title": "下目蚶",
+"roman": [
+"ē-ba̍k-ham"
+],
+"hua": "眼袋"
+},
+"1520": {
+"title": "目屎溝",
+"roman": [
+"ba̍k-sái-kau"
+],
+"hua": "淚溝"
+},
+"1521": {
+"title": "目睭頭",
+"roman": [
+"ba̍k-tsiu-thâu"
+],
+"hua": "眼頭"
+},
+"1522": {
+"title": "目巡",
+"roman": [
+"ba̍k-sûn"
+],
+"hua": "眼褶"
+},
+"1523": {
+"title": "蒙古巡",
+"roman": [
+"Bông-kóo-sûn"
+],
+"hua": "蒙古褶"
+},
+"1524": {
+"title": "烏目箍",
+"roman": [
+"oo-ba̍k-khoo"
+],
+"hua": "黑眼圈"
+},
+"1525": {
+"title": "目睭蚶蚶",
+"roman": [
+"ba̍k-tsiu ham-ham"
+],
+"hua": "眼睛浮腫"
+},
+"1526": {
+"title": "目箍暗暗",
+"roman": [
+"ba̍k-khoo àm-àm"
+],
+"hua": "眼周暗沈"
+},
+"1527": {
+"title": "粉刺",
+"roman": [
+"hún-tshì"
+],
+"hua": "粉刺"
+},
+"1528": {
+"title": "烏頭粉刺",
+"roman": [
+"oo-thâu hún-tshì"
+],
+"hua": "黑頭粉刺"
+},
+"1529": {
+"title": "毛管空粗",
+"roman": [
+"mn̂g-kńg-khang tshoo"
+],
+"hua": "毛孔粗大"
+},
+"1530": {
+"title": "下頦線",
+"roman": [
+"ē-hâi-suànn"
+],
+"hua": "下顎線"
+},
+"1531": {
+"title": "下頦角",
+"roman": [
+"ē-hâi-kak"
+],
+"hua": "下顎角"
+},
+"1532": {
+"title": "目尾痕",
+"roman": [
+"ba̍k-bué-hûn",
+"ba̍k-bé-hûn"
+],
+"hua": "魚尾紋"
+},
+"1533": {
+"title": "攑頭痕",
+"roman": [
+"gia̍h-thâu-hûn"
+],
+"hua": "抬頭紋"
+},
+"1534": {
+"title": "法令痕",
+"roman": [
+"huat-līng-hûn"
+],
+"hua": "法令紋"
+},
+"1535": {
+"title": "笑痕",
+"roman": [
+"tshiò-hûn"
+],
+"hua": "笑紋"
+},
+"1536": {
+"title": "鼻頭",
+"roman": [
+"phīnn-thâu"
+],
+"hua": "鼻頭"
+},
+"1537": {
+"title": "鼻翼",
+"roman": [
+"phīnn-si̍t"
+],
+"hua": "鼻翼"
+},
+"1538": {
+"title": "鼻腰",
+"roman": [
+"phīnn-io"
+],
+"hua": "鼻山根"
+},
+"1539": {
+"title": "鼻柱",
+"roman": [
+"phīnn-thiāu"
+],
+"hua": "鼻柱"
+},
+"1540": {
+"title": "鼻刀",
+"roman": [
+"phīnn-to"
+],
+"hua": "鼻梁"
+},
+"1541": {
+"title": "鼻仔真稜",
+"roman": [
+"phīnn-á tsin lîng"
+],
+"hua": "鼻子很挺"
+},
+"1542": {
+"title": "保送",
+"roman": [
+"pó-sàng"
+],
+"hua": "保送"
+},
+"1543": {
+"title": "雙殺",
+"roman": [
+"siang-sat"
+],
+"hua": "雙殺（DP）"
+},
+"1544": {
+"title": "三殺",
+"roman": [
+"sam-sat"
+],
+"hua": "三殺"
+},
+"1545": {
+"title": "番",
+"roman": [
+"huan"
+],
+"hua": "棒次（棒球）"
+},
+"1546": {
+"title": "摃",
+"roman": [
+"kòng"
+],
+"hua": "打擊（棒球動詞）"
+},
+"1547": {
+"title": "打擊",
+"roman": [
+"tánn-kik"
+],
+"hua": "打擊（棒球名詞）"
+},
+"1548": {
+"title": "指定打擊",
+"roman": [
+"tsí-tīng-tánn-kik"
+],
+"hua": "指定打擊"
+},
+"1549": {
+"title": "投手",
+"roman": [
+"tâu-tshiú"
+],
+"hua": "投手"
+},
+"1550": {
+"title": "phit-tsiah",
+"roman": [
+"phit-tsiah"
+],
+"hua": "投手"
+},
+"1551": {
+"title": "先發投手",
+"roman": [
+"sian-huat tâu-tshiú"
+],
+"hua": "先發投手"
+},
+"1552": {
+"title": "先發 phit-tsiah",
+"roman": [
+"sian-huat phit-tsiah"
+],
+"hua": "先發投手"
+},
+"1553": {
+"title": "救援投手",
+"roman": [
+"kiù-uān tâu-tshiú"
+],
+"hua": "救援投手"
+},
+"1554": {
+"title": "救援 phit-tsiah",
+"roman": [
+"kiù-uān phit-tsiah"
+],
+"hua": "救援投手"
+},
+"1555": {
+"title": "後援投手",
+"roman": [
+"āu-uān tâu-tshiú"
+],
+"hua": "後援投手"
+},
+"1556": {
+"title": "後援 phit-tsiah",
+"roman": [
+"āu-uān phit-tsiah"
+],
+"hua": "後援投手"
+},
+"1557": {
+"title": "中繼投手",
+"roman": [
+"tiong-kè tâu-tshiú"
+],
+"hua": "中繼投手"
+},
+"1558": {
+"title": "中繼 phit-tsiah",
+"roman": [
+"tiong-kè phit-tsiah"
+],
+"hua": "中繼投手"
+},
+"1559": {
+"title": "捕手",
+"roman": [
+"póo-tshiú"
+],
+"hua": "捕手"
+},
+"1560": {
+"title": "khiá-tsiah",
+"roman": [
+"khiá-tsiah"
+],
+"hua": "捕手"
+},
+"1561": {
+"title": "野手",
+"roman": [
+"iá-tshiú"
+],
+"hua": "野手"
+},
+"1562": {
+"title": "外野手",
+"roman": [
+"guā-iá-tshiú"
+],
+"hua": "外野手"
+},
+"1563": {
+"title": "中外野手",
+"roman": [
+"tiong-guā-iá-tshiú"
+],
+"hua": "中外野手"
+},
+"1564": {
+"title": "siàn-tah",
+"roman": [
+"siàn-tah"
+],
+"hua": "中外野手"
+},
+"1565": {
+"title": "正外野手",
+"roman": [
+"tsiànn-guā-iá-tshiú"
+],
+"hua": "右外野手"
+},
+"1566": {
+"title": "lài-tooh",
+"roman": [
+"lài-tooh"
+],
+"hua": "右外野手"
+},
+"1567": {
+"title": "倒外野手",
+"roman": [
+"tò-guā-iá-tshiú"
+],
+"hua": "左外野手"
+},
+"1568": {
+"title": "lè-hù-tooh",
+"roman": [
+"lè-hù-tooh"
+],
+"hua": "左外野手"
+},
+"1569": {
+"title": "內野",
+"roman": [
+"lāi-iá"
+],
+"hua": "內野"
+},
+"1570": {
+"title": "外野",
+"roman": [
+"guā-iá"
+],
+"hua": "外野"
+},
+"1571": {
+"title": "盜壘",
+"roman": [
+"tō-luí"
+],
+"hua": "盜壘"
+},
+"1572": {
+"title": "敨結賽制",
+"roman": [
+"tháu-kat-sài-tsè"
+],
+"hua": "突破僵局制"
+},
+"1573": {
+"title": "雙響炮",
+"roman": [
+"siang-hiáng-phàu"
+],
+"hua": "雙響炮"
+},
+"1574": {
+"title": "指定讓渡",
+"roman": [
+"tsí-tīng jiōng-tōo",
+"tsí-tīng liōng-tōo"
+],
+"hua": "指定讓渡"
+},
+"1575": {
+"title": "hoo-mú-láng",
+"roman": [
+"hoo-mú-láng"
+],
+"hua": "全壘打"
+},
+"1576": {
+"title": "全壘打",
+"roman": [
+"tsuân-luí-tánn"
+],
+"hua": "全壘打"
+},
+"1577": {
+"title": "a̋m-phái-ah",
+"roman": [
+"a̋m-phái-ah"
+],
+"hua": "裁判（棒球）"
+},
+"1578": {
+"title": "裁判",
+"roman": [
+"tshâi-phuànn"
+],
+"hua": "裁判"
+},
+"1579": {
+"title": "海豬泅",
+"roman": [
+"hái-ti-siû"
+],
+"hua": "蝶式、蝶泳"
+},
+"1580": {
+"title": "蝶仔泅",
+"roman": [
+"ia̍h-á-siû"
+],
+"hua": "蝶式、蝶泳"
+},
+"1581": {
+"title": "掠篙泅",
+"roman": [
+"lia̍h-ko-siû"
+],
+"hua": "自由式、捷泳"
+},
+"1582": {
+"title": "水雞泅",
+"roman": [
+"tsuí-ke-siû"
+],
+"hua": "蛙式、蛙泳"
+},
+"1583": {
+"title": "四跤仔泅",
+"roman": [
+"sì-kha-á-siû"
+],
+"hua": "蛙式、蛙泳"
+},
+"1584": {
+"title": "坦笑泅",
+"roman": [
+"thán-tshiò-siû"
+],
+"hua": "仰式、仰泳"
+},
+"1585": {
+"title": "觸身球",
+"roman": [
+"tshiok-sin-kiû"
+],
+"hua": "觸身球"
+},
+"1586": {
+"title": "安打",
+"roman": [
+"an-tánn"
+],
+"hua": "安打"
+},
+"1587": {
+"title": "上壘",
+"roman": [
+"tsiūnn-luí"
+],
+"hua": "上壘"
+},
+"1588": {
+"title": "bat-tah",
+"roman": [
+"bat-tah"
+],
+"hua": "打擊者"
+},
+"1589": {
+"title": "打擊者",
+"roman": [
+"tánn-kik-tsiá"
+],
+"hua": "打擊者"
+},
+"1590": {
+"title": "huá-sū-tooh",
+"roman": [
+"huá-sū-tooh"
+],
+"hua": "一壘手"
+},
+"1591": {
+"title": "一壘手",
+"roman": [
+"it-luí-tshiú"
+],
+"hua": "一壘手"
+},
+"1592": {
+"title": "se-khàn-tooh",
+"roman": [
+"se-khàn-tooh"
+],
+"hua": "二壘手"
+},
+"1593": {
+"title": "二壘手",
+"roman": [
+"jī-luí-tshiú",
+"lī-luí-tshiú"
+],
+"hua": "二壘手"
+},
+"1594": {
+"title": "sà-tooh",
+"roman": [
+"sà-tooh"
+],
+"hua": "三壘手"
+},
+"1595": {
+"title": "三壘手",
+"roman": [
+"sann-luí-tshiú"
+],
+"hua": "三壘手"
+},
+"1596": {
+"title": "siò-tooh",
+"roman": [
+"siò-tooh"
+],
+"hua": "游擊手"
+},
+"1597": {
+"title": "游擊手",
+"roman": [
+"iû-kik-tshiú"
+],
+"hua": "游擊手"
+},
+"1598": {
+"title": "bat-tah",
+"roman": [
+"bat-tah"
+],
+"hua": "球棒（棒球）"
+},
+"1599": {
+"title": "壘包",
+"roman": [
+"luí-pau"
+],
+"hua": "壘包"
+},
+"1600": {
+"title": "段位",
+"roman": [
+"tuānn-uī"
+],
+"hua": "段位"
+},
+"1601": {
+"title": "三分球",
+"roman": [
+"sann-hun-kiû"
+],
+"hua": "三分球"
+},
+"1602": {
+"title": "罰球",
+"roman": [
+"hua̍t-kiû"
+],
+"hua": "罰球"
+},
+"1603": {
+"title": "弓咧",
+"roman": [
+"king--leh"
+],
+"hua": "僵持"
+},
+"1604": {
+"title": "灌籃",
+"roman": [
+"kuàn-nâ"
+],
+"hua": "灌籃"
+},
+"1605": {
+"title": "上籃",
+"roman": [
+"tsiūnn-nâ"
+],
+"hua": "上籃"
+},
+"1606": {
+"title": "摖板球",
+"roman": [
+"tshè-pán-kiû"
+],
+"hua": "擦板球"
+},
+"1607": {
+"title": "空心球",
+"roman": [
+"khang-sim-kiû"
+],
+"hua": "空心球"
+},
+"1608": {
+"title": "切入",
+"roman": [
+"tshiat--ji̍p",
+"tshiat--li̍p"
+],
+"hua": "切入"
+},
+"1609": {
+"title": "運球",
+"roman": [
+"ūn-kiû"
+],
+"hua": "運球"
+},
+"1610": {
+"title": "政治分贓",
+"roman": [
+"tsìng-tī pun-tsng"
+],
+"hua": "政治分贓"
+},
+"1611": {
+"title": "bàng-gà",
+"roman": [
+"bàng-gà"
+],
+"hua": "動畫"
+},
+"1612": {
+"title": "藍光光碟",
+"roman": [
+"nâ-kng kong-tia̍p",
+"nâ-kng kng-tia̍p"
+],
+"hua": "藍光光碟"
+},
+"1613": {
+"title": "mî-im",
+"roman": [
+"mî-im"
+],
+"hua": "迷因"
+},
+"1614": {
+"title": "可送（麭）",
+"roman": [
+"khó-sòng(-pháng)"
+],
+"hua": "可頌麵包"
+},
+"1615": {
+"title": "倖存者",
+"roman": [
+"hīng-tsûn-tsiá"
+],
+"hua": "倖存者"
+},
+"1616": {
+"title": "離岸流",
+"roman": [
+"lī-huānn-lâu"
+],
+"hua": "離岸流"
+},
+"1617": {
+"title": "沿岸流",
+"roman": [
+"iân-huānn-lâu"
+],
+"hua": "沿岸流"
+},
+"1618": {
+"title": "海水浴場",
+"roman": [
+"hái-tsuí i̍k-tiûnn"
+],
+"hua": "海水浴場"
+},
+"1619": {
+"title": "衝湧",
+"roman": [
+"tshiong-íng"
+],
+"hua": "衝浪"
+},
+"1620": {
+"title": "緩刑",
+"roman": [
+"uān-hîng"
+],
+"hua": "緩刑"
+},
+"1621": {
+"title": "寄罪",
+"roman": [
+"kià-tsuē"
+],
+"hua": "緩刑"
+},
+"1622": {
+"title": "剪輯",
+"roman": [
+"tsián-tsi̍p"
+],
+"hua": "剪輯"
+},
+"1623": {
+"title": "剪接",
+"roman": [
+"tsián-tsiap"
+],
+"hua": "剪接"
+},
+"1624": {
+"title": "精華剪輯",
+"roman": [
+"tsing-huâ tsián-tsi̍p"
+],
+"hua": "精華剪輯"
+},
+"1625": {
+"title": "精華帶",
+"roman": [
+"tsing-huâ-tuà"
+],
+"hua": "精華帶"
+},
+"1626": {
+"title": "直播",
+"roman": [
+"ti̍t-pò"
+],
+"hua": "直播"
+},
+"1627": {
+"title": "重播",
+"roman": [
+"tîng-pò"
+],
+"hua": "重播"
+},
+"1628": {
+"title": "早鳥",
+"roman": [
+"tsá-niáu"
+],
+"hua": "早鳥"
+},
+"1629": {
+"title": "壯遊",
+"roman": [
+"tsōng-iû"
+],
+"hua": "壯遊"
+},
+"1630": {
+"title": "漚查埔",
+"roman": [
+"àu-tsa-poo"
+],
+"hua": "渣男"
+},
+"1631": {
+"title": "暖男",
+"roman": [
+"luán-lâm"
+],
+"hua": "暖男"
+},
+"1632": {
+"title": "脫單",
+"roman": [
+"thuat-tuann"
+],
+"hua": "脫單"
+},
+"1633": {
+"title": "展好額",
+"roman": [
+"tián-hó-gia̍h"
+],
+"hua": "炫富"
+},
+"1634": {
+"title": "焦距",
+"roman": [
+"tsiau-kī",
+"tsiau-kū"
+],
+"hua": "焦距"
+},
+"1635": {
+"title": "司康",
+"roman": [
+"sir-kóng",
+"su-kóng"
+],
+"hua": "司康"
+},
+"1636": {
+"title": "厚肉植物",
+"roman": [
+"kāu-bah si̍t-bu̍t"
+],
+"hua": "多肉植物"
+},
+"1637": {
+"title": "遠近法",
+"roman": [
+"hn̄g-kīn-huat",
+"hn̄g-kūn-huat"
+],
+"hua": "遠近法"
+},
+"1638": {
+"title": "透視畫法",
+"roman": [
+"thàu-sī uē-huat",
+"thàu-sī uī-huat"
+],
+"hua": "透視畫法"
+},
+"1639": {
+"title": "電子支付",
+"roman": [
+"tiān-tsú tsi-hù"
+],
+"hua": "電子支付"
+},
+"1640": {
+"title": "滑輪搝落",
+"roman": [
+"ku̍t-lián giú-lo̍h",
+"ku̍t-lián khiú-lo̍h"
+],
+"hua": "滑輪下拉"
+},
+"1641": {
+"title": "不織布",
+"roman": [
+"put-tsit-pòo"
+],
+"hua": "不織布"
+},
+"1642": {
+"title": "天光之暝",
+"roman": [
+"Thinn Kng tsi Mê",
+"Thinn Kng tsi Mî"
+],
+"hua": "白晝之夜"
+},
+"1643": {
+"title": "地板動作",
+"roman": [
+"tē-pán tōng-tsok",
+"tuē-pán tōng-tsok"
+],
+"hua": "地板動作"
+},
+"1644": {
+"title": "掠龍椅",
+"roman": [
+"lia̍h-lîng-í"
+],
+"hua": "按摩椅"
+},
+"1645": {
+"title": "心血管病",
+"roman": [
+"sim-hueh-kńg-pēnn",
+"sim-huih-kńg-pīnn"
+],
+"hua": "心血管疾病"
+},
+"1646": {
+"title": "心輔狗",
+"roman": [
+"sim-hú-káu"
+],
+"hua": "心輔犬"
+},
+"1647": {
+"title": "墜機",
+"roman": [
+"tuī-ki"
+],
+"hua": "墜機"
+},
+"1648": {
+"title": "失事",
+"roman": [
+"sit-sū"
+],
+"hua": "失事"
+},
+"1649": {
+"title": "𢯾枕",
+"roman": [
+"mooh-tsím"
+],
+"hua": "抱枕"
+},
+"1650": {
+"title": "並枕",
+"roman": [
+"phīng-tsím"
+],
+"hua": "靠枕"
+},
+"1651": {
+"title": "水螅",
+"roman": [
+"tsuí-sik"
+],
+"hua": "水螅"
+},
+"1652": {
+"title": "快樂野球",
+"roman": [
+"khuài-lo̍k iá-kiû"
+],
+"hua": "樂樂棒球"
+},
+"1653": {
+"title": "快樂棒球",
+"roman": [
+"khuài-lo̍k pāng-kiû"
+],
+"hua": "樂樂棒球"
+},
+"1654": {
+"title": "隱形目鏡",
+"roman": [
+"ún-hîng ba̍k-kiànn"
+],
+"hua": "隱形眼鏡"
+},
+"1655": {
+"title": "基因改造",
+"roman": [
+"ki-in kái-tsò"
+],
+"hua": "基因改造"
+},
+"1656": {
+"title": "無政府主義",
+"roman": [
+"bô-tsìng-hú tsú-gī"
+],
+"hua": "無政府主義"
+},
+"1657": {
+"title": "人本設計",
+"roman": [
+"jîn-pún siat-kè",
+"lîn-pún siat-kè"
+],
+"hua": "人本設計"
+},
+"1658": {
+"title": "阻尼",
+"roman": [
+"tsóo-nî",
+"tsóo-lî"
+],
+"hua": "阻尼"
+},
+"1659": {
+"title": "駐波",
+"roman": [
+"tsù-pho"
+],
+"hua": "駐波"
+},
+"1660": {
+"title": "捘卵機",
+"roman": [
+"tsūn-nn̄g-ki"
+],
+"hua": "扭蛋機"
+},
+"1661": {
+"title": "翕貼機",
+"roman": [
+"hip-tah-ki"
+],
+"hua": "拍貼機"
+},
+"1662": {
+"title": "吊熨機",
+"roman": [
+"tiàu-ut-ki"
+],
+"hua": "掛燙機"
+},
+"1663": {
+"title": "奕跤",
+"roman": [
+"ī-kha"
+],
+"hua": "玩家"
+},
+"1664": {
+"title": "奕手",
+"roman": [
+"ī-tshiú"
+],
+"hua": "玩家"
+},
+"1665": {
+"title": "膽固醇",
+"roman": [
+"tánn-kòo-sûn"
+],
+"hua": "膽固醇"
+},
+"1666": {
+"title": "血油",
+"roman": [
+"hueh-iû",
+"huih-iû"
+],
+"hua": "膽固醇"
+},
+"1667": {
+"title": "筆記型電腦",
+"roman": [
+"pit-kì-hîng tiān-náu"
+],
+"hua": "筆記型電腦"
+},
+"1668": {
+"title": "觸控螢幕",
+"roman": [
+"tshiok-khòng îng-bōo"
+],
+"hua": "觸控螢幕"
+},
+"1669": {
+"title": "螢幕",
+"roman": [
+"îng-bōo"
+],
+"hua": "螢幕"
+},
+"1670": {
+"title": "滑鼠",
+"roman": [
+"ku̍t-tshí",
+"ku̍t-tshú"
+],
+"hua": "滑鼠"
+},
+"1671": {
+"title": "電腦鼠",
+"roman": [
+"tiān-náu-tshí",
+"tiān-náu-tshú"
+],
+"hua": "滑鼠"
+},
+"1672": {
+"title": "鳥鼠仔",
+"roman": [
+"niáu-tshí-á",
+"niáu-tshú-á"
+],
+"hua": "滑鼠"
+},
+"1673": {
+"title": "無線滑鼠",
+"roman": [
+"bô-suànn ku̍t-tshí",
+"bô-suànn ku̍t-tshú"
+],
+"hua": "無線滑鼠"
+},
+"1674": {
+"title": "無線電腦鼠",
+"roman": [
+"bô-suànn tiān-náu-tshí",
+"bô-suànn tiān-náu-tshú"
+],
+"hua": "無線滑鼠"
+},
+"1675": {
+"title": "無線鳥鼠仔",
+"roman": [
+"bô-suànn niáu-tshí-á",
+"bô-suànn niáu-tshú-á"
+],
+"hua": "無線滑鼠"
+},
+"1676": {
+"title": "倒子",
+"roman": [
+"tò-jí",
+"tò-lí"
+],
+"hua": "左鍵（滑鼠）"
+},
+"1677": {
+"title": "正子",
+"roman": [
+"tsiànn-jí",
+"tsiànn-lí"
+],
+"hua": "右鍵（滑鼠）"
+},
+"1678": {
+"title": "中子",
+"roman": [
+"tiong-jí",
+"tiong-lí"
+],
+"hua": "中鍵（滑鼠）"
+},
+"1679": {
+"title": "滾輪",
+"roman": [
+"kún-lûn"
+],
+"hua": "滾輪（滑鼠）"
+},
+"1680": {
+"title": "游標",
+"roman": [
+"iû-piau",
+"iû-phiau"
+],
+"hua": "游標"
+},
+"1681": {
+"title": "文字游標",
+"roman": [
+"bûn-jī iû-piau",
+"bûn-lī iû-phiau"
+],
+"hua": "文字游標"
+},
+"1682": {
+"title": "齒盤",
+"roman": [
+"khí-puânn"
+],
+"hua": "鍵盤"
+},
+"1683": {
+"title": "無線齒盤",
+"roman": [
+"bô-suànn khí-puânn"
+],
+"hua": "無線鍵盤"
+},
+"1684": {
+"title": "螢幕更新率",
+"roman": [
+"îng-bōo king-sin-lu̍t"
+],
+"hua": "螢幕更新率"
+},
+"1685": {
+"title": "桌面背景",
+"roman": [
+"toh-bīn puē-kíng"
+],
+"hua": "桌布、背景"
+},
+"1686": {
+"title": "解析度",
+"roman": [
+"kái-sik-tōo"
+],
+"hua": "解析度"
+},
+"1687": {
+"title": "畫質",
+"roman": [
+"uē-tsit",
+"uī-tsit"
+],
+"hua": "畫質"
+},
+"1688": {
+"title": "畫素",
+"roman": [
+"uē-sòo",
+"uī-sòo"
+],
+"hua": "像素、畫素"
+},
+"1689": {
+"title": "分頁",
+"roman": [
+"hun-ia̍h"
+],
+"hua": "分頁"
+},
+"1690": {
+"title": "視窗",
+"roman": [
+"sī-thang"
+],
+"hua": "視窗"
+},
+"1691": {
+"title": "彈出式視窗",
+"roman": [
+"tuânn-tshut-sik sī-thang"
+],
+"hua": "彈出式視窗"
+},
+"1692": {
+"title": "書籤",
+"roman": [
+"su-tshiam",
+"tsu-tshiam"
+],
+"hua": "書籤（瀏覽器）"
+},
+"1693": {
+"title": "擴充功能",
+"roman": [
+"khok-tshiong kong-lîng"
+],
+"hua": "擴充功能"
+},
+"1694": {
+"title": "附加功能",
+"roman": [
+"hù-ka kong-lîng",
+"hū-ka kong-lîng"
+],
+"hua": "附加功能"
+},
+"1695": {
+"title": "外掛程式",
+"roman": [
+"guā-kuà tîng-sik",
+"guā-kuà thîng-sik"
+],
+"hua": "外掛程式"
+},
+"1696": {
+"title": "應用程式",
+"roman": [
+"ìng-iōng tîng-sik",
+"ìng-iōng thîng-sik"
+],
+"hua": "應用程式"
+},
+"1697": {
+"title": "後設資料",
+"roman": [
+"āu-siat tsu-liāu"
+],
+"hua": "後設資料"
+},
+"1698": {
+"title": "啟用",
+"roman": [
+"khé-iōng"
+],
+"hua": "啟用"
+},
+"1699": {
+"title": "驗證碼",
+"roman": [
+"giām-tsìng-bé"
+],
+"hua": "驗證碼"
+},
+"1700": {
+"title": "條碼",
+"roman": [
+"tiâu-bé"
+],
+"hua": "條碼"
+},
+"1701": {
+"title": "行動條碼",
+"roman": [
+"hîng-tōng tiâu-bé"
+],
+"hua": "行動條碼"
+},
+"1702": {
+"title": "載具",
+"roman": [
+"tsài-kū",
+"tsài-khū"
+],
+"hua": "載具"
+},
+"1703": {
+"title": "重整理",
+"roman": [
+"tîng tsíng-lí"
+],
+"hua": "重新整理"
+},
+"1704": {
+"title": "更新",
+"roman": [
+"king-sin"
+],
+"hua": "更新"
+},
+"1705": {
+"title": "記錄檔",
+"roman": [
+"kì-lo̍k-tóng",
+"kì-lio̍k-tòng"
+],
+"hua": "日誌、記錄檔、log"
+},
+"1706": {
+"title": "lòo-kerh",
+"roman": [
+"lòo-kerh"
+],
+"hua": "日誌、記錄檔、log"
+},
+"1707": {
+"title": "口座",
+"roman": [
+"kháu-tsō"
+],
+"hua": "帳號"
+},
+"1708": {
+"title": "密碼",
+"roman": [
+"bi̍t-bé"
+],
+"hua": "密碼"
+},
+"1709": {
+"title": "暗碼",
+"roman": [
+"àm-bé"
+],
+"hua": "密碼"
+},
+"1710": {
+"title": "同步",
+"roman": [
+"tông-pōo"
+],
+"hua": "同步"
+},
+"1711": {
+"title": "協作",
+"roman": [
+"hia̍p-tsok"
+],
+"hua": "協作"
+},
+"1712": {
+"title": "雲端硬碟",
+"roman": [
+"hûn-tuan ngē-tia̍p",
+"hûn-tuan ngī-tia̍p"
+],
+"hua": "雲端硬碟"
+},
+"1713": {
+"title": "雲端 há-ti",
+"roman": [
+"hûn-tuan há-ti"
+],
+"hua": "雲端硬碟"
+},
+"1714": {
+"title": "隨身碟",
+"roman": [
+"suî-sin-tia̍p"
+],
+"hua": "隨身碟"
+},
+"1715": {
+"title": "資料庫",
+"roman": [
+"tsu-liāu-khòo"
+],
+"hua": "資料庫"
+},
+"1716": {
+"title": "大數據",
+"roman": [
+"tuā sòo-kì",
+"tuā sòo-kù"
+],
+"hua": "大數據"
+},
+"1717": {
+"title": "搜揣 ia̋n-jín",
+"roman": [
+"tshiau-tshuē ia̋n-jín",
+"tshiau-tshē ia̋n-jín"
+],
+"hua": "搜尋引擎"
+},
+"1718": {
+"title": "社群網站",
+"roman": [
+"siā-kûn bāng-tsām"
+],
+"hua": "社群網站"
+},
+"1719": {
+"title": "社群平台",
+"roman": [
+"siā-kûn pênn-tâi",
+"siā-kûn pînn-tâi"
+],
+"hua": "社群平台"
+},
+"1720": {
+"title": "鉼頂",
+"roman": [
+"pín-tíng"
+],
+"hua": "置頂"
+},
+"1721": {
+"title": "刪除",
+"roman": [
+"san-tû",
+"san-tî"
+],
+"hua": "刪除"
+},
+"1722": {
+"title": "刣掉",
+"roman": [
+"thâi-tiāu"
+],
+"hua": "刪除"
+},
+"1723": {
+"title": "鉸落來",
+"roman": [
+"ka--lo̍h-lâi"
+],
+"hua": "剪下"
+},
+"1724": {
+"title": "複製",
+"roman": [
+"ho̍k-tsè"
+],
+"hua": "複製"
+},
+"1725": {
+"title": "khóo-pih",
+"roman": [
+"khóo-pih"
+],
+"hua": "複製"
+},
+"1726": {
+"title": "貼起去",
+"roman": [
+"tah--khí-khì"
+],
+"hua": "貼上"
+},
+"1727": {
+"title": "剪貼簿",
+"roman": [
+"tsián-tah-phōo"
+],
+"hua": "剪貼簿"
+},
+"1728": {
+"title": "無痕模式",
+"roman": [
+"bô-hûn bôo-sik"
+],
+"hua": "無痕模式"
+},
+"1729": {
+"title": "揤鈕",
+"roman": [
+"tshi̍h-liú"
+],
+"hua": "按鈕（網頁）"
+},
+"1730": {
+"title": "點落式選單",
+"roman": [
+"tiám-lo̍h-sik suán-tuann"
+],
+"hua": "下拉式選單"
+},
+"1731": {
+"title": "確認框",
+"roman": [
+"khak-jīn-khing",
+"khak-līn-khing"
+],
+"hua": "核取框"
+},
+"1732": {
+"title": "多選框",
+"roman": [
+"to-suán-khing"
+],
+"hua": "多選框"
+},
+"1733": {
+"title": "心絲蟲",
+"roman": [
+"sim-si-thâng"
+],
+"hua": "心絲蟲"
+},
+"1734": {
+"title": "頷箍",
+"roman": [
+"ām-khoo"
+],
+"hua": "項圈"
+},
+"1735": {
+"title": "弄貓枝",
+"roman": [
+"lāng-niau-ki"
+],
+"hua": "逗貓棒"
+},
+"1736": {
+"title": "輻射冷卻",
+"roman": [
+"hok-siā líng-khiok"
+],
+"hua": "輻射冷卻"
+},
+"1737": {
+"title": "厚藻鹽",
+"roman": [
+"kāu-tsó-iâm"
+],
+"hua": "厚藻鹽"
+},
+"1738": {
+"title": "米泔豆油膏",
+"roman": [
+"bí-ám tāu-iû-ko"
+],
+"hua": "米粒醬油"
+},
+"1739": {
+"title": "甕底油",
+"roman": [
+"àng-té-iû"
+],
+"hua": "壺底油"
+},
+"1740": {
+"title": "鈕仔餅",
+"roman": [
+"liú-á-piánn"
+],
+"hua": "鈕扣餅乾"
+},
+"1741": {
+"title": "老茶",
+"roman": [
+"lāu-tê"
+],
+"hua": "老茶"
+},
+"1742": {
+"title": "金璇王梨",
+"roman": [
+"kim-suān ông-lâi"
+],
+"hua": "金鑽鳳梨"
+},
+"1743": {
+"title": "閹殘",
+"roman": [
+"iam-tsân"
+],
+"hua": "結紮"
+},
+"1744": {
+"title": "開關",
+"roman": [
+"khai-kuan"
+],
+"hua": "開關元件（網頁）"
+},
+"1745": {
+"title": "單選鈕",
+"roman": [
+"tan-suán-liú"
+],
+"hua": "單選鈕"
+},
+"1746": {
+"title": "表單",
+"roman": [
+"pió-tuann"
+],
+"hua": "表單"
+},
+"1747": {
+"title": "輸入欄",
+"roman": [
+"su-ji̍p-nuâ",
+"su-li̍p-nuâ"
+],
+"hua": "輸入欄"
+},
+"1748": {
+"title": "布林值",
+"roman": [
+"Pòo-lîm-ta̍t"
+],
+"hua": "布林值"
+},
+"1749": {
+"title": "真假值",
+"roman": [
+"tsin-ké-ta̍t"
+],
+"hua": "真假值"
+},
+"1750": {
+"title": "揀色器",
+"roman": [
+"kíng-sik-khì"
+],
+"hua": "檢色器"
+},
+"1751": {
+"title": "拖",
+"roman": [
+"thua"
+],
+"hua": "拖曳"
+},
+"1752": {
+"title": "拖選",
+"roman": [
+"thua-suán"
+],
+"hua": "拖曳選取"
+},
+"1753": {
+"title": "滑鼠停留",
+"roman": [
+"ku̍t-tshí thîng-liû",
+"ku̍t-tshú thîng-liû"
+],
+"hua": "滑鼠懸停"
+},
+"1754": {
+"title": "點選",
+"roman": [
+"tiám-suán"
+],
+"hua": "點選"
+},
+"1755": {
+"title": "點揤",
+"roman": [
+"tiám-tshi̍h"
+],
+"hua": "點擊"
+},
+"1756": {
+"title": "點",
+"roman": [
+"tiám"
+],
+"hua": "觸碰"
+},
+"1757": {
+"title": "揤兩下",
+"roman": [
+"tshi̍h-nn̄g-ē"
+],
+"hua": "雙重點擊"
+},
+"1758": {
+"title": "捲",
+"roman": [
+"kńg"
+],
+"hua": "捲動"
+},
+"1759": {
+"title": "捲條",
+"roman": [
+"kńg-tiâu"
+],
+"hua": "捲動條、卷軸"
+},
+"1760": {
+"title": "連結",
+"roman": [
+"liân-kiat"
+],
+"hua": "連結"
+},
+"1761": {
+"title": "網址",
+"roman": [
+"bāng-tsí"
+],
+"hua": "網址"
+},
+"1762": {
+"title": "tōo-né",
+"roman": [
+"tōo-né"
+],
+"hua": "抖內"
+},
+"1763": {
+"title": "寄付",
+"roman": [
+"kià-hù"
+],
+"hua": "捐款"
+},
+"1764": {
+"title": "贊助",
+"roman": [
+"tsàn-tsōo"
+],
+"hua": "贊助"
+},
+"1765": {
+"title": "水平分隔線",
+"roman": [
+"tsuí-pîng hun-keh-suànn",
+"tsuí-pênn hun-keh-suànn",
+"tsuí-pînn hun-keh-suànn"
+],
+"hua": "水平分隔線"
+},
+"1766": {
+"title": "標題",
+"roman": [
+"piau-tê",
+"piau-tuê",
+"phiau-tê",
+"phiau-tuê"
+],
+"hua": "標題"
+},
+"1767": {
+"title": "內文",
+"roman": [
+"lāi-bûn"
+],
+"hua": "內文"
+},
+"1768": {
+"title": "段落",
+"roman": [
+"tuānn-lo̍h"
+],
+"hua": "段落"
+},
+"1769": {
+"title": "大寫",
+"roman": [
+"tuā-siá"
+],
+"hua": "大寫"
+},
+"1770": {
+"title": "小寫",
+"roman": [
+"sió-siá"
+],
+"hua": "小寫"
+},
+"1771": {
+"title": "文字樣式",
+"roman": [
+"bûn-jī iūnn-sik",
+"bûn-lī iūnn-sik"
+],
+"hua": "文字樣式"
+},
+"1772": {
+"title": "模板",
+"roman": [
+"bôo-pán"
+],
+"hua": "模板"
+},
+"1773": {
+"title": "設定",
+"roman": [
+"siat-tīng"
+],
+"hua": "設定"
+},
+"1774": {
+"title": "偏好設定",
+"roman": [
+"phian-hònn siat-tīng"
+],
+"hua": "偏好設定"
+},
+"1775": {
+"title": "組態設定",
+"roman": [
+"tsoo-thài siat-tīng"
+],
+"hua": "組態設定"
+},
+"1776": {
+"title": "選項",
+"roman": [
+"suán-hāng"
+],
+"hua": "選項"
+},
+"1777": {
+"title": "授權",
+"roman": [
+"siū-khuân"
+],
+"hua": "授權"
+},
+"1778": {
+"title": "授權鎖匙",
+"roman": [
+"siū-khuân só-sî"
+],
+"hua": "授權金鑰"
+},
+"1779": {
+"title": "觸控板",
+"roman": [
+"tshiok-khòng-pán"
+],
+"hua": "觸控板"
+},
+"1780": {
+"title": "畫圖板",
+"roman": [
+"uē-tôo-pán",
+"uī-tôo-pán"
+],
+"hua": "繪圖板"
+},
+"1781": {
+"title": "預覽",
+"roman": [
+"ī-lám",
+"ū-lám"
+],
+"hua": "預覽"
+},
+"1782": {
+"title": "壓縮檔",
+"roman": [
+"ap-sok-tóng",
+"ap-sok-tòng"
+],
+"hua": "壓縮檔"
+},
+"1783": {
+"title": "正子選單",
+"roman": [
+"tsiànn-jí suán-tuann",
+"tsiànn-lí suán-tuann"
+],
+"hua": "右鍵選單"
+},
+"1784": {
+"title": "巨集",
+"roman": [
+"kī-tsi̍p",
+"kū-tsi̍p"
+],
+"hua": "巨集"
+},
+"1785": {
+"title": "巨集齒",
+"roman": [
+"kī-tsi̍p-khí",
+"kū-tsi̍p-khí"
+],
+"hua": "巨集鍵"
+},
+"1786": {
+"title": "功能齒",
+"roman": [
+"kong-lîng-khí"
+],
+"hua": "功能鍵"
+},
+"1787": {
+"title": "組合齒",
+"roman": [
+"tsoo-ha̍p-khí"
+],
+"hua": "組合鍵"
+},
+"1788": {
+"title": "介面",
+"roman": [
+"kài-bīn"
+],
+"hua": "介面"
+},
+"1789": {
+"title": "圖形化介面",
+"roman": [
+"tôo-hîng-huà kài-bīn"
+],
+"hua": "圖形化介面"
+},
+"1790": {
+"title": "論壇",
+"roman": [
+"lūn-tuânn"
+],
+"hua": "論壇"
+},
+"1791": {
+"title": "討論區",
+"roman": [
+"thó-lūn-khu"
+],
+"hua": "討論區"
+},
+"1792": {
+"title": "篩選",
+"roman": [
+"thai-suán"
+],
+"hua": "篩選"
+},
+"1793": {
+"title": "過濾",
+"roman": [
+"kuè-lī",
+"kè-lū"
+],
+"hua": "過濾"
+},
+"1794": {
+"title": "麭幼仔導覽",
+"roman": [
+"pháng-iù-á tō-lám"
+],
+"hua": "麵包屑導覽"
+},
+"1795": {
+"title": "導覽列",
+"roman": [
+"tō-lám-lia̍t"
+],
+"hua": "導覽列"
+},
+"1796": {
+"title": "三線選單",
+"roman": [
+"sann-suànn suán-tuann"
+],
+"hua": "漢堡選單"
+},
+"1797": {
+"title": "工具列",
+"roman": [
+"kang-kū-lia̍t",
+"kang-khū-lia̍t"
+],
+"hua": "工具列"
+},
+"1798": {
+"title": "圖示",
+"roman": [
+"tôo-sī"
+],
+"hua": "圖示"
+},
+"1799": {
+"title": "載入",
+"roman": [
+"tsài-ji̍p",
+"tsài-li̍p"
+],
+"hua": "載入"
+},
+"1800": {
+"title": "lóo",
+"roman": [
+"lóo"
+],
+"hua": "載入"
+},
+"1801": {
+"title": "載入中",
+"roman": [
+"tsài-ji̍p-tiong",
+"tsài-li̍p-tiong"
+],
+"hua": "載入中"
+},
+"1802": {
+"title": "lóo-tìng",
+"roman": [
+"lóo-tìng"
+],
+"hua": "載入中"
+},
+"1803": {
+"title": "重載入",
+"roman": [
+"tîng tsài-ji̍p"
+],
+"hua": "重新載入"
+},
+"1804": {
+"title": "luī-lóo",
+"roman": [
+"luī-lóo"
+],
+"hua": "重新載入"
+},
+"1805": {
+"title": "讀取",
+"roman": [
+"tho̍k-tshú",
+"tho̍k-tshí"
+],
+"hua": "讀取"
+},
+"1806": {
+"title": "táng-lóo",
+"roman": [
+"táng-lóo"
+],
+"hua": "下載"
+},
+"1807": {
+"title": "掠",
+"roman": [
+"lia̍h"
+],
+"hua": "下載"
+},
+"1808": {
+"title": "下載",
+"roman": [
+"hā-tsài"
+],
+"hua": "下載"
+},
+"1809": {
+"title": "勼排",
+"roman": [
+"kiu-pâi"
+],
+"hua": "縮排"
+},
+"1810": {
+"title": "快速齒",
+"roman": [
+"khuài-sok-khí"
+],
+"hua": "快捷鍵"
+},
+"1811": {
+"title": "熱齒",
+"roman": [
+"jia̍t-khí"
+],
+"hua": "熱鍵"
+},
+"1812": {
+"title": "訂閱制",
+"roman": [
+"tīng-ua̍t-tsè"
+],
+"hua": "訂閱制"
+},
+"1813": {
+"title": "提示詞",
+"roman": [
+"thê-sī-sû"
+],
+"hua": "提示詞"
+},
+"1814": {
+"title": "欄",
+"roman": [
+"nuâ"
+],
+"hua": "欄"
+},
+"1815": {
+"title": "列",
+"roman": [
+"lia̍t"
+],
+"hua": "列"
+},
+"1816": {
+"title": "格式",
+"roman": [
+"keh-sik"
+],
+"hua": "格式"
+},
+"1817": {
+"title": "格式化",
+"roman": [
+"keh-sik-huà"
+],
+"hua": "格式化"
+},
+"1818": {
+"title": "復原",
+"roman": [
+"ho̍k-guân"
+],
+"hua": "復原"
+},
+"1819": {
+"title": "頂一步",
+"roman": [
+"tíng-tsi̍t-pōo"
+],
+"hua": "上一步"
+},
+"1820": {
+"title": "取消復原",
+"roman": [
+"tshú-siau ho̍k-guân"
+],
+"hua": "取消復原"
+},
+"1821": {
+"title": "下一步",
+"roman": [
+"ē-tsi̍t-pōo"
+],
+"hua": "下一步"
+},
+"1822": {
+"title": "貼圖",
+"roman": [
+"tah-tôo"
+],
+"hua": "貼圖"
+},
+"1823": {
+"title": "表情符號",
+"roman": [
+"piáu-tsîng hû-hō"
+],
+"hua": "表情符號"
+},
+"1824": {
+"title": "e-móo-jih",
+"roman": [
+"e-móo-jih"
+],
+"hua": "emoji"
+},
+"1825": {
+"title": "換逝",
+"roman": [
+"uānn-tsuā"
+],
+"hua": "換行"
+},
+"1826": {
+"title": "排序 lí-sirh-tooh",
+"roman": [
+"pâi-sū lí-sirh-tooh",
+"pâi-sī lí-sirh-tooh"
+],
+"hua": "有序列表、有序清單"
+},
+"1827": {
+"title": "編號 lí-sirh-tooh",
+"roman": [
+"pian-hō lí-sirh-tooh",
+"phian-hō lí-sirh-tooh"
+],
+"hua": "編號列表、編號清單"
+},
+"1828": {
+"title": "無排序 lí-sirh-tooh",
+"roman": [
+"bô-pâi-sū lí-sirh-tooh",
+"bô-pâi-sī lí-sirh-tooh"
+],
+"hua": "無序列表、無序清單"
+},
+"1829": {
+"title": "項目 lí-sirh-tooh",
+"roman": [
+"hāng-bo̍k lí-sirh-tooh"
+],
+"hua": "項目列表、項目清單"
+},
+"1830": {
+"title": "點陣圖",
+"roman": [
+"tiám-tīn-tôo"
+],
+"hua": "點陣圖"
+},
+"1831": {
+"title": "向量圖",
+"roman": [
+"hiòng-liōng-tôo"
+],
+"hua": "向量圖"
+},
+"1832": {
+"title": "食色",
+"roman": [
+"tsia̍h-sik"
+],
+"hua": "填色"
+},
+"1833": {
+"title": "框線色",
+"roman": [
+"khing-suànn-sik"
+],
+"hua": "框線顏色"
+},
+"1834": {
+"title": "框線粗幼",
+"roman": [
+"khing-suànn tshoo-iù"
+],
+"hua": "框線粗細"
+},
+"1835": {
+"title": "漸層色",
+"roman": [
+"tsiām-tsân-sik"
+],
+"hua": "漸層色"
+},
+"1836": {
+"title": "透明度",
+"roman": [
+"thàu-bîng-tōo",
+"thò-bîng-tōo"
+],
+"hua": "透明度"
+},
+"1837": {
+"title": "色票",
+"roman": [
+"sik-phiò"
+],
+"hua": "色票"
+},
+"1838": {
+"title": "畫面縮放",
+"roman": [
+"uē-bīn sok-hòng",
+"uī-bīn sok-hòng"
+],
+"hua": "畫面縮放"
+},
+"1839": {
+"title": "上細化",
+"roman": [
+"siōng-sè-huà",
+"siōng-suè-huà"
+],
+"hua": "最小化"
+},
+"1840": {
+"title": "檢視",
+"roman": [
+"kiám-sī"
+],
+"hua": "檢視"
+},
+"1841": {
+"title": "深跍",
+"roman": [
+"tshim-khû"
+],
+"hua": "深蹲"
+},
+"1842": {
+"title": "孤跤跍",
+"roman": [
+"koo-kha-khû"
+],
+"hua": "單腳蹲"
+},
+"1843": {
+"title": "二頭肌",
+"roman": [
+"jī-thâu-ki",
+"lī-thâu-ki"
+],
+"hua": "二頭肌"
+},
+"1844": {
+"title": "手肚仁",
+"roman": [
+"tshiú-tóo-jîn",
+"tshiú-tóo-lîn"
+],
+"hua": "二頭肌"
+},
+"1845": {
+"title": "腿二頭肌",
+"roman": [
+"thuí-jī-thâu-ki",
+"thuí-lī-thâu-ki"
+],
+"hua": "股二頭肌"
+},
+"1846": {
+"title": "尻脊肌",
+"roman": [
+"kha-tsiah-ki"
+],
+"hua": "背肌"
+},
+"1847": {
+"title": "側平夯",
+"roman": [
+"tshik-pênn-giâ",
+"tshik-pînn-giâ"
+],
+"hua": "側平舉"
+},
+"1848": {
+"title": "飛鳥",
+"roman": [
+"hui-niáu",
+"pue-tsiáu"
+],
+"hua": "飛鳥（側平舉）"
+},
+"1849": {
+"title": "硬夯",
+"roman": [
+"ngē-giâ",
+"ngī-giâ"
+],
+"hua": "硬舉"
+},
+"1850": {
+"title": "體脂肪率",
+"roman": [
+"thé tsi-hong-lu̍t"
+],
+"hua": "體脂肪率"
+},
+"1851": {
+"title": "胸坎捒",
+"roman": [
+"hing-khám-sak"
+],
+"hua": "胸推"
+},
+"1852": {
+"title": "腿捒",
+"roman": [
+"thuí-sak"
+],
+"hua": "腿推"
+},
+"1853": {
+"title": "䖙捒",
+"roman": [
+"the-sak"
+],
+"hua": "臥推"
+},
+"1854": {
+"title": "尻川捒",
+"roman": [
+"kha-tshng-sak"
+],
+"hua": "臀推"
+},
+"1855": {
+"title": "啞鈴",
+"roman": [
+"à-lîng"
+],
+"hua": "啞鈴"
+},
+"1856": {
+"title": "a-lé",
+"roman": [
+"a-lé"
+],
+"hua": "啞鈴"
+},
+"1857": {
+"title": "槓鈴",
+"roman": [
+"kǹg-lîng"
+],
+"hua": "槓鈴"
+},
+"1858": {
+"title": "壺鈴",
+"roman": [
+"ôo-lîng"
+],
+"hua": "壺鈴"
+},
+"1859": {
+"title": "幌壺",
+"roman": [
+"hàinn-ôo"
+],
+"hua": "盪壺"
+},
+"1860": {
+"title": "引體搝起",
+"roman": [
+"ín-thé-khiú-khí",
+"ín-thé-giú-khí"
+],
+"hua": "引體向上"
+},
+"1861": {
+"title": "生肌減油",
+"roman": [
+"senn-ki kiám-iû",
+"sinn-ki kiám-iû"
+],
+"hua": "增肌減脂"
+},
+"1862": {
+"title": "身體重塑",
+"roman": [
+"sin-thé tîng-sok"
+],
+"hua": "身體重組"
+},
+"1863": {
+"title": "高強度閬歇訓練",
+"roman": [
+"ko kiông-tōo làng-hioh hùn-liān"
+],
+"hua": "高強度間歇訓練"
+},
+"1864": {
+"title": "閬歇時間",
+"roman": [
+"làng-hioh sî-kan"
+],
+"hua": "間歇時間"
+},
+"1865": {
+"title": "動態伸輪",
+"roman": [
+"tōng-thài tshun-lûn"
+],
+"hua": "動態伸展"
+},
+"1866": {
+"title": "靜態伸輪",
+"roman": [
+"tsīng-thài tshun-lûn"
+],
+"hua": "靜態伸展"
+},
+"1867": {
+"title": "保庇跳",
+"roman": [
+"pó-pì-thiàu"
+],
+"hua": "波比跳"
+},
+"1868": {
+"title": "主動肌",
+"roman": [
+"tsú-tōng-ki"
+],
+"hua": "主動肌"
+},
+"1869": {
+"title": "抗力肌",
+"roman": [
+"khòng-li̍k-ki"
+],
+"hua": "拮抗肌"
+},
+"1870": {
+"title": "抗力作用",
+"roman": [
+"khòng-li̍k tsok-iōng"
+],
+"hua": "拮抗作用"
+},
+"1871": {
+"title": "協同肌",
+"roman": [
+"hia̍p-tông-ki"
+],
+"hua": "協同肌"
+},
+"1872": {
+"title": "柔軟度",
+"roman": [
+"jiû-nńg-tōo",
+"liû-nńg-tōo",
+"jiû-luán-tōo",
+"liû-luán-tōo"
+],
+"hua": "柔軟度"
+},
+"1873": {
+"title": "筋肉收束",
+"roman": [
+"kin-bah siu-sok"
+],
+"hua": "肌肉收縮"
+},
+"1874": {
+"title": "肌耐力",
+"roman": [
+"ki-nāi-li̍k"
+],
+"hua": "肌耐力"
+},
+"1875": {
+"title": "爆發力",
+"roman": [
+"po̍k-huat-li̍k"
+],
+"hua": "爆發力"
+},
+"1876": {
+"title": "自重訓練",
+"roman": [
+"tsū-tāng hùn-liān"
+],
+"hua": "自重訓練"
+},
+"1877": {
+"title": "弓箭步",
+"roman": [
+"king-tsìnn-pōo",
+"kiong-tsìnn-pōo"
+],
+"hua": "弓箭步"
+},
+"1878": {
+"title": "䖙倒坐起",
+"roman": [
+"the-tó-tsē-khí"
+],
+"hua": "仰臥起坐"
+},
+"1879": {
+"title": "覆地牚身",
+"roman": [
+"phak-tē-thènn-sin",
+"phak-tuē-thìnn-sin"
+],
+"hua": "伏地挺身"
+},
+"1880": {
+"title": "倒徛騰",
+"roman": [
+"tò-khiā-thîng"
+],
+"hua": "倒立"
+},
+"1881": {
+"title": "枋仔牚",
+"roman": [
+"pang-á-thènn",
+"pang-á-thìnn"
+],
+"hua": "棒式支撐"
+},
+"1882": {
+"title": "敧枋牚",
+"roman": [
+"khi-pang-thènn",
+"khi-pang-thìnn"
+],
+"hua": "側棒式"
+},
+"1883": {
+"title": "全螢幕檢視",
+"roman": [
+"tsuân-îng-bōo kiám-sī"
+],
+"hua": "全螢幕檢視"
+},
+"1884": {
+"title": "大頭貼",
+"roman": [
+"tuā-thâu-tah"
+],
+"hua": "大頭貼"
+},
+"1885": {
+"title": "縮圖",
+"roman": [
+"sok-tôo"
+],
+"hua": "縮圖"
+},
+"1886": {
+"title": "終端機",
+"roman": [
+"tsiong-tuan-ki"
+],
+"hua": "終端機"
+},
+"1887": {
+"title": "主機枋",
+"roman": [
+"tsú-ki-pang"
+],
+"hua": "主機板"
+},
+"1888": {
+"title": "處理器",
+"roman": [
+"tshú-lí-khì"
+],
+"hua": "處理器"
+},
+"1889": {
+"title": "記憶體",
+"roman": [
+"kì-ik-thé"
+],
+"hua": "記憶體"
+},
+"1890": {
+"title": "顯示卡",
+"roman": [
+"hián-sī-khah"
+],
+"hua": "顯示卡"
+},
+"1891": {
+"title": "散熱器",
+"roman": [
+"sàn-jia̍t-khì",
+"sàn-lia̍t-khì"
+],
+"hua": "散熱器"
+},
+"1892": {
+"title": "電源供應器",
+"roman": [
+"tiān-guân kiong-ìng-khì"
+],
+"hua": "電源供應器"
+},
+"1893": {
+"title": "I/O 接喙",
+"roman": [
+"I/O tsiap-tshuì"
+],
+"hua": "I/O 連接埠"
+},
+"1894": {
+"title": "硬體",
+"roman": [
+"ngē-thé",
+"ngī-thé"
+],
+"hua": "硬體"
+},
+"1895": {
+"title": "軟體",
+"roman": [
+"nńg-thé"
+],
+"hua": "軟體"
+},
+"1896": {
+"title": "能耗比",
+"roman": [
+"lîng-hònn-pí"
+],
+"hua": "能耗比"
+},
+"1897": {
+"title": "效能功耗比",
+"roman": [
+"hāu-lîng kong-hònn-pí"
+],
+"hua": "效能功耗比"
+},
+"1898": {
+"title": "執行緒",
+"roman": [
+"tsip-hîng-sū",
+"tsip-hîng-sī"
+],
+"hua": "執行緒"
+},
+"1899": {
+"title": "核心",
+"roman": [
+"hi̍k-sim"
+],
+"hua": "核心"
+},
+"1900": {
+"title": "串流媒體",
+"roman": [
+"tshuàn-liû muî-thé"
+],
+"hua": "串流媒體"
+},
+"1901": {
+"title": "登入",
+"roman": [
+"ting-ji̍p"
+],
+"hua": "登入"
+},
+"1902": {
+"title": "登出",
+"roman": [
+"ting-tshut"
+],
+"hua": "登出"
+},
+"1903": {
+"title": "深色模式",
+"roman": [
+"tshim-sik bôo-sik"
+],
+"hua": "深色模式"
+},
+"1904": {
+"title": "淺色模式",
+"roman": [
+"tshián-sik bôo-sik"
+],
+"hua": "淺色模式"
+},
+"1905": {
+"title": "使用者",
+"roman": [
+"sú-iōng-tsiá"
+],
+"hua": "使用者"
+},
+"1906": {
+"title": "開發者",
+"roman": [
+"khai-huat-tsiá"
+],
+"hua": "開發者"
+},
+"1907": {
+"title": "二進位",
+"roman": [
+"jī-tsìn-uī"
+],
+"hua": "二進位"
+},
+"1908": {
+"title": "十進位",
+"roman": [
+"tsa̍p-tsìn-uī"
+],
+"hua": "十進位"
+},
+"1909": {
+"title": "十六進位",
+"roman": [
+"tsa̍p-la̍k-tsìn-uī"
+],
+"hua": "十六進位"
+},
+"1910": {
+"title": "安入",
+"roman": [
+"an-ji̍p",
+"an-li̍p"
+],
+"hua": "嵌入"
+},
+"1911": {
+"title": "放送器",
+"roman": [
+"hòng-sàng-khì"
+],
+"hua": "播放器"
+},
+"1912": {
+"title": "音量",
+"roman": [
+"im-liōng"
+],
+"hua": "音量"
+},
+"1913": {
+"title": "藍牙",
+"roman": [
+"nâ-gê"
+],
+"hua": "藍牙"
+},
+"1914": {
+"title": "行動數據",
+"roman": [
+"hîng-tōng sòo-kì",
+"hîng-tōng sòo-kù"
+],
+"hua": "行動數據"
+},
+"1915": {
+"title": "無線基地台",
+"roman": [
+"bô-suànn ki-tē-tâi",
+"bô-suànn ki-tuē-tâi"
+],
+"hua": "無線基地台"
+},
+"1916": {
+"title": "熱點",
+"roman": [
+"jia̍t-tiám",
+"lia̍t-tiám"
+],
+"hua": "熱點"
+},
+"1917": {
+"title": "儲存空間",
+"roman": [
+"tû-tsûn khong-kan"
+],
+"hua": "儲存空間"
+},
+"1918": {
+"title": "隱私權設定",
+"roman": [
+"ún-su-khuân siat-tīng",
+"ún-su-kuân siat-tīng"
+],
+"hua": "隱私權設定"
+},
+"1919": {
+"title": "隱私權",
+"roman": [
+"ún-su-khuân",
+"ún-su-kuân"
+],
+"hua": "隱私權"
+},
+"1920": {
+"title": "螢幕鎖定",
+"roman": [
+"îng-bōo só-tīng"
+],
+"hua": "螢幕鎖定"
+},
+"1921": {
+"title": "指紋解鎖",
+"roman": [
+"tsí-bûn kái-só"
+],
+"hua": "指紋解鎖"
+},
+"1922": {
+"title": "備份",
+"roman": [
+"pī-hūn"
+],
+"hua": "備份"
+},
+"1923": {
+"title": "遮罩",
+"roman": [
+"jia-tà",
+"jia-tàu"
+],
+"hua": "遮罩"
+},
+"1924": {
+"title": "原始碼",
+"roman": [
+"guân-sí-bé"
+],
+"hua": "原始碼"
+},
+"1925": {
+"title": "字元",
+"roman": [
+"jī-guân",
+"lī-guân"
+],
+"hua": "字元"
+},
+"1926": {
+"title": "字元距離",
+"roman": [
+"jī-guân kī-lī",
+"lī-guân kū-lī"
+],
+"hua": "字元距離"
+},
+"1927": {
+"title": "字距微調",
+"roman": [
+"jī-kī bî-tiâu",
+"lī-kū-bî-tiâu"
+],
+"hua": "字距微調"
+},
+"1928": {
+"title": "逝懸",
+"roman": [
+"tsuā-kuân"
+],
+"hua": "行高"
+},
+"1929": {
+"title": "逝距",
+"roman": [
+"tsuā-kī",
+"tsuā-kū"
+],
+"hua": "行距"
+},
+"1930": {
+"title": "內建",
+"roman": [
+"luē-kiàn"
+],
+"hua": "內建"
+},
+"1931": {
+"title": "預設",
+"roman": [
+"ī-siat",
+"ū-siat"
+],
+"hua": "預設"
+},
+"1932": {
+"title": "套用",
+"roman": [
+"thò-iōng"
+],
+"hua": "套用"
+},
+"1933": {
+"title": "讀卡機",
+"roman": [
+"tha̍k-khah-ki"
+],
+"hua": "讀卡機"
+},
+"1934": {
+"title": "耳機",
+"roman": [
+"hīnn-ki",
+"hī-ki"
+],
+"hua": "耳機"
+},
+"1935": {
+"title": "耳機空",
+"roman": [
+"hīnn-ki-khang",
+"hī-ki-khang"
+],
+"hua": "耳機孔"
+},
+"1936": {
+"title": "藍牙耳機",
+"roman": [
+"nâ-gê hīnn-ki",
+"nâ-gê hī-ki"
+],
+"hua": "藍牙耳機"
+},
+"1937": {
+"title": "無線耳機",
+"roman": [
+"bô-suànn hīnn-ki",
+"bô-suànn hī-ki"
+],
+"hua": "無線耳機"
+},
+"1938": {
+"title": "轉接頭",
+"roman": [
+"tsuán-tsiap-thâu"
+],
+"hua": "轉接頭"
+},
+"1939": {
+"title": "刪除線",
+"roman": [
+"san-tû-suànn",
+"san-tî-suànn"
+],
+"hua": "刪除線"
+},
+"1940": {
+"title": "粗體",
+"roman": [
+"tshoo-thé"
+],
+"hua": "粗體"
+},
+"1941": {
+"title": "斜體",
+"roman": [
+"tshiâ-thé"
+],
+"hua": "斜體"
+},
+"1942": {
+"title": "面板",
+"roman": [
+"bīn-pán"
+],
+"hua": "面板"
+},
+"1943": {
+"title": "儀表板",
+"roman": [
+"gî-pió-pán"
+],
+"hua": "儀表板"
+},
+"1944": {
+"title": "響應式網站",
+"roman": [
+"hiáng-ìng-sik bāng-tsām",
+"hióng-ìng-sik bāng-tsām"
+],
+"hua": "響應式網站"
+},
+"1945": {
+"title": "檔案總管",
+"roman": [
+"tóng-àn tsóng-kuán",
+"tòng-àn tsóng-kuán"
+],
+"hua": "檔案總管"
+},
+"1946": {
+"title": "搖桿",
+"roman": [
+"iô-kuáinn"
+],
+"hua": "搖桿"
+},
+"1947": {
+"title": "遏子",
+"roman": [
+"at-tsí"
+],
+"hua": "搖桿"
+},
+"1948": {
+"title": "吉娃娃",
+"roman": [
+"Tshi-uá-uah"
+],
+"hua": "吉娃娃"
+},
+"1949": {
+"title": "法國鬥牛狗",
+"roman": [
+"Huat-kok tàu-gû-káu"
+],
+"hua": "法國鬥牛犬"
+},
+"1950": {
+"title": "法鬥",
+"roman": [
+"Huat-tàu"
+],
+"hua": "法鬥"
+},
+"1951": {
+"title": "巴哥",
+"roman": [
+"Pa-ko"
+],
+"hua": "巴哥"
+},
+"1952": {
+"title": "哈巴狗",
+"roman": [
+"Ha-pa-káu"
+],
+"hua": "哈巴狗"
+},
+"1953": {
+"title": "沙皮狗",
+"roman": [
+"sua-phuê-káu",
+"sua-phê-káu"
+],
+"hua": "沙皮狗"
+},
+"1954": {
+"title": "膨獅狗",
+"roman": [
+"phòng-sai-káu"
+],
+"hua": "鬆獅犬"
+},
+"1955": {
+"title": "獅仔狗",
+"roman": [
+"sai-á-káu"
+],
+"hua": "獅子狗"
+},
+"1956": {
+"title": "煙腸狗",
+"roman": [
+"ian-tshiâng-káu",
+"ian-tshiân-káu"
+],
+"hua": "臘腸狗"
+},
+"1957": {
+"title": "葡萄牙水狗",
+"roman": [
+"Phû-tô-gâ tsuí-káu"
+],
+"hua": "葡萄牙水犬"
+},
+"1958": {
+"title": "西班牙水獵狗",
+"roman": [
+"Se-pan-gâ tsuí-la̍h-káu"
+],
+"hua": "西班牙水獵犬"
+},
+"1959": {
+"title": "鼻蹤獵狗",
+"roman": [
+"phīnn-tsong la̍h-káu"
+],
+"hua": "尋血獵犬"
+},
+"1960": {
+"title": "黃金獵狗",
+"roman": [
+"n̂g-kim la̍h-káu"
+],
+"hua": "黃金獵犬"
+},
+"1961": {
+"title": "阿富汗獵狗",
+"roman": [
+"A-hù-hān la̍h-káu"
+],
+"hua": "阿富汗獵犬"
+},
+"1962": {
+"title": "拉不拉多",
+"roman": [
+"La-put-la-to"
+],
+"hua": "拉不拉多"
+},
+"1963": {
+"title": "米格魯",
+"roman": [
+"bí-gū-luh"
+],
+"hua": "米格魯"
+},
+"1964": {
+"title": "大麥町",
+"roman": [
+"Tuā-be̍h-ting"
+],
+"hua": "大麥町"
+},
+"1965": {
+"title": "杜賓狗",
+"roman": [
+"Tōo-pin-káu"
+],
+"hua": "杜賓狗"
+},
+"1966": {
+"title": "西施狗",
+"roman": [
+"se-si-káu"
+],
+"hua": "西施狗"
+},
+"1967": {
+"title": "羅素狗",
+"roman": [
+"Lô-sòo-káu"
+],
+"hua": "傑克羅素㹴"
+},
+"1968": {
+"title": "牛頭狗",
+"roman": [
+"gû-thâu-káu"
+],
+"hua": "牛頭㹴"
+},
+"1969": {
+"title": "柴狗",
+"roman": [
+"tshâ-káu"
+],
+"hua": "柴犬"
+},
+"1970": {
+"title": "秋田狗",
+"roman": [
+"Tshiu-tiân-káu"
+],
+"hua": "秋田犬"
+},
+"1971": {
+"title": "邊境顧羊狗",
+"roman": [
+"pian-kíng kòo-iûnn-káu"
+],
+"hua": "邊境牧羊犬"
+},
+"1972": {
+"title": "軍用狗",
+"roman": [
+"kun-iōng-káu"
+],
+"hua": "德國牧羊犬"
+},
+"1973": {
+"title": "澳洲顧羊狗",
+"roman": [
+"Ò-tsiu kòo-iûnn-káu"
+],
+"hua": "澳洲牧羊犬"
+},
+"1974": {
+"title": "藏獒",
+"roman": [
+"Tsōng-ngôo"
+],
+"hua": "藏獒"
+},
+"1975": {
+"title": "獒",
+"roman": [
+"ngôo"
+],
+"hua": "獒犬"
+},
+"1976": {
+"title": "哈士奇",
+"roman": [
+"Ha-sū-kî"
+],
+"hua": "哈士奇"
+},
+"1977": {
+"title": "Sa-móo-iat狗",
+"roman": [
+"Sa-móo-iat-káu"
+],
+"hua": "薩摩耶"
+},
+"1978": {
+"title": "Má-thih-suh狗",
+"roman": [
+"Má-thih-suh-káu"
+],
+"hua": "馬爾濟斯"
+},
+"1979": {
+"title": "Phóo-meh狗",
+"roman": [
+"Phóo-meh-káu"
+],
+"hua": "博美犬"
+},
+"1980": {
+"title": "貴賓狗",
+"roman": [
+"kuì-pin-káu"
+],
+"hua": "貴賓狗"
+},
+"1981": {
+"title": "紅貴賓",
+"roman": [
+"âng-kuì-pin"
+],
+"hua": "紅貴賓狗"
+},
+"1982": {
+"title": "雪納瑞",
+"roman": [
+"Si-náu-sò"
+],
+"hua": "雪納瑞"
+},
+"1983": {
+"title": "sia̋n-bá-tsirh",
+"roman": [
+"sia̋n-bá-tsirh"
+],
+"hua": "先發球員"
+},
+"1984": {
+"title": "先發球員",
+"roman": [
+"sian-huat kiû-uân"
+],
+"hua": "先發球員"
+},
+"1985": {
+"title": "開場投手",
+"roman": [
+"khui-tiûnn tâu-tshiú"
+],
+"hua": "開場投手"
+},
+"1986": {
+"title": "長中繼投手",
+"roman": [
+"tn̂g-tiòng-kè tâu-tshiú"
+],
+"hua": "長中繼投手"
+},
+"1987": {
+"title": "佈局投手",
+"roman": [
+"pòo-kio̍k tâu-tshiú"
+],
+"hua": "佈局投手"
+},
+"1988": {
+"title": "終結者",
+"roman": [
+"tsiong-kiat-tsiá"
+],
+"hua": "終結者、守護神、關門投手"
+},
+"1989": {
+"title": "守護神",
+"roman": [
+"siú-hōo-sîn"
+],
+"hua": "終結者、守護神、關門投手"
+},
+"1990": {
+"title": "關門投手",
+"roman": [
+"kuainn-mn̂g tâu-tshiú",
+"kuinn-mn̂g tâu-tshiú"
+],
+"hua": "終結者、守護神、關門投手"
+},
+"1991": {
+"title": "關門的",
+"roman": [
+"kuainn-mn̂g--ê",
+"kuinn-mn̂g--ê"
+],
+"hua": "終結者、守護神、關門投手"
+},
+"1992": {
+"title": "敗戰處理投手",
+"roman": [
+"pāi-tsiàn tshú-lí tâu-tshiú"
+],
+"hua": "敗戰處理投手"
+},
+"1993": {
+"title": "王牌投手",
+"roman": [
+"ông-pâi tâu-tshiú"
+],
+"hua": "王牌投手"
+},
+"1994": {
+"title": "è-sìr",
+"roman": [
+"è-sìr"
+],
+"hua": "王牌投手"
+},
+"1995": {
+"title": "一人倒投",
+"roman": [
+"tsi̍t-lâng-tò-tâu"
+],
+"hua": "一人左投"
+},
+"1996": {
+"title": "任務型投手",
+"roman": [
+"jīm-bū-hîng tâu-tshiú"
+],
+"hua": "任務型投手、拆彈投手"
+},
+"1997": {
+"title": "倒投",
+"roman": [
+"tò-tâu"
+],
+"hua": "左投"
+},
+"1998": {
+"title": "正投",
+"roman": [
+"tsiànn-tâu"
+],
+"hua": "右投"
+},
+"1999": {
+"title": "左右挽弓投手",
+"roman": [
+"tsó-iū bán-king tâu-tshiú"
+],
+"hua": "左右開弓型投手"
+},
+"2000": {
+"title": "高壓投法",
+"roman": [
+"ko-ap tâu-huat"
+],
+"hua": "上肩投球、高壓投球"
+},
+"2001": {
+"title": "四分之三投法",
+"roman": [
+"sì hun tsi sann tâu-huat"
+],
+"hua": "斜肩投球、四分之三投球"
+},
+"2002": {
+"title": "用sai的",
+"roman": [
+"iōng sai--ê"
+],
+"hua": "側肩投球、側投"
+},
+"2003": {
+"title": "側投",
+"roman": [
+"tshik-tâu"
+],
+"hua": "側肩投球、側投"
+},
+"2004": {
+"title": "倒鉤的",
+"roman": [
+"tò-kau--ê"
+],
+"hua": "低肩側投、下勾投法"
+},
+"2005": {
+"title": "藏水艦",
+"roman": [
+"tshàng-tsuí-lām"
+],
+"hua": "低肩側投、下勾投法"
+},
+"2006": {
+"title": "ang-ta su-ló",
+"roman": [
+"ang-ta su-ló"
+],
+"hua": "低肩投球"
+},
+"2007": {
+"title": "開放式投法",
+"roman": [
+"khai-hòng-sik tâu-huat"
+],
+"hua": "開放式投法、揮臂式投法"
+},
+"2008": {
+"title": "固定式投法",
+"roman": [
+"kòo-tīng-sik tâu-huat"
+],
+"hua": "固定式投法"
+},
+"2009": {
+"title": "威力型投手",
+"roman": [
+"ui-li̍k-hîng tâu-tshiú"
+],
+"hua": "威力型投手"
+},
+"2010": {
+"title": "速球型投手",
+"roman": [
+"sok-kiû-hîng tâu-tshiú"
+],
+"hua": "速球型投手"
+},
+"2011": {
+"title": "控球型投手",
+"roman": [
+"khòng-kiû-hîng tâu-tshiú"
+],
+"hua": "控球型投手"
+},
+"2012": {
+"title": "khong-tó-luh",
+"roman": [
+"khong-tó-luh"
+],
+"hua": "控球型投手"
+},
+"2013": {
+"title": "技巧型投手",
+"roman": [
+"ki-khá-hîng tâu-tshiú"
+],
+"hua": "技巧型投手"
+},
+"2014": {
+"title": "góo-looh投手",
+"roman": [
+"góo-looh tâu-tshiú"
+],
+"hua": "滾地球投手"
+},
+"2015": {
+"title": "滾地球投手",
+"roman": [
+"kún-tē-kiû tâu-tshiú"
+],
+"hua": "滾地球投手"
+},
+"2016": {
+"title": "hu-lái投手",
+"roman": [
+"hu-lái tâu-tshiú"
+],
+"hua": "飛球型投手"
+},
+"2017": {
+"title": "飛球投手",
+"roman": [
+"hui-kiû tâu-tshiú"
+],
+"hua": "飛球型投手"
+},
+"2018": {
+"title": "內野手",
+"roman": [
+"lāi-iá-tshiú"
+],
+"hua": "內野手"
+},
+"2019": {
+"title": "投補配搭",
+"roman": [
+"tâu-póo phuè-tah"
+],
+"hua": "投捕搭擋"
+},
+"2020": {
+"title": "ba̍t-té-lih",
+"roman": [
+"ba̍t-té-lih"
+],
+"hua": "投捕搭擋"
+},
+"2021": {
+"title": "工具人",
+"roman": [
+"kang-kū-jîn"
+],
+"hua": "多守位球員、工具人、萬能選手"
+},
+"2022": {
+"title": "萬能選手",
+"roman": [
+"bān-lîng suán-tshiú"
+],
+"hua": "多守位球員、工具人、萬能選手"
+},
+"2023": {
+"title": "萬能的",
+"roman": [
+"bān-lîng--ê"
+],
+"hua": "多守位球員、工具人、萬能選手"
+},
+"2024": {
+"title": "二刀流",
+"roman": [
+"jī-to-liû"
+],
+"hua": "二刀流、雙刀流"
+},
+"2025": {
+"title": "雙刀流",
+"roman": [
+"siang-to-liû"
+],
+"hua": "二刀流、雙刀流"
+},
+"2026": {
+"title": "走者",
+"roman": [
+"tsáu-tsiá"
+],
+"hua": "跑壘員、跑者"
+},
+"2027": {
+"title": "làng-nah",
+"roman": [
+"làng-nah"
+],
+"hua": "跑壘員、跑者"
+},
+"2028": {
+"title": "代打",
+"roman": [
+"tāi-tánn"
+],
+"hua": "代打"
+},
+"2029": {
+"title": "phi̋n-tsí hit-tah",
+"roman": [
+"phi̋n-tsí hit-tah"
+],
+"hua": "代打"
+},
+"2030": {
+"title": "代走",
+"roman": [
+"tāi-tsáu"
+],
+"hua": "代跑"
+},
+"2031": {
+"title": "phi̋n-tsí làng-nah",
+"roman": [
+"phi̋n-tsí làng-nah"
+],
+"hua": "代跑"
+},
+"2032": {
+"title": "中心打者",
+"roman": [
+"tiong-sim tánn-tsiá"
+],
+"hua": "中心打者"
+},
+"2033": {
+"title": "清壘打者",
+"roman": [
+"tshing-luí tánn-tsiá"
+],
+"hua": "清壘打者"
+},
+"2034": {
+"title": "打擊順序",
+"roman": [
+"tánn-kik sūn-sī",
+"tánn-kik sūn-sū"
+],
+"hua": "棒次、打擊順序"
+},
+"2035": {
+"title": "òo-tah",
+"roman": [
+"òo-tah"
+],
+"hua": "棒次、打擊順序"
+},
+"2036": {
+"title": "òo-tah單",
+"roman": [
+"òo-tah-tuann"
+],
+"hua": "攻守名單、攻守陣容"
+},
+"2037": {
+"title": "攻守陣容",
+"roman": [
+"kong-siú tīn-iông"
+],
+"hua": "攻守名單、攻守陣容"
+},
+"2038": {
+"title": "開路的",
+"roman": [
+"khui-lōo--ê"
+],
+"hua": "開路先鋒"
+},
+"2039": {
+"title": "開路先鋒",
+"roman": [
+"khai-lōo sian-hong"
+],
+"hua": "開路先鋒"
+},
+"2040": {
+"title": "頭前番",
+"roman": [
+"thâu-tsîng-huan"
+],
+"hua": "前段棒次"
+},
+"2041": {
+"title": "後壁番",
+"roman": [
+"āu-piah-huan"
+],
+"hua": "後段棒次"
+},
+"2042": {
+"title": "尾番箠",
+"roman": [
+"bué-huan-tshuê",
+"bé-huan-tshê"
+],
+"hua": "後段棒次"
+},
+"2043": {
+"title": "鋸齒打線",
+"roman": [
+"kì-khí tánn-suànn",
+"kù-khí tánn-suànn"
+],
+"hua": "鋸齒打線"
+},
+"2044": {
+"title": "左打者",
+"roman": [
+"tsó-tánn-tsiá"
+],
+"hua": "左打"
+},
+"2045": {
+"title": "倒拍",
+"roman": [
+"tò-phah"
+],
+"hua": "左打"
+},
+"2046": {
+"title": "倒支",
+"roman": [
+"tò-ki"
+],
+"hua": "左打"
+},
+"2047": {
+"title": "右打者",
+"roman": [
+"iū-tánn-tsiá"
+],
+"hua": "右打"
+},
+"2048": {
+"title": "正拍",
+"roman": [
+"tsiànn-phah"
+],
+"hua": "右打"
+},
+"2049": {
+"title": "正支",
+"roman": [
+"tsiànn-ki"
+],
+"hua": "右打"
+},
+"2050": {
+"title": "後備選手",
+"roman": [
+"āu-pī suán-tshiú"
+],
+"hua": "替補球員、板凳球員"
+},
+"2051": {
+"title": "預備選手",
+"roman": [
+"ī-pī suán-tshiú",
+"ū-pī suán-tshiú"
+],
+"hua": "替補球員、板凳球員"
+},
+"2052": {
+"title": "一軍",
+"roman": [
+"it-kun"
+],
+"hua": "一軍"
+},
+"2053": {
+"title": "二軍",
+"roman": [
+"jī-kun",
+"lī-kun"
+],
+"hua": "二軍"
+},
+"2054": {
+"title": "練習生",
+"roman": [
+"liān-si̍p-sing"
+],
+"hua": "培訓員、培訓選手、練習生、訓練員"
+},
+"2055": {
+"title": "自主培訓選手",
+"roman": [
+"tsū-tsú puè-hūn suán-tshiú"
+],
+"hua": "自主培訓選手、自培選手"
+},
+"2056": {
+"title": "自培選手",
+"roman": [
+"tsū-puê suán-tshiú"
+],
+"hua": "自主培訓選手、自培選手"
+},
+"2057": {
+"title": "自培的",
+"roman": [
+"tsū-puê--ê"
+],
+"hua": "自主培訓選手、自培選手"
+},
+"2058": {
+"title": "合約所屬球員",
+"roman": [
+"ha̍p-iok sóo-sio̍k kiû-uân"
+],
+"hua": "合約所屬球員"
+},
+"2059": {
+"title": "外籍球員",
+"roman": [
+"guā-tsi̍k kiû-uân"
+],
+"hua": "洋將、外籍球員"
+},
+"2060": {
+"title": "外籍的",
+"roman": [
+"guā-tsi̍k--ê"
+],
+"hua": "洋將、外籍球員"
+},
+"2061": {
+"title": "代訓球員",
+"roman": [
+"tāi-hùn kiû-uân"
+],
+"hua": "代訓球員"
+},
+"2062": {
+"title": "總教練",
+"roman": [
+"tsóng-kàu-liān"
+],
+"hua": "總教練"
+},
+"2063": {
+"title": "首席教練",
+"roman": [
+"siú-sik kàu-liān"
+],
+"hua": "首席教練"
+},
+"2064": {
+"title": "投手教練",
+"roman": [
+"tâu-tshiú kàu-liān"
+],
+"hua": "投手教練"
+},
+"2065": {
+"title": "野手教練",
+"roman": [
+"iá-tshiú kàu-liān"
+],
+"hua": "野手教練"
+},
+"2066": {
+"title": "打擊教練",
+"roman": [
+"tánn-kik kàu-liān"
+],
+"hua": "打擊教練"
+},
+"2067": {
+"title": "守備教練",
+"roman": [
+"siú-pī kàu-liān"
+],
+"hua": "守備教練"
+},
+"2068": {
+"title": "投捕教練",
+"roman": [
+"tâu-póo kàu-liān"
+],
+"hua": "投捕教練"
+},
+"2069": {
+"title": "捕手教練",
+"roman": [
+"póo-tshiú kàu-liān"
+],
+"hua": "捕手教練"
+},
+"2070": {
+"title": "牛牢教練",
+"roman": [
+"gû-tiâu kàu-liān"
+],
+"hua": "牛棚教練"
+},
+"2071": {
+"title": "一壘教練",
+"roman": [
+"it-luí kàu-liān"
+],
+"hua": "一壘教練"
+},
+"2072": {
+"title": "huá-sū-tooh khòo-tshih",
+"roman": [
+"huá-sū-tooh khòo-tshih"
+],
+"hua": "一壘教練"
+},
+"2073": {
+"title": "三壘教練",
+"roman": [
+"sann-luí kàu-liān"
+],
+"hua": "三壘教練"
+},
+"2074": {
+"title": "sà-tooh khòo-tshih",
+"roman": [
+"sà-tooh khòo-tshih"
+],
+"hua": "三壘教練"
+},
+"2075": {
+"title": "走壘教練",
+"roman": [
+"tsáu-luí kàu-liān"
+],
+"hua": "跑壘教練"
+},
+"2076": {
+"title": "體能教練",
+"roman": [
+"thé-lîng kàu-liān"
+],
+"hua": "體能教練"
+},
+"2077": {
+"title": "育成教練",
+"roman": [
+"io̍k-sîng kàu-liān"
+],
+"hua": "育成教練"
+},
+"2078": {
+"title": "復健教練",
+"roman": [
+"ho̍k-kiān kàu-liān"
+],
+"hua": "復健教練"
+},
+"2079": {
+"title": "領隊",
+"roman": [
+"niá-tuī"
+],
+"hua": "領隊"
+},
+"2080": {
+"title": "副領隊",
+"roman": [
+"hù-niá-tuī"
+],
+"hua": "副領隊"
+},
+"2081": {
+"title": "農場主管",
+"roman": [
+"lông-tiûnn tsú-kuán"
+],
+"hua": "農場主管"
+},
+"2082": {
+"title": "防護員",
+"roman": [
+"hông-hōo-uân"
+],
+"hua": "防護員"
+},
+"2083": {
+"title": "牛牢捕手",
+"roman": [
+"gû-tiâu póo-tshiú"
+],
+"hua": "牛棚捕手"
+},
+"2084": {
+"title": "a̋m-phái",
+"roman": [
+"a̋m-phái"
+],
+"hua": "裁判（棒球）"
+},
+"2085": {
+"title": "主審",
+"roman": [
+"tsú-sím"
+],
+"hua": "主審"
+},
+"2086": {
+"title": "一壘審",
+"roman": [
+"it-luí-sím"
+],
+"hua": "一壘審"
+},
+"2087": {
+"title": "二壘審",
+"roman": [
+"jī-luí-sím",
+"lī-luí-sím"
+],
+"hua": "二壘審"
+},
+"2088": {
+"title": "三壘審",
+"roman": [
+"sann-luí-sím"
+],
+"hua": "三壘審"
+},
+"2089": {
+"title": "倒線審",
+"roman": [
+"tò-suànn-sím"
+],
+"hua": "左線審"
+},
+"2090": {
+"title": "正線審",
+"roman": [
+"tsiànn-suànn-sím"
+],
+"hua": "右線審"
+},
+"2091": {
+"title": "預備裁判",
+"roman": [
+"ī-pī tshâi-phuànn",
+"ū-pī tshâi-phuànn"
+],
+"hua": "預備裁判"
+},
+"2092": {
+"title": "iú-bih--ê",
+"roman": [
+"iú-bih--ê"
+],
+"hua": "技術委員"
+},
+"2093": {
+"title": "技術委員",
+"roman": [
+"ki-su̍t uí-uân"
+],
+"hua": "技術委員"
+},
+"2094": {
+"title": "細間房間",
+"roman": [
+"sè-king pâng-king"
+],
+"hua": "技術室、小房間"
+},
+"2095": {
+"title": "球童",
+"roman": [
+"kiû-tông"
+],
+"hua": "球僮"
+},
+"2096": {
+"title": "記錄員",
+"roman": [
+"kì-lo̍k-uân"
+],
+"hua": "記錄員"
+},
+"2097": {
+"title": "安全人員",
+"roman": [
+"an-tsuân jîn-uân"
+],
+"hua": "安全人員"
+},
+"2098": {
+"title": "場務",
+"roman": [
+"tiûnn-bū"
+],
+"hua": "場務"
+},
+"2099": {
+"title": "速球",
+"roman": [
+"sok-kiû"
+],
+"hua": "快速球、速球、直球"
+},
+"2100": {
+"title": "快速球",
+"roman": [
+"khuài-sok-kiû"
+],
+"hua": "快速球、速球、直球"
+},
+"2101": {
+"title": "直球",
+"roman": [
+"ti̍t-kiû"
+],
+"hua": "快速球、速球、直球"
+},
+"2102": {
+"title": "直的",
+"roman": [
+"ti̍t--ê"
+],
+"hua": "快速球、速球、直球"
+},
+"2103": {
+"title": "緊的",
+"roman": [
+"kín--ê"
+],
+"hua": "快速球、速球、直球"
+},
+"2104": {
+"title": "變化球",
+"roman": [
+"piàn-huà-kiû"
+],
+"hua": "變化球"
+},
+"2105": {
+"title": "輾的",
+"roman": [
+"lián--ê"
+],
+"hua": "變化球"
+},
+"2106": {
+"title": "鐵枝路",
+"roman": [
+"thih-ki-lōo"
+],
+"hua": "二縫線速球"
+},
+"2107": {
+"title": "兩線速球",
+"roman": [
+"nn̄g-suànn sok-kiû"
+],
+"hua": "二縫線速球"
+},
+"2108": {
+"title": "四線速球",
+"roman": [
+"sì-suànn sok-kiû"
+],
+"hua": "四縫線速球"
+},
+"2109": {
+"title": "衝懸",
+"roman": [
+"tshìng-kuân"
+],
+"hua": "上升快速球、上升球"
+},
+"2110": {
+"title": "衝懸球",
+"roman": [
+"tshìng-kuân-kiû"
+],
+"hua": "上升快速球、上升球"
+},
+"2111": {
+"title": "一線速球",
+"roman": [
+"tsi̍t-suànn sok-kiû"
+],
+"hua": "一縫線快速球"
+},
+"2112": {
+"title": "sìn-khah",
+"roman": [
+"sìn-khah"
+],
+"hua": "伸卡球、下沉快速球、沉球"
+},
+"2113": {
+"title": "沉球",
+"roman": [
+"tîm-kiû"
+],
+"hua": "伸卡球、下沉快速球、沉球"
+},
+"2114": {
+"title": "khah-tah",
+"roman": [
+"khah-tah"
+],
+"hua": "卡特球、外切快速球、切球、切角直球、快速滑球"
+},
+"2115": {
+"title": "切球",
+"roman": [
+"tshiat-kiû"
+],
+"hua": "卡特球、外切快速球、切球、切角直球、快速滑球"
+},
+"2116": {
+"title": "siù-tooh",
+"roman": [
+"siù-tooh"
+],
+"hua": "噴射球、內飄球"
+},
+"2117": {
+"title": "噴射球",
+"roman": [
+"phùn-siā-kiû"
+],
+"hua": "噴射球、內飄球"
+},
+"2118": {
+"title": "肉叉",
+"roman": [
+"bah-tshah"
+],
+"hua": "指叉球、叉指球"
+},
+"2119": {
+"title": "挾的",
+"roman": [
+"gia̍p--ê"
+],
+"hua": "指叉球、叉指球"
+},
+"2120": {
+"title": "大叉",
+"roman": [
+"tuā-tshah"
+],
+"hua": "指叉球、叉指球"
+},
+"2121": {
+"title": "分指快速球",
+"roman": [
+"hun-tsáinn khuài-sok-kiû"
+],
+"hua": "快速指叉球、叉指快速球、叉指速球、叉速球、穿指球"
+},
+"2122": {
+"title": "小叉",
+"roman": [
+"sió-tshah"
+],
+"hua": "快速指叉球、叉指快速球、叉指速球、叉速球、穿指球"
+},
+"2123": {
+"title": "分指變速球",
+"roman": [
+"hun-tsáinn piàn-sok-kiû"
+],
+"hua": "叉指變速球、螃蟹球"
+},
+"2124": {
+"title": "蟳仔球",
+"roman": [
+"tsîm-á-kiû"
+],
+"hua": "叉指變速球、螃蟹球"
+},
+"2125": {
+"title": "khà-buh",
+"roman": [
+"khà-buh"
+],
+"hua": "曲球"
+},
+"2126": {
+"title": "曲球",
+"roman": [
+"khiau-kiû"
+],
+"hua": "曲球"
+},
+"2127": {
+"title": "sir-lài-tah",
+"roman": [
+"sir-lài-tah"
+],
+"hua": "滑球"
+},
+"2128": {
+"title": "滑球",
+"roman": [
+"ku̍t-kiû"
+],
+"hua": "滑球"
+},
+"2129": {
+"title": "sir-lèr-buh",
+"roman": [
+"sir-lèr-buh"
+],
+"hua": "滑曲球"
+},
+"2130": {
+"title": "滑曲球",
+"roman": [
+"ku̍t-khiau-kiû"
+],
+"hua": "滑曲球"
+},
+"2131": {
+"title": "銃子球",
+"roman": [
+"tshìng-tsí-kiû"
+],
+"hua": "子彈球、魔球、彈道魔球"
+},
+"2132": {
+"title": "螺絲球",
+"roman": [
+"lôo-si-kiû"
+],
+"hua": "螺旋球"
+},
+"2133": {
+"title": "蝴蝶球",
+"roman": [
+"ôo-tia̍p-kiû"
+],
+"hua": "蝴蝶球、彈指球、指關節球"
+},
+"2134": {
+"title": "蝶仔球",
+"roman": [
+"ia̍h-á-kiû"
+],
+"hua": "蝴蝶球、彈指球、指關節球"
+},
+"2135": {
+"title": "單指曲球",
+"roman": [
+"tan-tsáinn khiau-kiû"
+],
+"hua": "彈指曲球"
+},
+"2136": {
+"title": "橫掃球",
+"roman": [
+"huâinn-sàu-kiû"
+],
+"hua": "橫掃球、滑切球"
+},
+"2137": {
+"title": "橫向變化球",
+"roman": [
+"huâinn-hiòng piàn-huà-kiû"
+],
+"hua": "橫向變化球"
+},
+"2138": {
+"title": "走橫的",
+"roman": [
+"tsáu huâinn--ê"
+],
+"hua": "橫向變化球"
+},
+"2139": {
+"title": "直向變化球",
+"roman": [
+"ti̍t-hiòng piàn-huà-kiû"
+],
+"hua": "縱向變化球"
+},
+"2140": {
+"title": "走直的",
+"roman": [
+"tsáu ti̍t--ê"
+],
+"hua": "縱向變化球"
+},
+"2141": {
+"title": "變速球",
+"roman": [
+"piàn-sok-kiû"
+],
+"hua": "變速球"
+},
+"2142": {
+"title": "tshian-tsí á-phù",
+"roman": [
+"tshian-tsí á-phù"
+],
+"hua": "變速球"
+},
+"2143": {
+"title": "三指變速球",
+"roman": [
+"sann-tsáinn piàn-sok-kiû"
+],
+"hua": "三指變速球"
+},
+"2144": {
+"title": "OK球",
+"roman": [
+"OK-kiû"
+],
+"hua": "圈指變速球、OK球"
+},
+"2145": {
+"title": "掌心球",
+"roman": [
+"tsiáng-sim-kiû"
+],
+"hua": "掌心球"
+},
+"2146": {
+"title": "漩尿球",
+"roman": [
+"suān-jiō-kiû"
+],
+"hua": "小便球、慢速魔球"
+},
+"2147": {
+"title": "小便球",
+"roman": [
+"sió-piān-kiû"
+],
+"hua": "小便球、慢速魔球"
+},
+"2148": {
+"title": "外角球",
+"roman": [
+"guā-kak-kiû"
+],
+"hua": "外角球"
+},
+"2149": {
+"title": "áu-khòo-sirh",
+"roman": [
+"áu-khòo-sirh"
+],
+"hua": "外角球"
+},
+"2150": {
+"title": "內角球",
+"roman": [
+"lāi-kak-kiû"
+],
+"hua": "內角球"
+},
+"2151": {
+"title": "ín-khòo-sirh",
+"roman": [
+"ín-khòo-sirh"
+],
+"hua": "內角球"
+},
+"2152": {
+"title": "懸球",
+"roman": [
+"kuân-kiû"
+],
+"hua": "高球"
+},
+"2153": {
+"title": "低球",
+"roman": [
+"kē-kiû"
+],
+"hua": "低球"
+},
+"2154": {
+"title": "尾氣",
+"roman": [
+"bué-khuì",
+"bé-khuì"
+],
+"hua": "尾勁"
+},
+"2155": {
+"title": "尾節",
+"roman": [
+"bué-tsat",
+"bé-tsat"
+],
+"hua": "尾勁"
+},
+"2156": {
+"title": "球速",
+"roman": [
+"kiû-sok"
+],
+"hua": "球速"
+},
+"2157": {
+"title": "轉速",
+"roman": [
+"tńg-sok"
+],
+"hua": "轉速"
+},
+"2158": {
+"title": "khai-tián",
+"roman": [
+"khai-tián"
+],
+"hua": "轉速"
+},
+"2159": {
+"title": "倚身球",
+"roman": [
+"uá-sin-kiû"
+],
+"hua": "近身球"
+},
+"2160": {
+"title": "好球區",
+"roman": [
+"hó-kiû-khu"
+],
+"hua": "好球帶"
+},
+"2161": {
+"title": "後跤",
+"roman": [
+"āu-kha"
+],
+"hua": "軸心腳"
+},
+"2162": {
+"title": "前跤",
+"roman": [
+"tsîng-kha"
+],
+"hua": "自由腳、非軸心腳"
+},
+"2163": {
+"title": "自由跤",
+"roman": [
+"tsū-iû-kha"
+],
+"hua": "自由腳、非軸心腳"
+},
+"2164": {
+"title": "完全停止",
+"roman": [
+"uân-tsuân thîng-tsí"
+],
+"hua": "完全靜止"
+},
+"2165": {
+"title": "siat-tooh",
+"roman": [
+"siat-tooh"
+],
+"hua": "準備動作"
+},
+"2166": {
+"title": "兩段式投法",
+"roman": [
+"nn̄g-tuānn-sik tâu-huat"
+],
+"hua": "兩段式投法"
+},
+"2167": {
+"title": "敬遠",
+"roman": [
+"kìng-uán"
+],
+"hua": "故意四壞、敬遠（IBB）"
+},
+"2168": {
+"title": "故意四䆀",
+"roman": [
+"kòo-ì sì-bái"
+],
+"hua": "故意四壞、敬遠（IBB）"
+},
+"2169": {
+"title": "故意保送",
+"roman": [
+"kòo-ì pó-sàng"
+],
+"hua": "故意四壞、敬遠（IBB）"
+},
+"2170": {
+"title": "khia̋n-sé",
+"roman": [
+"khia̋n-sé"
+],
+"hua": "牽制"
+},
+"2171": {
+"title": "牽制",
+"roman": [
+"khan-tsè"
+],
+"hua": "牽制"
+},
+"2172": {
+"title": "假khia̋n-sé",
+"roman": [
+"ké-khia̋n-sé"
+],
+"hua": "假牽制、偽傳"
+},
+"2173": {
+"title": "違規投球",
+"roman": [
+"uî-kui tâu-kiû"
+],
+"hua": "違規投球"
+},
+"2174": {
+"title": "反常投球",
+"roman": [
+"huán-siông tâu-kiû"
+],
+"hua": "違規投球"
+},
+"2175": {
+"title": "無正常投球",
+"roman": [
+"bô-tsìng-siông tâu-kiû"
+],
+"hua": "違規投球"
+},
+"2176": {
+"title": "投手犯規",
+"roman": [
+"tâu-tshiú huān-kui"
+],
+"hua": "投手犯規（BK）"
+},
+"2177": {
+"title": "bóo-khuh",
+"roman": [
+"bóo-khuh"
+],
+"hua": "投手犯規（BK）"
+},
+"2178": {
+"title": "延延投球",
+"roman": [
+"iân-tshiân tâu-kiû"
+],
+"hua": "延遲投球"
+},
+"2179": {
+"title": "燒一下",
+"roman": [
+"sio--tsi̍t-ē"
+],
+"hua": "熱身投球"
+},
+"2180": {
+"title": "燒幾粒仔",
+"roman": [
+"sio kuí lia̍p-á"
+],
+"hua": "熱身投球"
+},
+"2181": {
+"title": "失分",
+"roman": [
+"sit-hun"
+],
+"hua": "失分、所給予之得分（RA）"
+},
+"2182": {
+"title": "自責分",
+"roman": [
+"tsū-tsik-hun"
+],
+"hua": "自責分（ER）"
+},
+"2183": {
+"title": "非自責分",
+"roman": [
+"hui-tsū-tsik-hun"
+],
+"hua": "非自責分"
+},
+"2184": {
+"title": "K9值",
+"roman": [
+"K-káu-ti̍t"
+],
+"hua": "平均每九局三振數、K9值"
+},
+"2185": {
+"title": "每九局sa̋n-sín數",
+"roman": [
+"muí káu-kio̍k sa̋n-sín sòo"
+],
+"hua": "平均每九局三振數、K9值"
+},
+"2186": {
+"title": "BB9值",
+"roman": [
+"BB-káu-ti̍t",
+"BB-káu-ta̍t"
+],
+"hua": "平均每九局保送數、BB9值"
+},
+"2187": {
+"title": "每九局保送數",
+"roman": [
+"muí-káu-kiok pó-sàng-sòo"
+],
+"hua": "每九局保送數（BB/9）"
+},
+"2188": {
+"title": "投球局數",
+"roman": [
+"tâu-kiû kio̍k-sòo"
+],
+"hua": "投球局數"
+},
+"2189": {
+"title": "滾飛比",
+"roman": [
+"kún-hui-pí"
+],
+"hua": "滾飛比"
+},
+"2190": {
+"title": "góo-looh 佮 hu-lái 的比例",
+"roman": [
+"góo-looh kah hu-lái ê pí-lē"
+],
+"hua": "滾飛比"
+},
+"2191": {
+"title": "䆀球",
+"roman": [
+"bái-kiû"
+],
+"hua": "壞球"
+},
+"2192": {
+"title": "不死sa̋n-sín",
+"roman": [
+"put-sí sa̋n-sín"
+],
+"hua": "不死三振"
+},
+"2193": {
+"title": "四䆀球",
+"roman": [
+"sì-bái-kiû"
+],
+"hua": "四壞球"
+},
+"2194": {
+"title": "擉著人",
+"roman": [
+"tia̍k-tio̍h-lâng"
+],
+"hua": "觸身球、死球"
+},
+"2195": {
+"title": "予球擉著",
+"roman": [
+"hōo kiû tia̍k-tio̍h"
+],
+"hua": "觸身球、死球"
+},
+"2196": {
+"title": "te-tó bòo-lù",
+"roman": [
+"te-tó bòo-lù"
+],
+"hua": "觸身球、死球"
+},
+"2197": {
+"title": "tsit-puh",
+"roman": [
+"tsit-puh"
+],
+"hua": "擦棒被捕"
+},
+"2198": {
+"title": "góo-looh àu-tooh",
+"roman": [
+"góo-looh àu-tooh"
+],
+"hua": "滾地球出局"
+},
+"2199": {
+"title": "hu-lái àu-tooh",
+"roman": [
+"hu-lái àu-tooh"
+],
+"hua": "飛球出局"
+},
+"2200": {
+"title": "優質先發",
+"roman": [
+"iu-tsit sian-huat"
+],
+"hua": "優質先發"
+},
+"2201": {
+"title": "三上三落",
+"roman": [
+"sann-tsiūnn sann-lo̍h"
+],
+"hua": "三上三下"
+},
+"2202": {
+"title": "山頂山跤",
+"roman": [
+"suann-tíng suann-kha"
+],
+"hua": "三上三下"
+},
+"2203": {
+"title": "登板",
+"roman": [
+"ting-pán"
+],
+"hua": "登板"
+},
+"2204": {
+"title": "先發輪值",
+"roman": [
+"sian-huat lûn-ti̍t"
+],
+"hua": "先發輪值"
+},
+"2205": {
+"title": "勝利投手",
+"roman": [
+"sìng-lī tâu-tshiú"
+],
+"hua": "勝利投手"
+},
+"2206": {
+"title": "中繼成功",
+"roman": [
+"tiong-kè sîng-kong"
+],
+"hua": "中繼成功（HLD）"
+},
+"2207": {
+"title": "救援成功",
+"roman": [
+"kiù-uān sîng-kong"
+],
+"hua": "救援成功（SV）"
+},
+"2208": {
+"title": "完投",
+"roman": [
+"uân-tâu"
+],
+"hua": "完投（CG）"
+},
+"2209": {
+"title": "完封",
+"roman": [
+"uân-hong"
+],
+"hua": "完封"
+},
+"2210": {
+"title": "無安打比賽",
+"roman": [
+"bô an-tánn pí-sài"
+],
+"hua": "無安打比賽"
+},
+"2211": {
+"title": "完全比賽",
+"roman": [
+"uân-tsuân pí-sài"
+],
+"hua": "完全比賽"
+},
+"2212": {
+"title": "暴投",
+"roman": [
+"po̍k-tâu"
+],
+"hua": "暴投（WP）"
+},
+"2213": {
+"title": "救援失敗",
+"roman": [
+"kiù-uān sit-pāi"
+],
+"hua": "救援失敗（BS）"
+},
+"2214": {
+"title": "出手點",
+"roman": [
+"tshut-tshiú-tiám"
+],
+"hua": "出手點"
+},
+"2215": {
+"title": "投手車輪戰",
+"roman": [
+"tâu-tshiú tshia-lián-tsiàn"
+],
+"hua": "投手車輪戰"
+},
+"2216": {
+"title": "接球",
+"roman": [
+"tsiap-kiû"
+],
+"hua": "接球"
+},
+"2217": {
+"title": "承球",
+"roman": [
+"sîn-kiû"
+],
+"hua": "接球"
+},
+"2218": {
+"title": "磕著",
+"roman": [
+"kha̍p-tio̍h"
+],
+"hua": "觸碰"
+},
+"2219": {
+"title": "摸著",
+"roman": [
+"bong-tio̍h"
+],
+"hua": "觸碰"
+},
+"2220": {
+"title": "thá-guh",
+"roman": [
+"thá-guh"
+],
+"hua": "觸碰"
+},
+"2221": {
+"title": "thá-guh àu-tooh",
+"roman": [
+"thá-guh àu-tooh"
+],
+"hua": "觸殺"
+},
+"2222": {
+"title": "傳球",
+"roman": [
+"thuân-kiû"
+],
+"hua": "傳球"
+},
+"2223": {
+"title": "刺殺",
+"roman": [
+"tshì-sat"
+],
+"hua": "刺殺"
+},
+"2224": {
+"title": "助殺",
+"roman": [
+"tsōo-sat"
+],
+"hua": "助殺"
+},
+"2225": {
+"title": "逆雙殺",
+"roman": [
+"gi̍k-siang-sat"
+],
+"hua": "逆雙殺"
+},
+"2226": {
+"title": "封殺",
+"roman": [
+"hong-sat"
+],
+"hua": "封殺"
+},
+"2227": {
+"title": "夾殺",
+"roman": [
+"kiap-sat"
+],
+"hua": "夾殺"
+},
+"2228": {
+"title": "阻殺",
+"roman": [
+"tsóo-sat"
+],
+"hua": "盜壘刺、阻殺"
+},
+"2229": {
+"title": "野手選擇",
+"roman": [
+"iá-tshiú suán-ti̍k"
+],
+"hua": "野手選擇、野選（FC）"
+},
+"2230": {
+"title": "野選",
+"roman": [
+"iá-suán"
+],
+"hua": "野手選擇、野選（FC）"
+},
+"2231": {
+"title": "普通守備行為",
+"roman": [
+"phóo-thong siú-pī hîng-uî"
+],
+"hua": "普通之守備行為"
+},
+"2232": {
+"title": "促請裁決",
+"roman": [
+"tshiok-tshiánn tshâi-kuat"
+],
+"hua": "促請裁決"
+},
+"2233": {
+"title": "閣踏壘",
+"roman": [
+"koh ta̍h-luí"
+],
+"hua": "再觸壘"
+},
+"2234": {
+"title": "補位",
+"roman": [
+"póo-uī"
+],
+"hua": "補位"
+},
+"2235": {
+"title": "khà-bah",
+"roman": [
+"khà-bah"
+],
+"hua": "補位"
+},
+"2236": {
+"title": "布陣",
+"roman": [
+"pòo-tīn"
+],
+"hua": "布陣"
+},
+"2237": {
+"title": "失誤",
+"roman": [
+"sit-gōo"
+],
+"hua": "失誤"
+},
+"2238": {
+"title": "é-lah",
+"roman": [
+"é-lah"
+],
+"hua": "失誤"
+},
+"2239": {
+"title": "漏去",
+"roman": [
+"lāu--khì"
+],
+"hua": "漏接"
+},
+"2240": {
+"title": "漏球",
+"roman": [
+"lāu-kiû"
+],
+"hua": "漏接"
+},
+"2241": {
+"title": "無承著",
+"roman": [
+"bô sîn tio̍h"
+],
+"hua": "漏接"
+},
+"2242": {
+"title": "落球",
+"roman": [
+"lak-kiû"
+],
+"hua": "抓了波、落球"
+},
+"2243": {
+"title": "暴傳",
+"roman": [
+"po̍k-thuân"
+],
+"hua": "暴傳"
+},
+"2244": {
+"title": "捕逸",
+"roman": [
+"póo-i̍k"
+],
+"hua": "捕逸"
+},
+"2245": {
+"title": "捕手妨礙",
+"roman": [
+"póo-tshiú hông-gāi"
+],
+"hua": "捕手妨礙"
+},
+"2246": {
+"title": "妨礙走壘",
+"roman": [
+"hông-gāi tsáu-luí"
+],
+"hua": "妨礙跑壘"
+},
+"2247": {
+"title": "故意落球",
+"roman": [
+"kòo-ì lak-kiû"
+],
+"hua": "故意落球、故意漏球"
+},
+"2248": {
+"title": "故意漏球",
+"roman": [
+"kòo-ì lāu-kiû"
+],
+"hua": "故意落球、故意漏球"
+},
+"2249": {
+"title": "刁工落球",
+"roman": [
+"thiau-kang lak-kiû"
+],
+"hua": "故意落球、故意漏球"
+},
+"2250": {
+"title": "刁工漏球",
+"roman": [
+"thiau-kang lāu-kiû"
+],
+"hua": "故意落球、故意漏球"
+},
+"2251": {
+"title": "本壘相挵",
+"roman": [
+"pún-luí sio-lòng"
+],
+"hua": "本壘衝撞"
+},
+"2252": {
+"title": "強行佔據壘包",
+"roman": [
+"kiông-hîng tsiàm-kì luí-pau"
+],
+"hua": "強行佔據壘包"
+},
+"2253": {
+"title": "內野飛球判例",
+"roman": [
+"lāi-iá hui-kiû phuànn-lē"
+],
+"hua": "內野飛球、高飛必死球"
+},
+"2254": {
+"title": "強迫進壘",
+"roman": [
+"kiông-pik tsìn-luí"
+],
+"hua": "強迫進壘"
+},
+"2255": {
+"title": "hò-sù",
+"roman": [
+"hò-sù"
+],
+"hua": "強迫進壘"
+},
+"2256": {
+"title": "安全上壘",
+"roman": [
+"an-tsuân tsiūnn luí"
+],
+"hua": "安全上壘"
+},
+"2257": {
+"title": "sè-hù",
+"roman": [
+"sè-hù"
+],
+"hua": "安全上壘"
+},
+"2258": {
+"title": "su-ìng-gù",
+"roman": [
+"su-ìng-gù"
+],
+"hua": "揮擊"
+},
+"2259": {
+"title": "捽槌仔",
+"roman": [
+"sut-thuî-á"
+],
+"hua": "揮擊"
+},
+"2260": {
+"title": "bàn-tooh",
+"roman": [
+"bàn-tooh"
+],
+"hua": "觸擊、短打"
+},
+"2261": {
+"title": "點球",
+"roman": [
+"tiám-kiû"
+],
+"hua": "觸擊、短打"
+},
+"2262": {
+"title": "hua-lú-bóo",
+"roman": [
+"hua-lú-bóo"
+],
+"hua": "界外球"
+},
+"2263": {
+"title": "一壘安打",
+"roman": [
+"it-luí an-tánn"
+],
+"hua": "一壘安打（1B）"
+},
+"2264": {
+"title": "一塊",
+"roman": [
+"tsi̍t-tè"
+],
+"hua": "一壘安打（1B）"
+},
+"2265": {
+"title": "二壘安打",
+"roman": [
+"jī-luí an-tánn"
+],
+"hua": "二壘安打（2B）"
+},
+"2266": {
+"title": "兩塊",
+"roman": [
+"nn̄g-tè"
+],
+"hua": "二壘安打（2B）"
+},
+"2267": {
+"title": "三壘安打",
+"roman": [
+"sann-luí an-tánn"
+],
+"hua": "三壘安打（3B）"
+},
+"2268": {
+"title": "三塊",
+"roman": [
+"sann-tè"
+],
+"hua": "三壘安打（3B）"
+},
+"2269": {
+"title": "長打",
+"roman": [
+"tn̂g-tánn"
+],
+"hua": "長打"
+},
+"2270": {
+"title": "雙殺打",
+"roman": [
+"siang-sat-tánn"
+],
+"hua": "雙殺打（DP）"
+},
+"2271": {
+"title": "三殺打",
+"roman": [
+"sam-sat-tánn"
+],
+"hua": "三殺打"
+},
+"2272": {
+"title": "走壘",
+"roman": [
+"tsáu-luí"
+],
+"hua": "跑壘"
+},
+"2273": {
+"title": "進壘",
+"roman": [
+"tsìn-luí"
+],
+"hua": "進壘"
+},
+"2274": {
+"title": "趨壘",
+"roman": [
+"tshu-luí"
+],
+"hua": "滑壘"
+},
+"2275": {
+"title": "趨過頭",
+"roman": [
+"tshu-kuè-thâu",
+"tshu-kè-thâu"
+],
+"hua": "滑離壘位"
+},
+"2276": {
+"title": "頭部趨壘",
+"roman": [
+"thâu-pōo tshu-luí"
+],
+"hua": "撲壘"
+},
+"2277": {
+"title": "箍",
+"roman": [
+"khoo"
+],
+"hua": "繞壘"
+},
+"2278": {
+"title": "推進",
+"roman": [
+"thui-tsín"
+],
+"hua": "推進"
+},
+"2279": {
+"title": "踏壘",
+"roman": [
+"ta̍h-luí"
+],
+"hua": "踩壘"
+},
+"2280": {
+"title": "蹋壘",
+"roman": [
+"lap-luí"
+],
+"hua": "踩壘"
+},
+"2281": {
+"title": "反向",
+"roman": [
+"huán-hiòng"
+],
+"hua": "推打"
+},
+"2282": {
+"title": "用捒的",
+"roman": [
+"iōng sak--ê"
+],
+"hua": "推打"
+},
+"2283": {
+"title": "正向",
+"roman": [
+"tsiànn-hiòng"
+],
+"hua": "拉打"
+},
+"2284": {
+"title": "用搝的",
+"roman": [
+"iōng giú--ê"
+],
+"hua": "拉打"
+},
+"2285": {
+"title": "摃球",
+"roman": [
+"kòng-kiû"
+],
+"hua": "擊球"
+},
+"2286": {
+"title": "著球點",
+"roman": [
+"tio̍h-kiû-tiám"
+],
+"hua": "擊球點"
+},
+"2287": {
+"title": "甜蜜點",
+"roman": [
+"tinn-bi̍t-tiám"
+],
+"hua": "甜蜜點"
+},
+"2288": {
+"title": "選球",
+"roman": [
+"suán-kiû"
+],
+"hua": "選球"
+},
+"2289": {
+"title": "本壘枋紀律",
+"roman": [
+"pún-luí-pang kì-lu̍t"
+],
+"hua": "本壘板紀律"
+},
+"2290": {
+"title": "偷壘",
+"roman": [
+"thau-luí"
+],
+"hua": "盜壘"
+},
+"2291": {
+"title": "強迫取分",
+"roman": [
+"kiông-pik tshú-hun"
+],
+"hua": "強迫取分"
+},
+"2292": {
+"title": "bat-tah比出來",
+"roman": [
+"bat-tah pí--tshut-lâi"
+],
+"hua": "擺短棒"
+},
+"2293": {
+"title": "雙盜壘",
+"roman": [
+"siang-tō-luí"
+],
+"hua": "雙盜壘"
+},
+"2294": {
+"title": "雙偷壘",
+"roman": [
+"siang-thau-luí"
+],
+"hua": "雙盜壘"
+},
+"2295": {
+"title": "偷本壘",
+"roman": [
+"thau-pún-luí"
+],
+"hua": "盜本壘"
+},
+"2296": {
+"title": "拍掛走",
+"roman": [
+"phah-kuà-tsáu"
+],
+"hua": "打帶跑"
+},
+"2297": {
+"title": "打跑戰術",
+"roman": [
+"tánn-pháu tsiàn-su̍t"
+],
+"hua": "打帶跑"
+},
+"2298": {
+"title": "走掛拍",
+"roman": [
+"tsáu-kuà-phah"
+],
+"hua": "跑帶打"
+},
+"2299": {
+"title": "跑打戰術",
+"roman": [
+"pháu-tánn tsiàn-su̍t"
+],
+"hua": "跑帶打"
+},
+"2300": {
+"title": "九一連線",
+"roman": [
+"kiú-it liân-suànn"
+],
+"hua": "九一連線"
+},
+"2301": {
+"title": "完全打擊",
+"roman": [
+"uân-tsuân tánn-kik"
+],
+"hua": "完全打擊"
+},
+"2302": {
+"title": "猛打賞",
+"roman": [
+"bíng-tánn-siúnn"
+],
+"hua": "猛打賞"
+},
+"2303": {
+"title": "鐵枝",
+"roman": [
+"thih-ki"
+],
+"hua": "鐵枝"
+},
+"2304": {
+"title": "再見安打",
+"roman": [
+"tsài-kiàn an-tánn"
+],
+"hua": "再見安打"
+},
+"2305": {
+"title": "再見全壘打",
+"roman": [
+"tsài-kiàn tsuân-luí-tánn"
+],
+"hua": "再見全壘打"
+},
+"2306": {
+"title": "再見保送",
+"roman": [
+"tsài-kiàn pó-sàng"
+],
+"hua": "再見保送"
+},
+"2307": {
+"title": "打數",
+"roman": [
+"tánn-sòo"
+],
+"hua": "打數（AB）"
+},
+"2308": {
+"title": "全壘打率",
+"roman": [
+"tsuân-luí-tánn-lu̍t"
+],
+"hua": "全壘打率（AB/HR）"
+},
+"2309": {
+"title": "打擊率",
+"roman": [
+"tánn-kik-lu̍t"
+],
+"hua": "打擊率（BA, AVG）"
+},
+"2310": {
+"title": "場內被安打率",
+"roman": [
+"tiûnn lāi pī an-tánn lu̍t"
+],
+"hua": "場內被安打率（BABIP）"
+},
+"2311": {
+"title": "sa̋n-sín 四䆀比",
+"roman": [
+"sa̋n-sín sì-bái-pí"
+],
+"hua": "三振四壞比（BB/K）"
+},
+"2312": {
+"title": "滾地球雙殺",
+"roman": [
+"kún-tē-kiû siang-sat"
+],
+"hua": "滾地球雙殺（GDP, GIDP）"
+},
+"2313": {
+"title": "捕手妨礙打擊",
+"roman": [
+"póo-tshiú hông-gāi tánn-kik"
+],
+"hua": "捕手妨礙打擊（IF）"
+},
+"2314": {
+"title": "阻擋",
+"roman": [
+"tsóo-tòng"
+],
+"hua": "妨礙跑壘（OB）"
+},
+"2315": {
+"title": "妨礙",
+"roman": [
+"hông-gāi"
+],
+"hua": "妨礙（int）"
+},
+"2316": {
+"title": "滿壘全壘打",
+"roman": [
+"buán-luí tsuân-luí-tánn"
+],
+"hua": "滿貫全壘打、滿壘全壘打（GS）"
+},
+"2317": {
+"title": "每安打全壘打數",
+"roman": [
+"muí an-tánn tsuân-luí-tánn-sòo"
+],
+"hua": "每安打全壘打數（HR/H）"
+},
+"2318": {
+"title": "場內全壘打",
+"roman": [
+"tiûnn-lāi tsuân-luí-tánn"
+],
+"hua": "場內全壘打（ITPHR）"
+},
+"2319": {
+"title": "純長打率",
+"roman": [
+"sûn-tn̂g-tánn-lu̍t"
+],
+"hua": "純長打率（ISO）"
+},
+"2320": {
+"title": "殘壘",
+"roman": [
+"tsân-luí"
+],
+"hua": "殘壘（LOB）"
+},
+"2321": {
+"title": "上壘率",
+"roman": [
+"tsiūnn-luí-lu̍t"
+],
+"hua": "上壘率（OBA）"
+},
+"2322": {
+"title": "整體攻擊指數",
+"roman": [
+"tsíng-thé kong-kik tsí-sòo"
+],
+"hua": "整體攻擊指數（OPS）"
+},
+"2323": {
+"title": "標準化攻擊指數",
+"roman": [
+"piau-tsún-huà kong-kik tsí-sòo"
+],
+"hua": "標準化攻擊指數（OPS+）"
+},
+"2324": {
+"title": "打席",
+"roman": [
+"tánn-sik"
+],
+"hua": "打席（PA）"
+},
+"2325": {
+"title": "幾个打席hông sa̋n-sín一改",
+"roman": [
+"kuí ê tánn-sik hông sa̋n-sín tsi̍t kái"
+],
+"hua": "每次三振的打席數（SO/PA）"
+},
+"2326": {
+"title": "製造得分",
+"roman": [
+"tsè-tsō tit-hun"
+],
+"hua": "製造得分"
+},
+"2327": {
+"title": "產生得分",
+"roman": [
+"sán-sing tit-hun"
+],
+"hua": "產生得分"
+},
+"2328": {
+"title": "打點",
+"roman": [
+"tánn-tiám"
+],
+"hua": "打點"
+},
+"2329": {
+"title": "得點圈",
+"roman": [
+"tit-tiám-khuan"
+],
+"hua": "得點圈"
+},
+"2330": {
+"title": "得分點",
+"roman": [
+"tit-hun-tiám"
+],
+"hua": "得點圈"
+},
+"2331": {
+"title": "得分位置",
+"roman": [
+"tit-hun uī-tì"
+],
+"hua": "得點圈"
+},
+"2332": {
+"title": "得分位置走者",
+"roman": [
+"tit-hun uī-tì tsáu-tsiá"
+],
+"hua": "得點圈跑者"
+},
+"2333": {
+"title": "得分點走者",
+"roman": [
+"tit-hun-tiám tsáu-tsiá"
+],
+"hua": "得點圈跑者"
+},
+"2334": {
+"title": "得點圈走者",
+"roman": [
+"tit-tiám-khuan tsáu-tsiá"
+],
+"hua": "得點圈跑者"
+},
+"2335": {
+"title": "得分位置打擊率",
+"roman": [
+"tit-hun uī-tì tánn-kik-lu̍t"
+],
+"hua": "得點圈打擊率"
+},
+"2336": {
+"title": "得分點打擊率",
+"roman": [
+"tit-hun-tiám tánn-kik-lu̍t"
+],
+"hua": "得點圈打擊率"
+},
+"2337": {
+"title": "得點圈打擊率",
+"roman": [
+"tit-tiám-khuan tánn-kik-lu̍t"
+],
+"hua": "得點圈打擊率"
+},
+"2338": {
+"title": "犧牲飛球",
+"roman": [
+"hi-sing hui-kiû"
+],
+"hua": "犧牲飛球、高飛犧牲打"
+},
+"2339": {
+"title": "高飛犧牲打",
+"roman": [
+"ko-hui hi-sing-tánn"
+],
+"hua": "犧牲飛球、高飛犧牲打"
+},
+"2340": {
+"title": "犧牲bàn-tooh",
+"roman": [
+"hi-sing bàn-tooh"
+],
+"hua": "犧牲觸擊、犧牲短打"
+},
+"2341": {
+"title": "長打率",
+"roman": [
+"tn̂g-tánn-lu̍t"
+],
+"hua": "長打率"
+},
+"2342": {
+"title": "攻擊指數",
+"roman": [
+"kong-kik tsí-sòo"
+],
+"hua": "攻擊指數"
+},
+"2343": {
+"title": "壘打數",
+"roman": [
+"luí-tánn-sòo"
+],
+"hua": "壘打數"
+},
+"2344": {
+"title": "上壘次數",
+"roman": [
+"tsiūnn-luí tshù-sòo"
+],
+"hua": "上壘次數"
+},
+"2345": {
+"title": "多壘打",
+"roman": [
+"to-luí-tánn"
+],
+"hua": "多壘打（XBH, EBH）"
+},
+"2346": {
+"title": "盜壘失敗",
+"roman": [
+"tō-luí sit-pāi"
+],
+"hua": "盜壘失敗（CS）"
+},
+"2347": {
+"title": "盜壘成功率",
+"roman": [
+"tō-luí sîng-kong-lu̍t"
+],
+"hua": "盜壘成功率（SB%）"
+},
+"2348": {
+"title": "守方放予走",
+"roman": [
+"siú-hong pàng-hōo-tsáu"
+],
+"hua": "防守方故意忽略（DI）"
+},
+"2349": {
+"title": "保送率",
+"roman": [
+"pó-sàng-lu̍t"
+],
+"hua": "保送率（BB%）"
+},
+"2350": {
+"title": "每九局四䆀球",
+"roman": [
+"muí-káu-kiok sì-bái-kiû"
+],
+"hua": "每九局保送數（BB/9）"
+},
+"2351": {
+"title": "面對打席數",
+"roman": [
+"bīn-tuì tánn-sik-sòo"
+],
+"hua": "面對打席數、所面對之擊球員數（BF）"
+},
+"2352": {
+"title": "捕手防禦率",
+"roman": [
+"póo-tshiú hông-gū-lu̍t"
+],
+"hua": "捕手防禦率（ERC, CERA）"
+},
+"2353": {
+"title": "自責分率",
+"roman": [
+"tsū-tsik-hun-lu̍t"
+],
+"hua": "自責分率、防禦率（ERA）"
+},
+"2354": {
+"title": "防禦率",
+"roman": [
+"hông-gū-lu̍t"
+],
+"hua": "自責分率、防禦率（ERA）"
+},
+"2355": {
+"title": "標準化自責分率",
+"roman": [
+"piau-tsún-huà tsū-tsik-hun-lu̍t"
+],
+"hua": "標準化自責分率、標準化防禦率（ERA+）"
+},
+"2356": {
+"title": "標準化防禦率",
+"roman": [
+"piau-tsún-huà hông-gū-lu̍t"
+],
+"hua": "標準化自責分率、標準化防禦率（ERA+）"
+},
+"2357": {
+"title": "獨立自責分率",
+"roman": [
+"to̍k-li̍p tsū-tsik-hun-lu̍t"
+],
+"hua": "獨立自責分率、獨立防禦率（FIP）"
+},
+"2358": {
+"title": "獨立防禦率",
+"roman": [
+"to̍k-li̍p hông-gū-lu̍t"
+],
+"hua": "獨立自責分率、獨立防禦率（FIP）"
+},
+"2359": {
+"title": "出賽數",
+"roman": [
+"tshut-sài-sòo"
+],
+"hua": "出賽數（G）"
+},
+"2360": {
+"title": "出場數",
+"roman": [
+"tshut-tiûnn-sòo"
+],
+"hua": "出賽數（G）"
+},
+"2361": {
+"title": "完成比賽次數",
+"roman": [
+"uân-sîng pí-sài tshù-sòo"
+],
+"hua": "完成比賽次數（GF）"
+},
+"2362": {
+"title": "製造雙殺打",
+"roman": [
+"tsè-tsō siang-sat-tánn"
+],
+"hua": "製造雙殺打（GIDP）"
+},
+"2363": {
+"title": "雙殺機會",
+"roman": [
+"siang-sat ki-huē"
+],
+"hua": "雙殺機會（GIDPO）"
+},
+"2364": {
+"title": "後援出賽",
+"roman": [
+"āu-uān tshut-sài"
+],
+"hua": "後援出賽（GIR）"
+},
+"2365": {
+"title": "先發出賽數",
+"roman": [
+"sian-huat tshut-sài-sòo"
+],
+"hua": "先發出賽數（GS）"
+},
+"2366": {
+"title": "被安打",
+"roman": [
+"pī an-tánn"
+],
+"hua": "被安打、所給予之安打（H）"
+},
+"2367": {
+"title": "每九局被安打數",
+"roman": [
+"muí káu-kiok pī an-tánn-sòo"
+],
+"hua": "每九局被安打數（H/9）"
+},
+"2368": {
+"title": "被全壘打",
+"roman": [
+"pī tsuân-luí-tánn"
+],
+"hua": "被全壘打、所給予之全壘打（HR）"
+},
+"2370": {
+"title": "每九局被全壘打數",
+"roman": [
+"muí káu-kio̍k pī tsuân-luí-tánn-sòo"
+],
+"hua": "每九局被全壘打數（HR/9）"
+},
+"2371": {
+"title": "平均先發局數",
+"roman": [
+"pîng-kin sian-huat kio̍k-sòo",
+"pîng-kun sian-huat kio̍k-sòo"
+],
+"hua": "平均先發局數（IP/GS）"
+},
+"2372": {
+"title": "繼承走者",
+"roman": [
+"kè-sîng tsáu-tsiá"
+],
+"hua": "繼承跑者（IR）"
+},
+"2373": {
+"title": "繼承失分",
+"roman": [
+"kè-sîng sit-hun"
+],
+"hua": "繼承失分（IRA）"
+},
+"2374": {
+"title": "sa̋n-sín保送比",
+"roman": [
+"sa̋n-sín pó-sàng-pí"
+],
+"hua": "三振保送比（K/BB）"
+},
+"2375": {
+"title": "敗投",
+"roman": [
+"pāi-tâu"
+],
+"hua": "敗投（L）"
+},
+"2376": {
+"title": "殘壘率",
+"roman": [
+"tsân-luí-lu̍t"
+],
+"hua": "殘壘率（LOB%）"
+},
+"2377": {
+"title": "被打擊率",
+"roman": [
+"pī tánn-kik-lu̍t"
+],
+"hua": "被打擊率（OBA）"
+},
+"2378": {
+"title": "投球數-好球數",
+"roman": [
+"tâu-kiû-sòo-hó-kiû-sòo"
+],
+"hua": "投球數-好球數（PC-ST）"
+},
+"2379": {
+"title": "投球數",
+"roman": [
+"tâu-kiû-sòo"
+],
+"hua": "投球數（NP, PIT）"
+},
+"2380": {
+"title": "失分率",
+"roman": [
+"sit-hun-lu̍t"
+],
+"hua": "失分率（RA）"
+},
+"2381": {
+"title": "救援機會",
+"roman": [
+"kiù-uān ki-huē"
+],
+"hua": "救援機會（SVO）"
+},
+"2382": {
+"title": "勝投",
+"roman": [
+"sìng-tâu"
+],
+"hua": "勝投（W）"
+},
+"2383": {
+"title": "救援勝 + 救援數",
+"roman": [
+"kiù-uān-sìng + kiù-uān-sòo"
+],
+"hua": "救援勝 + 救援數（W+S）"
+},
+"2384": {
+"title": "揮空率",
+"roman": [
+"hui-khong-lu̍t"
+],
+"hua": "揮空率（Whiff%）"
+},
+"2385": {
+"title": "每局被上壘率",
+"roman": [
+"muí kio̍k pī tsiūnn-luí-lu̍t"
+],
+"hua": "每局被上壘率（WHIP）"
+},
+"2386": {
+"title": "兩好球sa̋n-sín率",
+"roman": [
+"nn̄g hó-kiû sa̋n-sín-lu̍t"
+],
+"hua": "兩好球三振率（PutAway%）"
+},
+"2387": {
+"title": "hí-tooh",
+"roman": [
+"hí-tooh"
+],
+"hua": "安打"
+},
+"2388": {
+"title": "盜本壘",
+"roman": [
+"tō-pún-luí"
+],
+"hua": "盜本壘"
+}
+}

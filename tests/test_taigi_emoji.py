@@ -74,3 +74,13 @@ def test_taigitv_flag_rejects_a_word_missing_from_the_glossary(monkeypatch):
     monkeypatch.setattr(taigi, "taigitv_words", lambda: {"安打"})
     _, problems = taigi.build()
     assert any("公視台語台新詞辭庫無這个詞" in p for p in problems)
+
+
+def test_taigitv_snapshot_keeps_its_cc_by_attribution():
+    """快照隨 repo 發佈，愛帶出處佮 CC BY 4.0，毋是光有詞目。"""
+    import json
+
+    source = json.loads(taigi.TAIGITV_JSON.read_text(encoding="utf-8"))["_source"]
+    assert "CC BY 4.0" in source["license"]
+    assert source["url"].startswith("https://www.taigitv.org.tw/")
+    assert source["attribution"]
