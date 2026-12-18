@@ -12,7 +12,7 @@
     "license": "CC BY-SA 4.0 (台灣植物名彙)"
   },
   "placenames": {
-    "entries": 8066,
+    "entries": 8063,
     "license": "CC BY 3.0 TW (教育部本土語言標注臺灣地名)"
   },
   "stti": {
@@ -45,7 +45,7 @@
   },
   "_meta": {
     "mode": "public",
-    "words": 133592,
-    "with_gloss": 81632
+    "words": 133589,
+    "with_gloss": 81629
   }
 }

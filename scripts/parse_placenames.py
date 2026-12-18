@@ -16,6 +16,12 @@ Layouts (auto-detected per table from header text):
   with parenthesized hanji when counts align: 「中庄(大庄)」 +
   「Tiong-tsng (Tuā-tsng)」 → (中庄, Tiong-tsng) + (大庄, Tuā-tsng).
 
+Every (漢字, 讀音) pair must have as many syllables on both sides
+(``parse_stti.SYLLABLE_RE``): the source has 說明 text, 、-joined lists,
+romanized names and 仔-less spellings in the 地名 column, and pairing
+those would ship a 詞身份 the source never attested. They are counted in
+``skipped_mismatch`` instead.
+
 Cells use ``·`` as the empty placeholder. Readings expand slash variants
 and parenthesized alternates; a single-syllable slash tail (partial-
 syllable variant like 「tshun/tshuan」) is dropped instead of becoming a
@@ -38,9 +44,11 @@ from xml.etree import ElementTree as ET
 try:
     from scripts.build_dictionary_supplement import romanization_to_rime_key
     from scripts.convert_chhoetaigi import clean_hanlo_text
+    from scripts.parse_stti import SYLLABLE_RE
 except ModuleNotFoundError:
     from build_dictionary_supplement import romanization_to_rime_key
     from convert_chhoetaigi import clean_hanlo_text
+    from parse_stti import SYLLABLE_RE
 
 TABLE_NS = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
 TEXT_NS = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
@@ -200,6 +208,9 @@ def _parse_station_table(table: ET.Element, entries: list[PlacenameEntry], stats
 def _add_entry(
     entries: list[PlacenameEntry], stats: dict[str, int], seen: set, hua: str, han: str, code: str, weight: int
 ) -> None:
+    if len(SYLLABLE_RE.findall(han)) != len(code.split()):
+        stats["skipped_mismatch"] += 1
+        return
     key = (han, code)
     if key in seen:
         stats["dupe_collapsed"] += 1
@@ -254,6 +265,7 @@ def parse_placename_dir(input_dir: Path) -> tuple[list[PlacenameEntry], dict[str
         "entries": 0,
         "skipped_rows": 0,
         "skipped_invalid": 0,
+        "skipped_mismatch": 0,
         "dupe_collapsed": 0,
     }
     entries: list[PlacenameEntry] = []
@@ -306,6 +318,7 @@ def main(argv: list[str] | None = None) -> None:
     print(
         f"Placenames: {stats['entries']} entries from {stats['rows']} rows "
         f"(skipped={stats['skipped_rows']}, invalid={stats['skipped_invalid']}, "
+        f"mismatch={stats['skipped_mismatch']}, "
         f"dupes={stats['dupe_collapsed']}) -> {args.output}"
     )
 

@@ -64,7 +64,7 @@ _Q_TEXT = f"{{{TEXT_NS}}}"
 _NOTE_RE = re.compile(r"[(\uff08][^)\uff09]*[)\uff09]")
 # One syllable = one Han char, one digit, or one run of anything else that
 # is not a separator (Latin syllable with tone marks, e.g. sóng).
-_SYLLABLE_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff0-9]|[^\s\-\u3400-\u9fff\U00020000-\U0003ffff0-9]+")
+SYLLABLE_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff0-9]|[^\s\-\u3400-\u9fff\U00020000-\U0003ffff0-9]+")
 
 # Reviewed repairs: (學科術語, fused 詞彙) -> explicit (詞彙, 臺羅) pairs.
 REVIEWED_SPLITS: dict[tuple[str, str], list[tuple[str, str]]] = {
@@ -174,7 +174,7 @@ def parse_stti_ods(path: Path, syllabary: set[str] | None = None) -> tuple[list[
             ):
                 stats["skipped_invalid"] += 1
                 continue
-            if len(_SYLLABLE_RE.findall(han)) != len(code.split()):
+            if len(SYLLABLE_RE.findall(han)) != len(code.split()):
                 stats["skipped_mismatch"] += 1
                 continue
             key = (han, code)
