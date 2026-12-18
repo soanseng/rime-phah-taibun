@@ -305,7 +305,7 @@ phah_taibun_emoji_slot:
 
 # Emoji 候選（rime-emoji, LGPL-3.0；資料在 opencc/，F4 選單可開關）
 emoji_conversion:
-  opencc_config: emoji.json
+  opencc_config: phah_emoji.json
   option_name: emoji_conversion
   tips: none
   inherit_comment: false

@@ -4,14 +4,14 @@
   "held_out": 2568
  },
  "rates": {
-  "poj_han": 0.36,
-  "poj_hanlo": 0.3817,
-  "poj_roman": 0.42,
-  "poj_seg": 0.4748,
-  "tl_han": 0.3633,
-  "tl_hanlo": 0.385,
-  "tl_roman": 0.4233,
-  "tl_seg": 0.4949
+  "poj_han": 0.3583,
+  "poj_hanlo": 0.38,
+  "poj_roman": 0.4183,
+  "poj_seg": 0.4744,
+  "tl_han": 0.3617,
+  "tl_hanlo": 0.3833,
+  "tl_roman": 0.4217,
+  "tl_seg": 0.4951
  },
  "results": {
   "TA23_101129": {
@@ -325,8 +325,8 @@
    "poj_hanlo": false,
    "poj_roman": false,
    "poj_seg": [
-    4,
-    8,
+    2,
+    5,
     6
    ],
    "tl_han": false,
@@ -334,7 +334,7 @@
    "tl_roman": false,
    "tl_seg": [
     4,
-    8,
+    5,
     6
    ]
   },
@@ -717,17 +717,17 @@
    ]
   },
   "TA23_109283": {
-   "poj_han": true,
-   "poj_hanlo": true,
-   "poj_roman": true,
+   "poj_han": false,
+   "poj_hanlo": false,
+   "poj_roman": false,
    "poj_seg": [
     1,
     1,
     1
    ],
-   "tl_han": true,
-   "tl_hanlo": true,
-   "tl_roman": true,
+   "tl_han": false,
+   "tl_hanlo": false,
+   "tl_roman": false,
    "tl_seg": [
     1,
     1,

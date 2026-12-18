@@ -1,19 +1,10 @@
 24時制	ji7 si3 sio2 si5 tse3
 ?A不週全	lam7 lam7
-AB邊	ab1 pinn1
 A型流感	a1 hing5 liu5 kam2
 A型肝炎	a1 hing5 kuann1 iam7
-B型肝炎	b1 hing5 kuann1 iam7
-C大調	c1 tua7 tiau7
-F大調	f1 tua7 tiau7
-F大調音階	f1 tua7 tiau7 im1 kai1
-G大調	g1 tua7 tiau7
-G大調音階	g1 tua7 tiau7 im1 kai1
-K他命	k4 tha1 bing7
-LED照明	led1 tsio3 bing5
 N極	n1 kik8
 PH值	sng1 kinn1 too7
-S極	s1 kik8
+S極	tsi2 lam5 kik8
 T型尺	ting ji7 tshioh
 X光	tian7 kong
 X光片	tian7 kong phinn3
@@ -25508,7 +25499,6 @@ tu2枴杖	thuh kuai2 a2
 排洩	pai5 sia3
 排演	pai5 ian2
 排澇	phua3 tsui2
-排灣族鼻笛	pai5 uan1 tsok8 phinn7 tat8
 排炮	lian5 tsu phau3
 排版	pai5 pan2
 排班	pai5 pan
@@ -45948,7 +45938,6 @@ tu2枴杖	thuh kuai2 a2
 維新	i5 sin
 維新路	ui5 sin1 loo7
 維生素	ui5 sing soo3
-維生素D	ui5 sing1 soo3 d1
 維管束	ui5 kng2 sok4
 維繫	i5 he7
 維護	ui5 hoo7
@@ -60610,7 +60599,6 @@ tu2枴杖	thuh kuai2 a2
 阿眉溪	a1 mi1 khe1
 阿罩霧	a ta3 bu7
 阿罩霧山	a1 ta3 bu7 suann1
-阿美族竹鼓	a1 bi2 tsok8 tik4 koo2
 阿美溪	a1 bi2 khe1
 阿蓮區	a1 lian1 khu1
 阿蓮鄉	a lian khu

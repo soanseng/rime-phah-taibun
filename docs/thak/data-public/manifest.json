@@ -16,7 +16,7 @@
     "license": "CC BY 3.0 TW (教育部本土語言標注臺灣地名)"
   },
   "stti": {
-    "entries": 5467,
+    "entries": 5455,
     "license": "開放運用、標示來源 (教育部 STTI 學科術語臺灣台語對譯)"
   },
   "le9ku3": {
@@ -45,7 +45,7 @@
   },
   "_meta": {
     "mode": "public",
-    "words": 133605,
-    "with_gloss": 81645
+    "words": 133592,
+    "with_gloss": 81632
   }
 }

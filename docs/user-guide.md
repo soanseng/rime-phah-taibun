@@ -1104,6 +1104,8 @@ o͘  ⁿ
 | 臺北市 | `tai-pak-tshi` | `tai-pak-chhi` | 前三名 |
 | 烏跤病 | `oo-kha-penn` | `oo-kha-penn` | 第一名 |
 
+學科術語另外有按科目介紹ê文章，列出台語 kah 華語講法無仝ê詞：[數學](articles/stti-math/)、[物理](articles/stti-physics/)、[化學](articles/stti-chemistry/)、[生物](articles/stti-biology/)，koh 有[資料按怎處理、排序按怎驗](articles/stti-terms/)。教育部原表有ê台語講法，候選 lóng 會列出來；拍法 kah 其他詞仝款，TL／POJ lóng 會使，聲調免拍。
+
 地名以「第一優勢腔」做主要讀音；第二優勢腔會以較低排序列出。華語對照表（`hoabun_map`）已收錄這些詞（員林→`uân-lîm`），注音反查（`~`）用同一份對照表。來源佮授權對照見 [LICENSE](https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE)。
 
 建中的增補資料是第三方人工整理，可能有錯。若你自己要大量匯入使用者語詞，先備份 Rime 使用者資料。
