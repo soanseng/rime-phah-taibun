@@ -67,3 +67,10 @@ def test_stti_flag_rejects_a_word_missing_from_the_glossary(monkeypatch):
     monkeypatch.setattr(taigi, "stti_words", lambda: {"顯微鏡"})
     _, problems = taigi.build()
     assert any("學科術語對譯表無這个詞" in p for p in problems)
+
+
+def test_taigitv_flag_rejects_a_word_missing_from_the_glossary(monkeypatch):
+    """備註寫「台語台新詞」的詞愛佇公視台語台辭庫揣會著，無就 build 報錯。"""
+    monkeypatch.setattr(taigi, "taigitv_words", lambda: {"安打"})
+    _, problems = taigi.build()
+    assert any("公視台語台新詞辭庫無這个詞" in p for p in problems)

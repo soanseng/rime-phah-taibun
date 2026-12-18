@@ -8,6 +8,8 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
   辭典無收的，查國教院兩本華台對照典（只查證，內容毋收進 repo），備註寫「華台對照」；
   學科術語（顯微鏡、電球、羅經……）查教育部《學科術語臺灣台語對譯》（CC BY 3.0 TW），備註寫「學科術語」，
   有 data/stti_ttg 的時 build 會逐詞驗證有佇術語表；
+  公視台語台《台語新詞辭庫》（CC BY 4.0，https://www.taigitv.org.tw/taigi-words）的詞，備註寫「台語台新詞」，
+  有 data/taigitv_words.json 的時 build 會逐詞驗證有佇辭庫；
   佮主字典（引擎 candidate 的漢字）有收；無就失敗，免予 emoji 掛佇無人拍得出的字頂。
 - rime-emoji 已經有的詞（西瓜、冰）略過，毋改伊的結果。
 
@@ -33,6 +35,7 @@ UPSTREAM = ROOT / "opencc" / "emoji_word.txt"
 OUTPUT = ROOT / "opencc" / "emoji_taigi.txt"
 MAIN_DICT = ROOT / "schema" / "phah_taibun.dict.yaml"
 STTI_ODS = ROOT / "data" / "stti_ttg" / "ttg_20241219.ods"
+TAIGITV_JSON = ROOT / "data" / "taigitv_words.json"
 MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTaigi_KauiokpooTaigiSutian.csv"
 
 
@@ -62,7 +65,14 @@ def read_source() -> list[tuple[str, list[str], bool, list[str]]]:
         if word in seen:
             raise SystemExit(f"重複的詞：{word}")
         seen.add(word)
-        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note or "學科術語" in note, parts))
+        rows.append(
+            (
+                word,
+                emoji.split(),
+                any(flag in note for flag in ("常用詞組", "華台對照", "學科術語", "台語台新詞")),
+                parts,
+            )
+        )
     return rows
 
 
@@ -82,13 +92,22 @@ def dict_words() -> set[str]:
     return words
 
 
-def stti_flagged() -> list[str]:
-    """備註寫「學科術語」的詞（要佇教育部學科術語對譯表揣會著）。"""
+def flagged(label: str) -> list[str]:
+    """備註寫 label 的詞（要佇對應的來源表揣會著）。"""
     words = []
     for line in SOURCE.read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.startswith("#") and "學科術語" in line.split("\t", 3)[-1]:
+        if line.strip() and not line.startswith("#") and label in line.split("\t", 3)[-1]:
             words.append(line.split("\t", 1)[0])
     return words
+
+
+def taigitv_words() -> set[str] | None:
+    if not TAIGITV_JSON.exists():
+        return None  # data/ 無進 repo；CI 無就跳過這層檢查
+    import json
+
+    rows = json.loads(TAIGITV_JSON.read_text(encoding="utf-8"))
+    return {row["title"].strip() for key, row in rows.items() if key != "_pages"}
 
 
 def stti_words() -> set[str] | None:
@@ -118,10 +137,17 @@ def build() -> tuple[str, list[str]]:
     have = dict_words()
     moe = moe_words()
     stti = stti_words()
+    taigitv = taigitv_words()
     problems: list[str] = []
     if stti is not None:
         problems += [
-            f"{w}：備註寫「學科術語」，但教育部學科術語對譯表無這个詞" for w in stti_flagged() if w not in stti
+            f"{w}：備註寫「學科術語」，但教育部學科術語對譯表無這个詞" for w in flagged("學科術語") if w not in stti
+        ]
+    if taigitv is not None:
+        problems += [
+            f"{w}：備註寫「台語台新詞」，但公視台語台新詞辭庫無這个詞"
+            for w in flagged("台語台新詞")
+            if w not in taigitv
         ]
     lines: list[str] = []
     for word, emoji, phrase, parts in read_source():

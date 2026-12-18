@@ -188,6 +188,7 @@ rime-phah-taibun/
 | emoji-test.txt（分類選單） | Unicode.org emoji-test 15.1 | Unicode License |
 | 教育部輸入法詞庫增補 | luke871016/Taigi-Input-method-dictionary-supplement | 待確認 |
 | 教育部學科術語臺灣台語對譯（STTI） | stti.moe.edu.tw（ttg_20241219.ods，僅取台語欄） | 教育部網站資料開放宣告（https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi）：無償、非專屬、可再授權，重製／改作／公開傳輸皆可，須註明出處、不得惡意變更原資訊（頁尾另有 All rights reserved，以開放宣告為準） |
+| 公視台語台《台語新詞辭庫》 | https://www.taigitv.org.tw/taigi-words（本機快取 data/taigitv_words.json，gitignore） | 文字內容 CC BY 4.0；須標示來源（公視台語台）；僅驗證 emoji 詞表詞目，備註「台語台新詞」 |
 | 教育部以本土語言標注臺灣地名 | language.moe.gov.tw 地名計畫成果（*_list.zip，僅取台語欄） | CC BY 3.0 TW |
 | 芫荽字體 | ButTaiwan/iansui（ChhoeTaigi/iansui 為 fork） | SIL OFL 1.1（建議安裝；Android App 內附原版 v1.020，候選＋註解字型） |
 | Meta MMS-TTS 台灣台語（白話字 POJ；轉換頁語音） | facebook/mms-tts-nan；ONNX 轉換 willwade/mms-tts-multilingual-models-onnx | CC BY-NC 4.0（非商用） |
