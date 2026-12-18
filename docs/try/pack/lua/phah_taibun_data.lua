@@ -206,22 +206,84 @@ function M.get_moe700()
   return _moe700_single, _moe700_multi
 end
 
+-- 每个候選每鍵都會查推薦用字（recommend filter）；多字詞表有幾百條，逐條 find
+-- 會予每鍵慢上 10 毫秒。改成：多字詞依頭一字索引，文字內每个字頭干焦比對
+-- 同頭的詞；結果再按文字快取（候選佇鍵與鍵之間大部分重複）。
+local CHAR_PATTERN = "[%z\1-\127\194-\244][\128-\191]*"
+local CACHE_LIMIT = 20000
+
+local function index_by_first_char(keys)
+  local index = {}
+  for _, key in ipairs(keys) do
+    local first = key:match("^" .. CHAR_PATTERN)
+    if first then
+      local bucket = index[first]
+      if not bucket then
+        bucket = {}
+        index[first] = bucket
+      end
+      bucket[#bucket + 1] = key
+    end
+  end
+  return index
+end
+
+-- Calls hit(key) for every indexed key that occurs in text (hit returns true to stop).
+local function each_indexed_hit(text, index, hit)
+  for pos, char in text:gmatch("()(" .. CHAR_PATTERN .. ")") do
+    local bucket = index[char]
+    if bucket then
+      for _, key in ipairs(bucket) do
+        if text:find(key, pos, true) and hit(key) then return true end
+      end
+    end
+  end
+  return false
+end
+
+local function new_cache()
+  return { map = {}, n = 0 }
+end
+
+local function remember(cache, text, ...)
+  if cache.n >= CACHE_LIMIT then
+    cache.map = {}
+    cache.n = 0
+  end
+  cache.n = cache.n + 1
+  cache.map[text] = { ... }
+  return ...
+end
+
+local _moe700_index = nil
+local _moe700_cache = new_cache()
+
 -- Check if any part of text matches MOE 700
 function M.check_moe700(text)
   if not text or text == "" then return false end
-  local single, multi = M.get_moe700()
+  local cached = _moe700_cache.map[text]
+  if cached then return cached[1] end
+  local single = M.get_moe700()
+  local found = false
 
   -- Check individual characters
-  for char in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-    if single[char] then return true end
+  for char in text:gmatch(CHAR_PATTERN) do
+    if single[char] then
+      found = true
+      break
+    end
   end
 
   -- Check multi-char words
-  for _, word in ipairs(multi) do
-    if text:find(word, 1, true) then return true end
+  if not found then
+    if not _moe700_index then
+      local _, multi = M.get_moe700()
+      _moe700_index = index_by_first_char(multi)
+    end
+    found = each_indexed_hit(text, _moe700_index, function() return true end)
   end
 
-  return false
+  return remember(_moe700_cache, text, found)
 end
 
 -- ============================================================
@@ -245,16 +307,21 @@ local function get_lkk_multi_keys()
   return _lkk_multi_keys
 end
 
+local _lkk_index = nil
+local _lkk_cache = new_cache()
+
 -- Check if text has LKK recommended han or lo characters
 -- Returns: has_han, has_lo
 function M.check_lkk_recommend(text)
   if not text or text == "" then return false, false end
+  local cached = _lkk_cache.map[text]
+  if cached then return cached[1], cached[2] end
   local rules = M.get_hanlo_rules()
   local has_han = false
   local has_lo = false
 
   -- Check individual characters
-  for char in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+  for char in text:gmatch(CHAR_PATTERN) do
     local entry = rules[char]
     if entry then
       if entry.type == "han" then has_han = true end
@@ -263,18 +330,19 @@ function M.check_lkk_recommend(text)
   end
 
   -- Check multi-char keys
-  local multi_keys = get_lkk_multi_keys()
-  for _, key in ipairs(multi_keys) do
-    if text:find(key, 1, true) then
-      local entry = rules[key]
-      if entry then
-        if entry.type == "han" then has_han = true end
-        if entry.type == "lo" then has_lo = true end
-      end
-    end
+  if not _lkk_index then
+    _lkk_index = index_by_first_char(get_lkk_multi_keys())
   end
+  each_indexed_hit(text, _lkk_index, function(key)
+    local entry = rules[key]
+    if entry then
+      if entry.type == "han" then has_han = true end
+      if entry.type == "lo" then has_lo = true end
+    end
+    return false
+  end)
 
-  return has_han, has_lo
+  return remember(_lkk_cache, text, has_han, has_lo)
 end
 
 -- ============================================================
@@ -337,8 +405,7 @@ end
 -- e.g. "gua2 ai3 li2" → "guá-ài-lí"
 -- Light-tone marker "--" in input is preserved in output:
 -- e.g. "tng2--lai5" → "tǹg--lâi"
-function M.format_romanization(roman)
-  if not roman or roman == "" then return roman end
+local function format_romanization_uncached(roman)
   -- Split on "--" first to preserve light-tone boundaries
   local groups = {}
   local start = 1
@@ -362,6 +429,15 @@ function M.format_romanization(roman)
     table.insert(formatted, table.concat(parts, "-"))
   end
   return table.concat(formatted, "--")
+end
+
+local _format_cache = new_cache()
+
+function M.format_romanization(roman)
+  if not roman or roman == "" then return roman end
+  local cached = _format_cache.map[roman]
+  if cached then return cached[1] end
+  return remember(_format_cache, roman, format_romanization_uncached(roman))
 end
 
 local function add_implicit_tone(syl)
@@ -550,25 +626,41 @@ local MARKED_I_TO_E = {
   { "i", "e" }, { "I", "E" },
 }
 
-local function i_to_e_before_ng_k(text)
-  for _, pair in ipairs(MARKED_I_TO_E) do
-    local from, to = pair[1], pair[2]
-    -- i + combining mark (U+0300–U+033F), e.g. i̍ (i + U+030D)
-    text = text:gsub(from .. "(\204[\128-\191])ng([^a-z])", to .. "%1ng%2")
-    text = text:gsub(from .. "(\204[\128-\191])ng$", to .. "%1ng")
-    text = text:gsub(from .. "(\204[\128-\191])k([^a-z])", to .. "%1k%2")
-    text = text:gsub(from .. "(\204[\128-\191])k$", to .. "%1k")
+-- 每个候選每鍵都會轉 POJ（filter／roman_mode／lighttone），12 對 × 8 gsub 佔去
+-- 每鍵大半 Lua 時間。pattern 先組好；文字內底無這个字，就免掃（結果仝款）。
+local I_TO_E_RULES = {}
+for _, pair in ipairs(MARKED_I_TO_E) do
+  local from, to = pair[1], pair[2]
+  I_TO_E_RULES[#I_TO_E_RULES + 1] = {
+    from = from,
+    { from .. "(\204[\128-\191])ng([^a-z])", to .. "%1ng%2" },
+    { from .. "(\204[\128-\191])ng$", to .. "%1ng" },
+    { from .. "(\204[\128-\191])k([^a-z])", to .. "%1k%2" },
+    { from .. "(\204[\128-\191])k$", to .. "%1k" },
     -- bare or precomposed i
-    text = text:gsub(from .. "ng([^a-z])", to .. "ng%1")
-    text = text:gsub(from .. "ng$", to .. "ng")
-    text = text:gsub(from .. "k([^a-z])", to .. "k%1")
-    text = text:gsub(from .. "k$", to .. "k")
+    { from .. "ng([^a-z])", to .. "ng%1" },
+    { from .. "ng$", to .. "ng" },
+    { from .. "k([^a-z])", to .. "k%1" },
+    { from .. "k$", to .. "k" },
+  }
+end
+
+local function i_to_e_before_ng_k(text)
+  if not (text:find("k", 1, true) or text:find("ng", 1, true)) then
+    return text
+  end
+  for _, rule in ipairs(I_TO_E_RULES) do
+    if text:find(rule.from, 1, true) then
+      for _, step in ipairs(rule) do
+        text = text:gsub(step[1], step[2])
+      end
+    end
   end
   return text
 end
 
 -- TL → POJ conversion (case-preserving for a capitalized first letter)
-function M.tl_to_poj(tl_text)
+local function tl_to_poj_uncached(tl_text)
   if not tl_text or tl_text == "" then
     return tl_text
   end
@@ -589,6 +681,25 @@ function M.tl_to_poj(tl_text)
   result = result:gsub("ua", "oa")
   result = result:gsub("Ue", "Oe")
   result = result:gsub("ue", "oe")
+  return result
+end
+
+local _poj_cache = {}
+local _poj_cache_n = 0
+
+function M.tl_to_poj(tl_text)
+  if not tl_text or tl_text == "" then
+    return tl_text
+  end
+  local cached = _poj_cache[tl_text]
+  if cached then return cached end
+  local result = tl_to_poj_uncached(tl_text)
+  if _poj_cache_n >= CACHE_LIMIT then
+    _poj_cache = {}
+    _poj_cache_n = 0
+  end
+  _poj_cache[tl_text] = result
+  _poj_cache_n = _poj_cache_n + 1
   return result
 end
 

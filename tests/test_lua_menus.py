@@ -47,6 +47,18 @@ def test_menus_initialises_and_calls_each_present_module_in_order():
     )
 
 
+def test_menus_propagates_a_load_error_of_a_present_module():
+    script = r"""
+package.preload["phah_taibun_help"] = function() error("boom in help") end
+local ok, err = pcall(dofile, "lua/phah_taibun_menus.lua")
+print(ok, tostring(err))
+"""
+    result = subprocess.run(["lua", "-"], input=script, capture_output=True, text=True, cwd=ROOT, check=False)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.startswith("false"), result.stdout
+    assert "boom in help" in result.stdout
+
+
 def test_both_schemas_use_the_merged_translator_instead_of_six():
     for name in ("phah_taibun", "phah_taibun_telex"):
         translators = yaml.safe_load((ROOT / "schema" / f"{name}.schema.yaml").read_text(encoding="utf-8"))["engine"][

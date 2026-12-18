@@ -6,7 +6,7 @@
 -- （實測每个約 2.5 毫秒，空函式嘛仝款；六个就是 15 毫秒，佔每鍵一半）。合做一个
 -- 干焦付一擺。逐个子模組猶是原本的檔案，各自判斷輸入，無符合就直接 return。
 -- 順序 = 原本 schema 內 translator 的順序。
--- 網頁版無出貨 emoji_menu（資料太大），pcall 擋掉，缺的模組就略過。
+-- 網頁版無出貨 emoji_menu（資料太大），該模組就略過。
 
 local M = {}
 
@@ -19,11 +19,15 @@ local NAMES = {
   "phah_taibun_phrase",
 }
 
+-- 只略過「檔案無出貨」（require 講 module not found）；檔案佇咧但載入出錯愛直接
+-- 報錯，毋才袂規个功能靜靜仔消失。
 local subs = {}
 for _, name in ipairs(NAMES) do
   local ok, mod = pcall(require, name)
-  if ok and type(mod) == "table" then
+  if ok then
     subs[#subs + 1] = mod
+  elseif not tostring(mod):find("module '" .. name .. "' not found", 1, true) then
+    error(mod, 0)
   end
 end
 
