@@ -1,24 +1,15 @@
 24時制	ji7 si3 sio2 si5 tse3
 ?A不週全	lam7 lam7
-AB邊	ab1 pinn1
 A型流感	a1 hing5 liu5 kam2
 A型肝炎	a1 hing5 kuann1 iam7
 BB9值	bb1 kau2 tit8
 BB霜	bb1 song1
-B型肝炎	b1 hing5 kuann1 iam7
 CC霜	cc1 song1
-C大調	c1 tua7 tiau7
-F大調	f1 tua7 tiau7
-F大調音階	f1 tua7 tiau7 im1 kai1
-G大調	g1 tua7 tiau7
-G大調音階	g1 tua7 tiau7 im1 kai1
 K9值	k4 kau2 tit8
-K他命	k4 tha1 bing7
-LED照明	led1 tsio3 bing5
 N極	n1 kik8
 OK球	ok4 kiu5
 PH值	sng1 kinn1 too7
-S極	s1 kik8
+S極	tsi2 lam5 kik8
 T型尺	ting ji7 tshioh
 T字部位	t4 ji7 poo7 ui7
 X光	tian7 kong
@@ -139,7 +130,6 @@ tu2枴杖	thuh kuai2 a2
 一心	kui sim
 一心一意	it sim it i3
 一心一路	it4 sim1 it4 loo7
-一心二路	it4 sim1 ji7
 一心街	it4 sim1 ke1
 一忽兒	ue kue3 sin
 一怒之下	tsheh sim
@@ -399,19 +389,16 @@ tu2枴杖	thuh kuai2 a2
 七竅	tshit khong2
 七結排水	tshit4 kiat4 pai5 tsui2
 七美	tshit bi2
-七美人塚	tshit4 bi2 jin5
 七美機場	tshit4 bi2 ki1 tiunn5
 七美水庫	tshit4 bi2 tsui2 khoo3
 七美漁港	tshit4 bi2 hi5 kang2
 七美燈塔	tshit4 bi2 ting1 lau5
 七美航空站	tshit4 bi2 hang5 khong1 tsam7
 七美鄉	tshit bi2 hiong
-七美雙心石滬	siang1 sim1 tsioh8 hoo7
 七老八十	tshit lau7 peh lau7
 七股區	tshit4 koo2 khu1
 七股寮	tshit koo2 liau5
 七股林	tshit4 koo2 na5
-七股潟湖	lai7 hai2 a2
 七股遊客中心	tshit4 koo2 iu5 kheh4 tiong1 sim1
 七股鄉	tshit koo2 khu
 七股鹽山	tshit4 koo2 iam5 suann1
@@ -422,7 +409,6 @@ tu2枴杖	thuh kuai2 a2
 七言	tshit4 gian5
 七賢一路	tshit4 hian5 it4 loo7
 七賢三路	tshit4 hian5 sann1 loo7
-七賢二路	tshit4 hian5 ji7
 七邊形	tshit4 pinn1 hing5
 七里香	tshit li2 hiang
 七間仔	tshit4 king1 a2
@@ -456,7 +442,6 @@ tu2枴杖	thuh kuai2 a2
 三分球	sann1 hun1 kiu5
 三副	sann hue2
 三十二份	sann1 tsap8 gi7 hun7
-三十人公廟	sann1 tsap8 lang5 kong1
 三原色	sann1 guan5 sik4
 三叉	sam tshe
 三叉河	sam tshe ho5
@@ -483,7 +468,6 @@ tu2枴杖	thuh kuai2 a2
 三壘教練	sann1 lui2 kau3 lian7
 三多一路	sam1 to1 it4 loo7
 三多三路	sam1 to1 sann1 loo7
-三多二路	sam1 to1 ji7
 三多商圈	sam to siong khuan
 三多四路	sam1 to1 si3 loo7
 三多路	sam1 to1 loo7
@@ -568,8 +552,6 @@ tu2枴杖	thuh kuai2 a2
 三溫暖	sam un luan2
 三灣	sam1 uan1
 三灣鄉	sam uan hiong
-三爪子坑路	sann1 jiau2
-三爺溪排水	sann1 ia5 khe1
 三牲	sam sing
 三甲	sann1 kah4
 三界公	sam kai3 kong
@@ -690,7 +672,6 @@ tu2枴杖	thuh kuai2 a2
 上個月	ting2 gueh8 jit8
 上元	siong7 guan5
 上元節	siong7 guan5 me5
-上內立坑溪線	siong7 lai7 lik8 khenn1
 上公館	ting2 kong1 kuan2
 上凍	kian tang3
 上前	tsin3 tsing5
@@ -718,7 +699,6 @@ tu2枴杖	thuh kuai2 a2
 上四管	ting2 si3 kuan2
 上回	tsing5 hue5
 上土地公埤	siong7 thoo2 ti7 kong1 pi1
-上坑排水	siong7 khenn1
 上坡	tsiunn7 kia7
 上坪	siong7 penn5
 上坪溪	siong7 ping5 khe
@@ -763,7 +743,6 @@ tu2枴杖	thuh kuai2 a2
 上弦月	ting2 hian5 gueh8
 上戲	khi2 koo2
 上手	tsiunn7 tshiu2
-上斗煥坪	tau2 uann7 penn5
 上旬	ting2 sun5
 上書	siu7 tsheh
 上月	ting2 gueh8
@@ -771,7 +750,6 @@ tu2枴杖	thuh kuai2 a2
 上架	tshiann2 kun5
 上校	siong7 hau7
 上梁	tsiunn7 niu5
-上槺榔溪幹線	siong7 khong1 long5 khe1
 上樓	tsiunn7 lau5
 上櫃	tsiunn7 kui7
 上次	tsing5 tau2
@@ -879,7 +857,6 @@ tu2枴杖	thuh kuai2 a2
 下元	ha7 guan5
 下元節	ha7 guan5
 下內埔	e7 lai7 poo1
-下內立坑溪線	ha7 lai7 lik8 khenn1
 下八仙	e7 pat4 sian1
 下公館	e7 kong1 kuan2
 下冰雹	loh8 phauh8
@@ -967,13 +944,11 @@ tu2枴杖	thuh kuai2 a2
 下手	he7 tshiu2
 下拉式選單	tiam2 loh8 sik4 suan2 tuann1
 下挫	ha7 tsho3
-下排坑排水	ha7 pai5 khenn1
 下操	suann3 tshau
 下擺	e7 kha ku
 下放	ha7 hong3
 下敢當	m7 kann2 tng
 下文	ha7 bun5
-下斗煥坪	tau2 uann7 penn5
 下新街	e7 sin1 kue1
 下方	e7 kha
 下旬	ha7 sun5
@@ -1063,7 +1038,6 @@ tu2枴杖	thuh kuai2 a2
 下船	loh8 tsun5
 下苗圃	e7 biau5 phoo2
 下茄苳腳	e7 ka1 tang1 kha1
-下莊	ting2 tsng1
 下菁礐	e7 tshinn1 hak8
 下落	he7 loh8
 下葬	ha7 tsong3
@@ -1545,7 +1519,6 @@ tu2枴杖	thuh kuai2 a2
 不義	put gi7
 不義之財	hiau hing7 tsinn5
 不習慣	ngai7 gioh8
-不老溫泉區	po2 lai5 put4 noo2 un1 tsuann5 khu1
 不耐煩	put nai7 huan5
 不聲不響	hmh8 hmh8
 不肖	put siau3
@@ -1801,7 +1774,6 @@ tu2枴杖	thuh kuai2 a2
 中厝	tiong1 tshu3
 中厝路	tiong1 tshu3 loo7
 中原	tiong guan5
-中原二街	tiong1 guan5 ji7
 中原大學	tiong guan5 tai7 hak8
 中原東路	tiong1 guan5 tang1 loo7
 中原街	tiong1 guan5 ke1
@@ -1843,7 +1815,6 @@ tu2枴杖	thuh kuai2 a2
 中型	tiong hing5
 中埔	tiong1 poo1
 中埔一街	tiong1 poo1 it4 ke1
-中埔二街	tiong1 poo1 ji7
 中埔六街	tiong1 poo1 lak8 ke1
 中埔遊客中心	tiong1 poo1 iu5 kheh4 tiong1 sim1
 中埔鄉	tiong poo hiong
@@ -1881,7 +1852,6 @@ tu2枴杖	thuh kuai2 a2
 中央研究院	tiong iang gian2 kiu3 inn7
 中央社	tiong iang sia7
 中央社區	tiong1 iong1 sia7 khu1
-中央老街	e7 kue1
 中央街	tiong1 iong1 ke1
 中央西路	tiong1 iong1 se1 loo7
 中央路	tiong1 iong1 loo7
@@ -1897,7 +1867,6 @@ tu2枴杖	thuh kuai2 a2
 中安路	tiong1 an1 loo7
 中宵	tiong siau
 中寮漁港	tiong1 liau5 hi5 kang2
-中寮灣	tiong1 liau5 o3 a2
 中寮鄉	tiong liau5 hiong
 中將	tiong tsiong3
 中尉	tiong ui3
@@ -1908,7 +1877,6 @@ tu2枴杖	thuh kuai2 a2
 中山	tiong san
 中山一路	tiong1 san1 it4 loo7
 中山三路	tiong1 san1 sann1 loo7
-中山二路	tiong1 san1 ji7
 中山北路	tiong1 san1 pak4 loo7
 中山區	tiong san khu
 中山南路	tiong1 san1 lam5 loo7
@@ -1924,7 +1892,6 @@ tu2枴杖	thuh kuai2 a2
 中山高速公路	tiong1 san1 ko1 sok4 kong1 loo7
 中島	tiong1 to2
 中崙	tiong1 lun7
-中崙二路	tiong1 lun7 ji7
 中崙排水	tiong1 lun7 pai5 tsui2
 中崙路	tiong1 lun7 loo7
 中州路	tiong1 tsiu1 loo7
@@ -1991,7 +1958,6 @@ tu2枴杖	thuh kuai2 a2
 中正一路	tiong1 tsing3 it4 loo7
 中正三街	tiong1 tsing3 sann1 ke1
 中正三路	tiong1 tsing3 sann1 loo7
-中正二路	tiong1 tsing3 ji7
 中正五街	tiong1 tsing3 goo7 ke1
 中正北路	tiong1 tsing3 pak4 loo7
 中正區	tiong tsing3 khu
@@ -2016,13 +1982,11 @@ tu2枴杖	thuh kuai2 a2
 中洋脊	tiong1 iunn5 tsit4
 中洲	tiong tsiu
 中洲三路	tiong1 tsiu1 sann1 loo7
-中洲二路	tiong1 tsiu2 ji7
 中洲埔	tiong1 tsiu1 poo1
 中洲漁港	tiong1 tsiu1 hi5 kang2
 中洲路	tiong1 tsiu1 loo7
 中流	kang2 sim
 中流砥柱	tua7 ki thiau7
-中清西二街	tiong1 tshing1 se1 ji7
 中清路	tiong1 tshing1 loo7
 中港慈裕宮	tiong1 kang2 tsu5 ju7 kiong1
 中港溪	tiong kang2 khe
@@ -2030,7 +1994,6 @@ tu2枴杖	thuh kuai2 a2
 中游	tiong1 iu5
 中溝	tiong1 kau1
 中溝支線排水	tiong1 kau1 tsi1 suann3 pai5 tsui2
-中澳沙灘	tiong1 o3 a2
 中特獎	tioh8 tik8 tsiong2
 中狀元	tiong3 tsiong7 guan5
 中獎	tiong3 tsiong2
@@ -2102,7 +2065,6 @@ tu2枴杖	thuh kuai2 a2
 中華	tiong hua5
 中華一路	tiong1 hua5 it4 loo7
 中華三路	tiong1 hua5 sann1 loo7
-中華二路	tiong1 hua5 ji7
 中華五路	tiong1 hua5 goo7 loo7
 中華北路	tiong1 hua5 pak4 loo7
 中華南路	tiong1 hua5 lam5 loo7
@@ -2135,7 +2097,6 @@ tu2枴杖	thuh kuai2 a2
 中西部	tiong se poo7
 中規中矩	gi7 li2 si7
 中視	tiong si7
-中角海灘	tiong1 kak4 uan1
 中計	tiong3 ke3
 中誠街	tiong1 sing5 ke1
 中豐路	tiong1 hong1 loo7
@@ -2389,9 +2350,6 @@ tu2枴杖	thuh kuai2 a2
 九塊厝	kau2 te3 tshu3
 九大行星	kau2 tua7 hing5 tshenn1
 九大路	kiu2 tai7 loo7
-九如一路	kiu2 ju5
-九如二路	kiu2 ju5
-九如四路	kiu2 ju5
 九如路	kiu2 ju5 loo7
 九如鄉	kiu2 ju5 hiong
 九孔	kau2 khang2
@@ -2669,7 +2627,6 @@ tu2枴杖	thuh kuai2 a2
 二十四小時	tsit8 tui3 si5
 二十四節氣	ji7 tsap8 si3 tseh4 khui3
 二十四進位法	ji7 tsap8 si3 tsin3 ui7 huat4
-二十四間仔	ji7 si3 king1 a2
 二十張犁	li7 tsap8 tiunn1 lue5
 二十張犁圳	li7 tsap8 tiunn1 lue5 tsun3
 二十張路	li7 tsap8 tiunn1 loo7
@@ -2718,8 +2675,6 @@ tu2枴杖	thuh kuai2 a2
 二水鄉	ji7 tsui2 hiong
 二流子	loo5 mua5 kiann2
 二湖	ji7 oo5
-二湖坑排水	ji7
-二溪路	ji7
 二甲	li7 kah4
 二百五	puann3 thang2 sai2
 二砂	tshiah sua
@@ -2851,7 +2806,6 @@ tu2枴杖	thuh kuai2 a2
 五峰鄉	ngoo2 hong hiong
 五崁仔	goo7 kham2 a2
 五工三路	goo2 kang1 sann1 loo7
-五工二路	goo7 kang1 ji7
 五常	ngoo2 siong5
 五常街	ngoo2 siong5 ke1
 五張犂	goo7 tiunn1 le5
@@ -2881,19 +2835,13 @@ tu2枴杖	thuh kuai2 a2
 五梨跤	ang5 ka tang
 五欉松	goo7 tsang5 tsing5
 五權	ngoo2 khuan5
-五權一路	ngoo2 khuan5
-五權七街	ngoo2 khuan5
 五權五廊街口	ngoo2 khuan5 ngoo2 long5 ke1 khau2
-五權五街	ngoo2 khuan5
-五權南路	ngoo2 khuan5
 五權國中	ngoo2 khuan5 kok4 tiong1
 五權國小	ngoo2 khuan5 kok4 sio2
 五權學士路口	ngoo2 khuan5 hak8 su7 loo7 khau2
 五權民生路口	ngoo2 khuan5 bin5 sing1 loo7 khau2
 五權自立街口	ngoo2 khuan5 tsu7 lip8 ke1 khau2
 五權街	ngoo2 kuan5 ke1
-五權西路	ngoo2 khuan5
-五權路	ngoo2 khuan5
 五汴頭	goo7 pan7 thau5
 五湖口	goo7 oo5 khau2
 五湖坑	goo7 oo5 khenn1
@@ -2901,14 +2849,12 @@ tu2枴杖	thuh kuai2 a2
 五爪金英	tshiu7 kiok
 五甲一路	goo7 kah4 it4 loo7
 五甲三路	goo7 kah4 sann1 loo7
-五甲二路	goo7 kah4 ji7
 五甲漁港	goo7 kah4 hi5 kang2
 五百戶	goo7 pah4 hoo7
 五短身材	e2 koo2 senn
 五福	ngoo2 hok
 五福一路	ngoo2 hok4 it4 loo7
 五福三路	ngoo2 hok4 sann1 loo7
-五福二路	ngoo2 hok4 ji7
 五福六路	ngoo2 hok4 lak8 loo7
 五福四路	ngoo2 hok4 si3 loo7
 五福宮	ngoo2 hok kiong
@@ -2965,7 +2911,6 @@ tu2枴杖	thuh kuai2 a2
 井仔窩	tsenn2 a2 o1
 井仔頭	tsinn2 a2 thau5
 井台	tsenn2 puann5
-井垵漁港	tsinn2 a2 uann1 hu5 kang2
 井底之蛙	am5 khang ku
 井底蛙	am5 khang ku
 井欄	tsenn2 nua5
@@ -3302,12 +3247,10 @@ tu2枴杖	thuh kuai2 a2
 仁一路	lin5 it4 loo7
 仁丹	jin5 tan
 仁丹鬍	nng7 phiat tshiu
-仁二路	jin5
 仁兄	jin5 hing
 仁化街	jin5 hua3 ke1
 仁化路	lin5 hua3 loo7
 仁和	jin5 ho5
-仁和二路	jin5
 仁和宮	jin5 ho5 kiong
 仁和街	lin5 ho5 ke1
 仁和路	lin5 ho5 loo7
@@ -3654,7 +3597,6 @@ tu2枴杖	thuh kuai2 a2
 伊斯蘭教	i1 su1 lan5 kau3
 伊朗	i lang
 伊通街	i1 thong1 ke1
-伊達邵碼頭	pak4 khut4 be2 thau5
 伍	ngoo2
 伎	phainn2
 伎倆	phainn2 phoo2
@@ -3895,7 +3837,6 @@ tu2枴杖	thuh kuai2 a2
 住處	tsu7 tshu3
 住院	tsu7 inn7
 佐	tso3
-佐倉	sau3 khut4 a2
 佐料	tso5 liau7
 佐膳	mih8 phue3
 佐菜	tshai3 phue3
@@ -4394,7 +4335,6 @@ tu2枴杖	thuh kuai2 a2
 保守派	po2 siu2 phai3
 保守黨	po2 siu2 tong2
 保安	po2 an
-保安二街	po2 an1 ji7
 保安十街	po2 an1 tsap8 ke1
 保安宮	po2 an kiong
 保安街	po2 an1 ke1
@@ -4476,7 +4416,6 @@ tu2枴杖	thuh kuai2 a2
 俠	kiap
 信	sin3
 信一路	sin3 it4 loo7
-信二路	sin3 ji7
 信仰	sin3 giong2
 信件	sin3 kiann7
 信任	sin3 jim7
@@ -5410,7 +5349,6 @@ tu2枴杖	thuh kuai2 a2
 像話	tshiunn7 khuan2
 僑	kiau5
 僑中一街	kiau5 tiong1 it4 ke1
-僑中二街	kiau5 tiong1 ji7
 僑信路	kiau5 sin3 loo7
 僑務	kiau5 bu7
 僑務委員會	kiau5 bu7 ui2 uan5 hue7
@@ -5742,7 +5680,6 @@ tu2枴杖	thuh kuai2 a2
 光澤感	kim1 kut8 kam2
 光火	huat hue2
 光照	jit8 tsio3
-光環路	kong1 khuan5
 光碟	kong tiap8
 光碟機	kong1 tiap8 ki1
 光禿	kng khut8 khut8
@@ -5764,8 +5701,6 @@ tu2枴杖	thuh kuai2 a2
 光華三路	kong1 hua5 sann1 loo7
 光華二十七莊	kong1 hua5 ji7 tsap8 tshit4 tsng1
 光華二村	kong1 hua5 ji7 tshuan1
-光華二街	kong1 hua5 ji7
-光華二路	kong1 hua5 ji7
 光華五村	kong1 hua5 goo7 tshuan1
 光華四村	kong1 hua5 si3 tshuan1
 光華街	kong1 hua5 ke1
@@ -5790,7 +5725,6 @@ tu2枴杖	thuh kuai2 a2
 克	khik
 克制	tsun2 tsat
 克化	tiau5 siau
-克尼布	ho5 ping5
 克復	khik hok8
 克拉	khah lah
 克服	khik hok8
@@ -5951,13 +5885,11 @@ tu2枴杖	thuh kuai2 a2
 內坑路	lai7 khenn1 loo7
 內垵北漁港	lai7 uann1 pak4 hi5 kang2
 內垵南漁港	lai7 uann1 lam5 hi5 kang2
-內垵沙灘	lai7 uann1 hai2 sua1 kinn1
 內垵觀音山	lai7 uann1 kuan1 im1 suann1
 內埔	lai7 poo
 內埔子水庫	lai7 poo1 a2 tsui2 khoo3
 內埔鄉	lai7 poo hiong
 內埕	lai7 tiann5
-內埤海灘	lai7 pi1 a2
 內壢	lai7 lik8
 內外	lai7 gua7
 內外傷	khi3 siong kai2 ut
@@ -6007,7 +5939,6 @@ tu2枴杖	thuh kuai2 a2
 內港	lai7 kang2
 內湖	lai7 oo5
 內湖區	lai7 oo5 khu
-內湖溪排水	lai7 oo5 khe1
 內湖路	lai7 oo5 loo7
 內湖里	lai7 oo5 li2
 內湳	lai7 lam3
@@ -6216,7 +6147,6 @@ tu2枴杖	thuh kuai2 a2
 八仙桌	pat sian toh
 八仙洞	pat4 sian1 tong7
 八仙綵	pat sian tshai2
-八份	peh4 hun7 a2
 八份窩	peh4 hun7 o1
 八個月	peh gueh8 jit8
 八分	pat hun
@@ -6252,7 +6182,6 @@ tu2枴杖	thuh kuai2 a2
 八德	pat tik
 八德一路	pat4 tik4 it4 loo7
 八德三元宮	peh4 te3 sam1 guan5 kiong1
-八德二路	pat4 tik4 ji7
 八德區	pat tik khu
 八德南路	pat4 tik4 lam5 loo7
 八德街	pat4 tik4 ke1
@@ -6477,7 +6406,6 @@ tu2枴杖	thuh kuai2 a2
 公興路	kong1 hing1 loo7
 公舘路	kong1 kuan2 loo7
 公衡	kong1 hing5
-公裕街	kong1 ju7
 公設	kong siat
 公訴	kong soo3
 公認	kong jin7
@@ -6535,7 +6463,6 @@ tu2枴杖	thuh kuai2 a2
 六十進位法	lak8 tsap8 tsin3 ui7 huat4
 六合	liok8 hap8
 六合一路	liok8 hap8 it4 loo7
-六合二路	liok8 hap8 ji7
 六合彩	liok8 hap8 tshai2
 六合街	liok8 hap8 ke1
 六合路	liok8 hap8 loo7
@@ -6575,7 +6502,6 @@ tu2枴杖	thuh kuai2 a2
 六等星	liok8 ting2 tshenn1
 六結路	lak8 kiat4 loo7
 六線雀鯛	kau7 khak a2
-六股溪排水	lak8 koo2 khe1
 六腳	lak8 kha
 六腳鄉	lak8 kha hiong
 六興宮	liok8 hing1 kiong1
@@ -6680,7 +6606,6 @@ tu2枴杖	thuh kuai2 a2
 具體描寫	ku7 the2 bio5 sia2
 典	tian2
 典型	tian2 hing5
-典寶溪排水	tian2 po2 khe1
 典故	tian2 koo3
 典獄官	tian2 gak8 kuann
 典獄長	tian2 gak8 tiunn2
@@ -7040,7 +6965,6 @@ tu2枴杖	thuh kuai2 a2
 凱旋三路	khai2 suan5 sann1 loo7
 凱旋中華	khai2 suan5 tiong1 hua5
 凱旋二聖	khai2 suan5 ji7 sing3
-凱旋二路	khai2 suan5 ji7
 凱旋公園	khai2 suan5 kong1 hng5
 凱旋四路	khai2 suan5 si3 loo7
 凱旋武昌	khai2 suan5 bu2 tshiong1
@@ -7368,7 +7292,6 @@ tu2枴杖	thuh kuai2 a2
 分母	hun1 bo2
 分毫	hun li5
 分水峎	pun1 tsui2 kian3
-分水崙山	pun1 tsui2 lun7
 分水嶺	pun1 tsui2 nia2
 分泌	hun pi3
 分泌物	hun pi3 but8
@@ -7609,7 +7532,6 @@ tu2枴杖	thuh kuai2 a2
 利人	li7 ik lang5
 利他	li7 ta2
 利刃	lai7 to
-利吉惡地	li7 kiat4 guat8 se3 kai3
 利嘉溪	li7 ka1 khe1
 利器	lai7 khi3
 利多	ho2 khang
@@ -7629,7 +7551,6 @@ tu2枴杖	thuh kuai2 a2
 利滾利	lai7 ka2 lai7
 利潤	li7 sun5
 利潤微薄	buat8 than3
-利澤沙丘海岸	ke5 lek8 kan2 sua1 lun7 hai2 huann7
 利澤簡廣惠宮	ke5 lek8 kan2 kong2 hui7 kiong1
 利率	li7 lut8
 利用	li7 iong7
@@ -7734,7 +7655,6 @@ tu2枴杖	thuh kuai2 a2
 刺杜密	tshi3 too7 bit8
 刺栲	hue2 sio kho
 刺桐	tshi3 tong5
-刺桐腳	tshi3 tong5 a2 kha1
 刺棘鱗魚	kau7 khak a2
 刺槍術	lak4 tshing3 sut8
 刺殺	tshi3 sat
@@ -8175,7 +8095,6 @@ tu2枴杖	thuh kuai2 a2
 加	ka
 加一點	thinn tam7 poh8 a2
 加上	ka siong7
-加仁路	ka1 jin5
 加以	ka i2
 加侖	ka1 lun5
 加倍	ka pue7
@@ -8713,7 +8632,6 @@ tu2枴杖	thuh kuai2 a2
 北勢東路	pak4 si3 tang1 loo7
 北勢湖	pak4 si3 oo5
 北勢溪	pak si3 khe
-北勢溪排水	pak4 si3 khe1
 北勢頭	pak4 si3 thau5
 北區	pak khu
 北半球	pak puann3 kiu5
@@ -8724,7 +8642,6 @@ tu2枴杖	thuh kuai2 a2
 北回歸線標誌	pak4 hue5 kui1 suann3 phiau1 tsi3
 北園街	pak4 hng5 ke1
 北坑	pak4 khenn1
-北坑溪	pak4 khenn1
 北坑頭	pak4 khenn1 thau5
 北埔	pak poo
 北埔冷泉	pak4 poo1 ling2 tsuann5
@@ -8749,7 +8666,6 @@ tu2枴杖	thuh kuai2 a2
 北岸	pak huann7
 北市	pak tshi7
 北平	pak4 ping5
-北平二街	pak4 ping5 ji7
 北平路	pak4 ping5 loo7
 北庄	pak4 tsng1
 北成路	pak4 sing5 loo7
@@ -8800,7 +8716,6 @@ tu2枴杖	thuh kuai2 a2
 北湖	pak4 oo5
 北溪	pak4 khe1
 北溫帶	pak un tai3
-北社尾路	pak4 sia7 bue2
 北窩	pak4 o1
 北竿機場	pak4 kan1 ki1 tiunn5
 北竿航空站	pak4 kan1 hang5 khong1 tsam7
@@ -8929,7 +8844,6 @@ tu2枴杖	thuh kuai2 a2
 十全	tsap8 tsng5
 十八份	tsap8 peh4 hun7
 十八分埔	tsap8 pueh4 hun7 poo1
-十八尖山	tsap8 peh4
 十八尖山腳	tsap8 pueh4 tsiam1 suann1 kha1
 十八樓	tsap8 pueh4 lau5
 十八王公廟	tsap8 peh ong5 kong bio7
@@ -8959,10 +8873,8 @@ tu2枴杖	thuh kuai2 a2
 十字鎬	tsiam tshui3 kut8 a2
 十寮坑	tsap8 liau5 khenn1
 十拿九穩	pau un2
-十班坑	tsap8 pan1 khenn1 a2
 十甲東路	tsap8 kah4 tang1 loo7
 十甲路	tsap8 kah4 loo7
-十股坑排水	tsap8 koo2 khenn1
 十興路	sip8 hing1 loo7
 十萬位	tsap8 ban7 ui7
 十萬分位	tsap8 ban7 hun1 ui7
@@ -9223,7 +9135,6 @@ tu2枴杖	thuh kuai2 a2
 南刀	lam5 to1
 南勢	lam5 si3
 南勢坑	lam5 si3 khenn1
-南勢坑排水	lam5 si3 khenn1
 南勢山	lam5 si3 suann1
 南勢庄	lam5 si3 tsng1
 南勢街	lam5 si3 ke1
@@ -9248,7 +9159,6 @@ tu2枴杖	thuh kuai2 a2
 南和路	lam5 ho5 loo7
 南和里	lam5 ho5 li2
 南回歸線	lam5 hue5 kui1 suann3
-南園二路	lam5 hng5 ji7
 南園街	lam5 hng5 ke1
 南坑	lam5 khenn1
 南坑頭	lam5 khenn1 thau5
@@ -9265,7 +9175,6 @@ tu2枴杖	thuh kuai2 a2
 南寧街	lam5 ling5 ke1
 南寧路	lam5 ling5 loo7
 南寮	lam5 liau5
-南寮灣	lam5 liau5 o3 a2
 南屏路	lam5 ping5 loo7
 南屯	lam5 tun7
 南屯區	lam5 tun7 khu
@@ -9280,7 +9189,6 @@ tu2枴杖	thuh kuai2 a2
 南崁溪	lam5 kham3 khe1
 南崁路	lam5 kham3 loo7
 南嶺蕘花	kau2 sin3 ioh8
-南嶼城	lam5 hoo7
 南州	lam5 tsiu
 南州鄉	lam5 tsiu hiong
 南工街	lam5 kang1 ke1
@@ -9292,7 +9200,6 @@ tu2枴杖	thuh kuai2 a2
 南庄老街	lam5 tsng1 ku7 ke1
 南庄遊客中心	lam5 tsng1 iu5 kheh4 tiong1 sim1
 南庄鄉	lam5 tsng hiong
-南廍	lam5 phoo7 a2
 南投	lam5 tau5
 南投市	lam5 tau5 tshi7
 南投縣	lam5 tau5 kuan7
@@ -9323,7 +9230,6 @@ tu2枴杖	thuh kuai2 a2
 南樂	lam5 kuan2
 南樹林	lam5 tshiu7 na5
 南機場	lam5 ki1 tiunn5
-南正二路	lam5 tsing3 ji7
 南江街	lam5 kang1 ke1
 南沙	lam5 sua
 南沙群島	lam5 sua1 kun5 to2
@@ -9426,8 +9332,6 @@ tu2枴杖	thuh kuai2 a2
 南隘	lam5 ai3
 南雄路	lam5 hiong5 loo7
 南雅南路	lam5 nga2 lam5 loo7
-南雅地質步道	lam5 a2 bin7 te7 tsit8 poo7 to7
-南雅奇岩	lam5 a2 bin7 ki5 gam5
 南雅東路	lam5 nga2 tang1 loo7
 南雅漁港	lam5 nga2 hi5 kang2
 南雅西路	lam5 nga2 se1 loo7
@@ -9500,14 +9404,12 @@ tu2枴杖	thuh kuai2 a2
 卡著	kenn5  tioh8
 卡賓槍	kha3 pin tshing3
 卡車	khah tshia
-卡那岸	ho5 jin5
 卡門	khah mng5
 卦	kua3
 卯	bau2
 卯上	tui3  tioh8
 卯澳漁村	bau2 o3 hi5 tshun1
 卯澳漁港	bau2 o3 hi5 kang2
-卯澳灣	bau2 o3
 卯眼	bau2 bak8
 印	in3
 印信	in3 sin3
@@ -9640,7 +9542,6 @@ tu2枴杖	thuh kuai2 a2
 厚生路	hoo7 sing1 loo7
 厚皮菜	ka buah8 tshai3
 厚皮香	kau7 phue5 hiunn
-厚石裙礁	kau7 tsioh8 phiann5
 厚禮	kau7 le2
 厚紙板	kau7 tsua2 phue
 厚脣	kau7 tshui3 tun5
@@ -10869,7 +10770,6 @@ tu2枴杖	thuh kuai2 a2
 吉星高照	tshut kui3
 吉普車	ji3 puh
 吉林	kiat lim5
-吉林二路	kiat4 lim5 ji7
 吉林街	kiat4 lim5 ke1
 吉林路	kiat4 lim5 loo7
 吉祥	kiat siong5
@@ -10965,7 +10865,6 @@ tu2枴杖	thuh kuai2 a2
 同床	tong5 tshng5
 同床異夢	tong5 tshng5 i7 bong7
 同庚	penn5 hue3
-同德二街	tong5 tik4 ji7
 同德六街	tong5 tik4 lak8 ke1
 同德十街	tong5 tik4 tsap8 ke1
 同德街	tong5 tik4 ke1
@@ -11152,7 +11051,6 @@ tu2枴杖	thuh kuai2 a2
 向天湖	hiong3 thian1 oo5
 向天湖山	hiong3 thian oo5 suann
 向天盞	hiong3 thian tsuann2
-向山行政中心	hiang3 suann1 a2 hing5 tsing3 tiong1 sim1
 向左對齊	hiong3 to3 ping5 liah8 tse5
 向後倒下	to3 hiann3
 向心力	hiang3 sim lik8
@@ -11247,7 +11145,6 @@ tu2枴杖	thuh kuai2 a2
 吱吱響	uaih8
 吱聲	tshut siann
 吳	ngoo5
-吳全	ngoo5 tsuan5 siann5
 吳厝圍	goo5 tshu3 ui5
 吳明西坑	goo5 bing5 sai1 khinn1
 吳江	ngoo5 kang1
@@ -11558,7 +11455,6 @@ tu2枴杖	thuh kuai2 a2
 和局	ho5 kiok8
 和平	ho5 ping5
 和平一路	ho5 ping5 it4 loo7
-和平二路	ho5 ping5 ji7
 和平北溪	ho5 ping5 pak4 khe1
 和平區	ho5 ping5 khu1
 和平南溪	ho5 ping5 lam5 khe1
@@ -11766,7 +11662,6 @@ tu2枴杖	thuh kuai2 a2
 員外	uan5 gue7
 員大路	uan5 tai7 loo7
 員山	inn5 suann
-員山路	inn5 suann1 a2 loo7
 員山鄉	inn5 suann hiong
 員工	uan5 kang
 員東路	uan5 tong1 loo7
@@ -12709,7 +12604,6 @@ tu2枴杖	thuh kuai2 a2
 四大古文明	si3 tua7 koo2 bun5 bing5
 四字語詞	si3 ji7 gi2 su5
 四季	su3 kui3
-四季坑排水	su3 kui3 khenn1
 四季果	si3 kiat ko2
 四季豆	bin2 tau7
 四季郎溪	su3 kui3 long5 khe1
@@ -12756,7 +12650,6 @@ tu2枴杖	thuh kuai2 a2
 四絲馬鱍魚	ngoo2 a2 hi5
 四維	su3 ui5
 四維三路	su3 ui5 sann1 loo7
-四維二路	su3 ui5 ji7
 四維四路	su3 ui5 si3 loo7
 四維國小	ji7 hun7 poo1
 四維街	su3 ui5 ke1
@@ -13099,7 +12992,6 @@ tu2枴杖	thuh kuai2 a2
 國隆路	kok4 liong5 loo7
 國際	kok tse3
 國際一街	kok4 tse3 it4 ke1
-國際二街	kok4 tse3 ji7
 國際公約	kok4 tse3 kong1 iok4
 國際勞工公約	kok4 tse3 lo5 kang1 kong1 iok4
 國際化	kok4 tse3 hua3
@@ -13162,7 +13054,6 @@ tu2枴杖	thuh kuai2 a2
 圓圓的	inn5 inn5
 圓型紙牌	ang a2 phiau
 圓場	khoo inn5
-圓墩	inn5 tun1 a2
 圓夢	uan5 sian bang7
 圓子	uan5 a2
 圓寂	uan5 tsip8
@@ -13320,7 +13211,6 @@ tu2枴杖	thuh kuai2 a2
 土城仔	thoo5 siann5 a2
 土城區	thoo5 siann5 khu1
 土城市	thoo5 siann5 khu
-土城排水	thoo2 siann5 a2 pai5 tsui2
 土埤腳	thoo2 pi1 kha1
 土堆	thoo5 tui
 土場	thoo5 tiunn5
@@ -13335,7 +13225,6 @@ tu2枴杖	thuh kuai2 a2
 土崩瓦解	tsui2 pang suann
 土庫	thoo2 khoo3
 土庫丘	thoo5 khoo3 gak8
-土庫二路	thoo5 khoo3 ji7
 土庫排水	thoo2 khoo3 pai5 tsui2
 土庫路	thoo5 khoo3 loo7
 土庫鎮	thoo5 khoo3 tin3
@@ -13897,7 +13786,6 @@ tu2枴杖	thuh kuai2 a2
 基金	ki kim
 基金一路	ki1 kim1 it4 loo7
 基金三路	ki1 kim1 sann1 loo7
-基金二路	ki1 kim1 ji7
 基金會	ki1 kim1 hue7
 基隆	ke lang5
 基隆山	ke lang5 suann
@@ -14482,7 +14370,6 @@ tu2枴杖	thuh kuai2 a2
 外來種生物	gua7 lai5 tsing2 sing1 but8
 外來語	gua7 lai5 gi2
 外側	gua7 tshik
-外傘頂洲	gua7 suann3 ting2
 外傘頂洲燈塔	gua7 suann3 ting2 tsiu1 ting1 thah4
 外傳	gua7 thuan5
 外債	gua7 tse3
@@ -14525,7 +14412,6 @@ tu2枴杖	thuh kuai2 a2
 外埔區	gua7 poo1 khu1
 外埔漁港	gua7 poo1 hi5 kang2
 外埔第三排水	gua7 poo1 te7 sann1 pai5 tsui2
-外埔第二排水	gua7 poo1 te7 ji7
 外埔鄉	gua7 poo khu
 外埠	gua7 poo
 外場	gua7 tiunn5
@@ -14643,7 +14529,6 @@ tu2枴杖	thuh kuai2 a2
 多不勝數	tsue7 mi2 mua2
 多久	gua7 ku2
 多事	to su7
-多仔坪潮間帶	too2 a2 phiann5
 多位小數	to1 ui7 sio2 soo3
 多位數	to1 ui7 soo3
 多作怪	kau7 sai2
@@ -14805,7 +14690,6 @@ tu2枴杖	thuh kuai2 a2
 大不如前	tai7 put ji5 tsian5
 大不相同	tai7 put siang tong5
 大中一路	tua7 tiong1 it4 loo7
-大中二路	tai7 tiong1 ji7
 大乘	tai7 sing5
 大亂	tai7 luan7
 大事	tai7 su7
@@ -14817,9 +14701,6 @@ tu2枴杖	thuh kuai2 a2
 大亨	tua7 tan5
 大人	tai7 jin5
 大人物	tai7 jin5 but8
-大仁南路	tai7 jin5
-大仁街	tai7 jin5
-大仁路	tai7 jin5
 大仙	tua7 sian
 大仙寺	tai7 sian si7
 大仰八叉	peh si3 thian2
@@ -14930,7 +14811,6 @@ tu2枴杖	thuh kuai2 a2
 大坑	tua7 khenn1
 大坑休閒農場	tua7 khenn1 hiu1 han5 long5 tionn5
 大坑坎幹線	tua7 khenn1 kham2 kan3 suann3
-大坑排水	tua7 khenn1
 大坑路	tua7 khenn1 loo7
 大坡塘	tua7 pi1 tng5
 大坡池	tua7 pi1 ti5
@@ -14965,7 +14845,6 @@ tu2枴杖	thuh kuai2 a2
 大墩七街	tua7 tun1 tshit4 ke1
 大墩六街	tua7 tun1 lak8 ke1
 大墩十一街	tua7 tun1 tsap8 it4 ke1
-大墩十二街	tua7 tun1 tsap8 ji7
 大墩十四街	tua7 tun1 tsap8 si3 ke1
 大墩十街	tua7 tun1 tsap8 ke1
 大墩四街	tua7 tun1 si3 ke1
@@ -14999,7 +14878,6 @@ tu2枴杖	thuh kuai2 a2
 大嬸兒	a m2
 大孫	tua7 sun
 大學	tai7 hak8
-大學二十六街	tai7 hak8 ji7
 大學生	tai7 hak8 sing
 大學路	tai7 hak8 loo7
 大宅院	tua7 tshu3 theh8
@@ -15046,9 +14924,7 @@ tu2枴杖	thuh kuai2 a2
 大屠殺	tua7 too5 sat
 大屯	tua7 tun7
 大屯山	tua7 tun7 suann
-大屯溪	tua7 tun5
 大山	tua7 suann
-大山母山	tua7 suann1 bo2
 大山腳	tua7 suann1 kha1
 大山鼠	suann ho5
 大岡山超峯寺	tua7 kang1 suann1 tshiau1 hong1 si7
@@ -15195,7 +15071,6 @@ tu2枴杖	thuh kuai2 a2
 大橋一街	tua7 kio5 it4 ke1
 大橋三街	tua7 kio5 sann1 ke1
 大橋頭	tua7 kio5 thau5
-大橫屏山	tua7 huainn5
 大欉樹腳	tua7 tsang5 tshiu7 kha1
 大權	tai7 kuan5
 大欺小	tua7 tsiah8 se3
@@ -15218,7 +15093,6 @@ tu2枴杖	thuh kuai2 a2
 大水坑	suann kau
 大水溝	tsun3 kau
 大江南北	lam5 pak ji7 loo7
-大池漁港	tua7 ti5 kak4 hi5 kang2
 大河	tua7 kang2
 大油	bah iu5
 大波斯菊	tua7 pho1 su1 kiok4
@@ -15250,10 +15124,8 @@ tu2枴杖	thuh kuai2 a2
 大溪區	tai7 khe khu
 大溪口	tua7 khue1 khau2
 大溪山	tai7 khe1 suann1
-大溪川	tua7 khe1
 大溪漁港	tua7 khe1 hi5 kang2
 大溪線步道	tua7 khe1 suann3 poo7 to7
-大溪路	tai7 khe1
 大溶爐	iunn5 khong3 loo5
 大滷麵	kenn mi7
 大漢	tai7 han3
@@ -15278,7 +15150,6 @@ tu2枴杖	thuh kuai2 a2
 大牢	kann lo5
 大犬座	tai7 khian2 tso7
 大猩猩	tua7 sing sing
-大獅風景區	tsioh8 sai1
 大獎	tua7 tsiong2
 大獵祭	tua7 lah8 tse3
 大率	phoo2 liak8 a2
@@ -15340,7 +15211,6 @@ tu2枴杖	thuh kuai2 a2
 大社路	tua7 sia7 loo7
 大社鄉	tua7 sia7 khu
 大祭司	tua7 su tse3
-大福漁港	tua7 liau5 kang2
 大福街	tai7 hok4 ke1
 大福補天宮	tua7 khut4 poo2 thian1 kiong1
 大福路	tai7 hok4 loo7
@@ -15391,7 +15261,6 @@ tu2枴杖	thuh kuai2 a2
 大肚埤	tua7 too7 pi1
 大肚子	bih luh too2
 大肚山	tua7 too7 suann
-大肚滑	tua7 too7 kuai1 a2
 大肚鄉	tua7 too7 khu
 大肚魚	tua7 too7 a2
 大股東	koo2 thau5
@@ -15466,7 +15335,6 @@ tu2枴杖	thuh kuai2 a2
 大街	tua7 ke1
 大衛	tai7 pit8
 大衣	tua7 i
-大裕路	tai7 ju7
 大襟	tua7 ku
 大西洋	tai7 se iunn5
 大要	tai7 iau3
@@ -15483,7 +15351,6 @@ tu2枴杖	thuh kuai2 a2
 大變	tua7 pian3
 大豆	tua7 tau7
 大豐一路	tai7 hong1 it4 loo7
-大豐二路	tai7 hong1 ji7
 大豐路	tai7 hong1 loo7
 大象	tua7 tshiunn7
 大象鼻蟲	sun2 ku
@@ -15513,7 +15380,6 @@ tu2枴杖	thuh kuai2 a2
 大道路	tua7 to7 loo7
 大選	tai7 suan2
 大邊	tua7 ping5
-大邦	tua7 pang1 a2
 大邱田	tua7 khu1 tshan5
 大部份	tua7 poo7 hun7
 大部分	tua7 poo7 hun7
@@ -15573,7 +15439,6 @@ tu2枴杖	thuh kuai2 a2
 大韓民國	tai7 han5 bin5 kok
 大順一路	tai7 sun7 it4 loo7
 大順三路	tai7 sun7 sann1 loo7
-大順二路	tai7 sun7 ji7
 大順街	tai7 sun7 ke1
 大頭	tua7 thau5
 大頭兵	au3 ping a2
@@ -15879,7 +15744,6 @@ tu2枴杖	thuh kuai2 a2
 太平洋暖氣團	thai3 ping5 iunn5 luan2 khi3 thuan5
 太平洋板塊	thai3 ping5 iunn5 pan2 khuai3
 太平溪	thai3 ping5 khe1
-太平窩坑幹線	thai3 ping5 o1 khenn1
 太平街	thai3 ping5 kue1
 太平路	thai3 ping5 loo7
 太座	thai3 tso7
@@ -17236,7 +17100,6 @@ tu2枴杖	thuh kuai2 a2
 學制	hak8 tse3
 學力	hak8 lik8
 學務	hak8 bu7
-學勤路	hak8 khim5
 學區	hak8 khu
 學友	hak8 iu2
 學名	hak8 mia5
@@ -17422,13 +17285,11 @@ tu2枴杖	thuh kuai2 a2
 安寧	an ling5
 安寧街	an1 ling5 ke1
 安居	khu5 sio
-安居街	an1 ki1
 安山岩	an1 san1 gam5
 安山漁港	uann3 suann1 hu5 kang2
 安平	an ping5
 安平區	an ping5 khu
 安平古堡	an1 ping5 koo2 po2
-安平坑排水	an1 ping5 khenn1
 安平港	an ping5 kang2
 安平漁港	an1 peng5 hi5 kang2
 安平路	an1 ping5 loo7
@@ -17553,8 +17414,6 @@ tu2枴杖	thuh kuai2 a2
 宏平路	hong5 ping5 loo7
 宏慶街	hong5 khing3 ke1
 宏昌六街	hong5 tshiong1 lak8 ke1
-宏昌十二街	hong5 tshiong1 tsap8 ji7
-宏毅二路	hong5 ge7 ji7
 宏觀	hong5 kuan
 宕	tshian5
 宗	tsong
@@ -17726,7 +17585,6 @@ tu2枴杖	thuh kuai2 a2
 客運	kheh un7
 客雅	khiah4 a2
 客雅山	khiah4 a2 suann1
-客雅溪排水	khiah4 a2 khe1
 宣	suan
 宣佈	suan poo3
 宣信街	suan1 sin3 ke1
@@ -17986,7 +17844,6 @@ tu2枴杖	thuh kuai2 a2
 富南	hu3 lam5
 富南部落	hu3 lam5 poo7 lok8
 富商	hu3 siong
-富嘉果園	hu3 ka1 kue2 tsi2 hng5
 富國	hu3 kok
 富國路	hu3 kok4 loo7
 富基漁港	hu3 ki1 hi5 kang2
@@ -18036,7 +17893,6 @@ tu2枴杖	thuh kuai2 a2
 富里	hu3 li2
 富里梅園	hu3 li2 mui5 hng5
 富里鄉	hu3 li2 hiong
-富錦街	hu3 kim2
 富陽街	hu3 iong5 ke1
 富餘	liong7 sing7
 富麗	hu3 le5
@@ -18240,7 +18096,6 @@ tu2枴杖	thuh kuai2 a2
 寵物	thiong2 but8
 寶	po2
 寶中路	po2 tiong1 loo7
-寶來	po2 lai5 put4 noo2 un1 tsuann5 khu1
 寶元路	po2 guan5 loo7
 寶光聖堂	po2 kong1 sing3 tng5
 寶典	po2 tian2
@@ -18344,7 +18199,6 @@ tu2枴杖	thuh kuai2 a2
 將軍岩	tsioh8 phu5 kha1
 將軍帽	tsiong1 kun1 bo7
 將軍廟街	tsiong1 kun1 bio7 kue1
-將軍溪排水	tsiong1 kun1 khe1
 將軍漁港	tsiong1 kun1 hi5 kang2
 將軍澳嶼	tsiong1 kun1 o3 su7
 將軍莊	tsiong kun tsng
@@ -18643,7 +18497,6 @@ tu2枴杖	thuh kuai2 a2
 小地瓜	han tsi5 a2 kiann2
 小坑	sio2 khinn1
 小坑口	sio2 khinn1 khau2
-小坑溪	sio2 khenn1
 小坑頭	sio2 khinn1 thau5
 小型	sio2 hing5
 小場面	sio2 kiok8
@@ -18760,7 +18613,6 @@ tu2枴杖	thuh kuai2 a2
 小水塘	tsui2 khut
 小水池	tham5 a2
 小水鴨	kim1 sit8 a2
-小池水庫	sio2 ti5 kak4 tsui2 khoo3
 小沙丁	tik hioh8 un
 小河	khe a2
 小油坑	sio2 iu5 khinn1
@@ -18923,7 +18775,6 @@ tu2枴杖	thuh kuai2 a2
 小道兒	sio2 loo7 a2
 小道兒消息	loo7 pinn siau sit
 小還魂	ah thoo5 tsu
-小邦	sio2 pang1 a2
 小邦口	sio2 pang1 khau2
 小酌	siau2 im2
 小里肌肉	io lai7 bah
@@ -19414,7 +19265,6 @@ tu2枴杖	thuh kuai2 a2
 山欖	tshiah thih
 山歌	san ko
 山水	san sui2
-山水沙灘	san1 sui2 hai2 sua1 kinn1
 山水漁港	san1 tsui2 hu5 kang2
 山水畫	san1 sui2 ue7
 山河	suann ho5
@@ -19609,8 +19459,6 @@ tu2枴杖	thuh kuai2 a2
 崁頂鄉	kham3 ting2 hiong
 崁頭山	kham3 thau5 suann1
 崇	tsong5
-崇仁街	tsong5 jin5
-崇仁路	tsong5 jin5
 崇信街	tsong5 sin3 ke1
 崇光	tsong5 kong
 崇善路	tsong5 sian7 loo7
@@ -19619,7 +19467,6 @@ tu2枴杖	thuh kuai2 a2
 崇尚	tsong5 siong7
 崇德	tsong5 tik
 崇德一路	tsong5 tik4 it4 loo7
-崇德二路	tsong5 tik4 ji7
 崇德六路	tsong5 tik4 lak8 loo7
 崇德十六路	tsong5 tik4 tsap8 lak8 loo7
 崇德街	tsong5 tik4 ke1
@@ -19793,7 +19640,6 @@ tu2枴杖	thuh kuai2 a2
 工場	kang tiunn5
 工夫	kang hu
 工學一街	kang1 hak8 it4 ke1
-工學二街	kang1 hak8 ji7
 工學北路	kang1 hak8 pak4 loo7
 工學路	kang1 hak8 loo7
 工學院	kang hak8 inn7
@@ -20893,7 +20739,6 @@ tu2枴杖	thuh kuai2 a2
 廣東	kng2 tang
 廣東一街	kng2 tang1 it4 ke1
 廣東三街	kng2 tang1 sann1 ke1
-廣東二街	kng2 tang1 ji7
 廣東油桐	tshian ni5 tong5
 廣東省	kng2 tang sing2
 廣東莊	kng2 tang1 tsng1
@@ -20977,7 +20822,6 @@ tu2枴杖	thuh kuai2 a2
 建國	kian3 kok
 建國一路	kian3 kok4 it4 loo7
 建國三路	kian3 kok4 sann1 loo7
-建國二路	kian3 kok4 ji7
 建國北街	kian3 kok4 pak4 ke1
 建國北路	kian3 kok4 pak4 loo7
 建國南路	kian3 kok4 lam5 loo7
@@ -21588,7 +21432,6 @@ tu2枴杖	thuh kuai2 a2
 後媽	au7 bo2
 後室	au7 siu7
 後宮	hoo7 kiong
-後寮二路	au7 liau5 ji7
 後寮漁港	au7 liau5 hi5 kang2
 後寮遊客中心	au7 liau5 iu5 kheh4 tiong1 sim1
 後尖山	au7 tsiam1 suann1
@@ -21852,7 +21695,6 @@ tu2枴杖	thuh kuai2 a2
 復古	hok8 koo2
 復國	hok8 kok
 復國一路	hok8 kok4 it4 loo7
-復國二路	hok8 kok4 ji7
 復國墩漁港	o5 khak4 tun1 hir5 kang2
 復國路	hok8 kok4 loo7
 復學	hok8 hak8
@@ -21871,7 +21713,6 @@ tu2枴杖	thuh kuai2 a2
 復興一街	hok8 hing1 it4 ke1
 復興一路	hok8 hing1 it4 loo7
 復興三路	hok8 hing1 sann1 loo7
-復興二路	hok4 hing1 ji7
 復興北路	hok8 hing1 pak4 loo7
 復興區	hok8 hing khu
 復興南路	hok8 hing1 lam5 loo7
@@ -21977,7 +21818,6 @@ tu2枴杖	thuh kuai2 a2
 德武社區	tik4 bu2 sia7 khu1
 德民路	tik4 bin5 loo7
 德澤	tsik tik
-德盛溪排水	tik4 sing7 khe1
 德祥路	tik4 siong5 loo7
 德美路	tik4 bi2 loo7
 德育	tik iok8
@@ -22242,7 +22082,6 @@ tu2枴杖	thuh kuai2 a2
 忠勇	tiong iong2
 忠勇街	tiong1 iong2 ke1
 忠勇路	tiong1 iong2 loo7
-忠勤街	tiong1 khin5
 忠厚	tiong hoo7
 忠厚老實	koo2 i3
 忠告	khoo2 khng3
@@ -22250,7 +22089,6 @@ tu2枴杖	thuh kuai2 a2
 忠孝	tiong1 hau3
 忠孝一路	tiong1 hau3 it4 loo7
 忠孝三路	tiong1 hau3 sann1 loo7
-忠孝二路	tiong1 hau3 ji7
 忠孝北街	tiong1 hau3 pak4 ke1
 忠孝復興	tiong hau3 hok8 hing
 忠孝敦化	tiong hau3 tun hua3
@@ -23465,7 +23303,6 @@ tu2枴杖	thuh kuai2 a2
 懶豬	lan2 si ti
 懶骨頭	khit tsiah8 kut
 懷	huai5
-懷仁街	huai5 jin5
 懷孕	tua3 kui7
 懷寧街	huai5 ling5 ke1
 懷德	huai5 tik
@@ -23540,7 +23377,6 @@ tu2枴杖	thuh kuai2 a2
 成功一街	sing5 kong1 it4 ke1
 成功一路	sing5 kong1 it4 loo7
 成功三路	sing5 kong1 sann1 loo7
-成功二路	sing5 kong1 ji7
 成功八路	sing5 kong1 peh4 loo7
 成功大學	sing5 kong tai7 hak8
 成功嶺	sing5 kong nia2
@@ -23602,7 +23438,6 @@ tu2枴杖	thuh kuai2 a2
 成福路	sing5 hok4 loo7
 成立	sing5 lip8
 成章	sing5 tsiong
-成章二街	sing5 tsiong1 ji7
 成絲	tshuah tshiam
 成總兒	sing5 tsong
 成績	sing5 tsik
@@ -23747,7 +23582,6 @@ tu2枴杖	thuh kuai2 a2
 戲劇性	hi3 kik8 sing3
 戲台	hi3 tai5
 戲台下	hi3 penn5 kha
-戲園腳下	hi3 hng5 kha1
 戲團	hi3 pan
 戲子	tso3 hi3 a2
 戲弄	hi3 lang7
@@ -24346,7 +24180,6 @@ tu2枴杖	thuh kuai2 a2
 打針	tsu3 sia7
 打銃埔	phah4 tshing3 poo1
 打錢	siu he5 tsinn5
-打鍋爿	ho5 hing1
 打鐵	phah thih
 打鐵仔街	phah4 thih4 a2 kue1
 打鐵匠	phah thih a2 sai
@@ -25107,8 +24940,6 @@ tu2枴杖	thuh kuai2 a2
 拉客	khioh kheh
 拉尿	pang3 jio7
 拉平	tshe2 penn5
-拉庫拉溪	lok8 lok8 khe1
-拉庫散溪	bu2 la1 khoo3 san3 khe1
 拉引	ling5
 拉弦樂器	e1 hian5 gak8 khi3
 拉彎	tiau uai
@@ -25237,7 +25068,6 @@ tu2枴杖	thuh kuai2 a2
 拓荒	thok hong
 拔	puah8
 拔仔林	puat8 a2 na5
-拔便	pak4 pin1 a2
 拔出	puih8 tshut
 拔劍	pueh8 kiam3
 拔子埔	pat8 a2 poo1
@@ -26074,7 +25904,6 @@ tu2枴杖	thuh kuai2 a2
 排洩	pai5 sia3
 排演	pai5 ian2
 排澇	phua3 tsui2
-排灣族鼻笛	pai5 uan1 tsok8 phinn7 tat8
 排炮	lian5 tsu phau3
 排版	pai5 pan2
 排班	pai5 pan
@@ -27795,7 +27624,6 @@ tu2枴杖	thuh kuai2 a2
 政壇	tsing3 tuann5
 政大	tsing3 tai7
 政大一街	tsing3 tai7 it4 ke1
-政大二街	tsing3 tai7 ji7
 政委	tsing3 ui2
 政客	tsing3 kheh
 政局	tsing3 kiok8
@@ -27946,7 +27774,6 @@ tu2枴杖	thuh kuai2 a2
 敘述	su7 sut8
 敘述語句	su7 sut8 ku3
 教	ka3
-教仁路	kau3 jin5
 教具	kau3 ku7
 教務	kau3 bu7
 教務處	kau3 bu7 tshu3
@@ -28290,7 +28117,6 @@ tu2枴杖	thuh kuai2 a2
 文旦	bun5 tan3
 文昌	bun5 tshiong
 文昌一街	bun5 tshiong1 it4 ke1
-文昌二街	bun5 tshiong1 ji7
 文昌廟	bun5 tshiong1 bio7
 文昌東一街	bun5 tshiong1 tang1 it4 ke1
 文昌祠	bun5 tshiong1 su5
@@ -28305,7 +28131,6 @@ tu2枴杖	thuh kuai2 a2
 文林路	bun5 lim5 loo7
 文林閣	bun5 lim5 koh4
 文案	bun5 an3
-文橫二路	bun5 hing5 ji7
 文武	bun5 bu2
 文武場	au7 tiunn5
 文武廟	bun5 bu2 bio7
@@ -28363,7 +28188,6 @@ tu2枴杖	thuh kuai2 a2
 文雅	bun5 nga2
 文雅街	bun5 nga2 ke1
 文集	bun5 tsip8
-文青二路	bun5 tshing1 ji7
 文青路	bun5 tshing1 loo7
 文靜	tiam7 tsai5
 文面	bun5 bin7
@@ -28476,7 +28300,6 @@ tu2枴杖	thuh kuai2 a2
 斧足	hu2 tsiok4
 斧頭	poo2 thau5
 斧頭坑	poo2 thau5 khenn1
-斧頭坑排水	poo2 thau5 khenn1
 斬	tsam2
 斬獲	tsam2 hik8
 斬缺	tsam2 khiah4
@@ -28500,7 +28323,6 @@ tu2枴杖	thuh kuai2 a2
 新中路	sin1 tiong1 loo7
 新五路	sin1 goo7 loo7
 新人	sin lang5
-新仁路	sin1 jin7
 新任	sin jim7
 新住民	sin1 tsu7 bin5
 新傷口	tshenn siong
@@ -28541,7 +28363,6 @@ tu2枴杖	thuh kuai2 a2
 新型	sin hing5
 新型流感	sin1 hing5 liu5 kam2
 新城	sin siann5
-新城八路	sin1 siann5 peh4
 新城新豐宮	sin1 siann5 sin1 hong1 kiong1
 新城溪	sin1 siann5 khe1
 新城火車站	sin1 siann5 hue2 tshia1 tsam7
@@ -28580,7 +28401,6 @@ tu2枴杖	thuh kuai2 a2
 新居	sin ki
 新居落成	tso3 khing3 sing5
 新屋	sin ok
-新屋下	sin1 tshu3
 新屋區	sin ok khu
 新屋溪	sin1 ok4 khe1
 新山	sin1 san1
@@ -28592,7 +28412,6 @@ tu2枴杖	thuh kuai2 a2
 新市	sin tshi7
 新市一路	sin1 tshi7 it4 loo7
 新市三路	sin1 tshi7 sann1 loo7
-新市二路	sin1 tsi7 ji7
 新市五路	sin1 tshi7 goo7 loo7
 新市區	sin1 tshi7 khu1
 新市火車站	sin1 tshi7 hue2 tshia1 tsam7
@@ -28766,7 +28585,6 @@ tu2枴杖	thuh kuai2 a2
 新郎倌	kiann2 sai3 kuann
 新都路	sin1 too1 loo7
 新銳	sin lue7
-新開	sin1 khui1 tsng1
 新開巷	sin1 khui1 hang7
 新開幕	sin khui boo7
 新陂尾	sin1 pi1 be2
@@ -29151,11 +28969,8 @@ tu2枴杖	thuh kuai2 a2
 旱井	ta tsenn2
 旱地	hng5 te7
 旱坑	han7 khenn1
-旱坑子幹線	han7 khenn1
-旱坑排水	han7 khenn1
 旱溝排水	han7 kau1 pai5 tsui2
 旱溪	han7 khe
-旱溪東路	han7 khe1
 旱溪西路	han7 khe1 se1 loo7
 旱災	han7 tsai
 旱煙	ang5 hun
@@ -29204,7 +29019,6 @@ tu2枴杖	thuh kuai2 a2
 明	bin5
 明亮	bing5 liang7
 明仁	bing5 jin5
-明仁路	bing5 jin5
 明代	bing5 tai7
 明令	bing5 ling7
 明信片	bing5 sin3 phinn3
@@ -29223,7 +29037,6 @@ tu2枴杖	thuh kuai2 a2
 明廉	bing5 liam5
 明德	bing5 tik
 明德一路	bing5 tik4 it4 loo7
-明德二路	bing5 tik4 ji7
 明德北路	bing5 tik4 pak4 loo7
 明德水庫	bing5 tik4 tsui2 khoo3
 明德街	bing5 tik4 ke1
@@ -29285,7 +29098,6 @@ tu2枴杖	thuh kuai2 a2
 明訂	bing5 ting7
 明誠一路	bing5 sing5 it4 loo7
 明誠三路	bing5 sing5 sann1 loo7
-明誠二路	bing5 sing5 ji7
 明誠四路	bing5 sing5 si3 loo7
 明說	bing5 tshiang3
 明講	bing5 kong2
@@ -29387,7 +29199,6 @@ tu2枴杖	thuh kuai2 a2
 春捲	tshun piann2
 春播	poo3 tshun
 春日	tshun1 jit8
-春日路	tshun1 jit8
 春日鄉	tshun jit8 hiong
 春暉	tshun hui
 春汛	tiong3 tshun tsui2
@@ -29484,7 +29295,6 @@ tu2枴杖	thuh kuai2 a2
 時興	si5 kiann5
 時裝	si5 tsong
 時裡古宅	si5 li2 koo2 theh8
-時裡沙灘	si5 li2 hai2 sua1 kinn1
 時辰	si5 sin5
 時速	si5 sok
 時運	si5 un7
@@ -29732,7 +29542,6 @@ tu2枴杖	thuh kuai2 a2
 暗喜	am3 song2
 暗喻	am3 ju7
 暗地裡	am3 tsinn7
-暗坑	am3 khenn1 a2
 暗夜	gueh8 am3 me5
 暗室	am3 king
 暗影山	am3 iann2 suann1
@@ -30403,7 +30212,6 @@ tu2枴杖	thuh kuai2 a2
 望古	bang7 koo2
 望塵莫及	bong7 tin5 bok8 kip8
 望天保佑	ng3 thinn po2 iu7
-望夫石	tsioh8 lang5
 望安	bang7 an
 望安機場	bang7 uann1 ki1 tiunn5
 望安航空站	bang7 uann1 hang5 khong1 tsam7
@@ -30434,7 +30242,6 @@ tu2枴杖	thuh kuai2 a2
 朝拜	tiau5 pai3
 朝日	tiau5 jit8
 朝日新聞	tiau5 jit8 sin bun5
-朝日溫泉	kun2 tsui2 a2
 朝明路	tiau5 bing5 loo7
 朝會	tiau hue7
 朝氣蓬勃	tshio tio5
@@ -30482,7 +30289,6 @@ tu2枴杖	thuh kuai2 a2
 木刻版畫	bok8 khik4 pan2 ue7
 木匠	bak8 tshiunn7
 木器	bok8 khi3
-木坑溪	bok8 khenn1
 木塊	tsha5 kak
 木寮	tsha5 liau5
 木屋	pang a2 tshu3
@@ -30877,8 +30683,6 @@ tu2枴杖	thuh kuai2 a2
 東和	tong1 ho5
 東園	tang1 hng5
 東園街	tang1 hng5 ke1
-東坑	tang1 khenn1 a2
-東坑路	tang1 khenn1
 東埔	tang1 poo1
 東埔蚋溪	tong poo lak8 khe
 東壘溪	thoo1 lui2 khe1
@@ -30915,7 +30719,6 @@ tu2枴杖	thuh kuai2 a2
 東方果實蠅	kue ko2 sin5
 東方路	tang1 hong1 loo7
 東昌	li1 lau7
-東明溪幹線	tang1 bing5 khe1
 東明街	tong1 bing5 ke1
 東明路	tong1 bing5 loo7
 東村	tang1 tshuan1
@@ -30942,7 +30745,6 @@ tu2枴杖	thuh kuai2 a2
 東港溪	tang kang2 khe
 東港路	tang1 kang2 loo7
 東港鎮	tang kang2 tin3
-東港鹽埔漁港	tang1 kang2 kiam5 poo1 a2 hi5 kang2
 東湖	tang1 oo5
 東湖路	tang1 oo5 loo7
 東源重要濕地	tong1 guan5 tiong7 iau3 sip4 te7
@@ -30961,7 +30763,6 @@ tu2枴杖	thuh kuai2 a2
 東線	tang suann3
 東義路	tang1 gi7 loo7
 東興	tong1 hing1
-東興二街	tong1 hing1 ji7
 東興排水	tang1 hing1 pai5 tsui2
 東興街	tong1 hing1 ke1
 東興西街	tong1 hing1 se1 ke1
@@ -31014,7 +30815,6 @@ tu2枴杖	thuh kuai2 a2
 松林路	siong5 lim5 loo7
 松果	tsha5 lui5
 松柏	tshing5 peh
-松柏坑山	tshing5 peh4 khenn1
 松柏嶺受天宮	tshing5 peh4 khenn1 siu7 thian1 kiong1
 松柏漁港	tshing5 peh4 hi5 kang2
 松柏街	siong5 pik4 ke1
@@ -31088,7 +30888,6 @@ tu2枴杖	thuh kuai2 a2
 枋寮渡	pang1 liau5 too7
 枋寮漁港	pang1 liau5 hi5 kang2
 枋寮鄉	pang liau5 hiong
-枋屋	pang1 a2 tshu3
 枋山	pang suann
 枋山溪	pang1 suann1 khe1
 枋山鄉	pang suann hiong
@@ -31143,7 +30942,6 @@ tu2枴杖	thuh kuai2 a2
 林森	lim5 sim1
 林森一路	lim5 sim1 it4 loo7
 林森三路	lim5 sim1 sann1 loo7
-林森二路	lim5 sim1 ji7
 林森北路	lim5 sim1 pak4 loo7
 林森東路	lim5 sim1 tang1 loo7
 林森街	lim5 sim1 ke1
@@ -31284,7 +31082,6 @@ tu2枴杖	thuh kuai2 a2
 某甲	boo2 kah
 柑	kam
 柑仔樹下	kam1 a2 tshiu7 kha1
-柑園	kam1 a2 hng5
 柑園街	kam1 hng5 ke1
 柑子	kam a2
 柑子林	kam1 a2 na5
@@ -31379,7 +31176,6 @@ tu2枴杖	thuh kuai2 a2
 柬埔寨	kan2 poo tse7
 柯	kho
 柯仔湳	kho1 a2 lam5
-柯子湖溪排水	kho1 a2 oo5 khe1
 柱	thiau7
 柱子	enn5 a2
 柱狀玄武岩	tsu7 tsong7 hian5 bu2 gam5
@@ -31425,7 +31221,6 @@ tu2枴杖	thuh kuai2 a2
 柴竹圍	tsha5 tik4 ui5
 柴門	tsha5 mng5
 柴頭埤	tsha5 thau5 pi1
-柴頭港溪排水	tsha5 thau5 kang2 khe1
 柴魚	tsha5 hi5
 柵	tshik
 柵子	tik li5 a2
@@ -31607,7 +31402,6 @@ tu2枴杖	thuh kuai2 a2
 桃園區	tho5 hng5 khu
 桃園國際機場	tho5 hng5 kok4 tse3 ki1 tiunn5
 桃園市	tho5 hng5 tshi7
-桃園機場	tho5 hng5 kok4 tse3 ki1 tiunn5
 桃園縣	tho5 hng5 kuan7
 桃園體育園區	tho5 hng5 the2 iok8 hng5 khu1
 桃子	tho5 a2
@@ -31710,7 +31504,6 @@ tu2枴杖	thuh kuai2 a2
 桶柑	thang2 kam
 桶盤	thang2 puann5
 桶盤堀漁港	thang2 puann5 khut4 hi5 kang2
-桶盤嶼蓮花座	lian5 hue1 phun5
 桶盤漁港	thang2 puann5 hu5 kang2
 桶筍	thang2 sun2
 桶箍	thang2 khoo
@@ -31934,7 +31727,6 @@ tu2枴杖	thuh kuai2 a2
 棟樹	khoo2 tong3
 棠	tong5
 棠梨	tsiau2 lai5
-棣芬	thih4 hun7 a2
 棧	tsan3
 棧仔	tsan3 a2
 棧房	tshng khoo3
@@ -32025,7 +31817,6 @@ tu2枴杖	thuh kuai2 a2
 楊診所	iunn5 tsin2 soo2
 楓	hong
 楓仔埔	png1 a2 poo1
-楓廚坑排水	lok8 tu5 khenn1
 楓林溪	hong1 lim5 khe1
 楓樹	png tshiu7
 楓樹下	png1 tshiu7 kha1
@@ -32056,7 +31847,6 @@ tu2枴杖	thuh kuai2 a2
 楠梓	lam5 tsu2
 楠梓加工區	lam5 tsu2 ka kang khu
 楠梓區	lam5 tsu2 khu
-楠梓天后宮	lam3 a2 khenn1 thian1 hio7 kiong1
 楠梓新路	lam5 tsu2 sin1 loo7
 楠梓路	lam5 tsu2 loo7
 楠西區	lam5 se1 khu1
@@ -32272,7 +32062,6 @@ tu2枴杖	thuh kuai2 a2
 樂不可支	song2 uainn uainn
 樂全街	lok8 tsuan5 ke1
 樂利三街	lok8 li7 sann1 ke1
-樂利二街	lok8 li7 ji7
 樂利路	lok8 li7 loo7
 樂合	lok8 hap8
 樂合溪	lok8 hap8 khe1
@@ -32306,7 +32095,6 @@ tu2枴杖	thuh kuai2 a2
 樂界	gak8 kai3
 樂章	gak8 tsiong
 樂群	lok8 kun5
-樂群二路	lok8 kun5 ji7
 樂群街	lok8 kun5 ke1
 樂群路	lok8 kun5 loo7
 樂翻天	song2 uainn uainn
@@ -32379,7 +32167,6 @@ tu2枴杖	thuh kuai2 a2
 樟新街	tsiunn1 sin1 ke1
 樟樹	tsiunn a2
 樟樹一路	tsiong1 tshiu7 it4 loo7
-樟樹二路	tsiong1 tshiu7 ji7
 樟樹灣	tsiunn1 tshiu7 uan1
 樟湖	tsiunn1 oo5
 樟腦	tsiunn lo2
@@ -32430,8 +32217,6 @@ tu2枴杖	thuh kuai2 a2
 樹上	tshiu7 thau5
 樹下	tshiu7 kha
 樹人	tsai pue5 lang5
-樹人路	tshiu7 jin5
-樹仁三街	tshiu7 jin5
 樹仔腳	tshiu7 a2 kha1
 樹叢	na5 poo5
 樹墩	tshiu7 thau5
@@ -32461,7 +32246,6 @@ tu2枴杖	thuh kuai2 a2
 樹根	tshiu7 kin
 樹栽	tshiu7 tsai
 樹梅	hoo2 m5
-樹梅坑溪	tshiu7 mui5 khenn1
 樹梢	tshiu7 bue2
 樹殼寮	tshiu7 khak4 liau5
 樹王路	tshiu7 ong5 loo7
@@ -32611,7 +32395,6 @@ tu2枴杖	thuh kuai2 a2
 橫寫	huainn5 sia2
 橫山	huainn5 suann
 橫山地區	huainn5 suann1 te7 khu1
-橫山梯田	huainn5 suann1 phiann5 a2 tshan5
 橫山鄉	huainn5 suann hiong
 橫幅	huainn5 phi
 橫式	huainn5 sik4
@@ -32780,7 +32563,6 @@ tu2枴杖	thuh kuai2 a2
 欒犀	tsit hi5 tann2
 欖	na2
 欖仁樹	hoo7 suann3 tshiu7
-欖仁溪	lam2 jin5
 欖仁舅	lam2 jin5 ku7
 欠	khiam3
 欠佳	bo5 jua7 ho2
@@ -32973,7 +32755,6 @@ tu2枴杖	thuh kuai2 a2
 正五邊形	tsiann3 goo7 pinn1 hing5
 正信路	tsing3 sin3 loo7
 正值	tsiann3 tat8
-正光二街	tsing3 kong1 ji7
 正光路	tsing3 kong1 loo7
 正六邊形	tsiann3 lak8 pinn1 hing5
 正則	tsing3 tsik
@@ -33113,7 +32894,6 @@ tu2枴杖	thuh kuai2 a2
 武愛街	bu2 ai3 ke1
 武慶一路	bu2 khing3 it4 loo7
 武慶三路	bu2 khing3 sann1 loo7
-武慶二路	bu2 khing3 ji7
 武成街	bu2 sing5 ke1
 武打	bu2 tann2
 武打戲	bu2 tshut hi3
@@ -33769,8 +33549,6 @@ tu2枴杖	thuh kuai2 a2
 民政局	bin5 tsing3 kiok8
 民族	bin5 tsok8
 民族一路	bin5 tsok8 it4 loo7
-民族二街	bin5 tsok8 ji7
-民族二路	bin5 tsok8 ji7
 民族五街	bin5 tsok8 goo7 ke1
 民族六街	bin5 tsok8 lak8 ke1
 民族幼苗	gin2 a2 tsai
@@ -33791,16 +33569,9 @@ tu2枴杖	thuh kuai2 a2
 民樂街	bin5 lok8 ke1
 民樂路	bin5 lok8 loo7
 民權	bin5 kuan5
-民權一街	bin5 khuan5
-民權一路	bin5 khuan5
 民權中華路口	bin5 khuan5 tiong1 hua5 loo7 khau2
-民權二路	bin5 khuan5
-民權新路	bin5 khuan5
-民權東路	bin5 khuan5
 民權繼光街口	bin5 khuan5 ke3 kong1 ke1 khau2
-民權街	bin5 khuan5
 民權西路	bin5 kuan5 se loo7
-民權路	bin5 khuan5
 民歌	bin5 kua
 民治	bin5 ti7
 民治街	bin5 ti7 ke1
@@ -33809,7 +33580,6 @@ tu2枴杖	thuh kuai2 a2
 民營	bin5 ing5
 民生	bin5 sing
 民生一路	bin5 sing1 it4 loo7
-民生二路	bin5 sing1 ji7
 民生北路	bin5 sing1 pak4 loo7
 民生南路	bin5 sing1 lam5 loo7
 民生排水	bin5 sing1 pai5 tsui2
@@ -34026,7 +33796,6 @@ tu2枴杖	thuh kuai2 a2
 水寨下	tsui2 tse7 kha1
 水尾	tsui2 bue2
 水尾大排	tsui2 bue2 tua7 pai5
-水尾溪排水	tsui2 bue2 khe1
 水尾漁港	tsui2 bue2 hi5 kang2
 水尾潭	tsui2 be2 tham5
 水岸藝術公園	tsui2 huann7 ge7 sut8 kong1 hng5
@@ -34042,7 +33811,6 @@ tu2枴杖	thuh kuai2 a2
 水彩畫	tsui2 tshai2 ue7
 水彩盒	tsui2 tshai2 ap8 a2
 水彩筆	tsui2 tshai2 pit4
-水往上流	tsui2 to3 lau5
 水循環	tsui2 sun5 khuan5
 水性	tsui2 sing3
 水性楊花	tho5 hue sing3
@@ -34167,8 +33935,6 @@ tu2枴杖	thuh kuai2 a2
 水綠	khin2 lik8
 水缸	tsui2 kng
 水罐	tsui2 kuan3
-水美	tsui2 bue2 a2
-水美路	tsui2 bue2
 水老鴨	loo5 tsi5
 水耕	tsui2 king
 水肥	tsui2 pui5
@@ -34270,10 +34036,8 @@ tu2枴杖	thuh kuai2 a2
 永久	ing2 kiu2
 永久性	ing2 kiu2 sing3
 永久齒	tua7 lang5 khi2
-永二街	ing2 ji7
 永亨路	ing2 hing1 loo7
 永享	ing2 hiong2
-永仁街	ing2 jin5
 永元路	ing2 guan5 loo7
 永利路	ing2 li7 loo7
 永吉公園	ing2 kiat4 kong1 hng5
@@ -34474,7 +34238,6 @@ tu2枴杖	thuh kuai2 a2
 池子	ik8 ti5
 池水	ti5 tsui2
 池湯	ik8 ti5
-池西漁港	sio2 ti5 kak4 hi5 kang2
 污	u
 污垢	iu5 kau2
 污染	u3 jiam2
@@ -34834,7 +34597,6 @@ tu2枴杖	thuh kuai2 a2
 沙蠶	sua tshing5
 沙袋	sua pau
 沙轆	sua lak
-沙連溪排水	sua1 lian5 khe1
 沙鈴	sua1 ling5
 沙鍋	sa ko
 沙門	sua mng5
@@ -34858,11 +34620,9 @@ tu2枴杖	thuh kuai2 a2
 河內	ho5 lue7
 河內溪	ho5 lai7 khe1
 河北	ho5 pak
-河北二路	ho5 pak4 ji7
 河北省	ho5 pak sing2
 河北路	ho5 pak4 loo7
 河南	ho5 lam5
-河南二路	ho5 lam5 ji7
 河南營	ho5 lam5 iann5
 河南省	ho5 lam5 sing2
 河南路	ho5 lam5 loo7
@@ -35417,7 +35177,6 @@ tu2枴杖	thuh kuai2 a2
 洲	tsiu
 洲仔重要濕地	tsiu1 a2 tiong7 iau3 sip4 te7
 洲子	tsiu1 a2
-洲尾	tsiu1 a2 be2
 洲際	tsiu tse3
 洶湧	tshinn5
 活	uah8
@@ -35478,7 +35237,6 @@ tu2枴杖	thuh kuai2 a2
 洽	kap8
 洽商	tsham siang5
 洽坑	kap4 khenn1
-洽溪幹線	kap4 khe1
 洽詢	tsiap hiap8
 洽談	hiap8 tam5
 洽購	hap8 koo3
@@ -35704,7 +35462,6 @@ tu2枴杖	thuh kuai2 a2
 海女	tho2 hi5 po5
 海安路	hai2 an1 loo7
 海專	hai2 tsuan
-海尾路	hai2 bue2
 海山	hai2 san
 海山寺	hai2 san1 si7
 海山漁港	hai2 san1 hi5 kang2
@@ -35743,7 +35500,6 @@ tu2枴杖	thuh kuai2 a2
 海法	hai2 huat
 海波	hai2 pho
 海洋	hai2 iunn5
-海洋二路	hai2 iunn5 ji7
 海洋公園	hai2 iunn5 kong1 hng5
 海洋生物館	hai2 iunn5 sing but8 kuan2
 海洋能發電	hai2 iong5 ling5 huat4 tian7
@@ -36128,7 +35884,6 @@ tu2枴杖	thuh kuai2 a2
 深受	tshim siu7
 深坑	tshim khenn
 深坑區	tshim1 khinn1 khu1
-深坑子溪	tshim1 khenn1
 深坑鄉	tshim khinn khu
 深夜	tshim ia7
 深奧	tshim o3
@@ -36154,8 +35909,6 @@ tu2枴杖	thuh kuai2 a2
 深深	tshim tshim
 深淵	tshim ian
 深淺	tshim tshian2
-深溪路	tshim1 khe1
-深澳坑路	tshim1 o3 khenn1
 深澳漁港	tshim1 o3 hi5 kang2
 深知	bing5 tsai
 深秋	tshim tshiu
@@ -36298,7 +36051,6 @@ tu2枴杖	thuh kuai2 a2
 清楚	tshun tshia
 清水	tshing tsui2
 清水區	tshing1 tsui2 khu1
-清水岩寺	tshing1 tsui2 giam5
 清水岩路	tshing1 tsui2 giam5 loo7
 清水巖	tshing tsui2 giam5
 清水斷崖	tshing1 tsui2 tuan7 gai5
@@ -36594,7 +36346,6 @@ tu2枴杖	thuh kuai2 a2
 湳仔	lam3 a2
 湳仔埔	lam3 a2 poo1
 湳仔溝	lam3 a2 kau1
-湳坑溪	lam3 khenn1
 湳湖	lam3 oo5
 湳雅	lam3 a2
 湳雅街	lam3 a2 ke1
@@ -36682,9 +36433,7 @@ tu2枴杖	thuh kuai2 a2
 溪壑	khenn kham3
 溪子口	khue1 a2 khau2
 溪尾寮排水	khe1 bue2 liau5 pai5 tsui2
-溪尾街	khe1
 溪岸	khe huann7
-溪崑二街	khe1
 溪州	khe tsiu
 溪州路	khue1 tsiu1 loo7
 溪州鄉	khe tsiu hiong
@@ -37304,7 +37053,6 @@ tu2枴杖	thuh kuai2 a2
 澎	phenn5
 澎湃	phong pai3
 澎湖	phenn5 oo5
-澎湖二崁聚落	ji7 kham3
 澎湖天后宮	phinn5 oo5 thian1 hio7 kiong1
 澎湖廳憲兵隊	phinn5 oo5 thiann1 hian3 ping1 tui7
 澎湖文化園區	phinn5 oo5 bun5 hua3 hng5 khu1
@@ -37439,7 +37187,6 @@ tu2枴杖	thuh kuai2 a2
 濫墾	lam7 khun2
 濫權	long7 khuan5
 濫殺	lam7 sat
-濫濫仔田	lam3 tshan5 a2
 濫用	bong7 iong7
 濫芋充數	tau3 uann2 giah8
 濫貨	kha sau
@@ -37540,7 +37287,6 @@ tu2枴杖	thuh kuai2 a2
 灣坑頭山	uan1 khenn1 thau5 suann1
 灣寶	uan1 po2
 灣潭	uan1 tham5
-灣瓦	uan1 uat4 a2
 灣裡路	uan1 li2 loo7
 灣角	uan1 kak4
 灣里街	uan li2 ke
@@ -37897,7 +37643,6 @@ tu2枴杖	thuh kuai2 a2
 烏皮九芎	hioh8 ha7 peh8
 烏皮茶	tsui2 tang kue
 烏眉	oo1 bai5
-烏石坑溪	oo1 tsioh8 khenn1
 烏石壁	oo1 tsioh8 piah4
 烏石漁港	oo1 tsioh8 hi5 kang2
 烏石鼻	oo1 tsioh8 phinn7
@@ -38576,7 +38321,6 @@ tu2枴杖	thuh kuai2 a2
 燒水	hiann5 tsui2
 燒火	hiann5 hue2
 燒灼	sio  tioh8
-燒炭窩坑幹線	sio1 thuann3 o1 khenn1
 燒烤	hang
 燒焦	tshau3 ta
 燒焦味	hue2 sio bi7
@@ -38649,7 +38393,6 @@ tu2枴杖	thuh kuai2 a2
 營火	iann5 hue2
 營生	tsuan2 tsiah8
 營盤下	iann5 puann5 kha1
-營盤坑排水	iann5 puann5 khenn1
 營盤埔	iann5 puann5 poo1
 營私舞弊	ing5 su bu2 pe3
 營繕	ing5 sian7
@@ -38966,7 +38709,6 @@ tu2枴杖	thuh kuai2 a2
 牛眼菊	ban7 tiam2 tshing
 牛稠仔	gu5 tiau5 a2
 牛稠坑仔	gu5 tiau5 khinn1 a2
-牛稠坑溝排水	gu5 tiau5 khenn1
 牛稠埔溪	gu5 tiau5 poo1 khe1
 牛稠湖	gu5 tiau5 oo5
 牛稠溪	gu5 tiau5 khe1
@@ -39014,7 +38756,6 @@ tu2枴杖	thuh kuai2 a2
 牛頭	gu5 thau5
 牛頭㹴	gu5 thau5 kau2
 牛頭伯勞	ban5 tshi2
-牛頭山	tshau2 suann1 poo1 be2
 牛飲	kuan3 too7 kau5
 牛鼻環	gu5 phinn7 khian
 牟	boo5
@@ -39678,7 +39419,6 @@ tu2枴杖	thuh kuai2 a2
 王牌投手	ong5 pai5 tau5 tshiu2
 王瓜	tshau3 sai2 kue
 王生明路	ong5 sing1 bing5 loo7
-王田石坑排水	ong5 tshan5 tsioh8 khenn1
 王福街	ong5 hok4 ke1
 王老五	tsap8 it ko
 王船	ong5 tsun5
@@ -41462,7 +41202,6 @@ tu2枴杖	thuh kuai2 a2
 發瘋	huat kong5
 發癢	khi2 tsiunn7
 發白	thiah hah8
-發着所	ha1 tsuh4 khu2 siu2
 發神經	khi2 sin5 king
 發票	huat phio3
 發福	huat hok
@@ -41553,7 +41292,6 @@ tu2枴杖	thuh kuai2 a2
 白嫖	pueh8 lok8 kak
 白子	peh8 mng5 a2
 白宮	pik8 kiong
-白屋	a1 tok4 a2 tshu3
 白工	gong7 kang
 白布	peh8 poo3
 白布帆	peh8 poo3 phang5
@@ -41786,10 +41524,7 @@ tu2枴杖	thuh kuai2 a2
 百子蓮	pik tsu2 lian5
 百家姓	pik4 ka1 senn3
 百年	pah ni5
-百年二街	pah4 ni5 ji7
 百年後	pah ni5 au7
-百年榕樹	tua7 tshiu7 kong1
-百忍街	pah4 jim2
 百戰百勝	pik tsian3 pik sing3
 百摺裙	pah king2 kun5
 百數表	pah4 soo3 pio2
@@ -43002,7 +42737,6 @@ tu2枴杖	thuh kuai2 a2
 矮子	e2 a2
 矮小	e2 koo2
 矮小肥短	e2 pui5
-矮山	e2 suann1 a2
 矮椅子	puann3 tse7 i2
 矮牆	e2 tshiunn5
 矮矮胖胖	e2 pui5
@@ -43021,7 +42755,6 @@ tu2枴杖	thuh kuai2 a2
 石丘	tsioh8 lun7
 石佛	tsioh8 ang
 石公坑	tsioh8 kong1 khenn1
-石公溪	tsioh8 khang1 a2 khe1
 石刁柏	loo5 sun2
 石化	tsioh8 hua3
 石匠	tsioh8 kang
@@ -43040,14 +42773,11 @@ tu2枴杖	thuh kuai2 a2
 石坑坪	tsioh8 khenn1 penn5
 石坡坑	tsioh8 pi1 khinn1
 石城	tsioh8 siann5
-石城服務區	tsioh8 siann5 a2 hok8 bu7 khu1
-石城漁港	tsioh8 siann5 a2 hi5 kang2
 石城街	tsioh8 siann5 ke1
 石塊	tsioh8 te3
 石墨	tsioh8 bak8
 石壁	tsioh8 piah4
 石壁坑	tsioh8 piah4 khinn1
-石壁坑圳排水	tsioh8 piah4 khenn1
 石壁山	tsioh8 piah4 suann1
 石壁潭	tsioh8 piah4 tham5
 石壁窩	tsioh8 piah4 o1
@@ -43111,7 +42841,6 @@ tu2枴杖	thuh kuai2 a2
 石片	tsioh8 phiann2
 石版畫	tsioh8 pan2 ue7
 石牌	tsioh8 pai5
-石牌路	tsioh8 pai5 a2 loo7
 石牛山	tsioh8 gu5 suann1
 石牛溪	tsioh8 gu5 khe1
 石狗公	tsioh8 kau2 kang
@@ -43162,7 +42891,6 @@ tu2枴杖	thuh kuai2 a2
 石鑿	tsioh8 tsam7
 石門	tsioh8 mng5
 石門區	tsioh8 mng5 khu1
-石門婚紗廣場	tsioh8 mng5 sin1 niu5 sann1 kong2 tiunn5
 石門山	tsioh4 mng5 suann1
 石門水庫	tsioh8 mng5 tsui2 khoo3
 石門溪	tsioh8 mng5 khe1
@@ -43172,7 +42900,6 @@ tu2枴杖	thuh kuai2 a2
 石雕	tsioh8 tiau
 石頭	tsioh8 thau5
 石頭厝	tsioh8 thau5 tshu3
-石頭坑幹線	tsioh8 thau5 khenn1
 石頭岸	tsioh8 poh huann7
 石首魚	ang5 hue hi5
 石鯛	tsioh8 tsit
@@ -43200,8 +42927,6 @@ tu2枴杖	thuh kuai2 a2
 砂石車	sua tsioh8 a2 tshia
 砂礫	sua bo2
 砂糖	sua1 thng5
-砂荖	sa1 loo1 a2
-砂荖古井	sa1 loo1 a2 koo2 tsenn2
 砌	khong7
 砌磚	gih tsng a2
 砍	kham2
@@ -43237,7 +42962,6 @@ tu2枴杖	thuh kuai2 a2
 研究生	gian2 kiu3 sing
 研究費	gian2 kiu3 hui3
 研究院	gian2 kiu3 inn7
-研究院路	gian2 kiu3 inn7
 研粉	ging2 hun2
 研缽	ging2 tso5
 研習	gian2 sip8
@@ -43458,7 +43182,6 @@ tu2枴杖	thuh kuai2 a2
 碣	kai1
 碧	phik
 碧山	phik suann
-碧山岩寺	phik4 suann1 giam5
 碧山路	phik4 san1 loo7
 碧水溪	phik4 tsui2 khe1
 碧油油	tshenn lik8 lik8
@@ -43633,7 +43356,6 @@ tu2枴杖	thuh kuai2 a2
 礁坑尾	tann1 khinn1 be2
 礁岩	tsiau giam5
 礁溪	ta khe
-礁溪路	ta1 khe1
 礁溪鄉	ta khe hiong
 礅	tun2
 礎	tshoo2
@@ -43970,10 +43692,8 @@ tu2枴杖	thuh kuai2 a2
 禎	tsing
 福	hok
 福一街	hok4 it4 ke1
-福二街	hok4 ji7
 福五街	hok4 goo7 ke1
 福亞社區	hok4 a1 sia7 khu1
-福仁街	hok4 jin5
 福佑宮	hok iu7 kiong
 福佬人	hoh8 lo2 lang5
 福分	tso7 hua3
@@ -43994,13 +43714,11 @@ tu2枴杖	thuh kuai2 a2
 福壽魚	hok siu7 hi5
 福安	hok an
 福安一街	hok4 an1 it4 ke1
-福安二街	hok4 an1 ji7
 福安街	hok4 an1 ke1
 福安路	hok4 an1 loo7
 福寧漁港	hok4 ling5 hi5 kang2
 福山街	hok4 san1 ke1
 福岡	hok4 kng1
-福州二街	hok4 tsiu1 ji7
 福州厝	hok4 tsiu1 tshu3
 福建	hok kian3
 福建省	hok kian3 sing2
@@ -44009,8 +43727,6 @@ tu2枴杖	thuh kuai2 a2
 福德	hok8 tik4
 福德一路	hok4 tik4 it4 loo7
 福德三路	hok4 tik4 sann1 loo7
-福德二街	hok4 tik4 ji7
-福德二路	hok4 tik4 ji7
 福德北路	hok4 tik4 pak4 loo7
 福德南路	hok4 tik4 lam5 loo7
 福德坑	hok4 tik4 khinn1
@@ -44022,7 +43738,6 @@ tu2枴杖	thuh kuai2 a2
 福成路	hok4 sing5 loo7
 福昌街	hok4 tshiong1 ke1
 福星	hok tshenn
-福星路	hok4 tshenn1
 福木	hok bok8
 福杉	hok sam
 福林	hok lim5
@@ -44039,7 +43754,6 @@ tu2枴杖	thuh kuai2 a2
 福爾摩沙	ho7 lu2 moo5 sa1
 福特	hok tik8
 福瑞街	hok4 sui7 ke1
-福田二街	hok4 tian5 ji7
 福相	hok siong3
 福眼	hok ging2
 福祉	hok tsi2
@@ -44055,7 +43769,6 @@ tu2枴杖	thuh kuai2 a2
 福聯街	hok4 lian5 ke1
 福興一路	hok4 hing1 it4 loo7
 福興東路	hok4 hing1 tang1 loo7
-福興溪排水	hok4 hing1 khe1
 福興街	hok4 hing1 ke1
 福興路	hok4 hing1 loo7
 福興鄉	hok hing hiong
@@ -44864,9 +44577,6 @@ tu2枴杖	thuh kuai2 a2
 立下心願	huat guan7
 立人	lip8 jin5
 立人旁	khia7 jin5 ping5
-立人街	lip8 jin5
-立仁街	lip8 jin5
-立仁路	lip8 jin5
 立信一街	lip8 sin3 it4 ke1
 立信三街	lip8 sin3 sann1 ke1
 立冬	lip8 tang
@@ -45061,10 +44771,8 @@ tu2枴杖	thuh kuai2 a2
 竹叢	tik boo5
 竹器	bih8 khi3
 竹圍	tik4 ui5
-竹圍下	tik4 ui5 a2 kha1
 竹圍仔	tik4 ui5 a2 lai7
 竹圍內	tik4 ui5 lai7
-竹圍漁港	tik4 ui5 a2 hi5 kang2
 竹圍街	tik4 ui5 ke1
 竹圍路	tik4 ui5 loo7
 竹塘鄉	tik tng5 hiong
@@ -45107,7 +44815,6 @@ tu2枴杖	thuh kuai2 a2
 竹欉	tik boo5
 竹涼蓆	bih8 tshioh8
 竹湖溪	tik4 oo5 khe1
-竹灣漁港	tik4 ko1 uan5 hi5 kang2
 竹片	bih8 ki
 竹田	tik tshan5
 竹田鄉	tik tshan5 hiong
@@ -45815,7 +45522,6 @@ tu2枴杖	thuh kuai2 a2
 粗厚	hau
 粗坑	tshoo1 khenn1
 粗坑壩	tshoo1 khinn1 pa3
-粗坑溪	tshoo1 khenn1
 粗坯	tshoo phue
 粗壯	tshoo iong2
 粗實	tiam7 ting7
@@ -46221,8 +45927,6 @@ tu2枴杖	thuh kuai2 a2
 紅紫色	ang5 tsi2 sik4
 紅綠燈	tshenn ang5 ting
 紅綵	ang5 tshai2
-紅羅漁港	ang5 na5 ta3 hu5 kang2
-紅羅磚窯	ang5 na5 ta3 tsng1 a2 io5
 紅肉丫髻鮫	siang kue3 sua
 紅肉李	ang5 bah li2
 紅胸秋沙鴨	hai2 phit
@@ -46898,7 +46602,6 @@ tu2枴杖	thuh kuai2 a2
 經緯線	king1 hui7 suann3
 經費	king hui3
 經貿	king boo7
-經貿二路	king1 boo7 ji7
 經貿園區	king1 boo7 hng5 khu1
 經辦	king pan7
 經過	king kue3
@@ -46981,7 +46684,6 @@ tu2枴杖	thuh kuai2 a2
 維新	i5 sin
 維新路	ui5 sin1 loo7
 維生素	ui5 sing soo3
-維生素D	ui5 sing1 soo3 d1
 維管束	ui5 kng2 sok4
 維繫	i5 he7
 維護	ui5 hoo7
@@ -46994,7 +46696,6 @@ tu2枴杖	thuh kuai2 a2
 網兜	bang7 a2 te7
 網友	bang7 iu2
 網址	bang7 tsi2
-網垵口沙灘	bang7 uann1 khau2 hai2 sua1 kinn1
 網域	bang7 hik8
 網子	bang7 a2
 網寮	koo liau5
@@ -47220,7 +46921,6 @@ tu2枴杖	thuh kuai2 a2
 縣府路	kuan7 hu2 loo7
 縣政	kuan7 tsing3
 縣政一街	kuan7 tsing3 it4 ke1
-縣政二路	kuan7
 縣政府	kuan7 tsing3 hu2
 縣民	kuan7 bin5
 縣民大道	kuainn7 bin5 tai7 to7
@@ -47573,7 +47273,6 @@ tu2枴杖	thuh kuai2 a2
 罕用的話	phiah ue7
 罕見	han2 kian3
 罟	koo
-罟仔寮	koo1 liau5
 罣	kua3
 罣礙	kua3 gai7
 罩	am
@@ -47662,7 +47361,6 @@ tu2枴杖	thuh kuai2 a2
 羅宋湯	lo5 song3 thng1
 羅山	lo5 san1
 羅山土埆厝	lo5 san1 thoo5 kat4 tshu3
-羅山泥火山	iam5 tiann5
 羅山遊憩區	lo5 san1 iu5 khe3 khu1
 羅文鴨	lo5 bun5 ah
 羅斯福	lo5 su hok
@@ -47799,7 +47497,6 @@ tu2枴杖	thuh kuai2 a2
 美術北五街	bi2 sut8 pak4 goo7 ke1
 美術南三路	bi2 sut8 lam5 sann1 loo7
 美術園道	bi2 sut8 hng5 to7
-美術東二路	bi2 sut8 tang1 ji7
 美術東六街	bi2 sut8 tang1 lak8 ke1
 美術東四路	bi2 sut8 tang1 si3 loo7
 美術館	bi2 sut8 kuan2
@@ -47857,7 +47554,6 @@ tu2枴杖	thuh kuai2 a2
 義	gi7
 義一路	gi7 it4 loo7
 義不容辭	gi7 put iong5 su5
-義二路	gi7 ji7
 義人	gi7 jin5
 義俠	gi7 kiap
 義勇	gi7 iong2
@@ -48081,7 +47777,6 @@ tu2枴杖	thuh kuai2 a2
 老古董	lau7 koo2 pan2
 老命	lau7 mia7
 老哥	lau7 hiann
-老坑溪幹線	lau7 khenn1
 老境	bue2 king2
 老外	a tok a2
 老大	lau2 tua7
@@ -48137,7 +47832,6 @@ tu2枴杖	thuh kuai2 a2
 老年期	lau7 lian5 ki5
 老幼	lau7 tsinn2
 老庄	lau7 tsng1
-老庄溪排水	noo2 tsng1 khe1
 老店	lau7 tiam3
 老康健	lau7 khong kian7
 老式	ku7 hing5
@@ -48162,7 +47856,6 @@ tu2枴杖	thuh kuai2 a2
 老板娘	lau2 pan2 niu5
 老株	lau7 tsang5
 老梅溪	lau7 mui5 khe1
-老樟母女樹	tsiunn1 tshiu7 kong1
 老母	lau7 bo2
 老母雞	lau7 ke bo2
 老毛病	ku2 ni5 penn7
@@ -48897,8 +48590,6 @@ tu2枴杖	thuh kuai2 a2
 肯讀	khing2 thak8
 肱骨	ting2 kong kut
 育	io
-育人路	iok8 jin5
-育仁路	iok8 jin5
 育兒	io kiann2
 育嬰	iok8 enn
 育嬰堂邊街	iok8 ing1 tong5 pinn1 kue1
@@ -49798,9 +49489,7 @@ tu2枴杖	thuh kuai2 a2
 自強一街	tsu7 kiong5 it4 ke1
 自強一路	tsu7 kiong5 it4 loo7
 自強三路	tsu7 kiong5 sann1 loo7
-自強二路	tsu7 kiong5 ji7
 自強南路	tsu7 kiong5 lam5 loo7
-自強新村	na1 lu2 uan1
 自強街	tsu7 kiong5 ke1
 自強路	tsu7 kiong5 loo7
 自律	tsu7 lut8
@@ -49865,7 +49554,6 @@ tu2枴杖	thuh kuai2 a2
 自用	tsu7 iong7
 自用車	tsu7 iong7 tshia
 自由	tsu7 iu5
-自由二路	tsu7 iu5 ji7
 自由化	tsu7 iu5 hua3
 自由四路	tsu7 iu5 si3 loo7
 自由式	tsu7 iu5 sik
@@ -50035,7 +49723,6 @@ tu2枴杖	thuh kuai2 a2
 致辭	ti3 su5
 致送	ti3 sang3
 致遠一路	ti3 uan2 it4 loo7
-致遠二路	ti3 uan2 ji7
 致電	ti3 tian7
 臺	tai5
 臺一農場	tai5 it4 long5 tiunn5
@@ -50147,14 +49834,11 @@ tu2枴杖	thuh kuai2 a2
 興	hing
 興一街	hing1 it4 ke1
 興中一路	hing1 tiong1 it4 loo7
-興中二路	hing1 tiong1 ji7
 興中會	hing tiong hue7
 興中街	hing1 tiong1 ke1
 興中路	hing1 tiong1 loo7
 興之所至	hing3 thau5
 興仁水庫	hing1 jin5 tsui2 khoo3
-興仁溪	hing1 jin5
-興仁路	hing1 jin5
 興兵	hing ping
 興化廍	hing hua3 phoo7
 興南	hing1 lam5
@@ -50294,7 +49978,6 @@ tu2枴杖	thuh kuai2 a2
 舊石器時期	ku7 tsioh8 khi3 si5 ki5
 舊社	ku7 sia7
 舊米	ku7 bi2
-舊糖埔	ku7 thng5 phoo7 a2
 舊糖廠	ku7 thng5 tshiunn2
 舊腦筋	ku7 thau5 nau2
 舊草嶺隧道	ku7 tshau2 nia2 pong7 khang1
@@ -50842,7 +50525,6 @@ tu2枴杖	thuh kuai2 a2
 苓	ling5
 苓仔寮	ling5 a2 liau5
 苓仔溪	ling5 a2 khe1
-苓雅二路	ling5 nga2 ji7
 苓雅區	ling5 nga2 khu
 苔	thai
 苔蘚類	tshenn1 thi5 lui7
@@ -51040,7 +50722,6 @@ tu2枴杖	thuh kuai2 a2
 茄苳跤	ka tang kha
 茄苳路	ka1 tang1 loo7
 茄萣區	ka1 tiann1 khu1
-茄萣濕地	ka1 tiann1 a2 sip4 te7
 茄萣路	ka1 tiann1 loo7
 茄萣鄉	ka tiann7 khu
 茅	hm5
@@ -51221,7 +50902,6 @@ tu2枴杖	thuh kuai2 a2
 草海桐	tsho2 hai2 tong5
 草湖路	tshau2 oo5 loo7
 草湳	tshau2 lam3
-草溪路	tshau2 khe1
 草漯仔	tshau2 lap8 a2
 草漯尾	tshau2 lap8 be2
 草灰	tshau2 hu
@@ -51328,7 +51008,6 @@ tu2枴杖	thuh kuai2 a2
 莉	ni7
 莊	tsng
 莊一街	tsong1 it4 ke1
-莊二街	tsong1 ji7
 莊仔	tsng1 a2
 莊仔頂	tsng1 a2 ting2
 莊嚴	tsong giam5
@@ -51559,8 +51238,6 @@ tu2枴杖	thuh kuai2 a2
 萄	to5
 萊	lai5
 萊氏擬烏賊	nng2 si a2
-萊萊地質區	lai5 lai5 phinn7 te7 tsit4 khu1
-萊萊磯釣場	lai5 lai5 phinn7 tio3 hi5 tiunn5
 萋	am7
 萋萋	am7 am7
 萌	puh
@@ -51608,7 +51285,6 @@ tu2枴杖	thuh kuai2 a2
 萬大路	ban7 tai7 loo7
 萬安	ban7 an
 萬安溪	ban7 an1 khe1
-萬安磚窯	ban7 an1 tsng1 a2 io5
 萬安街	ban7 an1 ke1
 萬寧	ban7 ling5
 萬寧街	ban7 ling5 ke1
@@ -52310,7 +51986,6 @@ tu2枴杖	thuh kuai2 a2
 藤坪	tin5 penn5
 藤坪步道	tin5 penn5 poo7 to7
 藤壺	tship a2
-藤寮	tin5 a2 liau5
 藤床	tin5 tshng5
 藤枝山	tin5 ki1 suann1
 藤條	tin5 tiau5
@@ -52479,7 +52154,6 @@ tu2枴杖	thuh kuai2 a2
 虎尾蘭	hoo2 bue2 lan5
 虎尾鎮	hoo2 bue2 tin3
 虎山	hoo2 suann1
-虎山岩寺	hoo2 suann1 giam5
 虎山溫泉	hoo2 suann1 un1 tsuann5
 虎山路	hoo2 suann1 loo7
 虎形	hoo2 hing5
@@ -52505,7 +52179,6 @@ tu2枴杖	thuh kuai2 a2
 虎頭山	hoo2 thau5 suann
 虎頭山腳	hoo2 thau5 suann1 kha1
 虎頭柑	hoo2 thau5 kam
-虎頭溪排水	hoo2 thau5 khe1
 虎頭蜂	hoo2 thau5 phang
 虎頭鉗	hoo2 thau5 ngeh a2
 虎骨	hoo2 kut
@@ -52699,7 +52372,6 @@ tu2枴杖	thuh kuai2 a2
 蚵仔麵線	o5 a2 mi7 suann3
 蚵子寮漁港	o5 a2 liau5 hi5 kang2
 蚵寮	o5 liau5
-蚵寮漁港	o5 a2 liau5 hi5 kang2
 蚵殼島	o5 khak4 to2
 蚵湯	o5 thng
 蚵炱	o5 te
@@ -52719,7 +52391,6 @@ tu2枴杖	thuh kuai2 a2
 蛇	tsua5
 蛇仔崙	tsua5 a2 lun7
 蛇仔形	tsua5 a2 hing5
-蛇形	tsua5 a2 hing5
 蛇木	pit tang5 tshiu7
 蛇瓜	tsua5 kue
 蛇皮	tshoo phue5
@@ -52771,7 +52442,6 @@ tu2枴杖	thuh kuai2 a2
 蛣蜣	gu5 sai2 ku
 蛤	kap
 蛤仔難	kap a2 lan7
-蛤板灣	kap4 pan2 o3 a2
 蛤灰	tsim5 hue
 蛤蚧	kap kai3
 蛤蜊	gio5 a2
@@ -53305,7 +52975,6 @@ tu2枴杖	thuh kuai2 a2
 街友	ke1 iu2
 街坊	tshu3 pinn
 街坊鄰居	tshu3 pinn keh piah
-街尾	ke1 a2 bue2
 街市	ke tshi7
 街式滑板	ke1 sik4 tshu1 pang1
 街景	ke king2
@@ -54022,7 +53691,6 @@ tu2枴杖	thuh kuai2 a2
 西阿里關山	sai1 a1 li2 kuan1 suann1
 西雲寺	se1 hun5 si7
 西雲路	se1 hun5 loo7
-西靈巖寺	se1 ling5 giam5
 西風	sai hong
 西餐	se tshan
 西餐廳	se tshan thiann
@@ -55120,7 +54788,6 @@ tu2枴杖	thuh kuai2 a2
 談情說愛	tam5 tsing5 sueh ai3
 談攏	kong2 ho2 si3  ah
 談文	tam5 bun5
-談文湖	tam7 bun5 oo5 a2
 談文湖排水	tam7 bun5 oo5 pai5 tsui2
 談話	tam5 ue7
 談論	tam5 lun7
@@ -55744,7 +55411,6 @@ tu2枴杖	thuh kuai2 a2
 豐盛	phong phai3
 豐盛餐食	tshenn tshau
 豐碩	hong sok
-豐稔街	hong1 jim2
 豐腴	nng2 pui5
 豐興路	hong1 hing1 loo7
 豐茂	hong boo7
@@ -55798,7 +55464,6 @@ tu2枴杖	thuh kuai2 a2
 豪雨特報	ho5 u2 tik8 po3
 豪飲	ho5 im2
 豫	u7
-豫溪街	u7 khe1
 豬	ti
 豬仔	ti a2
 豬內臟	ti pak lai7
@@ -57532,7 +57197,6 @@ tu2枴杖	thuh kuai2 a2
 軟中帶硬	puann3 nge7 nng2
 軟刀子	nng2 to a2
 軟化	he5 nng2
-軟埤仔溪排水	nng2 pi5 a2 khe1
 軟式	nng2 sik
 軟式網球	nng2 sik4 bang7 kiu5
 軟弱	luan2 jiok8
@@ -57619,7 +57283,6 @@ tu2枴杖	thuh kuai2 a2
 輓聯	buan2 lian5
 輔	hu2
 輔仁大學	hu2 jin5 tai7 hak8
-輔仁路	hu2 jin5
 輔佐	hu3 tso3
 輔助	hu2 tsoo7
 輔大	hu2 tai7
@@ -57992,7 +57655,6 @@ tu2枴杖	thuh kuai2 a2
 農業局	long5 giap8 kiok8
 農業社會	long5 giap8 sia7 hue7
 農機	long5 ki
-農權路	long5 khuan5
 農民	long5 bin5
 農民曆	long5 bin5 lik8
 農活	kang khue3
@@ -58111,7 +57773,6 @@ tu2枴杖	thuh kuai2 a2
 迴廊	tshuan tng5
 迴旋	tng2 seh8
 迴流	hang3 lau5
-迴窯	hui5 a2 io5
 迴車	seh8 thau5
 迴轉	hue5 tng2
 迴避	hue5 pi7
@@ -58407,7 +58068,6 @@ tu2枴杖	thuh kuai2 a2
 通	thong
 通事	thong su7
 通人	gau5 lang5
-通仁街	thong1 jin5
 通令	thong ling7
 通例	thong le7
 通便	thong pian7
@@ -58971,7 +58631,6 @@ tu2枴杖	thuh kuai2 a2
 過渡句	kue3 too7 ku3
 過渡期	kue3 too7 ki5
 過渡段	kue3 too7 tuann7
-過港	kue3 kang2 a2
 過港仔	ke3 kang2 a2
 過港坪	kue3 kang2 penn5
 過港路	ke3 kang2 loo7
@@ -59972,7 +59631,6 @@ tu2枴杖	thuh kuai2 a2
 重修舊好	tiong5 siu ku7 ho2
 重倍	ting5 pe7
 重傷	tang7 siong
-重光漁港	au7 khut4 tham5 hu5 kang2
 重光路	tiong5 kong1 loo7
 重兵	tiong7 ping
 重典	tiong7 tian2
@@ -60563,7 +60221,6 @@ tu2枴杖	thuh kuai2 a2
 銀髮族	tse7 hue3 lang5
 銀鯧	am3 tshiunn
 銃	tshing3
-銃櫃	tshing3 kui7 a2
 銃櫃坪	tshing3 kui7 penn5
 銃櫃壩	tshing3 kui7 pa3
 銅	tang5
@@ -61082,7 +60739,6 @@ tu2枴杖	thuh kuai2 a2
 鐵絲	ian5 suann3
 鐵絲網	thih suann3 bang7
 鐵線	thih suann3
-鐵線漁港	thih4 suann3 be2 hu5 kang2
 鐵線蕨	oo kha kueh
 鐵纜	thih lam2
 鐵罐	thih kuan3
@@ -61182,7 +60838,6 @@ tu2枴杖	thuh kuai2 a2
 長元街	tiong5 guan5 ke1
 長出	senn tshut
 長出來	senn  tshut lai5
-長勤街	tiong5 khin5
 長吁短嘆	thoo2 khui3 pun5 hainn7
 長吻龍占	ti ko a2
 長命	tng5 mia7
@@ -61195,7 +60850,6 @@ tu2枴杖	thuh kuai2 a2
 長城	tng5 siann5
 長堤	tiong5 the5
 長壽	tng5 siu7
-長壽二街	tng5 siu7 ji7
 長壽山	tng5 siu7 suann1
 長壽菜	ti bo2 tshai3
 長壽街	tiong5 siu7 ke1
@@ -61221,7 +60875,6 @@ tu2枴杖	thuh kuai2 a2
 長尾猴	tng5 bue2 kau5
 長尾鳩	kuan khiu
 長屁股	tng5 kha tshng
-長屋	tng5 tshu3 a2
 長峰路	tiong5 hong1 loo7
 長崎	tng5 kia7
 長崎下	tng5 kia7 kha1
@@ -61229,7 +60882,6 @@ tu2枴杖	thuh kuai2 a2
 長年	tng5 ni5
 長年累月	ku2 ni5 tng5 gueh8
 長年菜	tng5 ni5 tshai3
-長庚二路	tiong5 kenn1
 長庚醫院	tiong5 kenn1 penn7 inn7
 長度	tng5 too7
 長度單位	tng5 too7 tan1 ui7
@@ -61987,7 +61639,6 @@ tu2枴杖	thuh kuai2 a2
 阿眉溪	a1 mi1 khe1
 阿罩霧	a ta3 bu7
 阿罩霧山	a1 ta3 bu7 suann1
-阿美族竹鼓	a1 bi2 tsok8 tik4 koo2
 阿美溪	a1 bi2 khe1
 阿茲海默症	a1 tsu1 hai2 bik8 tsing3
 阿華田	a1 hua5 tian5
@@ -62405,7 +62056,6 @@ tu2枴杖	thuh kuai2 a2
 隘門下腳	ai3 mng5 a2 kha1
 隘門仔	ai3 mng5 a2
 隘門新村	ai3 mng5 sin1 tshun1
-隘門沙灘	ai3 mng5 hai2 sua1 kinn1
 隘頭	ai3 thau5
 隙	khiah
 際	tse3
@@ -62948,7 +62598,6 @@ tu2枴杖	thuh kuai2 a2
 雪子	seh bi2
 雪山	suat suann
 雪山坑	suat4 san1 khenn1
-雪山坑溪	suat4 suann1 khenn1
 雪山山脈	suat4 suann1 suann1 meh8
 雪山溪	suat4 suann1 khe1
 雪崩	pang seh
@@ -63045,7 +62694,6 @@ tu2枴杖	thuh kuai2 a2
 雷中街	lui5 tiong1 ke1
 雷公	lui5 kong
 雷公嘴	ti ko tshui3
-雷公泥火山	pok8 pok8 a2
 雷公藤	lui5 kong tin5
 雷射	lui5 sia7
 雷射光	lui5 sia7 kng1
@@ -63129,7 +62777,6 @@ tu2枴杖	thuh kuai2 a2
 電源	tian7 guan5
 電源供應器	tian7 guan5 kiong1 ing3 khi3
 電源開關	tian7 guan5 khai1 kuan1
-電火溪排水	tian7 hue2 khe1
 電烙鐵	ut4 siah4 pit4
 電焊筆	ut4 siah4 pit4
 電熱器	tian7 jiat8 khi
@@ -63365,7 +63012,6 @@ tu2枴杖	thuh kuai2 a2
 青少年期	tshing1 siau3 lian5 ki5
 青山	tshing san
 青山一街	tshing1 san1 it4 ke1
-青山二街	tshing1 san1 ji7
 青山六街	tshing1 san1 lak8 ke1
 青山國王廟	tshing san kok ong5 bio7
 青山壩	tshing1 san1 pa3
@@ -63376,7 +63022,6 @@ tu2枴杖	thuh kuai2 a2
 青島路	tshing1 to2 loo7
 青年	tshing lian5
 青年一路	tshing1 lian5 it4 loo7
-青年二路	tshing1 lian5 ji7
 青年期	tshing1 lian5 ki5
 青年節	tshing1 lian5 tseh4
 青年路	tshing1 lian5 loo7
@@ -63777,7 +63422,6 @@ tu2枴杖	thuh kuai2 a2
 頂寮	ting2 liau5
 頂尖	ting2 tsiam
 頂山	ting2 suann1
-頂山賞鳥亭	ting2 suann1 a2 siunn2 tsiau2 ting5
 頂峰	suann bue2 liu
 頂崁	ting2 kham3
 頂崁街	ting2 kham3 ke1
@@ -63814,7 +63458,6 @@ tu2枴杖	thuh kuai2 a2
 頂竹圍	ting2 tik4 ui5
 頂筆石	ting2 pit4 tsioh8
 頂箱	tu5 thau5 kui7
-頂粗坑溪	ting2 tshoo1 khenn1
 頂缸	tshe7 siau3
 頂罪	tshut tsue7
 頂興路	ting2 hing1 loo7
@@ -63822,7 +63465,6 @@ tu2枴杖	thuh kuai2 a2
 頂茄冬腳	ting2 ka1 tang1 kha1
 頂茄苳腳	ting2 ka1 tang1 kha1
 頂草路	ting2 tshau2 loo7
-頂莊	ting2 tsng1
 頂菁礐	ting2 tshinn1 hak8
 頂蛇鰻	thoo5 ling5
 頂街	ting2 kue1
@@ -64128,11 +63770,9 @@ tu2枴杖	thuh kuai2 a2
 頭角	thau5 kak
 頭路	giah hun5
 頭部	thau5 poo7
-頭重溪幹線	thau5 ting5 khe1
 頭重腳輕	tang7 khin thau5
 頭銜	ham5 thau5
 頭陣	thau5 tin7
-頭隘坑排水	thau5 ai3 khenn1
 頭響	ting2 poo
 頭頂	thau5 ting2
 頭領	thau5 lang5
@@ -64533,7 +64173,6 @@ tu2枴杖	thuh kuai2 a2
 食欲旺盛	iau so3
 食水	tsiah8 tsui2
 食水坑	tsiah8 tsui2 khenn1
-食水嵙溪排水	tsiah8 tsui2 kho1 khe1
 食漿	tsiah8 tsiunn
 食物	sit8 but8
 食現成飯	tsiah8 muai5 khann tiong
@@ -64954,7 +64593,6 @@ tu2枴杖	thuh kuai2 a2
 馬上風	tsiunn7 be2 han5
 馬不停蹄	ma2 put thing5 te5
 馬伕	be2 tsi2
-馬佛	ma1 hut8 a2
 馬佛溪	ma2 hut8 khe1
 馬偕	ma2 kai
 馬偕牧師	ma2 kai1 bok8 su1
@@ -64965,7 +64603,6 @@ tu2枴杖	thuh kuai2 a2
 馬公	ma2 king
 馬公市	ma2 king tshi7
 馬公漁港	ma2 king1 hu5 kang2
-馬公觀音亭	kuan1 im1 ting5
 馬利	ma2 li7
 馬利筋	tsiam bue2 hong7
 馬前卒	tsioh8 thau5 kau2
@@ -64995,7 +64632,6 @@ tu2枴杖	thuh kuai2 a2
 馬屁精	phoo5 lan7 sian
 馬崗	ma2 kong1
 馬崗漁港	ma2 kong1 hi5 kang2
-馬崗潮間帶	ma2 kong1 phiann5
 馬希哈蘭	ma2 hi1 ha1 lan5
 馬年	be2 ni5
 馬廄	be2 nua5
@@ -65945,7 +65581,6 @@ tu2枴杖	thuh kuai2 a2
 鯃魚	gong7 hi5
 鯉	li2
 鯉南路	li2 lam5 loo7
-鯉浪港	liok8 kun1 kang2 a2
 鯉魚	li2 hi5
 鯉魚口	li2 hi5 khau2
 鯉魚尾	li2 hi5 bue2
@@ -66091,7 +65726,6 @@ tu2枴杖	thuh kuai2 a2
 鳩	khiu
 鳲	si
 鳳	hong7
-鳳仁路	hong7 jin5
 鳳仙	ting tsuann2 hue
 鳳仙花	tsha5 tsing2 kah
 鳳凰	hong7 hong5
@@ -66178,7 +65812,7 @@ tu2枴杖	thuh kuai2 a2
 鴨子	ah bi5
 鴨寮埔	ah4 liau5 poo1
 鴨掌	ah tsiunn2
-鴨母坑排水	ah4 bo2 khenn1
+鴨母坑排水	khinn1 pai5 tsui2
 鴨母寮	ah4 bu2 liau5
 鴨皂樹	gu5 kak hue
 鴨的素囊	ah kui
@@ -66378,21 +66012,17 @@ tu2枴杖	thuh kuai2 a2
 鹽寮海濱公園	iam5 liau5 hai2 pin1 kong1 hng5
 鹽寮漁港	iam5 liau5 hi5 kang2
 鹽巴	iam5
-鹽桑寮	iam5 sng1 a2 liau5
 鹽水	iam5 tsui2
 鹽水區	kiam5 tsui2 khu1
 鹽水坑	kiam5 tsui2 khenn1
-鹽水坑溪	kiam5 tsui2 khenn1
 鹽水埤水庫	kiam5 tsui2 pi1 tsui2 khoo3
 鹽水武廟	kiam5 tsui2 bu2 bio7
 鹽水港	kiam5 tsui2 kang2
 鹽水港溪	kiam5 tsui2 kang2 khe1
 鹽水溪	kiam5 tsui2 khe
-鹽水溪排水	kiam5 tsui2 khe1
 鹽水鎮	kiam5 tsui2 khu
 鹽水頭	kiam5 tsui2 thau5
 鹽海	iam5 hai2
-鹽港溪排水	kiam5 kang2 khe1
 鹽滷	iam5 loo2
 鹽漬	sinn7 iam5
 鹽漬土	kiam5 tsui2 thoo5
@@ -66416,7 +66046,6 @@ tu2枴杖	thuh kuai2 a2
 鹿場	lok8 tiunn5
 鹿安路	lok8 an1 loo7
 鹿寮	lok8 liau5
-鹿寮坑幹線	lok8 liau5 khenn1
 鹿寮溪	lok8 liau5 khe
 鹿寮溪水庫	lok8 liau5 khe1 tsui2 khoo3
 鹿廚坑	lok8 tu5 khenn1
@@ -66456,7 +66085,6 @@ tu2枴杖	thuh kuai2 a2
 麗	le5
 麗園	le7 hng5
 麗園一街	le7 hng5 it4 ke1
-麗園二街	le7 hng5 ji7
 麗太溪	le7 thai3 khe1
 麗山街	le7 san1 ke1
 麗春花	le7 tshun hue
@@ -66990,7 +66618,6 @@ tu2枴杖	thuh kuai2 a2
 鼓山	koo2 san1
 鼓山一路	koo2 san1 it4 loo7
 鼓山三路	koo2 san1 sann1 loo7
-鼓山二路	koo2 san1 ji7
 鼓山區	koo2 san khu
 鼓山區公所	koo2 san1 khu1 kong1 soo2
 鼓山漁港	koo2 san1 hi5 kang2
@@ -67063,7 +66690,6 @@ tu2枴杖	thuh kuai2 a2
 鼻水	phinn7 tsui2
 鼻涕	phinn7 tsui2
 鼻涕蟲	nng2 khi5
-鼻溪	tok4 phinn7 khe1
 鼻炎	phinn7 iam7
 鼻牛兒	phinn7 sai2 ko
 鼻瘜肉	phinn7 liong5
@@ -67236,7 +66862,6 @@ tu2枴杖	thuh kuai2 a2
 龍袍	ling5 pau5
 龍角	ling5 kak
 龍銀	liong5 gin5
-龍錫新	liong5 sik4 sin1 tsng1
 龍鍾潦倒	lau7 lian5 hue5
 龍鑾潭水庫	liong5 luan5 tham5 tsui2 khoo3
 龍門	ling5 mng5
@@ -67271,7 +66896,6 @@ tu2枴杖	thuh kuai2 a2
 龜兒子	ku a2 kiann2
 龜公	oo kui
 龜吼漁港	ku1 khang1 hi5 kang2
-龜坑排水幹線	ku1 khenn1
 龜孫子	ke sun
 龜山	ku suann
 龜山區	ku suann khu
@@ -67291,7 +66915,6 @@ tu2枴杖	thuh kuai2 a2
 龜蠅	ku sin5
 龜裂	kiann5 hun5
 龜裡椹	kue3 suann hiunn
-龜重溪	ku1 a2 ting5 khe1
 龜頭	lan7 sui
 龜鱉	ku pih
 虎	gam7 a2 hi5
@@ -67304,5 +66927,3 @@ tu2枴杖	thuh kuai2 a2
 Ｘ光	lian too gian
 𥴊仔賴	kam2 a2 lua7
 𦰡菝林溪	na2 puat8 na5 khe1
-𩵺鯉灣	ke1 e5
-𫙮魚坑路	kiat8 hi5 khenn1

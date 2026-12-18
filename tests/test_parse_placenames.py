@@ -181,6 +181,33 @@ class TestStage2PlacenameList:
         assert not any("toi" in c for c in codes)  # 客語拼音 must not leak
 
 
+class TestSyllableAlignment:
+    """A 漢字 whose syllable count differs from its reading is never paired."""
+
+    def _parse(self, tmp_path, rows):
+        header = ["序號", "地名", "臺灣客語拼音", "臺灣客語備註", "臺灣台語拼音", "臺灣台語備註"]
+        make_odt(tmp_path / "地名計畫第2階段_地名清單.odt", [[[], header, *rows]])
+        return parse_placename_dir(tmp_path)
+
+    def test_misaligned_rows_skipped_and_counted(self, tmp_path):
+        entries, stats = self._parse(
+            tmp_path,
+            [
+                ["A1", "三重", "·", "·", "Sann-tiōng-pòo", "·"],  # reading has an extra syllable
+                ["A2", "頂莊、下莊", "·", "·", "Tíng-tsng", "·"],  # 、-joined list vs one reading
+                ["A3", "Makatao", "·", "·", "Ma-ka-tau", "·"],  # romanized name
+                ["A4", "田調太魯閣族人。6", "·", "·", "Skadang", "·"],  # 說明 text in 地名
+            ],
+        )
+        assert entries == []
+        assert stats["skipped_mismatch"] == 4
+
+    def test_aligned_rows_kept(self, tmp_path):
+        entries, stats = self._parse(tmp_path, [["A1", "三重", "·", "·", "Sann-tiông", "·"]])
+        assert [(e.han, e.code) for e in entries] == [("三重", "sann1 tiong5")]
+        assert stats["skipped_mismatch"] == 0
+
+
 class TestSharedBehavior:
     def test_duplicate_pairs_collapsed_across_files(self, tmp_path):
         make_odt(tmp_path / "地名清單_臺灣鐵路.odt", stage1_table())
@@ -212,9 +239,7 @@ class TestSharedBehavior:
 
     def test_write_placename_tsv(self, tmp_path):
         out = tmp_path / "placenames.tsv"
-        count = write_placename_tsv(
-            [PlacenameEntry(hua="基隆", han="基隆", code="ke1 lang5", weight=700)], out
-        )
+        count = write_placename_tsv([PlacenameEntry(hua="基隆", han="基隆", code="ke1 lang5", weight=700)], out)
         assert count == 1
         assert out.read_text(encoding="utf-8") == "基隆\t基隆\tke1 lang5\t700\n"
 

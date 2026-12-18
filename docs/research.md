@@ -116,7 +116,7 @@
 
 - [學科術語臺灣台語對譯（STTI）](https://stti.moe.edu.tw/)：8 大領域學科術語的台語對譯（5,500+ 詞條），只取臺灣台語欄。依教育部[網站資料開放宣告](https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi)：無償、非專屬、可再授權，得重製、改作、編輯、公開傳輸，須註明出處，不得惡意變更原資訊；頁尾另有 All rights reserved 字樣，以開放宣告為準。
 - [公視台語台《台語新詞辭庫》](https://www.taigitv.org.tw/taigi-words)：專家學者討論新興詞彙的台語講法，約 2,100 條；文字內容以 CC BY 4.0 授權，標示來源（公視台語台）。只用來驗證 Emoji 詞表的詞目，不收進主字典。
-- [以本土語言標注臺灣地名](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html)：第 1 階段鐵路／捷運／高鐵／台灣好行站名清單＋第 2 階段行政區、聚落、自然實體、公共設施、街道（9,000+ 詞條），創用 CC 姓名標示 3.0 臺灣。僅取臺灣台語欄；第一優勢腔為主要讀音（權重 700），第二優勢腔為替讀（650）。
+- [以本土語言標注臺灣地名](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html)：第 1 階段鐵路／捷運／高鐵／台灣好行站名清單＋第 2 階段行政區、聚落、自然實體、公共設施、街道（8,000+ 詞條），創用 CC 姓名標示 3.0 臺灣。僅取臺灣台語欄；第一優勢腔為主要讀音（權重 700），第二優勢腔為替讀（650）。
 
 ### 語料與詞頻
 
