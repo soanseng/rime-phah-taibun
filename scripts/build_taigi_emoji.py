@@ -9,7 +9,7 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
   學科術語（顯微鏡、電球、羅經……）查教育部《學科術語臺灣台語對譯》（CC BY 3.0 TW），備註寫「學科術語」，
   有 data/stti_ttg 的時 build 會逐詞驗證有佇術語表；
   公視台語台《台語新詞辭庫》（CC BY 4.0，https://www.taigitv.org.tw/taigi-words）的詞，備註寫「台語台新詞」，
-  scripts/taigitv_words.json 是辭庫的詞目快照（CC BY 4.0，已標出處），build 會逐詞驗證有佇辭庫；
+  scripts/taigitv_words.tsv 是辭庫快照（CC BY 4.0，出處佇 LICENSE），build 會逐詞驗證有佇辭庫；
   佮主字典（引擎 candidate 的漢字）有收；無就失敗，免予 emoji 掛佇無人拍得出的字頂。
 - rime-emoji 已經有的詞（西瓜、冰）略過，毋改伊的結果。
 
@@ -35,7 +35,7 @@ UPSTREAM = ROOT / "opencc" / "emoji_word.txt"
 OUTPUT = ROOT / "opencc" / "emoji_taigi.txt"
 MAIN_DICT = ROOT / "schema" / "phah_taibun.dict.yaml"
 STTI_ODS = ROOT / "data" / "stti_ttg" / "ttg_20241219.ods"
-TAIGITV_JSON = ROOT / "scripts" / "taigitv_words.json"
+TAIGITV_TSV = ROOT / "scripts" / "taigitv_words.tsv"
 MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTaigi_KauiokpooTaigiSutian.csv"
 
 
@@ -102,10 +102,9 @@ def flagged(label: str) -> list[str]:
 
 
 def taigitv_words() -> set[str]:
-    import json
+    from taigitv_words import read_snapshot
 
-    rows = json.loads(TAIGITV_JSON.read_text(encoding="utf-8"))
-    return {row["title"].strip() for key, row in rows.items() if not key.startswith("_")}
+    return {w.han for w in read_snapshot(TAIGITV_TSV)}
 
 
 def stti_words() -> set[str] | None:

@@ -77,10 +77,13 @@ def test_taigitv_flag_rejects_a_word_missing_from_the_glossary(monkeypatch):
 
 
 def test_taigitv_snapshot_keeps_its_cc_by_attribution():
-    """快照隨 repo 發佈，愛帶出處佮 CC BY 4.0，毋是光有詞目。"""
-    import json
+    """快照隨 repo 發佈，LICENSE 愛有出處佮 CC BY 4.0，毋是光有詞目。"""
+    rows = [ln for ln in (taigi.ROOT / "LICENSE").read_text(encoding="utf-8").splitlines() if "taigitv_words.tsv" in ln]
+    assert rows
+    assert all("CC BY 4.0" in ln and "公視台語台" in ln for ln in rows)
 
-    source = json.loads(taigi.TAIGITV_JSON.read_text(encoding="utf-8"))["_source"]
-    assert "CC BY 4.0" in source["license"]
-    assert source["url"].startswith("https://www.taigitv.org.tw/")
-    assert source["attribution"]
+
+def test_taigitv_words_come_from_the_shared_snapshot():
+    """emoji 驗證佮主字典用仝一份快照；快照有的詞就是揣會著。"""
+    words = taigi.taigitv_words()
+    assert {"矽砂", "超音波"} <= words
