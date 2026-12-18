@@ -10,7 +10,8 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-RELEASE_VERSION="0.21.0"
+RELEASE_VERSION="1.0.0"
+_SCRIPT_VERSION="$RELEASE_VERSION"
 GITHUB_REPO="soanseng/rime-phah-taibun"
 _TEMP_SOURCE_DIR=""
 
@@ -75,6 +76,24 @@ else
         case "$latest_tag" in
             v[0-9]*) RELEASE_VERSION="${latest_tag#v}" ;;
         esac
+        # 單行指令抓的是 main 的腳本；檔案卻是 release 的。版本無仝就改跑
+        # 該 release 本身的安裝腳本，腳本佮檔案才會配套。
+        if [ "$RELEASE_VERSION" != "$_SCRIPT_VERSION" ] && [ "${PHAH_TAIBUN_RELEASE_SCRIPT:-}" != 1 ]; then
+            release_script="$_TEMP_SOURCE_DIR/install_macos.sh"
+            if curl -fsSL --retry 3 --connect-timeout 10 --max-time 60 \
+                "https://raw.githubusercontent.com/$GITHUB_REPO/v$RELEASE_VERSION/scripts/install_macos.sh" -o "$release_script"; then
+                echo "改用 v$RELEASE_VERSION 的安裝腳本..."
+                rc=0
+                # stdin 若是 curl 的管線（賰的是本腳本），毋通予內層讀去
+                if [ -t 0 ]; then
+                    PHAH_TAIBUN_RELEASE_SCRIPT=1 HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" || rc=$?
+                else
+                    PHAH_TAIBUN_RELEASE_SCRIPT=1 HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" bash "$release_script" </dev/null || rc=$?
+                fi
+                exit "$rc"
+            fi
+            echo -e "${YELLOW}警告：下載 v$RELEASE_VERSION 安裝腳本失敗，用目前的腳本繼續。${NC}" >&2
+        fi
         tree_json="$_TEMP_SOURCE_DIR/tree.json"
         curl -fsSL --connect-timeout 10 --max-time 30 "https://api.github.com/repos/$GITHUB_REPO/git/trees/v$RELEASE_VERSION?recursive=1" -o "$tree_json" \
             || { echo "錯誤：取得檔案清單失敗。" >&2; exit 1; }

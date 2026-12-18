@@ -6,7 +6,7 @@
 schema:
   schema_id: phah_taibun_telex
   name: "寫台文(Telex)"
-  version: "0.21.0"
+  version: "1.0.0"
   author:
     - "寫台文開發團隊"
   dependencies:
@@ -283,6 +283,8 @@ recognizer:
     symbols: "^`(e[1-9]?|[0-9]{0,2})`?$"   # ` 開啟目錄; `NN 直達分類 (尾端 ` 容錯)
     wildcard: "^[a-z]*\\?[a-z0-9]*$"
     phrase: "^;[a-z0-9]*$"
+    # 預設 email 規則會共「詞＋@」變做原文（tsiah8png7@ → 原樣）；台文輸入毋需要
+    email: "(?!)"
 
 phah_taibun_input:
   shift_toggle: true

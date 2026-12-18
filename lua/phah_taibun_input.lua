@@ -131,8 +131,11 @@ local function sentence_roman(state, context, cand, to_end)
 end
 
 -- Directory lines of the ` menus are not text to commit: they open their menu.
+-- A ? wildcard syllable line opens that syllable's characters (as Space does).
 local function directory_code(cand)
-  if cand.type == "symbol_hint" then
+  if cand.type == "wildcard" then
+    return cand.text:match("^[a-z]+%d?$")
+  elseif cand.type == "symbol_hint" then
     local n = cand.text:match("%[(%d%d)%]")
     return n and ("`" .. n) or nil
   elseif cand.type == "emoji_hint" then
@@ -275,8 +278,9 @@ end
 -- Select keys (menu/alternative_select_keys) are live whenever a menu is open:
 -- they are keys the speller never needs there (standard: letters no TL/POJ
 -- syllable spells; Telex: digits, the tones being letters). `vv…` help keeps
--- its v's; ~ ? ; queries type their letters/digits; the ` symbol menus take
--- letters only (their query is digits).
+-- its v's; ? and ; queries spell TL/POJ syllables, so the select keys pick
+-- there too; ~ (zhuyin keyboard) types every letter and digit; the ` symbol
+-- menus take letters only (their query is digits).
 local function select_index(env, context, ch)
   if not context:has_menu() then return nil end
   local input = context.input or ""
@@ -285,9 +289,9 @@ local function select_index(env, context, ch)
   if idx then
     if is_complete_menu_query(input) then return idx end
     if (input .. ch):match("^vv") then return nil end
-    if is_special_input(input) and not (input:match("^`") and ch:match("%a")) then
-      return nil
-    end
+    if input:match("^~") then return nil end
+    if input:match("^`") and not ch:match("%a") then return nil end
+    if input:match("^vv") then return nil end
     return idx
   end
   -- Standard schema: a digit right after a finished tone digit ("tsiah8" + 2)

@@ -478,10 +478,18 @@ def test_manual_mix_punctuation_uses_the_punctuators_full_width_marks(tmp_path):
         ("`e1", True, "2", True),
         ("`2", True, "3", False),  # half-typed category code: digits keep typing
         ("`", True, "3", False),
-        ("?iah", False, "w", False),  # wildcard letters keep typing
+        # ? wildcard and ; lookup queries spell TL/POJ letters only, so select keys pick
+        ("?iah", False, "w", True),
+        ("si?", False, "q", True),
+        (";tsiah", False, "w", True),
+        ("?iah", True, "2", True),
+        (";tsiah", True, "2", True),
+        # ~ zhuyin reverse lookup types every letter and digit: keep typing
+        ("~su", False, "w", False),
+        ("~su", True, "2", False),
     ],
 )
-def test_select_keys_pick_in_date_and_leaf_menus_only(tmp_path, typed, digit_keys, ch, picks):
+def test_select_keys_pick_in_menus_and_queries(tmp_path, typed, digit_keys, ch, picks):
     keys = "12345678" if digit_keys else "qwdfzxvy"
     out = run_lua(
         rf"""
@@ -515,6 +523,21 @@ def test_symbol_directory_line_pushes_its_code_instead_of_committing(tmp_path):
         tmp_path,
     )
     assert out.strip() == "1\t`01\t0\t`06\t0"
+
+
+def test_wildcard_syllable_picked_by_select_key_opens_its_characters(tmp_path):
+    """?iah + w picks the 2nd syllable (piah) and lists its characters, like Space does."""
+    out = run_lua(
+        r"""
+        local e = procs{ input = "?iah" }
+        e.ienv.select_map = { q = 0, w = 1 }
+        e.ctx.cands = { C("iah", 0, 4, "20 個字", "wildcard"), C("piah", 0, 4, "6 個字", "wildcard") }
+        local r = e.input.func(key("w", 0x77), e.ienv)
+        print(r, e.ctx.input, #e.committed)
+        """,
+        tmp_path,
+    )
+    assert out.strip() == "1\tpiah\t0"
 
 
 def test_emoji_directory_line_pushes_its_code_instead_of_committing(tmp_path):

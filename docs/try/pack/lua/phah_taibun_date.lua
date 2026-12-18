@@ -25,6 +25,16 @@ local WEEKDAYS_LO = {
   [6] = "Pài-la̍k",
 }
 
+-- 白話字：ⁿ、o͘ 寫法無仝，其他拜幾佮台羅仝款
+local WEEKDAYS_POJ = {
+  [3] = "Pài-saⁿ",
+  [5] = "Pài-gō͘",
+}
+
+function M.weekday_lo(wday, poj)
+  return poj and WEEKDAYS_POJ[wday] or WEEKDAYS_LO[wday]
+end
+
 function M.init(env)
   env.name_space = env.name_space or ""
 end
@@ -40,7 +50,9 @@ function M.func(input, seg, env)
     yield(Candidate("date", seg.start, seg._end, han, "台語日期"))
 
     -- 羅馬字版
-    local lo = string.format("%d nî %d gue̍h %d %s", y, m, d, WEEKDAYS_LO[wday])
+    local context = env.engine and env.engine.context
+    local poj = context and context:get_option("poj_mode") or false
+    local lo = string.format("%d nî %d %s %d %s", y, m, poj and "goe̍h" or "gue̍h", d, M.weekday_lo(wday, poj))
     yield(Candidate("date", seg.start, seg._end, lo, "Tâi-gí ji̍t-kî"))
 
     -- ISO 格式

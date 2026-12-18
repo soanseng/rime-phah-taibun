@@ -54,7 +54,8 @@ $INTERACTIVE = ($ProjectRoot -eq "")
 
 # 發行資產版本（後備值）：命令列安裝會先查 GitHub 最新 release，
 # 查詢失敗或被網路擋下時才使用此固定版本。
-$RELEASE_VERSION = "0.21.0"
+$RELEASE_VERSION = "1.0.0"
+$SCRIPT_VERSION = $RELEASE_VERSION
 $GITHUB_REPO = "soanseng/rime-phah-taibun"
 # 命令列安裝逐檔從固定 release tag 下載（raw.githubusercontent.com），不下載整份
 # 來源封存檔：release 資產經 objects.githubusercontent.com 轉址，部分網路對它
@@ -360,6 +361,23 @@ if ($ProjectRoot -ne "") {
         $versionResolved = $true
     } else {
         Write-Host "警告：查不到 GitHub 最新版本，改用內建的 v$RELEASE_VERSION（可能不是最新）。" -ForegroundColor Yellow
+    }
+    # 單行指令抓的是 main 的腳本，檔案卻是 release 的。版本無仝就改跑該 release
+    # 本身的安裝腳本（子行程，-File 愛有 BOM 的 UTF-8，PS 5.1 才袂讀錯中文）。
+    if ($versionResolved -and $RELEASE_VERSION -ne $SCRIPT_VERSION -and $env:PHAH_TAIBUN_RELEASE_SCRIPT -ne "1") {
+        $releaseScript = Join-Path ([System.IO.Path]::GetTempPath()) "phah-taibun-install-$RELEASE_VERSION.ps1"
+        try {
+            $releaseText = Invoke-RestMethod -Uri "$GITHUB_RAW/install_windows.ps1" -Method Get -TimeoutSec 60
+            [System.IO.File]::WriteAllText($releaseScript, $releaseText, (New-Object System.Text.UTF8Encoding $true))
+            Write-Host "改用 v$RELEASE_VERSION 的安裝腳本..."
+            $env:PHAH_TAIBUN_RELEASE_SCRIPT = "1"
+            & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File $releaseScript
+            $releaseCode = $LASTEXITCODE
+            Remove-Item $releaseScript -ErrorAction SilentlyContinue
+            Exit-Installer $releaseCode
+        } catch {
+            Write-Host "警告：下載 v$RELEASE_VERSION 安裝腳本失敗，用目前的腳本繼續。" -ForegroundColor Yellow
+        }
     }
     $USE_LOCAL_PAYLOAD = $false
 }

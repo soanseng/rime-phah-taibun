@@ -48,6 +48,13 @@ local function ref(tl)
   r = r:gsub("([oO])(\204[\128-\191])o", "%1%2\205\152")
   r = r:gsub("([oO])o", "%1\205\152")
   r = r:gsub("Ua", "Oa"); r = r:gsub("ua", "oa"); r = r:gsub("Ue", "Oe"); r = r:gsub("ue", "oe")
+  -- 預組（NFC）帶調 a／e／o：uā → oā、óo → ó͘
+  for _, v in ipairs({ "á", "à", "â", "ā", "ă", "ǎ", "é", "è", "ê", "ē", "ĕ", "ě" }) do
+    r = r:gsub("u" .. v, "o" .. v); r = r:gsub("U" .. v, "O" .. v)
+  end
+  for _, o in ipairs({ "ó", "ò", "ô", "ō", "ŏ", "ǒ", "Ó", "Ò", "Ô", "Ō", "Ŏ" }) do
+    r = r:gsub(o .. "o", o .. "\205\152")
+  end
   return r
 end
 

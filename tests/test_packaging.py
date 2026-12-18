@@ -46,7 +46,7 @@ def test_windows_installer_tracks_latest_release_and_skips_existing_liur_files()
 
     assert "releases/latest" in installer
     assert "tag_name" in installer
-    assert '$RELEASE_VERSION = "0.21.0"' in installer
+    assert '$RELEASE_VERSION = "1.0.0"' in installer
     assert "安裝版本\uff1av$RELEASE_VERSION" in installer
     assert "$liurSizes" in installer
     assert ".Length -eq $liurSizes[$file]" in installer
@@ -365,7 +365,7 @@ def test_installers_ship_and_register_the_fluency_variant():
 
 
 def test_release_version_is_consistent_across_runtime_and_packaging_metadata():
-    version = "0.21.0"
+    version = "1.0.0"
 
     assert f'version = "{version}"' in read("pyproject.toml")
     assert f'version: "{version}"' in read_prefix("schema/phah_taibun.schema.yaml")
@@ -587,6 +587,46 @@ def test_macos_installer_piped_into_bash_does_not_start_with_an_unbound_variable
     )
     assert "unbound variable" not in proc.stderr, proc.stderr
     assert "需要 curl" in proc.stderr, proc.stderr
+
+
+def test_macos_one_liner_runs_the_latest_release_own_installer(tmp_path):
+    """`curl main/install_macos.sh | bash` downloads the latest release's files; the script must match them.
+
+    When the latest tag differs from the piped script's version, the release's own
+    installer runs instead (and only once: it is not re-dispatched again).
+    """
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for tool in ("bash", "mktemp", "sed", "head", "cat", "dirname", "rm"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    log = tmp_path / "curl.log"
+    (bin_dir / "shasum").write_text("#!/bin/sh\nexit 0\n")
+    (bin_dir / "curl").write_text(
+        "#!/bin/sh\n"
+        f'echo "$@" >> "{log}"\n'
+        'url=""; out=""\n'
+        'while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift 2;; http*) url="$1"; shift;; *) shift;; esac; done\n'
+        'case "$url" in\n'
+        '  */releases/latest) echo \'{"tag_name": "v9.9.9"}\';;\n'
+        "  */v9.9.9/scripts/install_macos.sh)\n"
+        '    printf \'echo RELEASE-SCRIPT "$PHAH_TAIBUN_RELEASE_SCRIPT"\\n\' > "$out";;\n'
+        "  *) exit 22;;\n"
+        "esac\n"
+    )
+    (bin_dir / "shasum").chmod(0o755)
+    (bin_dir / "curl").chmod(0o755)
+    proc = subprocess.run(
+        [str(bin_dir / "bash"), "-s"],
+        input=read("scripts/install_macos.sh"),
+        capture_output=True,
+        text=True,
+        env={"PATH": str(bin_dir), "HOME": str(tmp_path), "TMPDIR": str(tmp_path)},
+        cwd=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "RELEASE-SCRIPT 1" in proc.stdout, proc.stdout + proc.stderr
+    # the piped main script stopped there: no file list was fetched by it
+    assert "git/trees" not in log.read_text()
 
 
 def _awk_filter_for_macos_tree(paths: list[str]) -> list[str]:

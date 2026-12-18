@@ -1067,6 +1067,7 @@ POJ 模式輸入: goa2-kio5  → 候選最後： Góa-kiô 〔羅馬字原文〕
 </tbody>
 </table></div>
 <p>為什麼是這 8 個字母？台羅和白話字<strong>拼不出</strong> <code>q w d f z x v y</code>，打字時用不到，拿來選字不會和拼音打架（<code>r</code> 有 <code>ir</code>／<code>er</code> 要用，<code>;</code> 是查字模式，都不當選字鍵）。這個「聲調用哪組鍵、另一組就拿來選字」的分法，和越南文 Telex 輸入法、<a href="https://github.com/taigikeyboard/taigikeyboard">taigikeyboard</a> 的做法一樣。每頁 8 個候選，每個都有鍵。</p>
+<p>萬用查字 <code>?</code> 和查字模式 <code>;</code> 也一樣用選字鍵選（<code>?iah</code> 後按 <code>w</code> 選第二個音節，接著列出該音節的字）。只有注音反查 <code>~</code> 例外：注音鍵盤用到所有字母和數字，選字鍵會被當成注音，請用 <code>Space</code> 或方向鍵選。</p>
 <h3 id="流程">流程</h3>
 <p class="fig"><a href="/assets/img/guide/select-keys.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/select-keys.svg" alt="選字動畫：tsiah 後按 d 選第三個候選隻，tsiah8 後按 3 選第三個候選炸" /></a></p>
 <p><video src="/demo/demo-part2.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：選字與候選" style="max-width:100%;height:auto;border-radius:8px"></video></p>
@@ -2573,7 +2574,7 @@ ls ~/Library/Rime/lua/phah_taibun_*.lua
 # Windows
 dir %AppData%\Rime\lua\phah_taibun_*.lua
 </code></pre>
-<p>應該要有 23 個 <code>phah_taibun_*.lua</code> 檔案。</p>
+<p>應該要有 24 個 <code>phah_taibun_*.lua</code> 檔案。</p>
 <h3 id="注音反查-沒有反應">注音反查 <code>~</code> 沒有反應</h3>
 <p>反查依賴 <code>bopomofo_tw</code> 方案，確認已安裝：</p>
 <pre><code class="language-bash"># Linux
