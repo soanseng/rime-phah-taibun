@@ -40,7 +40,7 @@
       "match_about_blank": true
     }
   ],
-  "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+  "content_security_policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'self'",
   "browser_specific_settings": {
     "gecko": {
       "id": "phah-taibun@taigi.anatomind.com",

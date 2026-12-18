@@ -1,14 +1,14 @@
 // 網頁試拍「練習／聽寫／考試／記錄」畫面。引擎頁（index.html）送出的文字逐擺交予 update()，
 // 遮負責出題、逐格標對錯、記錄。外部文字（維基、自訂）一律用 textContent，無 innerHTML。
 // 拍毋著的字（練習中途紅過、聽寫無拍著、考試錯的）會加入檢定練習的弱點複習卡。
-import { grade, readingOf } from "./practice-core.js?v=4";
-import { createRecords } from "./practice-records.js?v=2";
+import { grade, readingOf, sampleWithoutReplacement } from "./practice-core.js?v=5";
+import { createRecords } from "./practice-records.js?v=3";
 import {
   loadBank, loadWords, loadDictBundle, refHanFor, fromCustom, CUSTOM_KEY, randomWikipediaFeatured, wikiArticle,
   wikisourceBooks, wikisourceChildren, wikisourcePage, wikisourceChapter, loadListen,
   loadArticleData, articleSource, articleVocabSource,
 } from "./practice-sources.js?v=6";
-import { createStudy } from "../study/study-store.js?v=1";
+import { createStudy } from "../study/study-store.js?v=2";
 import { pojToTl, addImplicitTones } from "../thak/js/roman.js?v=26";
 
 // 例句庫、詞語：隨機出題、無進度；其他來源照順序、記讀到佗
@@ -87,6 +87,7 @@ export function initPractice({ out, clearOut, isPoj, focusEditor }) {
     if (v !== "listen") $("pr-audio").pause();
     clearOut();
     tStart = null;
+    last = null; // 切畫面了，頂一个畫面的對錯標記毋通留咧
     if (v === "practice" && (!src || src.kind === "listen")) chooseSource($("pr-source").value);
     if (v === "listen" && src?.kind !== "listen") loadListenSelected();
     if (v === "exam") paintExamIdle();
@@ -295,10 +296,11 @@ export function initPractice({ out, clearOut, isPoj, focusEditor }) {
       record(last);
       locked = true;
       $("pr-card").classList.add("flash");
+      const flashView = view;
       setTimeout(() => {
         $("pr-card").classList.remove("flash");
         locked = false;
-        nextItem();
+        if (view === flashView) nextItem(); // 閃爍當中切去別个畫面就莫跳題
       }, FLASH_MS);
     }
   }
@@ -520,8 +522,7 @@ export function initPractice({ out, clearOut, isPoj, focusEditor }) {
     try {
       const bank = await loadBank();
       const pool = bank.items.filter((it) => it.slots.length >= 4 && it.slots.length <= 16);
-      const items = [];
-      while (items.length < EXAM_SIZE) items.push(pool[Math.floor(Math.random() * pool.length)]);
+      const items = sampleWithoutReplacement(pool, EXAM_SIZE);
       exam = { items, i: 0, answers: [], t0: null };
       msg("");
       $("pr-exam-start").classList.add("hidden");

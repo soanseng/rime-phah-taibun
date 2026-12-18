@@ -11,6 +11,20 @@ if ok and mod then
 end
 
 
+-- 重新標示引擎產生的候選：ShadowCandidate 保住原 Phrase，使用者詞典
+-- 學習與音節導覽才認得（見 phah_taibun_filter.lua 的 reshape）。
+local function reshape(cand, comment)
+  if ShadowCandidate and cand.get_genuine then
+    local shadow = ShadowCandidate(cand:get_genuine(), cand.type, cand.text, comment)
+    shadow.quality = cand.quality
+    return shadow
+  end
+  local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, comment)
+  new_cand.quality = cand.quality
+  new_cand.preedit = cand.preedit
+  return new_cand
+end
+
 function M.init(env)
   local config = env.engine.schema.config
   env.name_space = env.name_space:gsub("^*", "")
@@ -42,6 +56,10 @@ function M.func(input, env)
   -- 上屏只剩第一詞、句子 top-1 0.8→0.3)。錨定後徽章仍在 sentence
   -- 之後的半格帶 (S+0.5) 內前進, 不失「推薦強化」效果。
   local anchor_floor = nil
+  -- 徽章只在「覆蓋同一段輸入」(同 _end) 的候選之間位移: 短 span 不得越過
+  -- 長 span (到受◆ 蓋過整詞 教授 的症狀)。last_by_end[e] = 最近一個
+  -- _end == e 的候選序號。
+  local last_by_end = {}
 
   local function before(a, b)
     if a.slot ~= b.slot then
@@ -71,10 +89,21 @@ function M.func(input, env)
       slot = order
     else
       slot = order - (nudge or 0)
+      if nudge and nudge > 0 then
+        -- 不得越過任何 _end 不同的前一候選
+        local floor_order = 0
+        for e, n in pairs(last_by_end) do
+          if e ~= cand._end and n > floor_order then floor_order = n end
+        end
+        if floor_order > 0 and slot <= floor_order then
+          slot = floor_order + 0.5
+        end
+      end
       if anchor_floor and order > anchor_floor and slot <= anchor_floor then
         slot = anchor_floor + 0.5
       end
     end
+    last_by_end[cand._end] = order
     local entry = { cand = new_cand or cand, slot = slot, order = order }
     local i = #pending
     while i > 0 and before(entry, pending[i]) do
@@ -114,7 +143,12 @@ function M.func(input, env)
     end
 
     -- Check recommendations
-    local lkk_han, lkk_lo = data_mod.check_lkk_recommend(text)
+    local reading
+    -- 羅馬字候選的身份是讀音（POJ／TL 兩種寫法同一詞）；漢字候選用不著
+    if data_mod.extract_raw_code and not text:find("[\227-\244]") then
+      reading = data_mod.extract_raw_code(cand)
+    end
+    local lkk_han, lkk_lo = data_mod.check_lkk_recommend(text, reading)
     local moe = data_mod.check_moe700(text)
     local has_han = lkk_han or moe
     local has_lo = lkk_lo
@@ -139,10 +173,7 @@ function M.func(input, env)
     -- Insert prefix before the [ bracket
     local new_comment = comment:sub(1, bracket_pos - 1) .. prefix .. " " .. comment:sub(bracket_pos)
 
-    local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, new_comment)
-    new_cand.quality = cand.quality
-    new_cand.preedit = cand.preedit
-    collect(cand, new_cand, nudge)
+    collect(cand, reshape(cand, new_comment), nudge)
 
     ::continue::
   end

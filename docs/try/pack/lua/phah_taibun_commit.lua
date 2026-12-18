@@ -115,35 +115,16 @@ local function format_input_romanization(input, env)
   return nil
 end
 
--- Get candidate at a specific index (for select keys)
-local function get_candidate_at(context, env, rel_idx)
-  local comp = context.composition
-  if comp:empty() then return nil end
-  local seg = comp:back()
-  local old_idx = seg.selected_index
-  local page = math.floor(old_idx / env.page_size)
-  local abs_idx = page * env.page_size + rel_idx
-  seg.selected_index = abs_idx
-  local cand = context:get_selected_candidate()
-  if not cand then
-    seg.selected_index = old_idx  -- restore
-  end
-  return cand
-end
-
 -- ============================================================
 -- Processor
 -- ============================================================
+-- Select keys never reach this processor while composing: the speller owns
+-- every letter and digit, and phah_taibun_input picks with them first.
 function M.init(env)
   local config = env.engine.schema.config
-  env.page_size = config:get_int("menu/page_size") or 5
-
-  -- Build select key → page-relative index mapping
-  local keys = config:get_string("menu/alternative_select_keys") or "1234567890"
-  env.select_map = {}
-  for i = 1, #keys do
-    env.select_map[keys:byte(i)] = i - 1  -- 0-based
-  end
+  -- Return commits the typed sound (all modes); the 連打 schema opts out so
+  -- Return commits the composed sentence through its editor.
+  env.return_roman = config:get_string("phah_taibun_commit/return_roman") ~= "false"
 
   -- ReverseLookup for homophone and reverse lookup feed-back
   env.rev = nil
@@ -166,8 +147,10 @@ function M.func(key, env)
 
   -- ============================================================
   -- NOT COMPOSING: homophone trigger with '
+  -- An empty input with a prediction menu open (librime-predict keeps the
+  -- composition alive) is idle too.
   -- ============================================================
-  if not context:is_composing() and not context:has_menu() then
+  if (not context:is_composing() and not context:has_menu()) or (context.input or "") == "" then
     if key:release() then return 2 end
 
     if key:repr() == "apostrophe" and state.last_text then
@@ -262,16 +245,28 @@ function M.func(key, env)
         return 1  -- kAccepted
       end
     end
-    local rel_idx = env.select_map[kc]
-    if rel_idx then
-      local cand = get_candidate_at(context, env, rel_idx)
-      if cand and cand.type == "wildcard" and cand.text:match("^[a-z]") then
-        context:clear()
-        context:push_input(cand.text)
-        return 1
-      end
-    end
     -- Fall through for other keys
+  end
+
+  -- 全羅: a bare ? or ; (the recognizer owns them) is half-width punctuation.
+  if kc == 0x20 and (input == "?" or input == ";") and context:get_option("full_romanization") then
+    env.engine:commit_text(input)
+    if input == "?" then
+      state.capitalize_next = true
+    end
+    context:clear()
+    return 1  -- kAccepted
+  end
+
+  -- Directory lines of the ` menus open their menu instead of committing text.
+  if kc == 0x20 and input_mod then
+    local cand = context:get_selected_candidate()
+    local dir = cand and input_mod.directory_code(cand)
+    if dir then
+      context:clear()
+      context:push_input(dir)
+      return 1  -- kAccepted
+    end
   end
 
   -- ============================================================
@@ -338,55 +333,77 @@ function M.func(key, env)
       end
       -- No TL code found: fall through to normal commit
     end
-    local rel_idx = env.select_map[kc]
-    if rel_idx then
-      local cand = get_candidate_at(context, env, rel_idx)
-      if cand then
-        local tl_code = lookup_tl(cand.text)
-        if tl_code then
-          if full_roman then
-            return commit_reverse_roman(tl_code)
-          end
-          context:clear()
-          context:push_input(tl_code)
-          return 1
-        end
-      end
-    end
     -- Fall through for other keys or if no TL code
+  end
+
+  -- Reading of what a 全羅 commit outputs for `cand` (the highlighted
+  -- candidate, which runs to the end of the input): the words confirmed
+  -- earlier (連打), then this one. Earlier picks are pruned first (BackSpace
+  -- may have reverted them). A sentence composition has no comment; its
+  -- reading is the segmented preedit, with word boundaries from the wordlist.
+  -- With earlier picks the remainder is re-segmented so boundaries survive.
+  local function full_roman_text(cand)
+    input_mod.picks_prune(state, cand.start or 0)
+    local buffered = input_mod.picks_join(state)
+    local roman
+    if buffered ~= "" then
+      roman = input_mod.sentence_roman(state, context, cand, true) or extract_roman(cand, env)
+    else
+      roman = extract_roman(cand, env) or input_mod.sentence_roman(state, context, cand, true)
+    end
+    if roman and buffered ~= "" then
+      roman = buffered .. " " .. roman
+    end
+    return roman
   end
 
   -- ============================================================
   -- BACKSLASH \：toggle output mode for current candidate
   --   漢羅 mode + \ → output full romanization (全羅)
   --   全羅 mode + \ → output Han-Lo mixed text (漢羅)
+  -- A candidate that covers only part of the input is confirmed into the
+  -- composition and the rest keeps composing.
   -- ============================================================
-  if key:repr() == "backslash" then
+  if key:repr() == "backslash" and input_mod then
     local full_roman = context:get_option("full_romanization")
     local cand = context:get_selected_candidate()
     if cand then
+      local partial = cand._end and cand._end < #input
       if full_roman then
         -- 全羅 mode: output the Han-Lo display text (cand.text), keeping
-        -- any mid-sentence Tab selections buffered as romanization.
-        local text = cand.text
-        if state.roman_buffer and state.roman_buffer ~= "" then
-          text = state.roman_buffer .. " " .. text
-          state.roman_buffer = nil
-        end
-        env.engine:commit_text(text)
+        -- any mid-sentence selections buffered as romanization.
         observe(cand) -- 學習此次確認的候選
+        if partial then
+          input_mod.picks_add(state, cand, cand.text, false)
+          context:confirm_current_selection()
+          return 1  -- kAccepted
+        end
+        input_mod.picks_prune(state, cand.start or 0)
+        local text = cand.text
+        local buffered = input_mod.picks_join(state)
+        if buffered ~= "" then
+          text = buffered .. " " .. text
+        end
+        input_mod.picks_reset(state)
+        env.engine:commit_text(text)
         context:clear()
         return 1  -- kAccepted
       else
-        -- 漢羅 mode: output full romanization; in 手動漢羅 keep the marked
-        -- segments in front and clear the mix state with the composition.
+        -- 漢羅 mode: output full romanization; confirmed and marked words
+        -- of this composition (手動漢羅) stay in front.
         local roman = extract_roman(cand, env)
         if roman then
-          if state.mix_output and data_mod then
-            data_mod.mix_append(state, #cand.text, roman, true)
-            roman = state.mix_output
-            state.mix_output, state.mix_bytes, state.mix_last_han = nil, 0, nil
+          if partial then
+            state.mark_roman = roman
+            input_mod.commit_candidate(env.engine, state, cand)
+            return 1  -- kAccepted
           end
+          input_mod.picks_prune(state, cand.start or 0)
+          if input_mod.picks_count(state) > 0 then
+            input_mod.picks_add(state, cand, roman, true)
+            roman = input_mod.picks_mix(state)
+          end
+          input_mod.picks_reset(state)
           env.engine:commit_text(roman)
           context:clear()
           return 1  -- kAccepted
@@ -396,19 +413,11 @@ function M.func(key, env)
     return 2
   end
 
-  -- 原文候選由 Lua 直接確認，確保句首大寫狀態只消耗一次。
-  local origin_cand
-  if kc == 0x20 then
-    origin_cand = context:get_selected_candidate()
-  else
-    local origin_idx = env.select_map[kc]
-    if origin_idx then
-      origin_cand = get_candidate_at(context, env, origin_idx)
-    end
-  end
+  -- 原文候選由 Lua 直接確認；句首大寫只在全羅（Unikey 式）。
+  local origin_cand = kc == 0x20 and context:get_selected_candidate() or nil
   if origin_cand and origin_cand.type == "origin" then
     local roman = origin_cand.text
-    if state.capitalize_next then
+    if state.capitalize_next and context:get_option("full_romanization") then
       roman = capitalize_first(roman)
     end
     env.engine:commit_text(roman)
@@ -418,35 +427,29 @@ function M.func(key, env)
   end
 
   -- ============================================================
-  -- 手動漢羅: segments marked with Tab+backslash assemble as romanization,
-  -- everything else commits as hanzi. Applies to Space, select keys, and
-  -- punctuation endings once any marking happened this composition.
+  -- 手動漢羅 (or backslash-marked words): the confirmed segments assemble as
+  -- hanzi plus the marked romanization; Space and punctuation output them
+  -- with the hanzi rest. Punctuation is left to the punctuator afterwards,
+  -- so it keeps its full-width form.
   -- ============================================================
-  if state.mix_output
-     and context:get_option("hanlo_manual")
+  if input_mod and (kc == 0x20 or PUNCT_MAP[kc])
+     and not key:repr():find("Control+", 1, true)
      and not context:get_option("full_romanization")
-     and (kc == 0x20 or env.select_map[kc] or PUNCT_MAP[kc]) then
-    local full_text = context:get_commit_text() or ""
-    local remainder = full_text:sub((state.mix_bytes or 0) + 1)
-    if remainder ~= "" then
-      data_mod.mix_append(state, #remainder, remainder, false)
-    end
-    local text = state.mix_output
-    state.mix_output, state.mix_bytes, state.mix_last_han = nil, 0, nil
-    if state.capitalize_next then
-      text = capitalize_first(text)
-    end
-    env.engine:commit_text(text)
-    state.capitalize_next = false
-    local punct = PUNCT_MAP[kc]
-    if punct then
-      env.engine:commit_text(punct)
-      if SENTENCE_ENDERS[punct] then
-        state.capitalize_next = true
+     and (context:get_option("hanlo_manual") or input_mod.picks_marked(state)) then
+    local sel = context:get_selected_candidate()
+    input_mod.picks_prune(state, sel and sel.start or 0)
+    if input_mod.picks_count(state) > 0 then
+      local _, bytes = input_mod.picks_mix(state)
+      local rest = (context:get_commit_text() or ""):sub(bytes + 1)
+      local text = input_mod.picks_mix(state, rest)
+      input_mod.picks_reset(state)
+      env.engine:commit_text(text)
+      context:clear()
+      if PUNCT_MAP[kc] then
+        env.engine:process_key(key)
       end
+      return 1  -- kAccepted
     end
-    context:clear()
-    return 1  -- kAccepted
   end
 
   -- ============================================================
@@ -459,15 +462,7 @@ function M.func(key, env)
      and not input:match("^vv") then
     local cand = context:get_selected_candidate()
     if cand and cand._end and cand._end < #input then
-      local guard = 0
-      while context:is_composing() and guard < 32 do
-        guard = guard + 1
-        local c = context:get_selected_candidate()
-        if not c then break end
-        observe(c)
-        input_mod.commit_candidate(env.engine, state, c)
-      end
-      if not context:is_composing() then
+      if input_mod.commit_all(env.engine, state) then
         env.engine:process_key(key)
         return 1  -- kAccepted
       end
@@ -479,18 +474,14 @@ function M.func(key, env)
   -- TRACK last committed character for homophone (all modes)
   -- Store before full_roman check so it works in 漢羅 mode too
   -- ============================================================
-  if (kc == 0x20 or env.select_map[kc]) and context:has_menu() then
+  if kc == 0x20 and context:has_menu() then
     local cand = context:get_selected_candidate()
     if cand then
-      -- For select keys, get the candidate at the right index
-      if env.select_map[kc] then
-        cand = get_candidate_at(context, env, env.select_map[kc])
-      end
       -- Learn the selection (both modes; origin/readingless candidates
       -- are skipped inside the observer).
       observe(cand)
       -- Only track single characters (useful for homophone)
-      if cand and utf8_len(cand.text) == 1 then
+      if utf8_len(cand.text) == 1 then
         state.last_text = cand.text
         state.last_code = extract_raw_code(cand)
       else
@@ -508,7 +499,8 @@ function M.func(key, env)
   -- usable. Space still commits the highlighted candidate. The composition
   -- preedit keeps syllable spacing (context.input can arrive concatenated
   -- without separators), and the result is segmented into words.
-  if key:repr() == "Return"
+  -- (寫台文・連打 opts out: its Return commits the composed sentence.)
+  if env.return_roman and key:repr() == "Return"
      and input ~= "" and not input:match("^[~`;]") and not input:find("?", 1, true)
      and not input:match("^vv") then
     local preedit = context:get_script_text()
@@ -517,7 +509,7 @@ function M.func(key, env)
     end
     local roman = format_input_romanization(preedit, env)
     if roman then
-      if state.capitalize_next then
+      if state.capitalize_next and full_roman then
         roman = capitalize_first(roman)
       end
       env.engine:commit_text(roman)
@@ -545,7 +537,7 @@ function M.func(key, env)
   end
 
   -- 以下只在全羅模式下攔截
-  if not full_roman then
+  if not full_roman or not input_mod then
     return 2  -- kNoop, let normal processing handle 漢羅 modes
   end
 
@@ -561,71 +553,20 @@ function M.func(key, env)
   -- Handle space → confirm selected candidate with romanization
   if kc == 0x20 then
     local cand = context:get_selected_candidate()
-    local roman = extract_roman(cand, env)
-    if not roman and cand then
-      -- Sentence-composed candidates carry no comment romanization; the
-      -- reading is the segmented preedit, and word boundaries come from
-      -- reverse lookup on the candidate's Hanzi text.
-      local preedit = context:get_script_text()
-      if preedit ~= "" and data_mod
-         and data_mod.format_sentence_romanization then
-        local poj = context:get_option("poj_mode")
-        roman = data_mod.format_sentence_romanization(cand.text, preedit, poj)
-      end
-    end
-    -- 連打 (全羅): earlier mid-sentence Tab selections were confirmed into
-    -- the composition with their romanization buffered. Prepend the buffer
-    -- and re-segment the remainder so word boundaries survive: strip the
-    -- confirmed hanzi prefix from the script text (which keeps syllable
-    -- spacing; context.input arrives with delimiters consumed).
-    if state.roman_buffer and state.roman_buffer ~= "" then
-      local tail_roman = roman
-      if cand and cand.text ~= "" and data_mod
-         and data_mod.format_sentence_romanization then
-        local full_text = context:get_commit_text() or ""
-        if #full_text > #cand.text
-           and full_text:sub(-#cand.text) == cand.text then
-          local prefix_text = full_text:sub(1, #full_text - #cand.text)
-          local script = context:get_script_text() or ""
-          if script:sub(1, #prefix_text) == prefix_text then
-            local tail = script:sub(#prefix_text + 1)
-            if tail ~= "" then
-              tail_roman = data_mod.format_sentence_romanization(
-                cand.text, tail, context:get_option("poj_mode")) or tail_roman
-            end
-          end
-        end
-      end
-      roman = tail_roman
-        and (state.roman_buffer .. " " .. tail_roman) or state.roman_buffer
-      state.roman_buffer = nil
-    end
-    if roman then
-      commit_roman(roman)
-      context:clear()
+    -- A candidate covering only part of the input is confirmed into the
+    -- composition (連打): its reading is buffered, the rest keeps composing.
+    if cand and cand._end and cand._end < #input
+       and not input:match("^[~`;]") and not input:find("?", 1, true)
+       and not input:match("^vv") then
+      input_mod.commit_candidate(env.engine, state, cand)
       return 1  -- kAccepted
     end
-    return 2
-  end
-
-  -- Handle select keys → select specific candidate with romanization
-  local rel_idx = env.select_map[kc]
-  if rel_idx then
-    local comp = context.composition
-    if not comp:empty() then
-      local seg = comp:back()
-      local page = math.floor(seg.selected_index / env.page_size)
-      local abs_idx = page * env.page_size + rel_idx
-
-      -- Set selected index, then get the candidate
-      seg.selected_index = abs_idx
-      local cand = context:get_selected_candidate()
-      local roman = extract_roman(cand, env)
-      if roman then
-        commit_roman(roman)
-        context:clear()
-        return 1  -- kAccepted
-      end
+    local roman = cand and full_roman_text(cand)
+    if roman then
+      commit_roman(roman)
+      input_mod.picks_reset(state)
+      context:clear()
+      return 1  -- kAccepted
     end
     return 2
   end
@@ -634,11 +575,12 @@ function M.func(key, env)
   local punct = PUNCT_MAP[kc]
   if punct and not input:match("^~") and not input:find("?", 1, true) then
     local cand = context:get_selected_candidate()
-    local roman = extract_roman(cand, env)
+    local roman = cand and full_roman_text(cand)
     if roman then
       observe(cand) -- 學習此次確認的候選
       commit_roman(roman)
       env.engine:commit_text(punct)
+      input_mod.picks_reset(state)
       context:clear()
       if SENTENCE_ENDERS[punct] then
         state.capitalize_next = true

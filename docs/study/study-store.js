@@ -3,7 +3,7 @@
 //    卡 id 用詞身份（漢字＋正規化讀音），仝一个詞袂重複。
 // ② 各工具的題數／答著數、讀到佗（setPos）、錯誤分類計數。
 // ③ 備份：檢定進度＋打字練習記錄＋自訂文章做伙匯出，換電腦匯入。
-import { KEY as PRACTICE_KEY } from "../try/practice-records.js?v=2";
+import { KEY as PRACTICE_KEY, resilientStorage } from "../try/practice-records.js?v=3";
 
 export const STUDY_KEY = "phahtaibun.study.v1";
 const CUSTOM_KEY = "phahtaibun.practice.custom";
@@ -16,7 +16,7 @@ const RETRY_MS = 10 * 60000;
 
 const empty = () => ({ cards: {}, stats: {}, pos: {}, mistakes: {} });
 
-export function createStudy(storage = globalThis.localStorage, now = () => Date.now()) {
+export function createStudy(storage = resilientStorage(), now = () => Date.now()) {
   const load = () => {
     try {
       const d = JSON.parse(storage.getItem(STUDY_KEY) ?? "null");

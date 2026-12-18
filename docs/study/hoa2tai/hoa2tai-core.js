@@ -1,5 +1,5 @@
 // 華語→台語造句的純函式（無 DOM；tests/js/hoa2tai-core.test.mjs 直接試）。
-import { tokenize, readingOf } from "../../try/practice-core.js?v=4";
+import { tokenize, readingOf } from "../../try/practice-core.js?v=5";
 import { seededShuffle } from "../../try/practice-sources.js?v=6";
 import { pojToTl, addImplicitTones } from "../../thak/js/roman.js?v=26";
 

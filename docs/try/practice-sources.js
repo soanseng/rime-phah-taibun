@@ -1,7 +1,7 @@
 // 練習題目來源：例句庫（轉換工具的 sentences.json）、詞語、維基百科／維基文庫（閩南語，POJ，
 // 瀏覽器即時讀，無存檔）、自訂文章（漢羅或羅馬字）。
 // 每个來源回 {title, url, license, kind, key, items}；item = {text, slots, gloss?}。
-import { alignSentence, romanSlots, splitSentences, sylKey, buildCharKeys, tokenize } from "./practice-core.js?v=4";
+import { alignSentence, romanSlots, splitSentences, sylKey, buildCharKeys, tokenize } from "./practice-core.js?v=5";
 import { loadDict, segment, buildReverseIndex, buildLM, decodeTlToHan, practicePool } from "../thak/js/dict.js?v=29";
 import { pojToTl, formatRomanization } from "../thak/js/roman.js?v=26";
 

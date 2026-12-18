@@ -9,6 +9,17 @@ const worker = new Worker(api.runtime.getURL('worker.js'));
 let current = null;
 let deployResolve = null;
 let deployReject = null;
+let bootError = null;
+// worker 載入失敗（rime.js／wasm 壞去、abort）：無這條，目前的請求永遠無回應、整个佇列停牢牢
+const workerDied = (what) => {
+  const err = new Error(`引擎載入失敗：${what || 'worker 錯誤'}`);
+  bootError = err;
+  current?.reject(err);
+  current = null;
+  deployReject?.(err);
+};
+worker.onerror = (e) => workerDied(e.message);
+worker.onmessageerror = () => workerDied('訊息無法解讀');
 worker.onmessage = (e) => {
   const m = e.data;
   if (m.type === 'control') {
@@ -35,16 +46,22 @@ function rawCall(name, ...args) {
 }
 const FS = (op, ...args) => rawCall('fsOperate', op, ...args);
 
+// 換版：干焦刣方案檔（新 manifest 列的）佮 build/，使用者字典（*.userdb、user.yaml）留咧
+async function clearPack(files) {
+  for (const f of files) await FS('unlink', '/rime/' + f).catch(() => {});
+  const built = await FS('readdir', '/rime/build').catch(() => []);
+  for (const f of built) if (f !== '.' && f !== '..') await FS('unlink', '/rime/build/' + f).catch(() => {});
+}
+
 // ---- boot：比對 pack-manifest 版本 → 寫檔 → deploy ----
-let bootError = null;
 async function boot() {
   try {
     const { version, dir, files } = await (await fetch(api.runtime.getURL('pack-manifest.json'))).json();
-    // 版本（全部資料內容雜湊）無仝 → 清掉 IndexedDB 裡的舊 /rime 再重建
+    // 版本（全部資料內容雜湊）無仝 → 換掉 IndexedDB 裡的方案檔佮 build/（使用者學習資料留咧）
     const old = await FS('readFile', '/rime/.webversion').then(
       (b) => new TextDecoder().decode(b), () => null);
     if (old !== version) {
-      await rawCall('resetUserDirectory');
+      await clearPack(files);
       const dirs = new Set();
       for (const f of files) { const d = f.split('/').slice(0, -1).join('/'); if (d) dirs.add(d); }
       for (const d of dirs) await FS('mkdir', '/rime/' + d).catch(() => {});
@@ -67,9 +84,14 @@ async function boot() {
 }
 const ready = boot();
 
+// 引擎設定簽章：宿主（offscreen／background 頁）活咧就佇，controller（SW）歇睏醒來問著就知影免閣 setIME
+let config = null;
 globalThis.EngineHost = {
   // 對外呼叫：等 boot 了才送（boot 家己用 rawCall 插隊）
   call(name, ...args) {
+    // 宿主家己的狀態，毋是 worker 函式（worker 對毋知的名字會 self.close()）
+    if (name === 'hostGetConfig') return Promise.resolve(config);
+    if (name === 'hostSetConfig') { config = args[0]; return Promise.resolve(true); }
     if (bootError) return Promise.reject(bootError);
     return ready.then(() => rawCall(name, ...args));
   },

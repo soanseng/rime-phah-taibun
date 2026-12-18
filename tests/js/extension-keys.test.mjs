@@ -60,6 +60,21 @@ test("shouldIntercept: 組字中所有引擎鍵攏愛攔", () => {
   assert.equal(K.shouldIntercept({ key: "a" }, true), true);
 });
 
+test("isEditShortcut: 組字中的 Ctrl/Meta 編輯快捷鍵，毋是方案用的 Ctrl+Enter/Backspace", () => {
+  assert.equal(K.isEditShortcut({ key: "a", ctrlKey: true }), true);
+  assert.equal(K.isEditShortcut({ key: "v", metaKey: true }), true);
+  assert.equal(K.isEditShortcut({ key: "Enter", ctrlKey: true }), false);
+  assert.equal(K.isEditShortcut({ key: "Backspace", ctrlKey: true }), false);
+  assert.equal(K.isEditShortcut({ key: "Control", ctrlKey: true }), false);
+  assert.equal(K.isEditShortcut({ key: "a" }), false);
+});
+
+test("PREDICT_PASSTHROUGH: 預測選單開著時 Enter/Backspace/左右鍵予網頁，上下鍵留予選單", () => {
+  for (const k of ["Enter", "Backspace", "Tab", "ArrowLeft", "ArrowRight"]) assert.ok(K.PREDICT_PASSTHROUGH.has(k), k);
+  assert.ok(!K.PREDICT_PASSTHROUGH.has("ArrowDown"));
+  assert.ok(!K.PREDICT_PASSTHROUGH.has("Escape"));
+});
+
 test("shouldIntercept: IME 家己的組字佮無映射的鍵毋免插", () => {
   assert.equal(K.shouldIntercept({ key: "a", isComposing: true }, false), false);
   assert.equal(K.shouldIntercept({ key: "a", isComposing: true }, true), false);

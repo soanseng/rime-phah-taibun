@@ -72,6 +72,10 @@ local function plain_forms(comment)
   return forms
 end
 
+-- 每鍵最多檢視的候選數。完整覆蓋的單音節讀音一定排在前面；再往後掃
+-- 只是把上游翻譯器整個抽乾（短前綴一鍵上千個候選）。
+local SCAN_CAP = 100
+
 function M.func(input, env)
   -- 升權條件：候選 span 是單一 token、純小寫字母（無調輸入意圖）、
   -- 讀音（註解）單音節完全覆蓋該 span，且 span 覆蓋輸入的**尾段**
@@ -81,8 +85,16 @@ function M.func(input, env)
   -- 被擠出候選。
   local ctx = env.engine and env.engine.context
   local ctx_input = ctx and ctx.input
+  -- 完整覆蓋的 span 必須是輸入尾段的純字母；輸入結尾是聲調數字、連字號
+  -- 或撇號時不可能有，原樣放行（不抽乾翻譯器）。
+  if type(ctx_input) ~= "string" or not ctx_input:find("[a-z]$") then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
   local full, rest = {}, {}
+  local scanned = 0
   for cand in input:iter() do
+    scanned = scanned + 1
     local span = cand.preedit
     local covered = false
     if type(span) == "string" and span:match("^[a-z]+$") and ctx_input
@@ -99,11 +111,16 @@ function M.func(input, env)
     else
       table.insert(rest, cand)
     end
+    if scanned >= SCAN_CAP then break end
   end
   for _, cand in ipairs(full) do
     yield(cand)
   end
   for _, cand in ipairs(rest) do
+    yield(cand)
+  end
+  -- 其餘候選原樣接上（續取同一個迭代器）
+  for cand in input:iter() do
     yield(cand)
   end
 end

@@ -63,6 +63,16 @@ local FINALS = {
   "m", "mh", "ng", "ngh", "nng",
 }
 
+-- 字典條目的讀音：使用者詞典條目帶 custom_code，靜態字典條目的
+-- custom_code 是空字串（Lua 的 "" 為真），讀音要從 entry.code 解回來。
+local function entry_reading(mem, entry, fallback)
+  local code = entry.custom_code
+  if code and code ~= "" then return code end
+  local syllables = entry.code and mem:decode(entry.code)
+  if syllables and #syllables > 0 then return table.concat(syllables, " ") end
+  return fallback
+end
+
 -- Count unique single-syllable characters for a given romanization code.
 -- Uses predictive lookup so all tone variants are included.
 local function count_chars(mem, code)
@@ -72,7 +82,7 @@ local function count_chars(mem, code)
   local count = 0
   local seen = {}
   for entry in mem:iter_dict() do
-    local c = entry.custom_code or code
+    local c = entry_reading(mem, entry, code)
     if not c:find(" ") and not seen[entry.text] then
       seen[entry.text] = true
       count = count + 1

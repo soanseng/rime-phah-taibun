@@ -16,8 +16,10 @@ from scripts.build_web_playground import (
     PACK_DIR,
     SCHEMAS,
     WEB_DROP,
+    engine_cache_version,
     public_pairs,
     select_web_entries,
+    version_engine_worker,
     web_custom_yaml,
 )
 
@@ -160,6 +162,40 @@ def test_bundle_files_are_not_gitignored():
         ["git", "check-ignore", "--no-index", *paths], cwd=ROOT, capture_output=True, text=True, check=False
     )
     assert result.stdout.split() == []
+
+
+def test_engine_cache_version_tracks_every_engine_asset_and_versions_worker_urls(tmp_path):
+    for name in ("rime.js", "rime.wasm", "rime.data"):
+        (tmp_path / name).write_bytes(name.encode())
+    (tmp_path / "worker.js").write_text(
+        'a=importScripts((i||"")+n);b=locateFile(c,o){return(i||o)+c}', encoding="utf-8"
+    )
+
+    version = engine_cache_version(tmp_path)
+    worker = version_engine_worker((tmp_path / "worker.js").read_text(encoding="utf-8"), version)
+    assert worker.count(f"?v={version}") == 2
+    assert engine_cache_version(tmp_path, worker_text=worker) == version
+
+    (tmp_path / "rime.wasm").write_bytes(b"new wasm")
+    assert engine_cache_version(tmp_path, worker_text=worker) != version
+
+
+def test_shipped_engine_urls_carry_the_same_content_hash():
+    """returning visitors cache rime.js/worker.js for 186 days: page, worker and manifest must agree."""
+    import json
+    import re
+
+    from scripts.build_web_playground import ENGINE_FILES
+
+    try_dir = ROOT / "docs" / "try"
+    manifest = json.loads((try_dir / "manifest.json").read_text(encoding="utf-8"))
+    version = manifest["engine_version"]
+    assert version == engine_cache_version(try_dir)
+    worker = (try_dir / "worker.js").read_text(encoding="utf-8")
+    assert worker.count(f"?v={version}") == 2
+    index = (try_dir / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r"worker\.js\?v=([0-9a-f]{16})", index) == [version]
+    assert all((try_dir / name).is_file() for name in ENGINE_FILES)
 
 
 def test_bundle_ships_the_grammar_each_schema_composes_with():

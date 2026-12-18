@@ -13,15 +13,21 @@ let target = null;        // 這馬組字的欄位
 let composing = false;    // 頂一擺結果有候選
 let keyBuf = [];          // [{name, raw}] 連續印字鍵的緩衝（引擎無閒時囥等待）
 let inflight = 0;
+let predicting = false;   // 目前的選單是「送出詞了後的預測下一个詞」（無預編輯字串）
+let engineFailed = false; // 引擎出錯：莫閣攔鍵，等 ping 成功
+let testMode = false;     // e2e 才開：共候選／處理中狀態寫佇 host 的 data- 屬性（網頁讀會著，平常毋通）
+const swallowed = new Set(); // 攔起來的 keydown 的 ev.code：對應的 keyup 嘛愛攔，免得網頁干焦看著 keyup
 
 let scheme = 'phah_taibun';
-api.storage.local.get(['enabled', 'scheme']).then((s) => {
+api.storage.local.get(['enabled', 'scheme', 'testMode']).then((s) => {
   enabled = Boolean(s.enabled);
   scheme = s.scheme || scheme;
+  testMode = Boolean(s.testMode);
 }).catch(console.error);
 api.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if ('scheme' in changes) scheme = changes.scheme.newValue || 'phah_taibun';
+  if ('testMode' in changes) testMode = Boolean(changes.testMode.newValue);
   if (!('enabled' in changes)) return;
   enabled = Boolean(changes.enabled.newValue);
   if (!enabled) abortComposition();
@@ -40,7 +46,8 @@ function editableTarget(ev) {
   if (tag === 'TEXTAREA') return (!el.readOnly && !el.disabled) ? el : null;
   if (tag === 'INPUT') {
     const type = (el.type || 'text').toLowerCase();
-    if (!['text', 'search', 'url', 'email', 'tel'].includes(type)) return null;
+    // email／url／tel 是 ASCII 欄位：輸入法無路用，閣會予 selectionStart 變 null、setRangeText 擲例外
+    if (!['text', 'search'].includes(type)) return null;
     return (!el.readOnly && !el.disabled) ? el : null;
   }
   return null;
@@ -65,6 +72,7 @@ let host = null, shadow = null, els = null, noticeTimer = null;
 const STYLE = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :host { all: initial; }
+[hidden] { display: none !important; }
 .panel {
   /* host 是 position:fixed 的定位框（placePanel 共伊設 left/top）；面板本體按 normal flow */
   min-width: 180px; max-width: 460px;
@@ -88,14 +96,18 @@ const STYLE = `
 .cand.hl { background: #d0e4ff; }
 @media (prefers-color-scheme: dark) { .cand.hl { background: #2c4a75; } }
 .cand .k { color: #1a7f37; min-width: 1em; }
+@media (prefers-color-scheme: dark) { .cand .k { color: #56d364; } }
 .cand .t { white-space: nowrap; }
-.cand .c { color: #8b949e; font-size: 12px; margin-left: auto; padding-left: 8px; }
-.foot { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 12px; color: #8b949e; }
+.cand .c { color: #57606a; font-size: 13px; margin-left: auto; padding-left: 8px; }
+@media (prefers-color-scheme: dark) { .cand .c { color: #9da7b3; } }
+.foot { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 12px; color: #57606a; }
+@media (prefers-color-scheme: dark) { .foot { color: #9da7b3; } }
 .foot .tip { flex: 1; }
 .foot button { border: 1px solid rgba(127, 127, 127, 0.4); background: transparent; color: inherit;
   border-radius: 4px; padding: 0 6px; cursor: pointer; font: inherit; }
 .foot button:disabled { opacity: 0.4; cursor: default; }
-.loading { padding: 4px; color: #8b949e; }
+.loading { padding: 4px; color: #57606a; }
+@media (prefers-color-scheme: dark) { .loading { color: #9da7b3; } }
 `;
 
 function ensurePanel() {
@@ -120,10 +132,14 @@ function ensurePanel() {
   const pgno = document.createElement('span');
   const next = document.createElement('button'); next.textContent = '›';
   foot.append(mode, tip, prev, pgno, next);
-  panel.append(preedit, cands, foot);
+  // 載入／錯誤提示有家己的節點，用 hidden 切；袂使清 foot（無，翻頁鈕佮提示就永遠無轉來）
+  const note = document.createElement('div'); note.className = 'loading'; note.hidden = true;
+  panel.append(preedit, cands, foot, note);
+  // 面板內底任何所在的 mousedown 攏取消：焦點袂離開欄位，毋才袂 focusout 中斷組字（翻頁鈕、提示字攏安呢）
+  panel.addEventListener('mousedown', (ev) => ev.preventDefault());
   shadow.append(style, panel);
   (document.documentElement || document.body).append(host);
-  els = { panel, preedit, cands, foot, mode, tip, prev, next, pgno };
+  els = { panel, preedit, cands, foot, note, mode, tip, prev, next, pgno };
   prev.onclick = () => { focusTarget(); callEngine('changePage', true).then(render, engineError); };
   next.onclick = () => { focusTarget(); callEngine('changePage', false).then(render, engineError); };
 }
@@ -133,8 +149,23 @@ function focusTarget() { if (target && document.activeElement !== target) target
 function hidePanel() {
   if (!host) return;
   els.panel.hidden = true;
+  els.note.hidden = true;
   host.removeAttribute('data-phah-hl');
   clearTimeout(noticeTimer);
+}
+
+// 提示（載入中、引擎錯誤）：面板閣無顯示就先清掉舊候選；有顯示就留佇候選下底
+function showNote(text) {
+  ensurePanel();
+  if (els.panel.hidden) {
+    els.preedit.replaceChildren();
+    els.cands.replaceChildren();
+    els.foot.hidden = true;
+  }
+  els.note.textContent = text;
+  els.note.hidden = false;
+  els.panel.hidden = false;
+  placePanel();
 }
 
 function showLoadingNotice() {
@@ -142,15 +173,7 @@ function showLoadingNotice() {
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => {
     if (inflight === 0) return;
-    els.panel.hidden = false;
-    els.preedit.replaceChildren();
-    els.cands.replaceChildren();
-    els.foot.replaceChildren();
-    const el = document.createElement('div');
-    el.className = 'loading';
-    el.textContent = '寫台文：字典準備中（第一擺約數十秒）…';
-    els.panel.append(el);
-    placePanel();
+    showNote('寫台文：字典準備中（第一擺約數十秒）…');
   }, 300);
 }
 
@@ -235,22 +258,20 @@ function render(r) {
   syncPending();
   if ('committed' in r && r.committed) insertText(r.committed);
   composing = Boolean(r.candidates);
+  // 無預編輯字串 = 送出詞了後的「預測下一个詞」選單（librime-predict）：選字鍵無作用
+  predicting = composing && !r.head && !r.body && !r.tail;
   if (!composing) { hidePanel(); return r; }
   ensurePanel();
-  // loading notice 鬥的節點清掉，還原面板結構
-  if (!els.cands.isConnected) {
-    els.panel.replaceChildren(els.preedit, els.cands, els.foot);
-  }
+  els.note.hidden = true;
+  els.foot.hidden = false;
   const keys = K.SELECT_KEYS[scheme] ?? K.SELECT_KEYS.phah_taibun;
   const h = document.createElement('span'); h.textContent = r.head || '';
-  const b = document.createElement('span'); b.textContent = r.body || '';
+  const b = document.createElement('span'); b.className = 'sel'; b.textContent = r.body || '';
   const t = document.createElement('span'); t.textContent = r.tail || '';
   els.preedit.replaceChildren(h, b, t);
-  // 無預編輯字串 = 送出詞了後的「預測下一个詞」選單（librime-predict）：選字鍵無作用
-  const predicting = !r.head && !r.body && !r.tail;
   els.mode.textContent = predicting ? '預測' : '候選';
   els.tip.textContent = predicting
-    ? '空白鍵送出頭一个，點選別个；Esc 收起來，繼續拍字照常'
+    ? '空白鍵送出頭一个，點選別个；Esc 收起來，Enter／刪除鍵／方向鍵照常用'
     : `空白鍵送出反白，候選頭前的鍵（${keys[0]} ${keys[1]}…）揀別个`;
   const page = r.page ?? 0;
   els.pgno.textContent = `第 ${page + 1} 頁`;
@@ -268,59 +289,76 @@ function render(r) {
       const cc = document.createElement('span'); cc.className = 'c'; cc.textContent = c.comment.trim();
       el.append(cc);
     }
-    // mousedown 取消 default：焦點袂走，選字了 keep 佇欄位
-    el.addEventListener('mousedown', (ev) => ev.preventDefault());
-    el.addEventListener('click', () => { focusTarget(); callEngine('selectCandidateOnCurrentPage', i).then(render, engineError); });
+    el.addEventListener('click', () => { focusTarget(); callEngine('selectCandidateOnCurrentPage', i).then(render, (e) => engineError(e)); });
     return el;
   }));
   els.panel.hidden = false;
-  // 測試／除錯 hook：封閉 shadow 外底看會著反白候選
-  const hlText = r.candidates[r.highlighted]?.text ?? '';
-  host.setAttribute('data-phah-hl', hlText);
+  // 測試 hook（testMode 才有）：封閉 shadow 外底看會著反白候選；平常毋通寫佇網頁讀會著的屬性
+  if (testMode) {
+    host.setAttribute('data-phah-hl', r.candidates[r.highlighted]?.text ?? '');
+    host.setAttribute('data-phah-foot', String(els.foot.children.length));
+  }
   placePanel();
   return r;
 }
 
 // ---- 引擎 RPC ----
+// 擴充功能重載／更新後，舊分頁的 content script 猶佇，api.runtime.sendMessage 會同步擲
+// 「Extension context invalidated」：包做 rejected Promise，毋才 inflight 永遠加袂倒轉來。
 function callEngine(name, ...args) {
-  return api.runtime.sendMessage({ to: 'engine', name, args }).then((r) => {
+  let p;
+  try {
+    p = api.runtime.sendMessage({ to: 'engine', name, args });
+  } catch (e) {
+    return Promise.reject(e);
+  }
+  return p.then((r) => {
     if (!r || !r.ok) throw new Error(r?.error || '引擎無回應');
     return r.result;
   });
 }
 
-// 測試 hook：猶有鍵佇處理／緩衝 → host 標 data-phah-pending（e2e 等完全穩定才讀候選）
+// 測試 hook（testMode 才有）：猶有鍵佇處理／緩衝 → host 標 data-phah-pending（e2e 等完全穩定才讀候選）
 function syncPending() {
-  if (!host) return;
+  if (!host || !testMode) return;
   if (inflight > 0 || keyBuf.length > 0) host.setAttribute('data-phah-pending', '1');
   else host.removeAttribute('data-phah-pending');
 }
 
-function send(keys, onUnhandled) {
+function send(keys, onUnhandled, raw) {
   inflight++;
   syncPending();
   showLoadingNotice();
   callEngine('process', keys)
-    .then((r) => { if (render(r).state === UNHANDLED && onUnhandled) onUnhandled(); }, engineError)
+    .then((r) => {
+      engineFailed = false;
+      if (render(r).state === UNHANDLED && onUnhandled) onUnhandled();
+    }, (e) => engineError(e, raw))
     .finally(() => { inflight--; if (inflight === 0) sendBuf(); syncPending(); });
 }
 
-function engineError(e) {
+// 引擎出錯：共這擺攏無送出去的字照原樣插入（毋免予使用者拍的字無去），顯示錯誤，
+// 而且莫閣攔鍵（engineFailed），等 retryEngine 的 ping 成功才恢復。
+function engineError(e, raw) {
   clearTimeout(noticeTimer);
   composing = false;
+  predicting = false;
   keyBuf = [];
-  ensurePanel();
-  if (!els.cands.isConnected) els.panel.replaceChildren(els.preedit, els.cands, els.foot);
-  els.preedit.replaceChildren();
-  els.cands.replaceChildren();
-  els.foot.replaceChildren();
-  const el = document.createElement('div');
-  el.className = 'loading';
-  el.textContent = `寫台文引擎錯誤：${e?.message || e}`;
-  els.panel.append(el);
-  els.panel.hidden = false;
-  placePanel();
+  if (raw && target) insertText(raw);
   console.error('寫台文：', e);
+  if (!api.runtime?.id) { enabled = false; hidePanel(); syncPending(); return; }
+  engineFailed = true;
+  showNote(`寫台文引擎錯誤：${e?.message || e}（暫時共鍵盤還予網頁，等引擎恢復）`);
+  syncPending();
+}
+
+let retrying = false;
+function retryEngine() {
+  if (retrying) return;
+  retrying = true;
+  callEngine('ping')
+    .then(() => { engineFailed = false; hidePanel(); }, () => {})
+    .finally(() => { setTimeout(() => { retrying = false; }, 3000); });
 }
 
 function sendBuf() {
@@ -328,19 +366,32 @@ function sendBuf() {
   const keys = keyBuf.map((p) => p.name).join('');
   const raws = keyBuf.map((p) => p.raw).join('');
   keyBuf = [];
-  send(keys, () => insertText(raws));
+  send(keys, () => insertText(raws), raws);
 }
 
 // ---- 鍵盤攔截 ----
 window.addEventListener('keydown', (ev) => {
-  if (!enabled || ev.defaultPrevented) return;
+  if (!enabled || ev.defaultPrevented || !ev.isTrusted) return; // 網頁家己 dispatch 的假鍵毋通牽著共用引擎
+  if (!api.runtime?.id) { enabled = false; abortLocal(); return; } // 擴充功能已經重載：舊分頁毋通閣吞鍵
   const el = editableTarget(ev);
   if (!el) return;
+  if (engineFailed) { retryEngine(); return; }
+  // 影子 DOM／換欄位：focusout 抓袂著的組字，佇這收尾
+  if (target && el !== target && (composing || keyBuf.length > 0 || inflight > 0)) abortComposition();
   const busy = composing || keyBuf.length > 0 || inflight > 0;
+  // Ctrl／Meta 組合（Ctrl+A、Ctrl+V…）組字中：組字先放棄，才予網頁處理，免得全欄位被換做候選
+  if (busy && K.isEditShortcut(ev)) { abortComposition(); return; }
+  // 預測選單：Enter／刪除／左右鍵是共網頁用的，無愛閣予引擎食去（雙擊 Enter 才會送出）
+  if (predicting && keyBuf.length === 0 && inflight === 0 && K.PREDICT_PASSTHROUGH.has(ev.key)) {
+    target = el;
+    send('{Escape}');
+    return;
+  }
   const name = K.keyName(ev);
   if (!K.shouldIntercept(ev, busy)) return;
   ev.preventDefault();
   ev.stopImmediatePropagation();
+  swallowed.add(ev.code);
   target = el;
   if (name.length === 1) {
     keyBuf.push({ name, raw: ev.key });
@@ -349,19 +400,42 @@ window.addEventListener('keydown', (ev) => {
   }
   sendBuf();
   send(name, () => {
-    // 引擎無處理的特殊鍵：Backspace 補刪一个字，其餘（罕有，組字變化中的競爭）放棄
-    if (ev.key === 'Backspace') {
+    // 引擎無處理的鍵：會印的字（歇睏時的空白鍵）原樣插入；Backspace 補刪一个字；
+    // 其餘（罕有，組字變化中的競爭）放棄
+    if (ev.key.length === 1) {
+      insertText(ev.key);
+    } else if (ev.key === 'Backspace') {
       if (document.activeElement !== target) target.focus();
       try { document.execCommand('delete'); } catch { /* 嘸通做 */ }
     }
   });
 }, true);
 
+// 攔起來的鍵，keyup 嘛攔（網頁有人聽 keyup Enter 送出表單）
+window.addEventListener('keyup', (ev) => {
+  if (swallowed.delete(ev.code)) ev.stopImmediatePropagation();
+}, true);
+
+// popup 問這頁有 content script 無（擴充功能剛裝，已經開的分頁愛重新整理才有）
+api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg && msg.to === 'content') sendResponse({ ok: true, enabled });
+});
+
+// 本地收尾（毋傳引擎）：擴充功能已經失效時用
+function abortLocal() {
+  keyBuf = [];
+  composing = false;
+  predicting = false;
+  target = null;
+  hidePanel();
+}
+
 // ---- 共用引擎衛生：組字毋通跨欄位／跨 tab 殼留 ----
 function abortComposition() {
   keyBuf = [];
   syncPending();
   target = null;
+  predicting = false;
   // inflight > 0 時 composing 可能猶未反映出來：結果會予 render 的 target guard 棄掉，
   // 毋過引擎組字猶佇 —— Escape 佇 controller FIFO 排佇 in-flight 後壁，一定清會著
   if (composing || inflight > 0) {
@@ -371,9 +445,10 @@ function abortComposition() {
   hidePanel();
 }
 
-window.addEventListener('blur', abortComposition);
+window.addEventListener('blur', () => { swallowed.clear(); abortComposition(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) abortComposition(); });
 document.addEventListener('focusout', (ev) => {
-  if (target && ev.target === target) abortComposition();
+  // 影子 DOM 內底的欄位，focusout 會 retarget 去 host：愛看 composedPath 的頭一个
+  if (target && (ev.composedPath?.()[0] ?? ev.target) === target) abortComposition();
 });
 })();

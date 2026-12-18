@@ -2,7 +2,7 @@
 // 逐條建議會當一鍵「採用」，拼寫類閣有「全部採用」。改了隨時閣檢查。
 // 用字規範會當揀「教育部 700（全漢字）」抑是「LKK 漢羅」（揀了記佇瀏覽器，選單下跤有規則說明）。
 // 檢查邏輯攏佇 check-core.js（純函式，有 node 測試）。
-import { runChecks, CATS } from "./check-core.js?v=7";
+import { runChecks, CATS, applyFixesIfUnchanged } from "./check-core.js?v=8";
 
 const SAMPLES = [
   "Goá beh khì ha̍k-hāu, tsia̍h png7.",
@@ -36,13 +36,19 @@ function init() {
   const yongjiSel = document.getElementById("chk-yongji");
   if (!input || !status || !summary || !fixAll || !preview || !issuesBox || !sel || !yongjiSel) return;
   const YONGJI_KEY = "phahtaibun.check.yongji";
-  if (yongjiSel.value !== "lkk") yongjiSel.value = localStorage.getItem(YONGJI_KEY) === "lkk" ? "lkk" : "moe";
+  if (yongjiSel.value !== "lkk") {
+    let saved = null;
+    try { saved = localStorage.getItem(YONGJI_KEY); } catch { /* localStorage 被擋：用預設 */ }
+    yongjiSel.value = saved === "lkk" ? "lkk" : "moe";
+  }
 
   let issues = [];
+  let checkedText = null; // issues 對應的文字；null＝結果猶未轉來（「採用」的位置袂使信）
+  let sentText = "";
   let ready = false; // worker 詞典載好未；未好進前主線程干焦做拼寫檢查（免詞典、真緊）
   let lastId = 0;
   let timer = 0;
-  const worker = new Worker(new URL("./check-worker.js?v=6", import.meta.url), { type: "module" });
+  const worker = new Worker(new URL("./check-worker.js?v=7", import.meta.url), { type: "module" });
 
   const checkNow = () => {
     const text = input.value;
@@ -50,10 +56,13 @@ function init() {
     const mode = yongjiSel.value === "lkk" ? "lkk" : "moe";
     lastId += 1;
     if (ready) {
+      checkedText = null;
+      sentText = text;
       worker.postMessage({ type: "check", id: lastId, text, target, mode });
       return;
     }
     issues = runChecks(text, { target, mode });
+    checkedText = text;
     render();
   };
 
@@ -63,10 +72,8 @@ function init() {
   };
 
   const applyFixes = (list) => {
-    let t = input.value;
-    for (const i of [...list].sort((a, b) => b.start - a.start)) {
-      t = t.slice(0, i.start) + i.fix + t.slice(i.end);
-    }
+    const t = applyFixesIfUnchanged(checkedText, input.value, list);
+    if (t === null) return; // 文字已經變，建議的位置過期矣：等新結果
     input.value = t;
     checkNow();
   };
@@ -171,6 +178,7 @@ function init() {
     } else if (msg.type === "result") {
       if (msg.id !== lastId) return; // 舊的結果（後來閣有拍字）毋畫
       issues = msg.issues;
+      checkedText = sentText;
       render();
     } else if (msg.type === "error") {
       worker.terminate();

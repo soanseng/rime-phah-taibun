@@ -78,6 +78,13 @@ WEB_DROP = {
 LUA_EXCLUDE = {"phah_taibun_emoji_menu.lua", "phah_taibun_reverse_format.lua"}
 
 ENGINE_FILES = ["rime.js", "rime.wasm", "rime.data", "worker.js"]
+# 瀏覽器長期快取 rime.js/worker.js (186 工), 引擎重編了 glue 內底的 ASM_CONSTS 編號就變:
+# 舊 rime.js 配新 rime.wasm 會「ASM_CONSTS[code] is not a function」。所以引擎檔的 URL 攏綴內容雜湊
+# (?v=<hash>): worker.js 內底載 rime.js/rime.wasm/rime.data 的網址、頁面載 worker.js 的網址攏愛綴仝一个 hash。
+ENGINE_VERSION_RE = re.compile(r'\+"\?v=[0-9a-f]{16}"')
+WORKER_IMPORT = 'importScripts((i||"")+n)'
+WORKER_LOCATE = "return(i||o)+c}"
+WORKER_URL_RE = re.compile(r"(new Worker\('\./worker\.js)(?:\?v=[0-9a-f]{16})?(')")
 # 網頁版搭配表較細 (使用者 2026-12-16 決定): 出現 ≥2 擺才收、同音詞比 3 个、句尾證據較重。
 # 桌面版 13 MB / 國教院開發集 36%; 網頁版約 3.7 MB / 約 29% (150 句)。
 WEB_GRAMMAR_MIN_COUNT = 2
@@ -226,6 +233,51 @@ def vendor_engine(dist: Path, out: Path) -> None:
         shutil.copyfile(license_src, out / "LICENSE-my-rime.txt")
 
 
+def engine_cache_version(engine_dir: Path, worker_text: str | None = None) -> str:
+    """Content hash of the four engine files; worker.js is hashed without its own ?v= stamps."""
+    digest = hashlib.sha256()
+    for name in ENGINE_FILES:
+        if name == "worker.js":
+            text = worker_text if worker_text is not None else (engine_dir / name).read_text(encoding="utf-8")
+            data = ENGINE_VERSION_RE.sub("", text).encode("utf-8")
+        else:
+            data = (engine_dir / name).read_bytes()
+        digest.update(name.encode() + b"\0" + data + b"\0")
+    return digest.hexdigest()[:16]
+
+
+def version_engine_worker(text: str, version: str) -> str:
+    """Stamp ?v=<version> on the URLs worker.js uses to load rime.js, rime.wasm and rime.data."""
+    text = ENGINE_VERSION_RE.sub("", text)
+    for needle, stamped in (
+        (WORKER_IMPORT, f'importScripts((i||"")+n+"?v={version}")'),
+        (WORKER_LOCATE, f'return(i||o)+c+"?v={version}"}}'),
+    ):
+        if text.count(needle) != 1:
+            raise SystemExit(f"錯誤, worker.js 應該有 1 个 {needle}, 實得 {text.count(needle)}")
+        text = text.replace(needle, stamped)
+    return text
+
+
+def stamp_engine_version(out: Path) -> str:
+    """Version worker.js, record engine_version in manifest.json and point index.html at worker.js?v=."""
+    worker = (out / "worker.js").read_text(encoding="utf-8")
+    version = engine_cache_version(out, worker_text=worker)
+    (out / "worker.js").write_text(version_engine_worker(worker, version), encoding="utf-8")
+    manifest_path = out / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["engine_version"] = version
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    index = out / "index.html"
+    if index.is_file():
+        text = index.read_text(encoding="utf-8")
+        stamped, count = WORKER_URL_RE.subn(rf"\g<1>?v={version}\g<2>", text)
+        if count != 1:
+            raise SystemExit(f"錯誤, index.html 應該有 1 个 new Worker('./worker.js'), 實得 {count}")
+        index.write_text(stamped, encoding="utf-8")
+    return version
+
+
 def build(
     out: Path,
     public_dict: Path,
@@ -280,6 +332,7 @@ def build(
         digest.update(name.encode() + b"\0" + (data / name).read_bytes() + b"\0")
     manifest = {"version": digest.hexdigest()[:16], "dir": PACK_DIR, "files": files}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    stamp_engine_version(out)
     return files
 
 

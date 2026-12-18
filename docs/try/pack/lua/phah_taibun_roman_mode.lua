@@ -23,8 +23,8 @@ end
 -- 字典文字是預組字母（ó），data 模組輸出是組合符（o + U+0301），
 -- 逐位元組比較會永遠不等，所以兩邊都化成素形再比。
 local BASE = {
-  a = "áàâǎāăạ", e = "éèêěēĕ", i = "íìîǐīĭ", o = "óòôǒōŏ",
-  u = "úùûǔūŭ", m = "ḿ", n = "ńǹ",
+  a = "áàâǎāăạÁÀÂǍĀĂ", e = "éèêěēĕÉÈÊĚĒĔ", i = "íìîǐīĭÍÌÎǏĪĬ", o = "óòôǒōŏÓÒÔǑŌŎ",
+  u = "úùûǔūŭÚÙÛǓŪŬ", m = "ḿḾ", n = "ńǹŃǸ",
 }
 local PRECOMPOSED = {}
 for base, set in pairs(BASE) do
@@ -34,7 +34,7 @@ for base, set in pairs(BASE) do
 end
 
 local function plain(s)
-  s = s:gsub("[%-%s]", "")
+  s = s:lower():gsub("[%-%s]", "")
   s = s:gsub("\204[\128-\191]", ""):gsub("\205[\128-\175]", "")
   return (s:gsub("[\194-\244][\128-\191]*", function(ch) return PRECOMPOSED[ch] end))
 end

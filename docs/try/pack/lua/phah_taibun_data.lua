@@ -8,7 +8,8 @@ local M = {}
 local _hanlo_rules = nil
 local _moe700_single = nil   -- set of single-char MOE 700 words
 local _moe700_multi = nil    -- list of multi-char MOE 700 words
-local _lkk_multi_keys = nil  -- list of multi-char hanlo_rules keys
+local _moe700_multi_set = nil -- set of multi-char MOE 700 words
+local _lkk_lo_kips = nil     -- set of normalized numeric kip of lo rules
 
 -- Parse a simple YAML file into a Lua table
 -- Only handles the specific format of hanlo_rules.yaml:
@@ -206,75 +207,63 @@ function M.get_moe700()
   return _moe700_single, _moe700_multi
 end
 
--- Check if any part of text matches MOE 700
+-- Is the whole text one MOE 700 word? Word identity, not containment:
+-- 氣油 is not 氣, 汽油費 is not 汽油.
 function M.check_moe700(text)
   if not text or text == "" then return false end
   local single, multi = M.get_moe700()
-
-  -- Check individual characters
-  for char in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-    if single[char] then return true end
+  if single[text] then return true end
+  if not _moe700_multi_set then
+    _moe700_multi_set = {}
+    for _, word in ipairs(multi) do _moe700_multi_set[word] = true end
   end
-
-  -- Check multi-char words
-  for _, word in ipairs(multi) do
-    if text:find(word, 1, true) then return true end
-  end
-
-  return false
+  return _moe700_multi_set[text] == true
 end
 
 -- ============================================================
 -- LKK推薦用字查詢
 -- ============================================================
 
--- Build multi-char key list from hanlo_rules (cached)
-local function get_lkk_multi_keys()
-  if _lkk_multi_keys then return _lkk_multi_keys end
-  local rules = M.get_hanlo_rules()
-  _lkk_multi_keys = {}
-  for key, _ in pairs(rules) do
-    local char_count = 0
-    for _ in key:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-      char_count = char_count + 1
-    end
-    if char_count > 1 then
-      table.insert(_lkk_multi_keys, key)
-    end
-  end
-  return _lkk_multi_keys
+local function has_cjk(text)
+  return text:find("[\227-\233][\128-\191][\128-\191]") ~= nil
+    or text:find("[\240-\244][\128-\191][\128-\191][\128-\191]") ~= nil
 end
 
--- Check if text has LKK recommended han or lo characters
+local function normalize_kip(s)
+  s = s:lower():gsub("%-", " "):gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+  return s
+end
+
+-- Normalized numeric `kip` of every lo rule ("e5", "gua2"); kips written
+-- with diacritics or notes cannot equal a numbered reading and are skipped.
+local function get_lkk_lo_kips()
+  if _lkk_lo_kips then return _lkk_lo_kips end
+  _lkk_lo_kips = {}
+  for _, entry in pairs(M.get_hanlo_rules()) do
+    local kip = entry.type == "lo" and entry.kip
+    if kip and kip:match("^[a-z0-9 %-]+$") and kip:find("%d") then
+      _lkk_lo_kips[normalize_kip(kip)] = true
+    end
+  end
+  return _lkk_lo_kips
+end
+
+-- Is this candidate an LKK recommended word? Word identity: the whole text
+-- equals an LKK key (han ◆ / lo ★), or romanized text whose numbered
+-- `reading` equals a lo rule's kip (the lo word in either spelling system).
+-- Containment never counts: 到受 is not 到, khuánn is not `hu`.
 -- Returns: has_han, has_lo
-function M.check_lkk_recommend(text)
+function M.check_lkk_recommend(text, reading)
   if not text or text == "" then return false, false end
-  local rules = M.get_hanlo_rules()
-  local has_han = false
-  local has_lo = false
-
-  -- Check individual characters
-  for char in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-    local entry = rules[char]
-    if entry then
-      if entry.type == "han" then has_han = true end
-      if entry.type == "lo" then has_lo = true end
-    end
+  local entry = M.get_hanlo_rules()[text]
+  if entry then
+    return entry.type == "han", entry.type == "lo"
   end
-
-  -- Check multi-char keys
-  local multi_keys = get_lkk_multi_keys()
-  for _, key in ipairs(multi_keys) do
-    if text:find(key, 1, true) then
-      local entry = rules[key]
-      if entry then
-        if entry.type == "han" then has_han = true end
-        if entry.type == "lo" then has_lo = true end
-      end
-    end
+  if reading and reading ~= "" and not has_cjk(text)
+    and get_lkk_lo_kips()[normalize_kip(reading)] then
+    return false, true
   end
-
-  return has_han, has_lo
+  return false, false
 end
 
 -- ============================================================
@@ -364,6 +353,27 @@ function M.format_romanization(roman)
   return table.concat(formatted, "--")
 end
 
+-- Typed key → TL spelling: mirrors the speller algebra's spelling
+-- systems (POJ ch/chh, eng/ek, oa/oe, ou; Telex z/zh).
+local function tl_spelling(letters)
+  local s = letters:lower()
+  s = s:gsub("^chh", "tsh"):gsub("^ch", "ts"):gsub("^zh", "tsh"):gsub("^z", "ts")
+  s = s:gsub("eng$", "ing"):gsub("ek$", "ik")
+  s = s:gsub("oa", "ua"):gsub("oe", "ue"):gsub("ou", "oo")
+  return s
+end
+
+-- A typed syllable (TL, POJ or Telex letters + optional tone digit) in TL
+-- spelling, so the Return path writes the orthography of the typed system:
+-- POJ goa2 is TL gua2, Telex zit8 is tsit8. A typed capital stays capital.
+local function typed_to_tl(syl)
+  local letters, tone = syl:match("^([A-Za-z]+)([1-9]?)$")
+  if not letters then return syl end
+  local tl = tl_spelling(letters)
+  if letters:match("^%u") then tl = tl:sub(1, 1):upper() .. tl:sub(2) end
+  return tl .. tone
+end
+
 local function add_implicit_tone(syl)
   if not syl or syl == "" or syl:match("[1-9]$") or not syl:match("^[A-Za-z]+$") then
     return syl
@@ -379,7 +389,7 @@ local function normalize_input_group(group)
   group = (group or ""):gsub("%-", " "):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
   local syllables = {}
   for syl in group:gmatch("%S+") do
-    table.insert(syllables, add_implicit_tone(syl))
+    table.insert(syllables, add_implicit_tone(typed_to_tl(syl)))
   end
   return table.concat(syllables, " ")
 end
@@ -407,6 +417,7 @@ function M.format_input_romanization(input, poj)
 
   local normalized = table.concat(groups, "--")
   if normalized == "" then return nil end
+  if poj then normalized = M.tl_to_poj(normalized) end
   local formatted = M.format_romanization(normalized)
   if poj then
     formatted = M.poj_fix_diacritics(formatted)
@@ -567,6 +578,17 @@ local function i_to_e_before_ng_k(text)
   return text
 end
 
+-- Precomposed (NFC) tone-marked a / e and o: the plain ua/ue/oo rules do not
+-- see through the single-codepoint form ("tshuā" is u + ā, not u + a).
+local PRECOMPOSED_A_E = {
+  "\195\161", "\195\160", "\195\162", "\196\129", "\196\131", "\199\142",  -- á à â ā ă ǎ
+  "\195\169", "\195\168", "\195\170", "\196\147", "\196\149", "\196\155",  -- é è ê ē ĕ ě
+}
+local PRECOMPOSED_O = {
+  "\195\179", "\195\178", "\195\180", "\197\141", "\197\143", "\199\146",  -- ó ò ô ō ŏ ǒ
+  "\195\147", "\195\146", "\195\148", "\197\140", "\197\142",              -- Ó Ò Ô Ō Ŏ
+}
+
 -- TL → POJ conversion (case-preserving for a capitalized first letter)
 function M.tl_to_poj(tl_text)
   if not tl_text or tl_text == "" then
@@ -589,7 +611,88 @@ function M.tl_to_poj(tl_text)
   result = result:gsub("ua", "oa")
   result = result:gsub("Ue", "Oe")
   result = result:gsub("ue", "oe")
+  for _, vowel in ipairs(PRECOMPOSED_A_E) do
+    result = result:gsub("u" .. vowel, "o" .. vowel)
+    result = result:gsub("U" .. vowel, "O" .. vowel)
+  end
+  for _, o in ipairs(PRECOMPOSED_O) do
+    result = result:gsub(o .. "o", o .. "\205\152")
+  end
   return result
+end
+
+-- Latin letters of a romanization: ASCII, Latin-1/Extended, combining marks
+-- (tone marks, o͘), ⁿ and Latin Extended Additional.
+local function is_latin_cp(cp)
+  return (cp >= 65 and cp <= 90) or (cp >= 97 and cp <= 122)
+    or (cp >= 0xC0 and cp <= 0x24F) or (cp >= 0x300 and cp <= 0x36F)
+    or cp == 0x207F or (cp >= 0x1E00 and cp <= 0x1EFF)
+end
+
+-- A mixed Han + Latin dictionary entry (無偌tsē, 四界chhit-thô) written in the
+-- other spelling system: respell each Latin run from the entry's own reading
+-- (`raw_roman`, numbered TL) in the requested system. Han characters take one
+-- syllable each and a Latin run as many as it has hyphen-separated parts;
+-- returns nil when the text is not such a mix or does not line up with the
+-- reading (nothing is guessed).
+function M.respell_mixed(text, raw_roman, poj)
+  if not text or text == "" or not raw_roman or raw_roman == "" then return nil end
+  local syllables = {}
+  for syl in raw_roman:gmatch("[^%s%-]+") do
+    if not syl:match("^[A-Za-z]+[1-9]$") then return nil end
+    syllables[#syllables + 1] = syl
+  end
+
+  local units, run, has_han, has_latin = {}, nil, false, false
+  local function close_run()
+    if run then
+      units[#units + 1] = { run = table.concat(run) }
+      run = nil
+    end
+  end
+  local chars = {}
+  for ch in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do chars[#chars + 1] = ch end
+  for idx, ch in ipairs(chars) do
+    local cp = utf8.codepoint(ch)
+    if is_latin_cp(cp) then
+      run = run or {}
+      run[#run + 1] = ch
+      has_latin = true
+    elseif ch == "-" and run and chars[idx + 1] and is_latin_cp(utf8.codepoint(chars[idx + 1])) then
+      run[#run + 1] = ch
+    elseif cp >= 0x3400 then
+      close_run()
+      units[#units + 1] = { han = ch }
+      has_han = true
+    else
+      return nil
+    end
+  end
+  close_run()
+  if not (has_han and has_latin) then return nil end
+
+  local pos, out = 1, {}
+  for _, unit in ipairs(units) do
+    if unit.han then
+      out[#out + 1] = unit.han
+      pos = pos + 1
+    else
+      local parts = 0
+      for part in unit.run:gmatch("[^%-]+") do parts = parts + 1 end
+      if pos + parts - 1 > #syllables then return nil end
+      local slice = table.concat(syllables, " ", pos, pos + parts - 1)
+      if poj then slice = M.tl_to_poj(slice) end
+      local spelled = M.format_romanization(slice)
+      if poj then spelled = M.poj_fix_diacritics(spelled) end
+      if unit.run:match("^%u") then spelled = M.capitalize_first(spelled) end
+      -- Already in this system: keep the entry's own bytes (NFC stays NFC).
+      if M.decompose_tone_marks(unit.run) == spelled then spelled = unit.run end
+      out[#out + 1] = spelled
+      pos = pos + parts
+    end
+  end
+  if pos - 1 ~= #syllables then return nil end
+  return table.concat(out)
 end
 
 -- Capitalize the first letter of romanization text
@@ -635,6 +738,13 @@ end
 -- Loaded lazily as one large string; lookups use anchored substring find.
 local _wordlist_data = nil
 
+-- Is a generated wordlist deployed? (Lets callers tell "word absent from
+-- the dictionary" from "no list to ask".)
+function M.has_wordlist()
+  M.wordlist_codes("")
+  return _wordlist_data ~= false
+end
+
 function M.wordlist_codes(word)
   if _wordlist_data == false then return nil end
   if _wordlist_data == nil then
@@ -663,16 +773,6 @@ function M.wordlist_codes(word)
   local j = _wordlist_data:find("\n", i + 1, true)
   local line = _wordlist_data:sub(i + 1, j and j - 1 or -2)
   return line:match("\t(.+)$")
-end
-
--- Typed key → TL spelling: mirrors the speller algebra's spelling
--- systems (POJ ch/chh, eng/ek, oa/oe, ou; Telex z/zh).
-local function tl_spelling(letters)
-  local s = letters:lower()
-  s = s:gsub("^chh", "tsh"):gsub("^ch", "ts"):gsub("^zh", "tsh"):gsub("^z", "ts")
-  s = s:gsub("eng$", "ing"):gsub("ek$", "ik")
-  s = s:gsub("oa", "ua"):gsub("oe", "ue"):gsub("ou", "oo")
-  return s
 end
 
 -- The speller's fuzzy folds (j/l, nng/ng, dropped final h).
@@ -877,6 +977,18 @@ local PRECOMPOSED_MARKS = {
   ["\197\173"] = { "u", "9" }, -- ŭ
 }
 
+local TONE_NUMBER_MARKS = {}
+for mark, num in pairs(TONE_MARK_NUMBERS) do TONE_NUMBER_MARKS[num] = mark end
+
+-- Precomposed tone-marked vowels → base letter + combining mark (the byte
+-- form format_romanization emits), for comparing text across both forms.
+function M.decompose_tone_marks(text)
+  for chars, info in pairs(PRECOMPOSED_MARKS) do
+    text = text:gsub(chars, info[1] .. TONE_NUMBER_MARKS[info[2]])
+  end
+  return text
+end
+
 -- One display syllable → one numbered TL syllable. The tone comes from
 -- the trailing digit if present, else from whichever tone mark the
 -- syllable carries (mark placement is irrelevant for recovery);
@@ -922,7 +1034,18 @@ local function display_syllable_to_numbered(syl)
   return syl .. "1"
 end
 
-local function numbered_from_display(text)
+local numbered_from_display
+
+local function numbered_code(code)
+  -- Already numbered (a digit somewhere): keep it as typed in the dictionary.
+  if code:match("^[a-z0-9%-']+$") and code:find("%d") then return code end
+  -- Digit-less ASCII is a tone-1/4 reading ("tsoh" = tsoh4, "sin-senn" =
+  -- sin1-senn1) as is a diacritic reading; both go through the display
+  -- parser so one canonical numbered reading comes out.
+  return numbered_from_display(code) or (code:match("^[a-z0-9%-']+$") and code) or nil
+end
+
+function numbered_from_display(text)
   local out = {}
   for syl in text:gmatch("[^%s%-]+") do
     local numbered = display_syllable_to_numbered(syl)
@@ -945,12 +1068,8 @@ function M.extract_raw_code(cand)
   local content = (cand.comment or ""):match("%[(.-)%]")
   if not content or content == "" then return nil end
   local tl = content:match("^TL:(%S+)")
-  if tl then
-    if tl:match("^[a-z0-9%-']+$") then return tl end
-    return numbered_from_display(tl)
-  end
-  if content:match("^[a-z0-9%-']+$") then return content end
-  return numbered_from_display(content)
+  if tl then return numbered_code(tl) end
+  return numbered_code(content)
 end
 
 -- Commit candidate as romanization with auto-capitalization

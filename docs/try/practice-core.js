@@ -104,6 +104,17 @@ export function readingOf(slot, poj) {
 const MAX_SLOTS = 30;
 const slotCount = (s) => tokenize(s).length;
 
+// 無重覆抽 n 个（pool 無夠濟就全部）；rand 會當換做固定的，予測試用
+export function sampleWithoutReplacement(pool, n, rand = Math.random) {
+  const arr = pool.slice();
+  const k = Math.min(n, arr.length);
+  for (let i = 0; i < k; i++) {
+    const j = i + Math.floor(rand() * (arr.length - i));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr.slice(0, k);
+}
+
 // 長文 → 練習句：拿掉 == 標題 == 行，照句尾標點切；超過 30 格的句閣照逗號／冒號
 // 貪婪湊做 ≤30 格的段；賰無 2 格的段毋收。
 export function splitSentences(text) {

@@ -3,7 +3,7 @@
 // （Lighthouse TBT 原本 10 秒）。
 // 協定：main→{type:"init", urls:{dict, iongji, hints, yongji, hyphen}} → worker→{type:"ready"}｜{type:"error", message}；
 // main→{type:"check", id, text, target, mode} → worker→{type:"result", id, issues}。
-import { runChecks, buildSyllableSet, buildMultiReadings, buildAltMap, buildLkkMap, buildCharMap, buildWordReadings, buildGlossIndex } from "./check-core.js?v=7";
+import { runChecks, buildSyllableSet, buildMultiReadings, buildAltMap, buildLkkMap, buildCharMap, buildWordReadings, buildGlossIndex } from "./check-core.js?v=8";
 import { segment, buildReverseIndex } from "../thak/js/dict.js?v=29";
 
 let data = null;

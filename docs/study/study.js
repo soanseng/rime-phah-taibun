@@ -1,6 +1,6 @@
 // 檢定練習總覽：進度（到期卡、各工具統計、錯誤分類）、備份匯出／匯入、清除。
-import { createStudy, backupAll, restoreAll } from "./study-store.js?v=1";
-import { createRecords } from "../try/practice-records.js?v=2";
+import { createStudy, backupAll, restoreAll } from "./study-store.js?v=2";
+import { createRecords } from "../try/practice-records.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {

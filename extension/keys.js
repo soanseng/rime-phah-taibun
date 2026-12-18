@@ -39,10 +39,24 @@ function shouldIntercept(ev, busy) {
   return busy ? true : isPrintable(ev);
 }
 
+// 組字中的 Ctrl／Meta 組合（Ctrl+A、Ctrl+V、Cmd+Z…）：引擎無用著，是網頁的編輯快捷鍵。
+// 單獨按修飾鍵、Ctrl+Enter／Ctrl+Backspace（方案有用）毋算。
+const MODIFIER_KEYS = new Set(['Control', 'Meta', 'Shift', 'Alt', 'AltGraph', 'CapsLock']);
+function isEditShortcut(ev) {
+  if (!(ev.ctrlKey || ev.metaKey)) return false;
+  if (MODIFIER_KEYS.has(ev.key)) return false;
+  return keyName(ev) === null;
+}
+// 預測下一个詞的選單（無預編輯字串）開著時，這幾个鍵是予網頁用的：
+// 共選單收起來（Escape），鍵就照常傳予網頁。上下鍵猶原留予選單選詞。
+const PREDICT_PASSTHROUGH = new Set(['Enter', 'Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End']);
+
 globalThis.PhahKeys = {
   keyName,
   isPrintable,
   shouldIntercept,
+  isEditShortcut,
+  PREDICT_PASSTHROUGH,
   // 揀字鍵 = schema menu/alternative_select_keys（隨時有效，無選字模式）
   SELECT_KEYS: { phah_taibun: 'qwdfzxvy', phah_taibun_telex: '12345678' },
   UNHANDLED: 3, // api.cpp: COMMITTED, ACCEPTED, REJECTED, UNHANDLED

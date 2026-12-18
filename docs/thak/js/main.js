@@ -96,4 +96,6 @@ const ready = async () => {
   }
 };
 
-$(ready);
+// jQuery 載袂著（被擋、離線）時 $ 無定義：直接行 ready，伊會共「載入中」改做錯誤訊息，毋是永遠轉圈仔
+if (typeof jQuery === "undefined") ready();
+else $(ready);

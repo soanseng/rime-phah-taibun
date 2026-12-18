@@ -1,6 +1,6 @@
 // 弱點複習：到期卡一張一張複習（讀音／用字／華台／變調四種）。
 // 答著升一格仔延後閣出；答毋著退轉第一格、10 分鐘後閣出。進度佇 study-store。
-import { createStudy, INTERVAL_DAYS } from "../study-store.js?v=1";
+import { createStudy, INTERVAL_DAYS } from "../study-store.js?v=2";
 import { gradeReading } from "./review-core.js?v=1";
 import { formatRomanization, tlToPoj, pojFixDiacritics } from "../../thak/js/roman.js?v=26";
 

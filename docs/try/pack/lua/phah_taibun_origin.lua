@@ -44,6 +44,40 @@ local function fully_toned(text)
     and text:gsub("[a-z]+[1-9]", ""):match("^[%s%-]*$") ~= nil
 end
 
+-- The typed letters of [seg_start, seg_end) with the syllable breaks the
+-- composition shows. context.input has none; the script text has them as
+-- spaces (spaces are not input characters, hyphens are). Falls back to the
+-- raw slice when the script text does not line up with the input.
+local function spaced_slice(context, full_input, seg_start, seg_end)
+  local raw = full_input:sub(seg_start + 1, seg_end)
+  local ok, script = pcall(function() return context:get_script_text() end)
+  if not ok or type(script) ~= "string" or script == "" then return raw end
+  local count = 0
+  local first
+  for i = #script, 1, -1 do
+    if script:sub(i, i) ~= " " then
+      count = count + 1
+      if count == #full_input - seg_start then
+        first = i
+        break
+      end
+    end
+  end
+  if not first then return raw end
+  local out, taken, want = {}, 0, seg_end - seg_start
+  for i = first, #script do
+    local ch = script:sub(i, i)
+    if ch ~= " " then
+      if taken == want then break end
+      taken = taken + 1
+    end
+    out[#out + 1] = ch
+  end
+  local spaced = (table.concat(out):gsub("%s+$", ""))
+  if spaced:gsub("%s", "") ~= raw then return raw end
+  return spaced
+end
+
 local function origin_candidate(data, context, text, seg_start, seg_end)
   local poj = context:get_option("poj_mode")
   local roman = data.format_input_romanization(text, poj)
@@ -78,7 +112,7 @@ function M.func(input, env)
 
   if not active or not seen then return end
 
-  local text = full_input:sub(seg_start + 1, seg_end)
+  local text = spaced_slice(context, full_input, seg_start, seg_end)
   if should_skip(text) then return end
 
   local cand = origin_candidate(data, context, text, seg_start, seg_end)

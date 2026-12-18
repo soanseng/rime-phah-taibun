@@ -3,7 +3,33 @@
 export const KEY = "phahtaibun.practice.v1";
 const MAX_HISTORY = 500;
 
-export function createRecords(storage = globalThis.localStorage) {
+// localStorage 被擋（嚴格隱私模式、SecurityError）抑是額度滿（QuotaExceededError）：
+// 讀寫退做佇記憶體，這个分頁猶原會用，袂拖累整頁當掉。
+export function resilientStorage(getStorage = () => globalThis.localStorage) {
+  const mem = new Map();
+  return {
+    getItem(key) {
+      try {
+        const v = getStorage().getItem(key);
+        if (v !== null && v !== undefined) return v;
+      } catch {
+        // 用記憶體
+      }
+      return mem.has(key) ? mem.get(key) : null;
+    },
+    setItem(key, value) {
+      mem.set(key, String(value));
+      try {
+        getStorage().setItem(key, value);
+      } catch {
+        // 干焦存佇記憶體
+      }
+    },
+  };
+}
+
+export function createRecords(rawStorage) {
+  const storage = resilientStorage(rawStorage ? () => rawStorage : undefined);
   const load = () => {
     try {
       const d = JSON.parse(storage.getItem(KEY) ?? "null");

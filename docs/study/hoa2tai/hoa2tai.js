@@ -1,9 +1,9 @@
 // 華語→台語造句：看華語句、家己寫台語（漢羅抑是羅馬字）、對參考答案、家己評。
 // 進度（句長過濾、順序 seed、第幾句、今仔日 tally）存佇 study-store 的 pos.hoa2tai，
 // 重整了後照原順序繼續。參考答案佮華語攏照原句顯示（textContent）。
-import { createStudy } from "../study-store.js?v=1";
+import { createStudy } from "../study-store.js?v=2";
 import { loadBank } from "../../try/practice-sources.js?v=6";
-import { readingOf } from "../../try/practice-core.js?v=4";
+import { readingOf } from "../../try/practice-core.js?v=5";
 import { overlap, seededOrder, matchesLength, cardFor } from "./hoa2tai-core.js?v=4";
 
 const $ = (id) => document.getElementById(id);

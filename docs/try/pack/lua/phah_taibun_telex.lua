@@ -30,6 +30,7 @@ end
 
 local TL_FINALS = {
   "iaunnh", "iaunn", "aunnh", "ainnh", "uainnh", "iannh", "iunnh", "uinnh",
+  "iann", "uann",
   "iauh", "iau", "iam", "ian", "iang", "iap", "iat", "iak", "iah", "ia",
   "ioh", "iok", "iong", "ionn", "io", "iuh", "iu", "iunn",
   "uaih", "uai", "uainn", "uah", "uak", "uan", "uang", "uat", "ua",

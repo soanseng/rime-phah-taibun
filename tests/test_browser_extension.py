@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import http.server
 import json
+import re
 import tempfile
 import threading
 import zipfile
@@ -81,8 +82,30 @@ def test_pack_files_and_csp(built: Path, target: str) -> None:
     csp = csp["extension_pages"] if isinstance(csp, dict) else csp
     assert "'wasm-unsafe-eval'" in csp
     assert "'unsafe-eval'" not in csp.replace("'wasm-unsafe-eval'", "")
-    for f in ("rime.js", "rime.wasm", "rime.data", "worker.js", "LICENSE-my-rime.txt"):
+    for f in (
+        "rime.js",
+        "rime.wasm",
+        "rime.data",
+        "worker.js",
+        "LICENSE-my-rime.txt",
+        "LICENSE-librime-octagram.txt",
+        "LICENSE-librime-predict.txt",
+        "THIRD-PARTY-NOTICES.txt",
+        "LICENSE",
+    ):
         assert (root / f).is_file()
+
+    engine_version = pack_man["engine_version"]
+    assert re.fullmatch(r"[0-9a-f]{16}", engine_version)
+    worker = (root / "worker.js").read_text(encoding="utf-8")
+    assert worker.count(f"?v={engine_version}") >= 2
+    notices = (root / "THIRD-PARTY-NOTICES.txt").read_text(encoding="utf-8")
+    assert "AGPL-3.0-or-later" in notices
+    assert "librime-predict" in notices
+    assert "Liao, Y.-F. (2022). TAT_MOE Corpus" in notices
+    assert "default-src 'self'" in csp and "connect-src 'self'" in csp
+    popup = (root / "popup.html").read_text(encoding="utf-8")
+    assert 'href="LICENSE"' in popup and 'href="THIRD-PARTY-NOTICES.txt"' in popup
 
 
 def test_firefox_gecko_id_and_exclusions(built: Path) -> None:
@@ -129,6 +152,8 @@ def test_chromium_e2e_typing(built: Path) -> None:
 <div id="ce" contenteditable="true" style="width: 300px; height: 60px; border: 1px solid #999"></div>
 <p id="events">0</p>
 <script>
+window.keyUps = [];
+document.addEventListener('keyup', (ev) => window.keyUps.push(ev.key));
 let n = 0;
 for (const id of ['t', 'ce']) {
   document.getElementById(id).addEventListener('input', () => {
@@ -166,11 +191,16 @@ for (const id of ['t', 'ce']) {
                     break
                 context.wait_for_timeout(500)
             assert sw is not None, "service worker 無起來(manifest 抑是載入錯誤)"
-            sw.evaluate("chrome.storage.local.set({enabled: true})")
+            sw.evaluate("chrome.storage.local.set({enabled: true, testMode: true})")
 
             page = context.new_page()
             page.goto(f"http://127.0.0.1:{port}/")
             page.focus("#t")
+            page.keyboard.press("Space")
+            page.wait_for_function("document.getElementById('t').value === ' '", timeout=10_000)
+            assert page.evaluate("window.keyUps") == [], "攔截的空白鍵袂使漏 keyup 予網頁"
+            page.fill("#t", "")
+            page.evaluate("window.keyUps.length = 0")  # fill("") 自按 Delete, 毋是攔截漏的
             page.keyboard.type("chiahpng")
             # 頭一擺部署愛數十秒: 等候選面板出現(反白候選寫佇 host 的 data-phah-hl)
             # 字母是分批送的: 等 data-phah-hl 穩定(無閣變)才讀, 免得捉著半組字的中間狀態
@@ -180,6 +210,7 @@ for (const id of ['t', 'ce']) {
             )
             hl = page.get_attribute("#phah-taibun-panel", "data-phah-hl")
             # 面板愛綴游標: 佇 textarea 下底附近, 袂超出版面
+            assert page.get_attribute("#phah-taibun-panel", "data-phah-foot") == "5", "載入提示袂使拆散候選面板 footer"
             box = page.locator("#phah-taibun-panel").bounding_box()
             tbox = page.locator("#t").bounding_box()
             vw, vh = page.viewport_size["width"], page.viewport_size["height"]
@@ -189,6 +220,7 @@ for (const id of ['t', 'ce']) {
             page.keyboard.press(" ")
             page.wait_for_function("v => document.getElementById('t').value === v", arg=hl, timeout=10_000)
             assert "食" in hl, f"chiahpng 頭一个候選應該是食物詞, 實際: {hl}"
+            assert page.evaluate("window.keyUps") == [], "攔截的組字鍵袂使漏 keyup 予網頁"
             events = int(page.text_content("#events") or "0")
             assert events >= 1, "插入文字了頁面愛看著 input 事件"
             # 歇睏時的標點: 逗號經過引擎變全形
@@ -240,5 +272,49 @@ for (const id of ['t', 'ce']) {
             second = second_candidate()
             page.keyboard.press("w")
             page.wait_for_function("v => document.getElementById('t').value === v", arg=second, timeout=10_000)
+            # SW 重啟後, offscreen 引擎 session 佮組字愛留咧。
+            page.fill("#t", "")
+            page.keyboard.type("chiah")
+            page.wait_for_selector(stable, timeout=30_000)
+            before_restart = page.get_attribute("#phah-taibun-panel", "data-phah-hl")
+            cdp = context.new_cdp_session(page)
+            cdp.send("ServiceWorker.enable")
+            cdp.send("ServiceWorker.stopAllWorkers")
+            page.keyboard.press("Space")
+            page.wait_for_function(
+                "v => document.getElementById('t').value === v",
+                arg=before_restart,
+                timeout=30_000,
+            )
+            cdp.detach()
+            # 預測選單開著: Enter 予網頁 (一擺就換行), 毋是先予選單食去
+            page.fill("#t", "")
+            page.keyboard.type("chiahpng")
+            page.wait_for_selector(stable, timeout=30_000)
+            page.keyboard.press(" ")
+            page.wait_for_function("document.getElementById('t').value.length > 0", timeout=10_000)
+            page.wait_for_selector(stable, timeout=30_000)  # 送出了後的預測選單
+            page.keyboard.press("Enter")
+            page.wait_for_function("document.getElementById('t').value.endsWith('\\n')", timeout=10_000)
+            # 點面板 (非候選的所在) 袂中斷組字
+            page.fill("#t", "")
+            page.keyboard.type("chiah")
+            page.wait_for_selector(stable, timeout=30_000)
+            hl3 = page.get_attribute("#phah-taibun-panel", "data-phah-hl")
+            pbox = page.locator("#phah-taibun-panel").bounding_box()
+            page.mouse.click(pbox["x"] + 2, pbox["y"] + 2)
+            page.wait_for_timeout(300)
+            assert page.get_attribute("#phah-taibun-panel", "data-phah-hl") == hl3, "點面板袂使中斷組字"
+            page.keyboard.press(" ")
+            page.wait_for_function("v => document.getElementById('t').value === v", arg=hl3, timeout=10_000)
+            # 組字中 Ctrl+A: 組字放棄, 欄位內容原樣留咧
+            page.fill("#t", "xyz")
+            page.keyboard.type("chiah")
+            page.wait_for_selector(stable, timeout=30_000)
+            page.keyboard.press("Control+a")
+            page.wait_for_function(
+                "!document.getElementById('phah-taibun-panel').hasAttribute('data-phah-hl')", timeout=10_000
+            )
+            assert page.input_value("#t") == "xyz"
         finally:
             context.close()

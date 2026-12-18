@@ -1,0 +1,44 @@
+寫台文 Siá Tâi-bûn 輸入法（瀏覽器擴充功能）第三方聲明
+Third-party notices for the 寫台文 Siá Tâi-bûn browser extension
+
+本擴充功能本身：寫台文 rime-phah-taibun，MIT 授權；逐來源的資料授權見包內 LICENSE。
+https://github.com/soanseng/rime-phah-taibun
+
+--------------------------------------------------------------------------
+1. 輸入法引擎 / Engine (rime.js, rime.wasm, rime.data, worker.js)
+--------------------------------------------------------------------------
+My RIME 0.10.9 (LibreService/my_rime, commit c73ea17):
+  librime 1.8.5 + librime-lua, compiled to WebAssembly.
+  License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later);
+  full text in LICENSE-my-rime.txt.
+  Source: https://github.com/LibreService/my_rime/tree/c73ea17
+
+The shipped engine is a MODIFIED build. Modifications:
+  - librime-octagram (BSD-3-Clause, LICENSE-librime-octagram.txt) and
+    librime-predict (BSD-3-Clause, LICENSE-librime-predict.txt) are compiled in;
+  - wasm/api.cpp is patched so a prediction menu without a preedit string is
+    still reported to the front end;
+  - worker.js loads rime.js / rime.wasm / rime.data from the same origin and
+    carries a content hash (?v=) on those URLs.
+Complete corresponding source and the rebuild recipe (Dockerfile + patch):
+  https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/web-engine
+
+--------------------------------------------------------------------------
+2. 外掛 / Plugins
+--------------------------------------------------------------------------
+librime-octagram  https://github.com/lotem/librime-octagram   BSD-3-Clause
+librime-predict   https://github.com/rime/librime-predict      BSD-3-Clause
+  Copyright (c) 2023, RIME Developers (full text in LICENSE-librime-predict.txt)
+
+--------------------------------------------------------------------------
+3. 語料 / Corpus attribution
+--------------------------------------------------------------------------
+組句搭配表 (phah_taibun.gram)、預測詞庫 (phah_taibun_predict.db) 佮同字異音提示
+(homograph_hints.txt) 的統計用著國家教育研究院「國教院整理文字檔」；出貨的干焦統計次數，無原句：
+  教育部閩南語語音語料庫建置計畫成果（計畫主持人：廖元甫教授）。
+  Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education.
+  (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)
+  Paper: Taiwanese Across Taiwan Corpus And Its Applications.
+
+其他詞庫、語料來源（iTaigi、ChhoeTaigi、教育部臺灣台語辭典、LKK 用字表、iCorpus、楊允言詞頻、
+公視台語台新詞辭庫…）的出處佮授權，照來源逐項列佇 LICENSE。

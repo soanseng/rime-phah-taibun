@@ -2,7 +2,9 @@
 """寫台文瀏覽器擴充功能(Chrome MV3 + Firefox MV2)一鍵打包。
 
 依賴 docs/try/(scripts/build_web_playground.py 的產出):
-- 引擎 rime.js / rime.wasm / rime.data / worker.js + LICENSE-my-rime.txt、LICENSE-librime-octagram.txt
+- 引擎 rime.js / rime.wasm / rime.data / worker.js (URL 綴內容雜湊 ?v=, manifest 的 engine_version)
+  + LICENSE-my-rime.txt, LICENSE-librime-octagram.txt, LICENSE-librime-predict.txt
+  + 專案 LICENSE, THIRD-PARTY-NOTICES.txt
 - pack manifest(docs/try/manifest.json) -> 包內改名 pack-manifest.json(避免佮擴充功能 manifest 相硩)
 - pack/(方案, 字典, Lua, 規則)
 
@@ -23,7 +25,15 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "extension"
 TRY_DIR = REPO_ROOT / "docs" / "try"
-ENGINE_FILES = ["rime.js", "rime.wasm", "rime.data", "worker.js", "LICENSE-my-rime.txt", "LICENSE-librime-octagram.txt"]
+ENGINE_FILES = [
+    "rime.js",
+    "rime.wasm",
+    "rime.data",
+    "worker.js",
+    "LICENSE-my-rime.txt",
+    "LICENSE-librime-octagram.txt",
+    "LICENSE-librime-predict.txt",
+]
 TARGETS = {
     "chrome": {"exclude": {"background.html"}},
     "firefox": {"exclude": {"offscreen.html", "offscreen-bridge.js"}},
@@ -72,6 +82,8 @@ def build_target(target: str, version: str, out_root: Path) -> Path:
         raise SystemExit(f"錯誤: docs/try 缺 {', '.join(missing)} - 先跑 uv run python scripts/build_web_playground.py")
     for f in ENGINE_FILES:
         shutil.copy2(TRY_DIR / f, out / f)
+    # 專案授權 (逐來源資料授權): popup 有連結; THIRD-PARTY-NOTICES.txt 由 extension/ 一起複製
+    shutil.copy2(REPO_ROOT / "LICENSE", out / "LICENSE")
     pack_manifest = json.loads(pack_manifest_path.read_text(encoding="utf-8"))
     shutil.copy2(pack_manifest_path, out / "pack-manifest.json")
     pack_dir = TRY_DIR / pack_manifest["dir"]

@@ -35,7 +35,12 @@ kbd {
   padding: 0 5px; border-radius: 4px; border: 1px solid rgba(127,127,127,0.5);
   background: rgba(127,127,127,0.15); font-family: inherit; font-size: 12px;
 }
-.tip { margin-top: 10px; font-size: 12px; color: #8b949e; }
+.tip { margin-top: 10px; font-size: 12px; color: #57606a; }
+@media (prefers-color-scheme: dark) { .tip, .row label { color: #9da7b3; } a { color: #56d364; } }
+.status { font-size: 12px; margin: 0 0 4px; color: #57606a; }
+.status.warn { color: #9a6700; }
+.status.bad { color: #cf222e; }
+@media (prefers-color-scheme: dark) { .status { color: #9da7b3; } .status.warn { color: #d4a72c; } .status.bad { color: #ff7b72; } }
 a { color: #1a7f37; }
 </style>
 </head>
@@ -45,6 +50,8 @@ a { color: #1a7f37; }
   <span id="state">關起來</span>
   <button class="toggle" id="toggle" role="switch" aria-checked="false" aria-label="啟用寫台文"></button>
 </div>
+<p class="status" id="engine-status" role="status">引擎狀態檢查中…</p>
+<p class="status warn" id="reload-hint" hidden>這頁猶未啟動輸入法：請重新整理這頁（擴充功能剛裝抑是更新了，已經開的分頁愛重新整理才有）。瀏覽器的內部頁面無法使用。</p>
 <div class="row">
   <label for="scheme">方案</label>
   <select id="scheme">
@@ -66,9 +73,19 @@ a { color: #1a7f37; }
     <option value="1">POJ（白話字）</option>
   </select>
 </div>
+<div class="row">
+  <label for="prediction">預測下一个詞</label>
+  <select id="prediction">
+    <option value="1">開</option>
+    <option value="0">關</option>
+  </select>
+</div>
+<p class="tip">使用進前，請先共系統的輸入法切去英文（毋才袂兩層輸入法相拍）。</p>
 <p class="tip">快捷鍵：<kbd id="shortcut">…</kbd> 開／關輸入<br>
-Chrome 會使佇 chrome://extensions/shortcuts 改。</p>
-<p class="tip"><a href="https://taigi.anatomind.com/try/" target="_blank">網頁試拍佮說明</a></p>
+<span id="shortcut-where">Chrome 會使佇 chrome://extensions/shortcuts 改。</span></p>
+<p class="tip"><a href="https://taigi.anatomind.com/try/" target="_blank" rel="noopener">網頁試拍佮說明</a>
+· <a href="LICENSE" target="_blank">授權</a>
+· <a href="THIRD-PARTY-NOTICES.txt" target="_blank">第三方聲明</a></p>
 <script src="popup.js"></script>
 </body>
 </html>

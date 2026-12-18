@@ -44,6 +44,20 @@ test("壞去的 JSON 當做空的，後一擺寫入就修好", () => {
   assert.deepEqual(JSON.parse(st.getItem(KEY)).progress["wikisource:A#一"].i, 3);
 });
 
+test("storage 被禁止或額度用磬時，記錄佇記憶體照常運作", () => {
+  const blocked = {
+    getItem() { throw new Error("SecurityError"); },
+    setItem() { throw new Error("QuotaExceededError"); },
+  };
+  const r = createRecords(blocked);
+  const id = r.startSession("practice", bank);
+  r.addSentence(id, { slots: 4, correct: 3, ms: 1000 });
+  assert.equal(r.list()[0].sentences, 1);
+  assert.equal(r.summary().accuracy, 0.75);
+  r.setProgress("source", 2, 8);
+  assert.equal(r.getProgress("source").i, 2);
+});
+
 test("讀到佗一句的進度會當存閣讀；clear 清空", () => {
   const st = memStorage();
   const r = createRecords(st);

@@ -1,6 +1,6 @@
 // 推薦用字選擇題：一輪 10 題；揀 1–4 抑是滑鼠點。進度存佇瀏覽器（localStorage）。
 import { buildQuestion, shuffle, lkkText, lkkKindLabel, filterWords, lkkCounts } from "./iongji-core.js?v=3";
-import { createStudy } from "../study-store.js?v=1";
+import { createStudy } from "../study-store.js?v=2";
 import { toNumeric } from "../../thak/js/roman.js?v=26";
 
 const ROUND = 10;

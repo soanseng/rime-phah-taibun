@@ -7,7 +7,7 @@ import {
   checkSystemMixing, checkNumericTones, checkToneFinals, checkMarkPosition, checkSpelling,
   buildSyllableSet, checkSyllables, buildMultiReadings, checkHyphens,
   buildAltMap, checkHanji, checkCalqueLighttone, runChecks, CATS, buildLkkMap, checkLkk,
-  buildCharMap, buildWordReadings, buildGlossIndex, checkHoabun,
+  buildCharMap, buildWordReadings, buildGlossIndex, checkHoabun, applyFixesIfUnchanged,
 } from "../../docs/check/check-core.js";
 import { segment, buildReverseIndex } from "../../docs/thak/js/dict.js?v=26";
 
@@ -272,6 +272,15 @@ test("runChecks: 5–8 干焦佇資料有予的時出現；重疊 span 留頭先
 
   const cats = new Set(CATS.map(([k]) => k));
   for (const i of full) assert.ok(cats.has(i.cat), `cat ${i.cat} 有佇 CATS`);
+});
+
+test("applyFixesIfUnchanged: stale offsets are ignored and current issues apply right-to-left", () => {
+  const issues = [
+    { start: 0, end: 1, fix: "X" },
+    { start: 2, end: 3, fix: "Z" },
+  ];
+  assert.equal(applyFixesIfUnchanged("abc", "changed", issues), null);
+  assert.equal(applyFixesIfUnchanged("abc", "abc", issues), "XbZ");
 });
 
 // ---------- 用字規範 LKK 漢羅（rule 9 ＋ rule 7 的 LKK 講法） ----------

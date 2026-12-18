@@ -6,7 +6,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 const localHost = Boolean(globalThis.EngineHost);
 // 內容腳本會使叫的引擎函式（白名單；worker 對毋知的名字會 self.close()，千萬毋通亂轉）
 const ENGINE_CALLS = new Set(['process', 'selectCandidateOnCurrentPage', 'changePage']);
-const DEFAULTS = { enabled: false, scheme: 'phah_taibun', full_romanization: 0, poj_mode: 0 };
+const DEFAULTS = { enabled: false, scheme: 'phah_taibun', full_romanization: 0, poj_mode: 0, prediction: 1 };
 
 // ---- 佇列：設定切換佮逐个 process 保持 FIFO，袂使插隊 ----
 let engineBusy = Promise.resolve();
@@ -42,10 +42,22 @@ function unwrap(r) {
 async function applySettings() {
   if (!localHost) await ensureOffscreen(); // 冷啟動：先確保 offscreen 有接收端
   const s = await api.storage.local.get();
-  await engineTransport('setIME', s.scheme ?? DEFAULTS.scheme);
+  const cfg = {
+    scheme: s.scheme ?? DEFAULTS.scheme,
+    full_romanization: s.full_romanization ?? DEFAULTS.full_romanization,
+    poj_mode: s.poj_mode ?? DEFAULTS.poj_mode,
+    prediction: s.prediction ?? DEFAULTS.prediction,
+  };
+  await engineTransport('setIME', cfg.scheme);
   // 換方案會重設開關：照設定閣設一擺（setIME 了後才設選項）
-  await engineTransport('setOption', 'full_romanization', s.full_romanization ?? DEFAULTS.full_romanization);
-  await engineTransport('setOption', 'poj_mode', s.poj_mode ?? DEFAULTS.poj_mode);
+  await engineTransport('setOption', 'full_romanization', cfg.full_romanization);
+  await engineTransport('setOption', 'poj_mode', cfg.poj_mode);
+  await engineTransport('setOption', 'prediction', cfg.prediction);
+  // 新 session 的 librime-predict 有一个看無的句首預測選單，會共頭一个空白鍵變做插「我」：先 Escape 收掉
+  await engineTransport('process', '{Escape}');
+  // 「已設定」記佇引擎住的所在（offscreen／background 頁）：SW 歇睏醒來 flag 歸零，
+  // 問宿主就知影免閣 setIME（setIME 會清掉組字中的字）
+  await engineTransport('hostSetConfig', JSON.stringify(cfg));
   engineConfigured = true;
 }
 
@@ -55,16 +67,23 @@ async function engineTransport(name, ...args) {
   return unwrap(await api.runtime.sendMessage({ to: 'engine-host', name, args }));
 }
 
-// 引擎設定狀態：applySettings 成功了才算有設定。Chrome 的設定住在 offscreen 內底，
-// SW 歇睏醒來 flag 歸零會重設一擺（setIME 清組字）——家己癒合，贏過引擎無設定。
+// 引擎設定狀態：applySettings 成功了才算有設定。flag 干焦是快速通道（SW 歇睏醒來會歸零）；
+// 真正的狀態佇宿主（hostGetConfig），醒來問一擺就好，毋免重 setIME 予組字無去。
 let engineConfigured = false;
+async function ensureReady() {
+  const created = await ensureOffscreen(); // localHost 恆 false
+  if (created) engineConfigured = false;
+  if (!engineConfigured) {
+    engineConfigured = !created && (await engineTransport('hostGetConfig').catch(() => null)) != null;
+  }
+  if (!engineConfigured) await applySettings();
+}
 async function engineCall(name, ...args) {
   if (localHost) {
-    if (!engineConfigured) await applySettings();
+    await ensureReady();
     return globalThis.EngineHost.call(name, ...args);
   }
-  const created = await ensureOffscreen();
-  if (created || !engineConfigured) await applySettings();
+  await ensureReady();
   try {
     return unwrap(await api.runtime.sendMessage({ to: 'engine-host', name, args }));
   } catch {
@@ -75,6 +94,7 @@ async function engineCall(name, ...args) {
       reasons: ['WORKERS'],
       justification: 'Run the Rime input method engine (WebAssembly) in a Web Worker',
     });
+    engineConfigured = false;
     await applySettings();
     return unwrap(await api.runtime.sendMessage({ to: 'engine-host', name, args }));
   }
@@ -87,8 +107,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.name === 'ping') {
     // 毋轉送予 worker（毋知的名 → worker 自關）：暖引擎＝確保 offscreen＋設定
     serialize(async () => {
-      if (!engineConfigured) await applySettings();
-      else if (!localHost) await ensureOffscreen();
+      await ensureReady();
       sendResponse({ ok: true, result: true });
     }).catch((e) => sendResponse({ ok: false, error: String(e?.message || e) }));
     return true;
@@ -125,7 +144,7 @@ api.storage.onChanged.addListener((changes, area) => {
   if ('scheme' in changes) {
     serialize(() => applySettings()).catch(console.error);
   }
-  for (const key of ['full_romanization', 'poj_mode']) {
+  for (const key of ['full_romanization', 'poj_mode', 'prediction']) {
     if (key in changes) {
       serialize(() => engineCall('setOption', key, changes[key].newValue ?? 0)).catch(console.error);
     }
@@ -147,12 +166,5 @@ api.commands?.onCommand.addListener(async (command) => {
   await refreshBadge(Boolean(cur.enabled ?? patch.enabled));
 })().catch(console.error);
 
-serialize(async () => {
-  if (localHost) {
-    if (!engineConfigured) await applySettings();
-  } else {
-    const created = await ensureOffscreen();
-    if (created || !engineConfigured) await applySettings();
-  }
-}).catch((e) => console.error('寫台文：引擎預熱失敗', e));
+serialize(ensureReady).catch((e) => console.error('寫台文：引擎預熱失敗', e));
 })();

@@ -21,6 +21,23 @@ if ok and mod then
   data_mod = mod
 end
 
+-- 重新標示（換文字／註解）引擎產生的候選：包成 ShadowCandidate，
+-- 讓 librime 取回原本的 Phrase——使用者詞典學習（Memory::OnCommit）
+-- 與 Tab／Shift+Tab 音節導覽都靠 GetGenuineCandidate。平常的
+-- Candidate() 是 SimpleCandidate，兩者都會失效。無 ShadowCandidate
+-- （純 Lua 測試）時退回 Candidate()。
+local function reshape(cand, text, comment, quality)
+  if ShadowCandidate and cand.get_genuine then
+    local shadow = ShadowCandidate(cand:get_genuine(), cand.type, text, comment)
+    shadow.quality = quality or cand.quality
+    return shadow
+  end
+  local new_cand = Candidate(cand.type, cand.start, cand._end, text, comment)
+  new_cand.quality = quality or cand.quality
+  new_cand.preedit = cand.preedit
+  return new_cand
+end
+
 -- Use shared tl_to_poj from data module
 local function tl_to_poj(tl_text)
   if data_mod then return data_mod.tl_to_poj(tl_text) end
@@ -221,6 +238,13 @@ local function apply_hanlo_rules(text, raw_roman)
   return text, false
 end
 
+-- 夾雜漢字與羅馬字的詞條（無偌tsē、四界chhit-thô）羅馬字寫法可能不是
+-- 目前拼音系統的：照詞條自己的讀音重寫羅馬字段（對不上就不動）。
+local function respell_mixed(text, raw_roman, poj)
+  if raw_roman == "" or not (data_mod and data_mod.respell_mixed) then return text end
+  return data_mod.respell_mixed(text, raw_roman, poj) or text
+end
+
 function M.func(input, env)
   local mode = get_output_mode(env)
 
@@ -268,6 +292,9 @@ function M.func(input, env)
         local display_has_lo = false
         if raw_roman ~= "" then
           display_text, display_has_lo = apply_hanlo_rules(text, raw_roman)
+          if not display_has_lo then
+            display_text = respell_mixed(display_text, raw_roman, mode == 3)
+          end
         end
         -- POJ 模式下，漢羅文字中的羅馬字也要轉 POJ
         if mode == 3 and display_has_lo then
@@ -295,10 +322,7 @@ function M.func(input, env)
           end
         end
         local display_comment = " [" .. display_roman .. "]"
-        local new_cand = Candidate(cand.type, cand.start, cand._end, display_text, display_comment)
-        new_cand.quality = cand.quality + boost
-        new_cand.preedit = cand.preedit
-        yield(new_cand)
+        yield(reshape(cand, display_text, display_comment, cand.quality + boost))
       else
         yield(cand)
       end
@@ -308,6 +332,9 @@ function M.func(input, env)
       local has_lo = false
       if raw_roman ~= "" then
         new_text, has_lo = apply_hanlo_rules(text, raw_roman)
+        if not has_lo then
+          new_text = respell_mixed(new_text, raw_roman, mode == 1)
+        end
       end
 
       local display_roman = raw_roman
@@ -352,10 +379,7 @@ function M.func(input, env)
       end
 
       if new_text ~= text or new_comment ~= comment or boost > 0 then
-        local new_cand = Candidate(cand.type, cand.start, cand._end, new_text, new_comment)
-        new_cand.quality = cand.quality + boost
-        new_cand.preedit = cand.preedit
-        yield(new_cand)
+        yield(reshape(cand, new_text, new_comment, cand.quality + boost))
       else
         yield(cand)
       end

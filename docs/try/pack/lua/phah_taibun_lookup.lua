@@ -20,6 +20,20 @@ function M.init(env)
   env.name_space = env.name_space or ""
 end
 
+-- 重新標示引擎產生的候選：ShadowCandidate 保住原 Phrase，使用者詞典
+-- 學習與音節導覽才認得（見 phah_taibun_filter.lua 的 reshape）。
+local function reshape(cand, comment)
+  if ShadowCandidate and cand.get_genuine then
+    local shadow = ShadowCandidate(cand:get_genuine(), cand.type, cand.text, comment)
+    shadow.quality = cand.quality
+    return shadow
+  end
+  local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, comment)
+  new_cand.quality = cand.quality
+  new_cand.preedit = cand.preedit
+  return new_cand
+end
+
 -- Enhance candidates with dual TL+POJ annotation
 function M.func(input, env)
   for cand in input:iter() do
@@ -37,10 +51,7 @@ function M.func(input, env)
       -- Only add dual annotation if POJ differs from TL
       if poj_roman ~= tl_roman then
         local new_comment = " [TL:" .. tl_roman .. " POJ:" .. poj_roman .. "]"
-        local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, new_comment)
-        new_cand.quality = cand.quality
-        new_cand.preedit = cand.preedit
-        yield(new_cand)
+        yield(reshape(cand, new_comment))
       else
         -- TL and POJ are the same, keep original comment
         yield(cand)

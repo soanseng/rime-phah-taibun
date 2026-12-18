@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  sylKey, tokenize, alignSentence, romanSlots, buildCharKeys, grade, readingOf, splitSentences,
+  sylKey, tokenize, alignSentence, romanSlots, buildCharKeys, grade, readingOf, splitSentences, sampleWithoutReplacement,
 } from "../../docs/try/practice-core.js";
 
 const shape = (toks) => toks.map((t) => (t.h ? `h:${t.h}` : `k:${t.k}`));
@@ -82,6 +82,16 @@ test("readingOf: 格的讀音照 TL／POJ 開關顯示；讀音不明就 null", 
   const [gua] = alignSentence("我", "guá");
   assert.equal(readingOf(gua, true), "góa");
   assert.equal(readingOf({ h: "喙", k: null, src: "喙" }, false), null);
+});
+
+test("sampleWithoutReplacement: 考試題目無重覆，輸出數量照 pool 限制", () => {
+  const pool = ["a", "b", "c", "d"];
+  const picks = sampleWithoutReplacement(pool, 3, () => 0);
+  assert.deepEqual(picks, ["a", "b", "c"]);
+  const last = sampleWithoutReplacement(pool, 3, () => 0.999);
+  assert.equal(new Set(last).size, 3, "抽著的攏無重覆");
+  assert.deepEqual(sampleWithoutReplacement(pool, 10, () => 0.5).sort(), pool);
+  assert.deepEqual(pool, ["a", "b", "c", "d"], "原 pool 毋通被改");
 });
 
 test("splitSentences: 標題行拿掉、照句尾標點切、傷長的句照逗號切", () => {

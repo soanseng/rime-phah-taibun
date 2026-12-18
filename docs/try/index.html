@@ -109,10 +109,17 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="../assets/css/base.css?v=2" />
-    <link rel="stylesheet" href="../assets/css/layout.css?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/layout.css?v=4" />
     <link rel="stylesheet" href="../assets/css/components.css?v=2" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=2" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=6" />
     <style>
       .try-hero { padding: 40px 0 0; }
       .try-hero h1 { margin: 6px 0 10px; max-width: none; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.25; }
@@ -124,6 +131,8 @@
       #status { padding: 12px 14px; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-surface-alt); margin: 8px 0 16px; min-height: 24rem; display: flex; align-items: center; justify-content: center; text-align: center; }
       @media (max-width: 640px) { #status { min-height: 36rem; } }
       #status.err { border-color: var(--color-red); color: var(--color-red); }
+      #touch-note { margin: 8px 0 12px; padding: 12px 14px; border: 1px solid var(--color-green); border-radius: 12px; background: var(--color-surface-alt); color: var(--color-ink); font-size: .95rem; }
+      #touch-note a { color: var(--color-green); font-weight: 600; }
       #modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
       .mode { border: 1px solid var(--color-line); background: var(--color-surface-alt); color: var(--color-ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: .9rem; }
       .mode.on { border-color: var(--color-green); color: var(--color-green); font-weight: 600; }
@@ -241,7 +250,7 @@
           ><a href="../articles/">文章</a><a href="../manual/">使用說明</a
           ><a
             class="nav-cta"
-            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
             >下載</a
           >
         </nav>
@@ -268,7 +277,10 @@
             <a href="../vocab/">詞彙查詢</a>
             <a href="../grammar/">文法筆記</a>
           </nav>
-          <div id="status">正在載入輸入法引擎…</div>
+          <p id="touch-note" class="hidden" role="note">
+            這个網頁試拍愛<b>實體鍵盤</b>（藍牙鍵盤嘛會使），手機、平板的螢幕鍵盤拍袂出字。欲佇手機拍台文，請用 Android 版「寫台文 Trime」，見<a href="../#install">安裝</a>的 Android 分頁。
+          </p>
+          <div id="status" role="status">正在載入輸入法引擎…</div>
           <div id="app" class="hidden">
             <div id="try-tabs" role="tablist" aria-label="試拍模式">
               <button class="mode tab on" type="button" role="tab" data-view="free" aria-selected="true">自由拍</button>
@@ -291,18 +303,18 @@
                 </label>
                 <button class="mode hidden" id="pr-again" type="button">換一篇</button>
                 <span id="pr-article-box" class="hidden pr-inline"
-                  ><select id="pr-article"><option value="">— 揀一篇 —</option></select><button class="mode hidden" id="pr-article-play" type="button">▶ 聽全文</button></span
+                  ><select id="pr-article" aria-label="揀一篇讀文章蓋趣味的文章"><option value="">— 揀一篇 —</option></select><button class="mode hidden" id="pr-article-play" type="button">▶ 聽全文</button></span
                 >
                 <span id="pr-wiki-box" class="hidden pr-inline"
-                  ><input id="pr-wiki" type="text" placeholder="貼維基網址，抑是文章標題（Tâi-oân）" /><button class="mode" id="pr-wiki-go" type="button">載入</button></span
+                  ><input id="pr-wiki" type="text" aria-label="維基網址抑是文章標題" placeholder="貼維基網址，抑是文章標題（Tâi-oân）" /><button class="mode" id="pr-wiki-go" type="button">載入</button></span
                 >
                 <div id="pr-book-box" class="hidden pr-book">
-                  <select id="pr-book"><option value="">— 揀一本冊 —</option></select>
+                  <select id="pr-book" aria-label="揀一本維基文庫的冊"><option value="">— 揀一本冊 —</option></select>
                   <span id="pr-crumbs"></span>
                   <div id="pr-chapters"></div>
                 </div>
                 <div id="pr-custom-box" class="hidden pr-custom">
-                  <textarea id="pr-custom" rows="4" placeholder="貼一篇漢羅文章，抑是白話字／台羅文章"></textarea>
+                  <textarea id="pr-custom" rows="4" aria-label="貼上自訂的練習文章" placeholder="貼一篇漢羅文章，抑是白話字／台羅文章"></textarea>
                   <button class="mode" id="pr-custom-go" type="button">開始練習</button>
                 </div>
               </div>
@@ -360,7 +372,7 @@
               <button class="mode" id="copy" type="button">複製</button>
               <button class="mode" id="clear" type="button">清空</button>
             </div>
-            <p id="hint">例：<span id="examples"></span>。<kbd>空白鍵</kbd>送出反白的候選；欲揀別个，直接按候選頭前的鍵（寫台文：<kbd>q</kbd><kbd>w</kbd><kbd>d</kbd><kbd>f</kbd>…，台語拼音用袂著的字母；Telex：<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>…），抑是直接點候選。<kbd>[</kbd><kbd>]</kbd>翻頁、<kbd>Esc</kbd>取消。拍 <code>vvh</code> 看全部按鍵。<br />練習：看讀音拍出整句，<kbd>Enter</kbd> 跳下一句；聽寫：聽教典原音拍；考試：干焦看漢羅。拍毋著的字會收入<a href="../study/review/">弱點複習</a>。<br />干焦欲練讀音？共打字區頂懸的「輸出：漢羅」切做<b>「輸出：全羅」</b>，送出的就是台羅（閣切「拼音：POJ」就出白話字，題目的讀音嘛綴咧換），免揀漢字；練習、聽寫、考試攏收羅馬字作答，比的是音節，聲調無算。</p>
+            <p id="hint">例：<span id="examples"></span>。<kbd>空白鍵</kbd>送出反白的候選；欲揀別个，直接按候選頭前的鍵（寫台文：<kbd>q</kbd><kbd>w</kbd><kbd>d</kbd><kbd>f</kbd>…，台語拼音用袂著的字母；Telex：<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>…），抑是直接點候選。<kbd>[</kbd><kbd>]</kbd>翻頁、<kbd>Esc</kbd>取消。無佇組字的時，<kbd>Tab</kbd> 抑是 <kbd>Esc</kbd> 會離開打字區（鍵盤使用者免予困咧）。拍 <code>vvh</code> 看全部按鍵。<br />練習：看讀音拍出整句，<kbd>Enter</kbd> 跳下一句；聽寫：聽教典原音拍；考試：干焦看漢羅。拍毋著的字會收入<a href="../study/review/">弱點複習</a>。<br />干焦欲練讀音？共打字區頂懸的「輸出：漢羅」切做<b>「輸出：全羅」</b>，送出的就是台羅（閣切「拼音：POJ」就出白話字，題目的讀音嘛綴咧換），免揀漢字；練習、聽寫、考試攏收羅馬字作答，比的是音節，聲調無算。</p>
             <section id="records" class="hidden" aria-label="練習記錄">
               <p id="rec-summary"></p>
               <p class="rec-more">檢定練習（推薦用字、造句、變調…）的進度佮備份，請看<a href="../study/">檢定練習總覽</a>；拍毋著的字佇<a href="../study/review/">弱點複習</a>。</p>
@@ -377,9 +389,10 @@
             </section>
           </div>
           <p class="try-credits">
-            引擎：<a href="https://github.com/LibreService/my_rime/tree/0.10.9" rel="noopener">My RIME 0.10.9</a>（librime 1.8.5 + librime-lua 編譯做 WebAssembly，<a href="LICENSE-my-rime.txt">AGPL-3.0-or-later</a>；<code>worker.js</code> 只改載入路徑做同源，其餘照原版）。為著組句搭配表，引擎加 <a href="https://github.com/lotem/librime-octagram" rel="noopener">librime-octagram</a>（<a href="LICENSE-librime-octagram.txt">BSD-3-Clause</a>）重新編譯，做法佇 <code>packaging/web-engine/</code>。
+            引擎：<a href="https://github.com/LibreService/my_rime/tree/c73ea17" rel="noopener">My RIME 0.10.9（c73ea17）</a>（librime 1.8.5 + librime-lua 編譯做 WebAssembly，<a href="LICENSE-my-rime.txt">AGPL-3.0-or-later</a>）。為著組句搭配表佮預測下一个詞，引擎加 <a href="https://github.com/lotem/librime-octagram" rel="noopener">librime-octagram</a>（<a href="LICENSE-librime-octagram.txt">BSD-3-Clause</a>）佮 <a href="https://github.com/rime/librime-predict" rel="noopener">librime-predict</a>（<a href="LICENSE-librime-predict.txt">BSD-3-Clause</a>）重新編譯，閣 patch <code>wasm/api.cpp</code>（預測選單無預編輯字串嘛愛回報候選）；<code>worker.js</code> 只改載入路徑做同源，加內容雜湊。修改版引擎的完整原始碼佮重建做法（Dockerfile＋patch）佇 <a href="https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/web-engine" rel="noopener"><code>packaging/web-engine/</code></a>。
             輸入法方案：<a href="https://github.com/soanseng/rime-phah-taibun" rel="noopener">寫台文 rime-phah-taibun</a>（MIT）。
             網頁字典取自本站<a href="../convert/">轉換工具</a>的公開版詞庫（iTaigi CC0、台華線頂對照典佮台灣植物名彙 CC BY-SA 4.0、教育部臺灣地名 CC BY 3.0 TW、教育部學科術語、900 例句、LKK 用字表〔非商用〕、寫台文主字典詞層〔混合授權，含非商用來源〕），用 iCorpus 臺華平行新聞語料（CC BY 4.0）佮楊允言 2009 詞頻排序；逐來源授權見 <a href="https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE" rel="noopener">LICENSE</a>。
+            組句搭配表、預測詞庫佮同字異音提示，統計用著國家教育研究院「國教院整理文字檔」（教育部閩南語語音語料庫建置計畫成果，計畫主持人廖元甫教授；出貨的干焦統計次數，無原句）：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。
             第一擺載入需要編譯字典，了後瀏覽器會快取；拍的字攏佇你的瀏覽器內底處理，無傳去伺服器。
           </p>
         </div>
@@ -429,22 +442,37 @@
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
         <nav aria-label="頁尾連結">
-          <a href="../">首頁</a><a href="../manual/">使用說明</a
-          ><a href="../guide.html#/quickstart-card">快速上手</a
-          ><a href="./">網頁試拍</a><a href="../convert/">轉換</a><a href="../vocab/">詞彙</a><a href="../grammar/">文法</a><a href="../check/">寫作檢查</a><a href="../study/">檢定練習</a><a href="../check/">寫作檢查</a><a href="../study/">檢定練習</a
-          ><a href="../sitemap.xml">Sitemap</a
-          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+          <a href="../">首頁</a>
+          <a href="../poj.html">白話字 POJ</a>
+          <a href="../articles/">文章</a>
+          <a href="../manual/">使用說明</a>
+          <a href="../manual/quickstart-card/">快速上手</a>
+          <a href="../try/">網頁試拍</a>
+          <a href="../convert/">轉換</a>
+          <a href="../vocab/">詞彙</a>
+          <a href="../grammar/">文法</a>
+          <a href="../check/">寫作檢查</a>
+          <a href="../study/">檢定練習</a>
+          <a href="../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
         </nav>
       </div>
     </footer>
 <script type="module">
 // 正式站 JS 快取 186 工（Cloudflare）：練習模組改了愛共 ?v= 數字加一（practice*.js 內底嘛愛仝款）
-import { initPractice } from './practice.js?v=6';
+import { initPractice } from './practice.js?v=7';
 const $ = (id) => document.getElementById(id);
 const status = $('status'), app = $('app'), out = $('out'), preedit = $('preedit'), candsEl = $('cands');
 
 // ---- worker RPC ----
-const worker = new Worker('./worker.js');
+const worker = new Worker('./worker.js?v=9d4bfa527c564c71');
+// worker 載入失敗（rime.js／wasm 404、新舊版本無合、abort）：無這條，請求永遠無回應、佇列停牢牢
+let bootError = null;
+worker.onerror = (e) => {
+  bootError = new Error(`引擎載入失敗：${e.message || 'worker 錯誤'}`);
+  current?.reject(bootError);
+  current = null;
+};
 // worker 回應無帶 id，而且 process 內底有 await（syncfs），並行會亂序 →
 // 一擺只送一个請求，前一个回應了才送下一个。transferableIndices 必給（worker 直接 .includes）。
 let current = null;
@@ -461,6 +489,7 @@ worker.onmessage = (e) => {
 };
 let queue = Promise.resolve();
 function call(name, ...args) {
+  if (bootError) return Promise.reject(bootError);
   const run = () => new Promise((resolve, reject) => {
     current = { resolve, reject };
     worker.postMessage({ name, args, transferableIndices: [] });
@@ -499,12 +528,13 @@ const UNHANDLED = 3; // api.cpp: COMMITTED, ACCEPTED, REJECTED, UNHANDLED
 // 揀字鍵 = schema menu/alternative_select_keys（phah_taibun_input.lua 隨時處理，無選字模式）
 // SCHEMES[scheme].selectKeys 佇下底
 const editor = $('editor'), panel = $('panel');
+let composing = false; // 頂一擺結果有候選（組字抑是預測選單）
 let practice = null; // initPractice() 佇 modes 了後建立
 
 function render(r) {
   if (typeof r === 'string') r = JSON.parse(r); // selectCandidateOnCurrentPage/changePage 回傳未 parse 的 JSON
   if ('committed' in r) { out.textContent += r.committed; practice?.update(out.textContent); }
-  const composing = Boolean(r.candidates);
+  composing = Boolean(r.candidates);
   editor.classList.toggle('idle', !composing && out.textContent === '');
   panel.classList.toggle('hidden-empty', !composing);
   if (!composing) {
@@ -576,6 +606,11 @@ function sendBuf() {
   send(keys, () => { out.textContent += keys; practice?.update(out.textContent); });
 }
 $('editor').addEventListener('keydown', (ev) => {
+  // 無佇組字：Tab／Shift+Tab 照常移焦點、Esc 離開打字區（WCAG 2.1.2 免鍵盤陷阱）
+  if (!composing && !keyBuf && inflight === 0 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+    if (ev.key === 'Tab') return;
+    if (ev.key === 'Escape') { editor.blur(); return; }
+  }
   const name = keyName(ev);
   if (name === null) return;
   ev.preventDefault();
@@ -606,7 +641,7 @@ const modes = {
   poj_mode: { btn: $('m-poj_mode'), on: 0, labels: ['拼音：TL', '拼音：POJ'] },
 };
 for (const [name, m] of Object.entries(modes)) {
-  m.refresh = () => { m.btn.textContent = m.labels[m.on]; m.btn.classList.toggle('on', m.on === 1); };
+  m.refresh = () => { m.btn.textContent = m.labels[m.on]; m.btn.classList.toggle('on', m.on === 1); m.btn.setAttribute('aria-pressed', String(m.on === 1)); };
   m.btn.onclick = async () => { m.on = m.on ? 0 : 1; await call('setOption', name, m.on); m.refresh(); practice?.refresh(); $('editor').focus(); };
   m.refresh();
 }
@@ -638,9 +673,12 @@ async function selectScheme(id) {
   await call('setIME', id);
   // 換方案會重設開關：照目前按鈕狀態再設一擺
   for (const [name, m] of Object.entries(modes)) await call('setOption', name, m.on);
+  // 新 session 的 librime-predict 有一个看無的句首預測選單：先 Escape 收掉，免得頭一个空白鍵插「我」
+  await call('process', '{Escape}');
   render({ state: UNHANDLED });
   $('m-scheme').textContent = SCHEMES[id].label;
   $('m-scheme').classList.toggle('on', id !== 'phah_taibun');
+  $('m-scheme').setAttribute('aria-pressed', String(id !== 'phah_taibun'));
   $('examples').innerHTML = SCHEMES[id].examples;
 }
 $('m-scheme').onclick = async () => {
@@ -656,6 +694,13 @@ function onDeployStatus(state) {
   else if (state === 'failure') deployReject(new Error('字典部署失敗'));
 }
 
+// 換版：干焦刣方案檔（新 manifest 列的）佮 build/，袂共使用者學習資料一齊清掉
+async function clearPack(files) {
+  for (const f of files) await FS('unlink', '/rime/' + f).catch(() => {});
+  const built = await FS('readdir', '/rime/build').catch(() => []);
+  for (const f of built) if (f !== '.' && f !== '..') await FS('unlink', '/rime/build/' + f).catch(() => {});
+}
+
 async function boot() {
   const { version, dir, files } = await (await fetch('./manifest.json', { cache: 'no-cache' })).json();
   // 版本（全部資料內容雜湊）無仝 → 清掉 IndexedDB 裡的舊 /rime 再重建
@@ -663,7 +708,8 @@ async function boot() {
     (b) => new TextDecoder().decode(b), () => null);
   const fresh = old !== version;
   if (fresh) {
-    await call('resetUserDirectory'); // 清掉 IndexedDB 殘留（舊版或半途中斷）
+    // 舊版或半途中斷的殘留：干焦清方案檔佮 build/，使用者字典（*.userdb、user.yaml）留咧
+    await clearPack(files);
     status.textContent = `正在寫入方案檔案（${files.length} 個）…`;
     const dirs = new Set();
     for (const f of files) { const d = f.split('/').slice(0, -1).join('/'); if (d) dirs.add(d); }
@@ -690,12 +736,16 @@ async function boot() {
   await selectScheme(scheme);
   status.classList.add('hidden');
   app.classList.remove('hidden');
-  $('editor').focus();
   console.log(`boot: ${fresh ? 'fresh' : 'cached'} deploy+ime ${((performance.now()-t1)/1000).toFixed(1)}s`);
 }
-boot().catch((e) => { status.className = 'err'; status.textContent = '啟動失敗：' + e.message; console.error(e); });
+if (matchMedia('(hover: none) and (pointer: coarse)').matches) $('touch-note').classList.remove('hidden');
+boot().catch((e) => {
+  status.className = 'err';
+  status.textContent = `啟動失敗：${e.message}。若是更新後才發生，請按 Ctrl+Shift+R 強制重新整理。`;
+  console.error(e);
+});
 </script>
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js" defer></script>
-    <script src="../assets/js/landing.js?v=2" defer></script>
+    <script src="../assets/js/jquery-4.0.0.min.js?v=1" defer></script>
+    <script src="../assets/js/landing.js?v=3" defer></script>
 </body>
 </html>

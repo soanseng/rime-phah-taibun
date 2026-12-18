@@ -6,7 +6,7 @@
 import {
   pojToTl, stripTones, formatRomanization, tlToPoj, pojFixDiacritics, toNumeric, addImplicitTone,
 } from "../thak/js/roman.js?v=26";
-import { sylKey } from "../try/practice-core.js?v=4";
+import { sylKey } from "../try/practice-core.js?v=5";
 import {
   findGrammar, wordSpans, calqueAllowed, lighttoneAllowed,
 } from "./grammar-rules.js?v=2";
@@ -723,4 +723,15 @@ export function runChecks(text, opts = {}) {
   ].map((i, k) => ({ ...i, k }))
     .sort((a, b) => a.start - b.start || a.k - b.k);
   return dedupeOverlap(sorted).map(({ k, ...i }) => i);
+}
+
+// 「採用」：建議的位置（start/end）是照檢查當時的文字算的。文字已經變（閣拍字、上一擺採用）
+// 就回 null，免得共舊位置套去新文字；仝文字就由後往前換，位置袂走精。
+export function applyFixesIfUnchanged(checkedText, currentText, list) {
+  if (checkedText == null || checkedText !== currentText) return null;
+  let t = checkedText;
+  for (const i of [...list].sort((a, b) => b.start - a.start)) {
+    t = t.slice(0, i.start) + i.fix + t.slice(i.end);
+  }
+  return t;
 }

@@ -56,6 +56,20 @@ function M.init(env)
   env.hints = data_mod and data_mod.get_homograph_hints and data_mod.get_homograph_hints() or {}
 end
 
+-- 重新標示引擎產生的候選：ShadowCandidate 保住原 Phrase，使用者詞典
+-- 學習與音節導覽才認得（見 phah_taibun_filter.lua 的 reshape）。
+local function reshape(cand, comment)
+  if ShadowCandidate and cand.get_genuine then
+    local shadow = ShadowCandidate(cand:get_genuine(), cand.type, cand.text, comment)
+    shadow.quality = cand.quality
+    return shadow
+  end
+  local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, comment)
+  new_cand.quality = cand.quality
+  new_cand.preedit = cand.preedit
+  return new_cand
+end
+
 function M.func(input, env)
   local hints = env.hints
   if not hints or next(hints) == nil then
@@ -78,10 +92,7 @@ function M.func(input, env)
       if code then hint = build_hint(entries, code, poj) end
     end
     if hint then
-      local out = Candidate(cand.type, cand.start, cand._end, text, (cand.comment or "") .. " " .. hint)
-      out.quality = cand.quality
-      out.preedit = cand.preedit
-      yield(out)
+      yield(reshape(cand, (cand.comment or "") .. " " .. hint))
     else
       yield(cand)
     end
