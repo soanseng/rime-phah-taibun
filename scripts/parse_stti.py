@@ -15,16 +15,19 @@ the source does not attest (詞身份 invariant):
 - single 詞彙 variant: attach every 臺羅 variant.
 - otherwise: skip the row and count it in ``skipped_mismatch``.
 
-Source-data repairs (each case verified against the 2024-12-19 file):
+Source-data repairs (each verified against the 2024-12-19 file):
 
-- A single 詞彙 paragraph that fuses several variants (異味怪味 beside
-  ī-bī / kuài-bī) is split by the readings' syllable counts.
+- ``REVIEWED_SPLITS``: the one paragraph that fuses two variants (異味怪味
+  beside ī-bī / kuài-bī) is split by an explicit, human-reviewed table
+  keyed on (學科術語, fused 詞彙). Nothing is inferred from lengths.
 - Parenthetical usage notes (有雄卵(家禽)) are stripped from the 詞彙.
-- 詞彙 with Latin letters (C大調, 5W1H) is skipped: their "syllables" are
-  not Taiwanese syllables.
-- A 詞彙 whose character count differs from its reading's syllable count
-  (海邊仔 / hái-pinn) is skipped as mismatch: it would commit the wrong
-  word for the typed syllables.
+- With a ``syllabary`` (stems seen in the main dictionary), a reading with
+  a syllable the dictionary never saw (C tuā-tiāu → c1, 5W1H → w1) is
+  skipped as invalid. Romanized Han-Lo terms made of real syllables
+  (ba-sóng管) are kept. Without a syllabary nothing is filtered.
+- A 詞彙 whose syllable count (漢字/數字 one each, Latin hyphen-separated
+  runs one each) differs from its reading's (海邊仔 / hái-pinn) is skipped
+  as mismatch: it would commit the wrong word for the typed syllables.
 
 Codes reuse build_dictionary_supplement.romanization_to_rime_key, so
 Unicode TL diacritics become numeric tones and 連讀 ``--`` markers
@@ -47,9 +50,11 @@ from xml.etree import ElementTree as ET
 try:
     from scripts.build_dictionary_supplement import romanization_to_rime_key
     from scripts.convert_chhoetaigi import clean_hanlo_text
+    from scripts.parse_moe_articles import load_syllabary
 except ModuleNotFoundError:
     from build_dictionary_supplement import romanization_to_rime_key
     from convert_chhoetaigi import clean_hanlo_text
+    from parse_moe_articles import load_syllabary
 
 TABLE_NS = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
 TEXT_NS = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
@@ -57,7 +62,14 @@ _Q_TABLE = f"{{{TABLE_NS}}}"
 _Q_TEXT = f"{{{TEXT_NS}}}"
 
 _NOTE_RE = re.compile(r"[(\uff08][^)\uff09]*[)\uff09]")
-_LATIN_RE = re.compile(r"[A-Za-z]")
+# One syllable = one Han char, one digit, or one run of anything else that
+# is not a separator (Latin syllable with tone marks, e.g. sóng).
+_SYLLABLE_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff0-9]|[^\s\-\u3400-\u9fff\U00020000-\U0003ffff0-9]+")
+
+# Reviewed repairs: (學科術語, fused 詞彙) -> explicit (詞彙, 臺羅) pairs.
+REVIEWED_SPLITS: dict[tuple[str, str], list[tuple[str, str]]] = {
+    ("異味", "異味怪味"): [("異味", "ī-bī"), ("怪味", "kuài-bī")],
+}
 
 TERM_HEADER = "學科術語"
 HAN_HEADER = "臺灣台語詞彙"
@@ -102,28 +114,11 @@ def _column_indices(header_cells: list[list[str]]) -> tuple[int, int, int]:
         raise SystemExit(f"STTI ODS missing expected header column: {exc}") from exc
 
 
-def _split_fused(han: str, lo_variants: list[str]) -> list[tuple[str, str]] | None:
-    """Split one fused 詞彙 paragraph across several readings, or None.
-
-    Only when no reading matches the whole string and the readings' syllable
-    counts add up to its length (異味怪味 = ī-bī + kuài-bī).
-    """
-    counts = []
-    for lo in lo_variants:
-        code = romanization_to_rime_key(lo)
-        if code is None:
-            return None
-        counts.append(len(code.split()))
-    if len(counts) < 2 or len(han) in counts or sum(counts) != len(han):
-        return None
-    pairs, start = [], 0
-    for lo, n in zip(lo_variants, counts, strict=True):
-        pairs.append((han[start : start + n], lo))
-        start += n
-    return pairs
+def _stem(syllable: str) -> str:
+    return re.sub(r"[0-9]+$", "", syllable)
 
 
-def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
+def parse_stti_ods(path: Path, syllabary: set[str] | None = None) -> tuple[list[SttiEntry], dict[str, int]]:
     """Parse the STTI ODS into entries plus a skipped-row report."""
     with zipfile.ZipFile(path) as archive:
         root = ET.fromstring(archive.read("content.xml"))
@@ -164,7 +159,7 @@ def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
         if len(han_variants) == len(lo_variants):
             pairs = list(zip(han_variants, lo_variants, strict=True))
         elif len(han_variants) == 1:
-            pairs = _split_fused(han_variants[0], lo_variants) or [(han_variants[0], lo) for lo in lo_variants]
+            pairs = REVIEWED_SPLITS.get((hua, han_variants[0])) or [(han_variants[0], lo) for lo in lo_variants]
         else:
             stats["skipped_mismatch"] += 1
             continue
@@ -172,10 +167,14 @@ def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
         for han, lo in pairs:
             code = romanization_to_rime_key(lo)
             # PUA glyphs are font-specific (render as tofu elsewhere).
-            if code is None or any(unicodedata.category(ch) == "Co" for ch in han) or _LATIN_RE.search(han):
+            if (
+                code is None
+                or any(unicodedata.category(ch) == "Co" for ch in han)
+                or (syllabary is not None and any(_stem(s) not in syllabary for s in code.split()))
+            ):
                 stats["skipped_invalid"] += 1
                 continue
-            if len(han) != len(code.split()):
+            if len(_SYLLABLE_RE.findall(han)) != len(code.split()):
                 stats["skipped_mismatch"] += 1
                 continue
             key = (han, code)
@@ -202,6 +201,9 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Parse MOE STTI 學科術語 ODS to TSV")
     parser.add_argument("--input", type=Path, required=True, help="Path to the ttg ODS file")
     parser.add_argument("--output", type=Path, required=True, help="Output TSV path")
+    parser.add_argument(
+        "--syllabary", type=Path, help="Main dictionary; readings with syllables it never saw are skipped"
+    )
     args = parser.parse_args(argv)
 
     if not args.input.exists():
@@ -209,7 +211,8 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(1)
     args.output.parent.mkdir(parents=True, exist_ok=True)
 
-    entries, stats = parse_stti_ods(args.input)
+    syllabary = load_syllabary(args.syllabary) if args.syllabary and args.syllabary.exists() else None
+    entries, stats = parse_stti_ods(args.input, syllabary)
     write_stti_tsv(entries, args.output)
     print(
         f"STTI: {stats['entries']} entries from {stats['rows']} rows "

@@ -415,7 +415,16 @@ def main(argv: list[str] | None = None) -> None:
     if stti_ods.exists():
         stti_parsed = run_step(
             "Parse MOE STTI terminology ODS",
-            [python, "scripts/parse_stti.py", "--input", str(stti_ods), "--output", str(stti_entries)],
+            [
+                python,
+                "scripts/parse_stti.py",
+                "--input",
+                str(stti_ods),
+                "--output",
+                str(stti_entries),
+                "--syllabary",
+                str(out / "phah_taibun.dict.yaml"),
+            ],
         )
         steps_ok &= stti_parsed
     else:

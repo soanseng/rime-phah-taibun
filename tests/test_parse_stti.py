@@ -117,11 +117,11 @@ class TestVariantPairing:
         assert entries == []
         assert stats["skipped_mismatch"] == 1
 
-    def test_variants_merged_into_one_han_paragraph_split_by_syllables(self, tmp_path):
+    def test_reviewed_fused_paragraph_split(self, tmp_path):
         """Source row 104226 writes 異味怪味 in one paragraph beside two readings.
 
         Pairing the whole string with each reading would ship 異味怪味/kuai3 bi7,
-        a 詞身份 the source never meant; split by syllable count instead.
+        a 詞身份 the source never meant; the reviewed table splits it.
         """
         ods = tmp_path / "stti.ods"
         make_ods(ods, [("104226", "異味", ["異味怪味"], ["ī-bī", "kuài-bī"])])
@@ -146,13 +146,34 @@ class TestVariantPairing:
             ("有雄卵", "u7 hing5 nng7"),
         ]
 
-    def test_latin_letters_skipped(self, tmp_path):
+    def test_unreviewed_fused_paragraph_not_split_by_length(self, tmp_path):
+        """Only the reviewed row may split; an unknown fused string is a mismatch."""
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100500", "甲乙", ["甲乙丙丁"], ["kah-ik", "ping-ting"])])
+        entries, stats = parse_stti_ods(ods)
+        assert entries == []
+        assert stats["skipped_mismatch"] == 2
+
+    def test_non_syllable_latin_skipped_with_syllabary(self, tmp_path):
         """C tuā-tiāu would ship the non-syllable key c1; skip, count."""
         ods = tmp_path / "stti.ods"
         make_ods(ods, [("100400", "C大調", ["C大調"], ["C tuā-tiāu"])])
-        entries, stats = parse_stti_ods(ods)
+        entries, stats = parse_stti_ods(ods, {"tua", "tiau"})
         assert entries == []
         assert stats["skipped_invalid"] == 1
+
+    def test_romanized_han_lo_term_with_real_syllables_kept(self, tmp_path):
+        """ba-sóng管 is a Han-Lo spelling of real syllables; it must survive."""
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100600", "巴松管", ["ba-sóng管"], ["ba-sóng-kuán"])])
+        entries, _ = parse_stti_ods(ods, {"ba", "song", "kuan"})
+        assert [(e.han, e.code) for e in entries] == [("ba-sóng管", "ba1 song2 kuan2")]
+
+    def test_no_syllabary_means_no_syllable_filter(self, tmp_path):
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100400", "C大調", ["C大調"], ["C tuā-tiāu"])])
+        entries, _ = parse_stti_ods(ods)
+        assert [(e.han, e.code) for e in entries] == [("C大調", "c1 tua7 tiau7")]
 
     def test_numeric_term_kept(self, tmp_path):
         ods = tmp_path / "stti.ods"
