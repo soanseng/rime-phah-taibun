@@ -652,7 +652,14 @@ def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path)
 
 
 def _run_predict_check(
-    tmp_path, *, interactive: bool, answer: str = "", plugin: bool = False, manager: str = "apt-get"
+    tmp_path,
+    *,
+    interactive: bool,
+    answer: str = "",
+    plugin: bool = False,
+    manager: str = "apt-get",
+    failing: tuple[str, ...] = (),
+    darts_body: str = "// darts-clone\n",
 ):
     """Run installer_ensure_predict with stubbed tools; every stub logs its arguments.
 
@@ -667,13 +674,14 @@ def _run_predict_check(
         "sudo": "",
         "dpkg-architecture": "echo x86_64-linux-gnu",
         "nm": 'echo "0000 T PluginManager"',
-        "git": "mkdir -p librime-predict",
-        "curl": "",
+        "git": 'for last; do :; done; mkdir -p "$last"',
+        "curl": f'while [ $# -gt 0 ]; do [ "$1" = -o ] && printf "%s" "{darts_body}" > "$2"; shift; done',
         "g++": "",
     }
     for name, extra in stubs.items():
         stub = bin_dir / name
-        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n{extra}\nexit 0\n')
+        fail = "exit 1\n" if name in failing else ""
+        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n{fail}{extra}\nexit 0\n')
         stub.chmod(0o755)
     for tool in ("bash", "mktemp", "rm", "mkdir", "grep"):
         (bin_dir / tool).symlink_to(shutil.which(tool))
@@ -685,6 +693,7 @@ def _run_predict_check(
     body = script[start : script.index("\nPREDICT_JUST_INSTALLED=false", start)]
     deps = script[script.index("PREDICT_DARTS_URL=") : start]
     harness = (
+        "set -e\n"  # 佮出貨ê安裝腳本仝款
         'YELLOW=""; GREEN=""; NC=""\n'
         f"PREDICT_PLUGIN_GLOBS={plugin_path}\n"
         f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
@@ -710,13 +719,32 @@ def test_linux_installer_builds_predict_plugin_with_librimes_own_darts_on_debian
     assert any(c.startswith("git clone") and "rime/librime-predict" in c for c in calls), calls
     assert any(c.startswith("curl") and "rime/librime/" in c and c.endswith("include/darts.h") for c in calls), calls
     compile_call = next(c for c in calls if c.startswith("g++"))
-    assert compile_call.index("-I ../darts") < compile_call.index("-I /usr/include"), compile_call
+    darts_dir = re.search(r"-I (\S+/darts) ", compile_call).group(1)
+    assert compile_call.index(f"-I {darts_dir} ") < compile_call.index("-I /usr/include"), compile_call
     assert "-lrime" in compile_call and "librime-predict.so" in compile_call
-    assert (
-        calls[-1]
-        == "sudo install -D -m 0644 librime-predict.so /usr/lib/x86_64-linux-gnu/rime-plugins/librime-predict.so"
-    )
+    assert calls[-1].startswith("sudo install -D -m 0644 ") and calls[-1].endswith(
+        "/librime-predict/librime-predict.so /usr/lib/x86_64-linux-gnu/rime-plugins/librime-predict.so"
+    ), calls
     assert "JUST=true" in out
+
+
+def test_linux_installer_never_installs_a_plugin_whose_build_step_failed(tmp_path):
+    """build 函式是佇 `&& ok=true` 內底呼叫--ê, set -e 無效: 任何一步失敗攏袂使繼續去 sudo install。
+    特別是 darts.h 下載失敗: 若猶原編, 會用著 Debian 的 darts 套件, 編出讀袂著 predict.db 的外掛。"""
+    for tool in ("git", "curl", "g++"):
+        (tmp_path / tool).mkdir()
+        out, calls = _run_predict_check(tmp_path / tool, interactive=True, answer="\n", failing=(tool,))
+        assert not any(c.startswith("sudo install") for c in calls), (tool, calls)
+        assert "JUST=false" in out and "安裝無成功" in out, (tool, out)
+        if tool == "curl":
+            assert not any(c.startswith("g++") for c in calls), calls
+        if tool == "git":
+            assert not any(c.startswith(("curl", "g++")) for c in calls), calls
+    # darts.h 下載「成功」但是空檔嘛袂使編
+    (tmp_path / "empty").mkdir()
+    out, calls = _run_predict_check(tmp_path / "empty", interactive=True, answer="\n", darts_body="")
+    assert not any(c.startswith(("g++", "sudo install")) for c in calls), calls
+    assert "JUST=false" in out
 
 
 def test_linux_installer_uses_each_distro_package_for_predict(tmp_path):

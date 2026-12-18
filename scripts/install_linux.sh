@@ -721,22 +721,35 @@ installer_build_predict_plugin() {
         return 1
     fi
     work="$(mktemp -d)" || return 1
-    (
-        set -e
-        cd "$work"
-        git clone --depth 1 "$PREDICT_SOURCE_URL" librime-predict
-        mkdir darts
-        curl -fsSL -o darts/darts.h "$PREDICT_DARTS_URL"
-        cd librime-predict
-        g++ -shared -fPIC -std=c++17 -O2 -I ../darts -I /usr/include -I src \
-            src/predict_module.cc src/predict_db.cc src/predictor.cc \
-            src/predict_translator.cc src/predict_engine.cc \
-            -L "/usr/lib/$triplet" -lrime -lmarisa -lglog -o librime-predict.so
-        sudo install -D -m 0644 librime-predict.so "/usr/lib/$triplet/rime-plugins/librime-predict.so"
-    )
-    local status=$?
+    # 這个函式是用 `installer_build_predict_plugin && ...` 呼叫--ê，bash 佇這種情形內底 set -e 無效
+    # （子殼內底家己 set -e 嘛仝款），所以逐步攏愛明確檢查：揣無 darts.h 若猶原編，
+    # 會用著 Debian 的 darts 套件，編出「載入成功、查詢攏落空」的外掛，閣被 sudo 裝入系統。
+    if ! git clone --depth 1 "$PREDICT_SOURCE_URL" "$work/librime-predict"; then
+        echo -e "  ${YELLOW}[提示]${NC} 下載 librime-predict 原始碼無成功"
+        rm -rf "$work"
+        return 1
+    fi
+    if ! mkdir "$work/darts" || ! curl -fsSL -o "$work/darts/darts.h" "$PREDICT_DARTS_URL" || [ ! -s "$work/darts/darts.h" ]; then
+        echo -e "  ${YELLOW}[提示]${NC} 下載 darts.h 無成功（$PREDICT_DARTS_URL）"
+        rm -rf "$work"
+        return 1
+    fi
+    if ! (
+        cd "$work/librime-predict" &&
+            g++ -shared -fPIC -std=c++17 -O2 -I "$work/darts" -I /usr/include -I src \
+                src/predict_module.cc src/predict_db.cc src/predictor.cc \
+                src/predict_translator.cc src/predict_engine.cc \
+                -L "/usr/lib/$triplet" -lrime -lmarisa -lglog -o librime-predict.so
+    ); then
+        echo -e "  ${YELLOW}[提示]${NC} 編譯 librime-predict 無成功"
+        rm -rf "$work"
+        return 1
+    fi
+    if ! sudo install -D -m 0644 "$work/librime-predict/librime-predict.so" "/usr/lib/$triplet/rime-plugins/librime-predict.so"; then
+        rm -rf "$work"
+        return 1
+    fi
     rm -rf "$work"
-    return $status
 }
 
 installer_ensure_predict() {
