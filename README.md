@@ -11,7 +11,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/soanseng/rime-phah-taibun?style=flat-square&label=release)](https://github.com/soanseng/rime-phah-taibun/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Dict Entries](https://img.shields.io/badge/dict-211K%20entries-green?style=flat-square)](#)
-[![Lua Modules](https://img.shields.io/badge/lua-23%20modules-orange?style=flat-square)](#)
+[![Lua Modules](https://img.shields.io/badge/lua-24%20modules-orange?style=flat-square)](#)
 [![Corpora](https://img.shields.io/badge/corpora-6%20sources-purple?style=flat-square)](#)
 [![Website](https://img.shields.io/badge/web-taigi.anatomind.com-blue?style=flat-square)](https://taigi.anatomind.com/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-lightgrey?style=flat-square)](#安裝)
@@ -223,7 +223,7 @@ python3 -m http.server 8000 --directory docs   # 網站本機預覽
 
 ```
 schema/        Rime 方案（主方案、Telex、主字典、LKK 漢羅規則、輕聲規則、教育部 700 字）
-lua/           Lua 擴充模組（23 個）
+lua/           Lua 擴充模組（24 個）
 opencc/        Emoji 詞語候選資料（rime-emoji）
 rime.lua       Lua 模組註冊（舊版 librime 相容）
 scripts/       資料處理腳本；scripts/thak/ 是網頁工具的資料管線
@@ -364,7 +364,7 @@ tai uan                →  臺灣 / 台灣
 ### 疑難排解
 
 - **找不到「寫台文」方案**：確認系統輸入法已切到 Rime、已重新部署，按 `F4` 查看清單。
-- **候選區沒有讀音註解**：Rime 使用者資料夾的 `lua/` 應有 23 個 `phah_taibun_*.lua`（Lua 擴充模組共 23 個）。
+- **候選區沒有讀音註解**：Rime 使用者資料夾的 `lua/` 應有 24 個 `phah_taibun_*.lua`（Lua 擴充模組共 24 個）。
 - **注音反查 `~` 沒反應**：需要 `bopomofo_tw` 方案（Arch：`rime-bopomofo`＋`rime-terra-pinyin`；Debian/Ubuntu：`librime-data-*`）。
 - **重新安裝**：重新執行安裝指令，不會覆蓋自訂詞庫。
 

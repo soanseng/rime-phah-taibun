@@ -65,12 +65,7 @@ engine:
     - script_translator
     - reverse_lookup_translator
     - table_translator@custom_phrase
-    - lua_translator@*phah_taibun_help
-    - lua_translator@*phah_taibun_date
-    - lua_translator@*phah_taibun_symbols
-    - lua_translator@*phah_taibun_emoji_menu
-    - lua_translator@*phah_taibun_wildcard
-    - lua_translator@*phah_taibun_phrase
+    - lua_translator@*phah_taibun_menus  # 按鍵說明、日期、符號、Emoji 目錄、萬用查字、造詞（合一个，見該檔）
   filters:
     - lua_filter@*phah_taibun_lighttone
     - lua_filter@*phah_taibun_toneless

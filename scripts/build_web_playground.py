@@ -70,7 +70,6 @@ SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + [
 WEB_DROP = {
     "reverse_lookup_translator",
     "table_translator@custom_phrase",
-    "lua_translator@*phah_taibun_emoji_menu",
     "reverse_lookup_filter@phah_taibun_reverse_lookup",
     "lua_filter@*phah_taibun_reverse_format",
     "simplifier@emoji_conversion",
