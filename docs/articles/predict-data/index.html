@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文ê預測詞庫 phah_taibun_predict.db 是用組句搭配表仝一批語料算出來ê。講算法、剪枝、檔案格式，kah一个Debian上會「載入成功、查無半條」ê陷阱。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/predict-data/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文ê預測詞庫 phah_taibun_predict.db 是用組句搭配表仝一批語料算出來ê。講算法、剪枝、檔案格式，kah一个Debian上會「載入成功、查無半條」ê陷阱。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/predict-data/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文ê預測詞庫 phah_taibun_predict.db 是用組句搭配表仝一批語料算出來ê。講算法、剪枝、檔案格式，kah一个Debian上會「載入成功、查無半條」ê陷阱。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/predict-data/",
+  "url": "https://taigi.anatomind.com/articles/predict-data/",
+  "headline": "預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱",
+  "description": "寫台文ê預測詞庫 phah_taibun_predict.db 是用組句搭配表仝一批語料算出來ê。講算法、剪枝、檔案格式，kah一个Debian上會「載入成功、查無半條」ê陷阱。",
+  "datePublished": "2026-12-18",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法",
+    "語料資料"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱",
+        "item": "https://taigi.anatomind.com/articles/predict-data/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱</h1>
+          <p class="art-meta"><time datetime="2026-12-18">2026-12-18</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=語料資料">語料資料</a></p>
+          <p class="lead">寫台文ê預測詞庫 phah_taibun_predict.db 是用組句搭配表仝一批語料算出來ê。講算法、剪枝、檔案格式，kah一个Debian上會「載入成功、查無半條」ê陷阱。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>預測ê資料長按怎</h2>
+<p>librime-predict 是 Rime ê官方外掛。伊ê做法比組句搭配表koh簡單：</p>
+<ul>
+<li>你送出一个詞，外掛提「tsit个詞」去查表。</li>
+<li>表是 <code>詞 → [後一个詞...]</code>，查tio̍h就列做候選。</li>
+<li>空白，無送出歷史ê時，查 <code>$</code>（句頭）。</li>
+</ul>
+<p>查表是<strong>完全仝款tsiah算</strong>（exact match），m̄是看尾字。所以表ê key ài kah你送出ê字一模一樣，Tse就是為啥物ài用字典ê寫法來算。</p>
+<h2>按怎算</h2>
+<p><code>scripts/build_predict.py</code> 用組句搭配表仝一支管線：</p>
+<ol>
+<li><strong>九份語料</strong>：iCorpus、國教院整理文字檔（訓練部分）、教育部台語辭典例句、國校仔課本、900 例句、NMTL、楊允言 2009、白話字文獻館、《讀文章蓋趣味》。台日大辭典、甘字典是非商用，無用。</li>
+<li><strong>對齊koh換寫法</strong>：kah搭配表仝款，漢字kah分詞羅馬字照音節數對齊，換做字典ê寫法。字典拍bē出來ê詞，就拆做單字，拆bē開就斷開。</li>
+<li><strong>算相鄰ê詞</strong>：無標點ê一段做一个 run，run 內底相連ê兩个詞算一擺，頭一个詞算 <code>$</code> ê後一个。</li>
+<li><strong>剪枝</strong>：後一个詞出現bē到 2 擺ê提掉；逐个詞留權重上kuân ê前 8 个。</li>
+<li><strong>寫成 <code>.db</code></strong>：輸出 <code>詞&lt;Tab&gt;後一个詞&lt;Tab&gt;次數</code>，交hōo librime-predict ê <code>build_predict</code> 工具做二進位檔。</li>
+</ol>
+<p>結果是 16,911 个詞、60,758 組、789 KiB。</p>
+<p>國教院 held-out ê句（拍字基準用ê，ID 雜湊十分之一）bē入統計。</p>
+<h3>看幾个實例</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>詞</th>
+<th>排頭前ê後一个詞（括號是次數）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欲</td>
+<td>去（408）、來（286）、予（253）、做（210）、按怎（185）</td>
+</tr>
+<tr>
+<td>去</td>
+<td>做（414）、看（316）、予（262）、到（212）、矣（212）</td>
+</tr>
+<tr>
+<td>恁</td>
+<td>的（109）、厝（62）、著（60）、是（48）、兜（44）</td>
+</tr>
+</tbody>
+</table></div>
+<p>看就知影，tse是「語料內底定定做伙出現」，m̄是句法分析。</p>
+<h2>一个陷阱：Debian ê darts</h2>
+<p><code>.db</code> 是 mmap 二進位檔，內底有兩樣物件：</p>
+<ul>
+<li>一个 <strong>Darts 雙陣列</strong>，key（詞）對應到候選ê位置。</li>
+<li>一个 <strong>marisa 字串表</strong>，囥候選ê字。</li>
+</ul>
+<p>問題tī雙陣列。Rime 家己附ê <code>darts.h</code> 是 <strong>darts-clone</strong>，每个 unit 4 bytes。Debian／Ubuntu ê <code>darts</code> 套件裝tī <code>/usr/include/darts.h</code> ê，是另外一套原版 Darts，每个 unit 8 bytes。兩套類別名kah方法仝款，所以程式碼對佗一份攏編會過。</p>
+<p>檔案內底記ê大小是 unit 數，載入ê時陣m̄驗。結果是：用Debian ê darts 編出來ê外掛，載入 <code>predict.db</code> 「成功」，逐擺查詢攏落空，無半句錯誤訊息。</p>
+<p>這个陷阱是 kenspc 做華語預測詞庫ê時發現ê，Debian 13 上ê實測報告tī <a href="https://github.com/orgs/rime/discussions/2174">rime/home 討論串 #2174</a>。</p>
+<p>阮ê做法：</p>
+<ul>
+<li>寫台文ê <code>.db</code> 是用 darts-clone ê標頭建--ê，kah官方發行版仝格式。</li>
+<li>Linux 安裝腳本tī Debian／Ubuntu 家己編外掛ê時，<strong>共 Rime ê <code>darts.h</code> 排tī <code>/usr/include</code> 頭前</strong>（<code>-I ../darts -I /usr/include</code>），避開 Debian ê darts 套件。安裝腳本ê測試mā有check tsit个順序。</li>
+</ul>
+<h2>另外一个陷阱：Enter</h2>
+<p>librime-predict 預設，預測選單開著ê時，Enter 送出頭一个預測。寫台文ê拍法是：拍好一个詞，隨手按 Enter 換行，結果插一个無想beh ê字。</p>
+<p>阮用真引擎量著tsit件代誌：送出「台灣」，開預測，按 Enter，commit 出來是「人」。</p>
+<p>改法是tī <code>phah_taibun_input.lua</code>：偵測到選單是預測（segment 有 <code>prediction</code> tag）koh無輸入，就kā預測收起來，Enter 交予應用程式。</p>
+<p>收起來ê方式mā有講究。若直接 <code>context:clear()</code>，predictor ē看tio̍h「剛才送出--過ê詞」koh預測一擺，Enter 就koh送出頭一个。改做程式送一个 Escape，predictor 家己ê Escape 處理ē記「Tse是刪除」，就bē koh預測。</p>
+<h2>網頁版：引擎kah前端攏愛改</h2>
+<p>網頁試拍用ê引擎是 My RIME（wasm）。伊本底無 librime-predict，所以阮重新編譯，加兩項：</p>
+<ul>
+<li><code>librime-predict</code> 編入 wasm。</li>
+<li>My RIME ê <code>api.cpp</code> 干焦tī「有預編輯字串」ê時才回報候選。預測選單無預編輯，所以愛改做「有候選就回報」。</li>
+</ul>
+<p>前端（<code>docs/try/index.html</code>）mā愛知影：預測選單ê選字鍵無作用，改做空白送出頭一个、點選別个。</p>
+<h2>猶未做ê</h2>
+<ul>
+<li><strong>無學習</strong>：<code>.db</code> 是固定ê，你選過啥物預測，bē影響後擺ê排序。</li>
+<li><strong>看一个詞</strong>：預測干焦看頭前彼个詞，無看前兩个。</li>
+<li><strong>語料有偏</strong>：語料有真濟教會文獻kah文學作品，預測有這種色水。</li>
+</ul>
+<h2>參考</h2>
+<ul>
+<li>librime-predict：<a href="https://github.com/rime/librime-predict">https://github.com/rime/librime-predict</a></li>
+<li>組句搭配表：<a href="/articles/octagram/">有伊kah無伊差tī佗</a></li>
+<li>國教院語料引用：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications。原始檔照申請條款無公開，專案kan-na出貨統計結果。</li>
+</ul>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../predict-install/">預測功能安裝：Windows、macOS、Linux、Android kah 網頁</a><span class="art-more-date">2026-12-18</span></li><li><a href="../predict/">預測下一个詞：拍好一个詞，輸入法kā你提示後一个</a><span class="art-more-date">2026-12-18</span></li><li><a href="../taigi-ime-guide/">台語輸入法按怎揀：電腦、手機、Rime kah 其他選擇</a><span class="art-more-date">2026-12-18</span></li><li><a href="../install-desktop/">電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟</a><span class="art-more-date">2026-12-18</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../manual/">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

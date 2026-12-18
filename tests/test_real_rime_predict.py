@@ -18,7 +18,8 @@ from tests.test_real_rime import ROOT, _build_and_run, _find_runtime
 
 pytestmark = pytest.mark.real_rime
 
-TINY_PREDICT = "台灣\t人\t9\n台灣\t的\t5\n$\t我\t3\n"
+# 後壁有雙字詞 (教會): 長詞優先 filter 若重排,order 就會走精
+TINY_PREDICT = "台灣\t人\t9\n台灣\t的\t8\n台灣\t是\t7\n台灣\t會\t6\n台灣\t教會\t5\n台灣\t文學\t4\n$\t我\t3\n"
 
 
 def _tool() -> str | None:
@@ -55,7 +56,8 @@ def test_shipped_predict_db_has_the_format_the_plugin_checks():
 
 def test_committing_a_word_lists_its_followers_heaviest_first(predict_states):
     assert predict_states["predict_commit_word"]["commit"] == "台灣"
-    assert _texts(predict_states["predict_after_word"]) == ["人", "的"]
+    # librime-predict 的 predict_translator 會多出一个 (max_candidates 5 → 6 个)
+    assert _texts(predict_states["predict_after_word"]) == ["人", "的", "是", "會", "教會", "文學"]
 
 
 def test_picking_a_prediction_commits_it_and_does_not_chain(predict_states):
@@ -68,6 +70,18 @@ def test_typing_over_an_open_prediction_menu_composes_normally(predict_states):
     state = predict_states["predict_then_type"]
     assert state["preedit"] == "li"
     assert state["count"] > 0
+
+
+def test_return_dismisses_the_prediction_menu_instead_of_accepting_it(predict_states):
+    """拍完詞 Enter 是換行: 預測選單收起來, 袂插入頭一个預測 (librime-predict 預設會)。"""
+    assert predict_states["predict_key_return_commit"]["commit"] == ""
+    assert predict_states["predict_key_return"]["count"] == 0
+
+
+def test_escape_and_backspace_dismiss_the_prediction_menu(predict_states):
+    for key in ("escape", "backspace"):
+        assert predict_states[f"predict_key_{key}_commit"]["commit"] == "", key
+        assert predict_states[f"predict_key_{key}"]["count"] == 0, key
 
 
 def test_prediction_switch_off_shows_no_followers(predict_states):

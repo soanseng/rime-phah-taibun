@@ -246,8 +246,12 @@ function render(r) {
   const b = document.createElement('span'); b.textContent = r.body || '';
   const t = document.createElement('span'); t.textContent = r.tail || '';
   els.preedit.replaceChildren(h, b, t);
-  els.mode.textContent = '候選';
-  els.tip.textContent = `空白鍵送出反白，候選頭前的鍵（${keys[0]} ${keys[1]}…）揀別个`;
+  // 無預編輯字串 = 送出詞了後的「預測下一个詞」選單（librime-predict）：選字鍵無作用
+  const predicting = !r.head && !r.body && !r.tail;
+  els.mode.textContent = predicting ? '預測' : '候選';
+  els.tip.textContent = predicting
+    ? '空白鍵送出頭一个，點選別个；Esc 收起來，繼續拍字照常'
+    : `空白鍵送出反白，候選頭前的鍵（${keys[0]} ${keys[1]}…）揀別个`;
   const page = r.page ?? 0;
   els.pgno.textContent = `第 ${page + 1} 頁`;
   els.prev.disabled = page === 0;
@@ -257,7 +261,7 @@ function render(r) {
     const el = document.createElement('div');
     el.className = 'cand' + (i === r.highlighted ? ' hl' : '');
     const k = document.createElement('span'); k.className = 'k';
-    k.textContent = keys[i] ?? '';
+    k.textContent = predicting ? '' : (keys[i] ?? '');
     const tx = document.createElement('span'); tx.className = 't'; tx.textContent = c.text;
     el.append(k, tx);
     if (c.comment) {

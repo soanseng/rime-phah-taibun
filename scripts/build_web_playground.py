@@ -64,6 +64,7 @@ SCHEMA_FILES = [f"{s}.schema.yaml" for s in SCHEMAS] + [
     "lighttone_rules.json",
     "moe700.yaml",
     "homograph_hints.txt",
+    "phah_taibun_predict.db",  # 預測下一个詞 (librime-predict); 網頁引擎愛有 predict 外掛 (packaging/web-engine)
 ]
 # 網頁版無資料的元件: 注音反查(terra_pinyin)、emoji(opencc)、造詞(使用者 custom_phrase)
 WEB_DROP = {

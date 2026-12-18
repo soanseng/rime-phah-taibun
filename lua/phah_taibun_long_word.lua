@@ -19,6 +19,14 @@ function M.func(input, env)
     local count = env.lw_count or 2
     local idx = env.lw_idx or 4
     for cand in input:iter() do
+        if cand.type == "prediction" then
+            -- 預測下一个詞 (librime-predict) 的選單已經照詞頻排好，毋是組句候選，毋通重排
+            yield(cand)
+            for rest in input:iter() do
+                yield(rest)
+            end
+            return
+        end
         local leng = utf8.len(cand.text)
         if first_len < 1 then
             first_len = leng

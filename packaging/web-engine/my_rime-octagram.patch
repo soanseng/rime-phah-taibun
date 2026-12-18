@@ -2,13 +2,18 @@ diff --git a/scripts/build_lib.ts b/scripts/build_lib.ts
 index 840f50b..f828308 100644
 --- a/scripts/build_lib.ts
 +++ b/scripts/build_lib.ts
-@@ -154,6 +154,11 @@ function buildLibrime () {
+@@ -154,6 +154,16 @@ function buildLibrime () {
      symlinkSync('../../librime-lua', luaPluginLink, 'dir')
    }
  
 +  const octagramPluginLink = 'librime/plugins/octagram'
 +  if (!existsSync(octagramPluginLink)) {
 +    symlinkSync('../../librime-octagram', octagramPluginLink, 'dir')
++  }
++
++  const predictPluginLink = 'librime/plugins/predict'
++  if (!existsSync(predictPluginLink)) {
++    symlinkSync('../../librime-predict', predictPluginLink, 'dir')
 +  }
 +
    const luaParent = 'librime-lua/thirdparty'

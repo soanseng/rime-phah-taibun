@@ -284,6 +284,18 @@ int main(int argc, char* argv[]) {
     api->simulate_key_sequence(session, "li");
     print_state(api, session, "predict_then_type");
     api->clear_composition(session);
+    // 預測選單開著: Return／Escape／BackSpace 的行為 (Return 會送出預測的頭一个?)
+    for (const auto& probe : {std::pair<const char*, int>{"return", 0xFF0D}, {"escape", 0xFF1B}, {"backspace", 0xFF08}}) {
+      api->clear_composition(session);
+      drain_commit(api, session);
+      api->simulate_key_sequence(session, "tai-uan");
+      select_candidate_by_text(api, session, "台灣");
+      drain_commit(api, session);
+      api->process_key(session, probe.second, 0);
+      print_commit(api, session, (std::string("predict_key_") + probe.first + "_commit").c_str());
+      print_state(api, session, (std::string("predict_key_") + probe.first).c_str());
+    }
+    api->clear_composition(session);
     // 關閉預測: 送出了後無預測選單
     api->set_option(session, "prediction", false);
     drain_commit(api, session);

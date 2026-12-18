@@ -1,5 +1,5 @@
 {
- "version": "abb3af5a6407c8b8",
+ "version": "7cc69f72676efd89",
  "dir": "pack",
  "files": [
   "default.yaml",
@@ -33,6 +33,7 @@
   "phah_taibun.gram",
   "phah_taibun.schema.yaml",
   "phah_taibun.wordlist",
+  "phah_taibun_predict.db",
   "phah_taibun_telex.custom.yaml",
   "phah_taibun_telex.schema.yaml"
  ]

@@ -95,6 +95,15 @@ cd rime-phah-taibun
 
 無外掛輸入法照常會使，干焦組句無看前後文。fcitx5 使用者裝好了後愛重開 fcitx5（`fcitx5 -r -d`）抑是重新登入。
 
+「預測下一个詞」（[用法](#預測下一个詞)）另外需要 librime-predict 外掛。Windows（小狼毫）、macOS（鼠鬚管）、Android（Trime）內建。Linux 揣無ê時，安裝腳本仝款ē問：
+
+| 發行版 | 安裝腳本執行的指令 |
+|---|---|
+| Fedora | `sudo dnf install -y librime-predict` |
+| Alpine | `sudo apk add librime-plugin-predict` |
+| Arch、Manjaro | `sudo pacman -S --needed librime`（官方 librime 已內建） |
+| Debian、Ubuntu、Linux Mint | 無打包；腳本先裝編譯工具，koh用 librime ê `darts.h` 家己編（[步驟](/articles/predict-install/ ':ignore :target=_self')） |
+
 ### 更新寫台文
 
 - **Windows 安裝包**：到 [GitHub Releases](https://github.com/soanseng/rime-phah-taibun/releases) 下載最新版 `PhahTaiBunSetup.exe` 覆蓋安裝。
@@ -433,6 +442,23 @@ Ctrl+Enter → 送出原始輸入（不組字）
 - **方向鍵**：`←`/`→` 逐字移動游標、`Shift+←`/`Shift+→` 跳音節，移到哪候選就顯示到哪。
 - **全羅整句**：全羅模式確認整句時，輸出會依詞典分詞加詞界空白——詞內連字號、詞間空白，例如 `Sī-án-tsuánn lâng thè-tsiú liáu-āu`。
 - **為什麼變準了**：字典權重加入 iCorpus 平行語料的（漢字,讀音）詞身份詞頻，同音異詞（人/膿、代誌/事志）改按真實語料用法排序；聲調省略改用弱拼式邊，連打時帶調路徑優先。
+
+### 預測下一个詞
+
+選好一个詞送出了後，候選區會列出語料內底 tiānn-tiānn 接tī後壁ê詞（親像送出「台灣」，出現「的、人、教會、是、文學」）。Tse需要 librime-predict 外掛，無外掛輸入法照常ē使，kan-na無預測。
+
+| 按鍵 | 效果 |
+|---|---|
+| `Space` | 送出頭一个預測 |
+| 滑鼠／手指點 | 送出彼个預測 |
+| `Esc`、`BackSpace` | 收起來 |
+| `Enter` | 收起來，koh換行（m̄ ē送出預測） |
+| 繼續拍字 | 預測消失，照常拍字 |
+
+- **一擺kan-na預測一擺**：選tio̍h預測ê詞了後，m̄ ē koh連suà預測。
+- **開關**：預設開。`F4` 開切換選單，揀「關閉預測」就停。
+- **Kan-na看頭前一个詞**：無學習，你選過siánn-mih，m̄ ē影響排序。
+- **詳細**：[預測下一个詞](/articles/predict/ ':ignore :target=_self')、[預測功能安裝](/articles/predict-install/ ':ignore :target=_self')。
 
 
 ---
@@ -1264,7 +1290,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | **Telex 調鍵** | 有（獨立方案） | 有（桌機） |
 | **漢羅輸出** | 依 LKK 用字規範自動決定哪些詞用羅馬字 | 照辭典寫法（含部分漢羅詞）；可選「羅馬字也當候選」（漢羅濫），由使用者自己挑；可輸出「漢字 (羅馬字)」括號注音 |
 | **華語反查** | **有**（注音打華語 → 轉台語候選） | 無 |
-| **下一詞預測** | 無（組句時用搭配表看前後文） | 有（手機版） |
+| **下一詞預測** | 有（選好一个詞後列出後一个詞，需 librime-predict 外掛；組句時另外用搭配表看前後文） | 有（手機版） |
 | **自訂詞與學習** | Rime 使用者詞庫，只學選過的詞；`;` 造詞 | 自訂詞庫（可匯入 CSV）、學習選詞，可匯出備份檔 |
 | **Emoji** | 詞語附加候選＋分類瀏覽 | 手機版表情面板 |
 | **自己改功能** | 可改 YAML 設定、寫 Lua 模組 | 需改原始碼重新編譯 |

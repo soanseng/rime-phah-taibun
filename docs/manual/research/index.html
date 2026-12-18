@@ -124,7 +124,7 @@
           <p class="lead">寫台文使用的資料來源與研究：ChhoeTaigi、教育部辭典、語料庫詞頻、LKK 用字規範與授權標示。</p>
           <nav class="art-filters" aria-label="使用說明目錄"><a class="art-filter" href="../quickstart-card/">寫台文快速上手小卡</a><a class="art-filter" href="../user-guide/">寫台文 Siá Tâi-bûn 使用說明</a><a class="art-filter" href="../packaged-installers/">Windows 安裝包</a><a class="art-filter" href="../android/">Android 部署（同文 / fcitx5-android）</a><a class="art-filter" href="../tools/">網頁工具：轉換、寫作檢查、詞彙、文法、檢定練習</a><a class="art-filter" href="../tts/">台語發音・語音合成：共台語文字唸出來</a><a class="art-filter" href="../agent/">AI agent 台文檢查（taigi-check）</a><a class="art-filter" href="../research/" aria-current="true">研究與資料來源</a></nav>
           <p>互動版（含搜尋）：<a href="../../guide.html#/research">在使用說明頁開啟</a></p>
-          <nav class="manual-toc" aria-label="本頁目錄"><h2>本頁目錄</h2><ol><li><a href="#統計數字怎麼來的">統計數字怎麼來的</a></li><li><a href="#建置流程">建置流程</a></li><li><a href="#楊允言老師的字詞頻研究">楊允言老師的字詞頻研究</a></li><li><a href="#國教院-tat_moe-整理文字檔">國教院 TAT_MOE 整理文字檔</a></li><li><a href="#組句搭配表（octagram）">組句搭配表（octagram）</a></li><li><a href="#設計細節">設計細節</a></li><li><a href="#外部資源（21-個）">外部資源（21 個）</a></li></ol></nav>
+          <nav class="manual-toc" aria-label="本頁目錄"><h2>本頁目錄</h2><ol><li><a href="#統計數字怎麼來的">統計數字怎麼來的</a></li><li><a href="#建置流程">建置流程</a></li><li><a href="#楊允言老師的字詞頻研究">楊允言老師的字詞頻研究</a></li><li><a href="#國教院-tat_moe-整理文字檔">國教院 TAT_MOE 整理文字檔</a></li><li><a href="#組句搭配表（octagram）">組句搭配表（octagram）</a></li><li><a href="#預測下一个詞（predict）">預測下一个詞（predict）</a></li><li><a href="#設計細節">設計細節</a></li><li><a href="#外部資源（21-個）">外部資源（21 個）</a></li></ol></nav>
         </header>
         <div class="prose container art-narrow">
 <p>寫台文不是只手寫一份 Rime 字典。這頁記錄 landing page「數字看寫台文」背後的完整故事：統計怎麼算、資料怎麼來、建置流程長什麼樣。</p>
@@ -216,6 +216,16 @@
 <p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、出現 2 擺以上才收（約 3.6 MB）、同音詞比 3 个、句尾證據較重（<code>rear_penalty: -8</code>）。這个設定佇開發集 150 句試算約 29%（桌面版仝款 150 句約 36%），換著較細的下載量。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
 <p>會變的地方（使用者 2026-12-16 接受）：組句照搭配表揀，偌濟拍法的第一候選會變。例：<code>to-an-ne</code> 變做「都按呢」（毋是「就按呢」）；<code>tse1-si7-siann2-mih8</code> 組句出「這是甚物」——搭配表照字面算，甚物 sím-mih 的次數嘛算入去。</p>
 <p>搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu <code>librime-plugin-octagram</code>、Fedora <code>librime-octagram</code>、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。</p>
+<h2 id="預測下一个詞（predict）">預測下一个詞（predict）</h2>
+<p>選好一个詞送出了後，候選區列出後一个詞。用 Rime 官方ê <a href="https://github.com/rime/librime-predict">librime-predict</a> 外掛，加一張「詞 → 後一个詞」ê表（<code>phah_taibun_predict.db</code>）。</p>
+<p>表用kah組句搭配表仝一批語料（<code>scripts/build_predict.py</code> 共用 <code>build_grammar.py</code> ê對齊kah寫法轉換）：相連ê兩个詞算一擺，run ê頭一个詞算句頭 <code>$</code>；出現無到 2 擺ê剪掉，逐个詞留前 8 个。結果 16,911 个詞、60,758 組、789 KiB。國教院 held-out 句無入統計。</p>
+<p>國教院 held-out 句ê相鄰詞對（15,906 組）：頭一个預測tio̍h 7.8%，前 3 个 14.2%，前 5 个 17.8%。</p>
+<p>兩个陷阱（細節見文章<a href="/articles/predict-data/">預測詞庫按怎做</a>）：</p>
+<ul>
+<li><strong>darts 實作</strong>：Debian／Ubuntu ê <code>darts</code> 套件是原版 Darts（8 bytes/unit），用伊編ê外掛讀bē tio̍h darts-clone（4 bytes/unit）做ê <code>.db</code>——載入成功，查詢lóng揣無。安裝腳本編外掛ê時，kā librime 家己ê <code>darts.h</code> 排tī系統標頭頭前。</li>
+<li><strong>Enter</strong>：librime-predict 預設 Enter 送出頭一个預測；寫台文改做收起預測、Enter 交hōo應用程式（<code>phah_taibun_input.lua</code>）。</li>
+</ul>
+<p>需要 librime-predict 外掛：小狼毫、鼠鬚管、Android（Trime）內建；網頁試拍ê引擎（My RIME）有另外編入，做法tī <code>packaging/web-engine/</code>。</p>
 <h2 id="設計細節">設計細節</h2>
 <p>這些是首頁「設計細節精選」三條的完整版：</p>
 <ul>
@@ -240,7 +250,8 @@
 </ul>
 <h3 id="教育部官方資料">教育部官方資料</h3>
 <ul>
-<li><a href="https://stti.moe.edu.tw/">學科術語臺灣台語對譯（STTI）</a>：8 大領域學科術語的台語對譯（5,500+ 詞條），只取臺灣台語欄。官方計畫說明「提供一般大眾參考運用」，依其要求標示來源；站點版權標示為 All rights reserved。</li>
+<li><a href="https://stti.moe.edu.tw/">學科術語臺灣台語對譯（STTI）</a>：8 大領域學科術語的台語對譯（5,500+ 詞條），只取臺灣台語欄。依教育部<a href="https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi">網站資料開放宣告</a>：無償、非專屬、可再授權，得重製、改作、編輯、公開傳輸，須註明出處，不得惡意變更原資訊；頁尾另有 All rights reserved 字樣，以開放宣告為準。</li>
+<li><a href="https://www.taigitv.org.tw/taigi-words">公視台語台《台語新詞辭庫》</a>：專家學者討論新興詞彙的台語講法，約 2,100 條；文字內容以 CC BY 4.0 授權，標示來源（公視台語台）。只用來驗證 Emoji 詞表的詞目，不收進主字典。</li>
 <li><a href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html">以本土語言標注臺灣地名</a>：第 1 階段鐵路／捷運／高鐵／台灣好行站名清單＋第 2 階段行政區、聚落、自然實體、公共設施、街道（9,000+ 詞條），創用 CC 姓名標示 3.0 臺灣。僅取臺灣台語欄；第一優勢腔為主要讀音（權重 700），第二優勢腔為替讀（650）。</li>
 </ul>
 <h3 id="語料與詞頻">語料與詞頻</h3>

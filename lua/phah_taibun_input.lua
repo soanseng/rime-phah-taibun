@@ -219,6 +219,19 @@ function M.func(key, env)
 
   local repr = key:repr()
 
+  -- 預測選單 (librime-predict) 開著: Return 是「這句拍好，換行」，毋是「接受預測的頭一个」
+  -- (librime-predict 預設 Return 會送出頭一个預測，拍完詞閣 Enter 就插一个袂記得的字)。
+  -- 共預測選單收起來，Return 交予應用程式。空白鍵猶原是接受頭一个預測。
+  -- 用 Escape 收：predictor 家己的 Escape 處理會記「剛才是刪除」，袂隨閣預測一擺
+  -- （直接 context:clear() 會觸發重新預測，Return 就又送出頭一个）。
+  if repr == "Return" and (context.input or "") == "" and context:is_composing() then
+    local segment = context.composition:back()
+    if segment and segment:has_tag("prediction") then
+      env.engine:process_key(KeyEvent("Escape"))
+      return 2  -- kNoop
+    end
+  end
+
   -- ============================================================
   -- Ctrl+Shift+P/L/M: toggle output switches while composing
   -- (when idle the keys stay with the application; use F4 then)

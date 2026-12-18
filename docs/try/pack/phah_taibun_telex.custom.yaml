@@ -1,6 +1,7 @@
 # 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細
 patch:
   engine/translators:
+  - predict_translator
   - echo_translator
   - punct_translator
   - script_translator

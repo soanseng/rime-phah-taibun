@@ -73,6 +73,21 @@
 
 搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu `librime-plugin-octagram`、Fedora `librime-octagram`、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。
 
+## 預測下一个詞（predict）
+
+選好一个詞送出了後，候選區列出後一个詞。用 Rime 官方ê [librime-predict](https://github.com/rime/librime-predict) 外掛，加一張「詞 → 後一个詞」ê表（`phah_taibun_predict.db`）。
+
+表用kah組句搭配表仝一批語料（`scripts/build_predict.py` 共用 `build_grammar.py` ê對齊kah寫法轉換）：相連ê兩个詞算一擺，run ê頭一个詞算句頭 `$`；出現無到 2 擺ê剪掉，逐个詞留前 8 个。結果 16,911 个詞、60,758 組、789 KiB。國教院 held-out 句無入統計。
+
+國教院 held-out 句ê相鄰詞對（15,906 組）：頭一个預測tio̍h 7.8%，前 3 个 14.2%，前 5 个 17.8%。
+
+兩个陷阱（細節見文章[預測詞庫按怎做](/articles/predict-data/ ':ignore :target=_self')）：
+
+- **darts 實作**：Debian／Ubuntu ê `darts` 套件是原版 Darts（8 bytes/unit），用伊編ê外掛讀bē tio̍h darts-clone（4 bytes/unit）做ê `.db`——載入成功，查詢lóng揣無。安裝腳本編外掛ê時，kā librime 家己ê `darts.h` 排tī系統標頭頭前。
+- **Enter**：librime-predict 預設 Enter 送出頭一个預測；寫台文改做收起預測、Enter 交hōo應用程式（`phah_taibun_input.lua`）。
+
+需要 librime-predict 外掛：小狼毫、鼠鬚管、Android（Trime）內建；網頁試拍ê引擎（My RIME）有另外編入，做法tī `packaging/web-engine/`。
+
 ## 設計細節
 
 這些是首頁「設計細節精選」三條的完整版：

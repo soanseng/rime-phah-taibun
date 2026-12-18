@@ -236,6 +236,33 @@ cd rime-phah-taibun
 </tbody>
 </table></div>
 <p>無外掛輸入法照常會使，干焦組句無看前後文。fcitx5 使用者裝好了後愛重開 fcitx5（<code>fcitx5 -r -d</code>）抑是重新登入。</p>
+<p>「預測下一个詞」（<a href="#預測下一个詞">用法</a>）另外需要 librime-predict 外掛。Windows（小狼毫）、macOS（鼠鬚管）、Android（Trime）內建。Linux 揣無ê時，安裝腳本仝款ē問：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>發行版</th>
+<th>安裝腳本執行的指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fedora</td>
+<td><code>sudo dnf install -y librime-predict</code></td>
+</tr>
+<tr>
+<td>Alpine</td>
+<td><code>sudo apk add librime-plugin-predict</code></td>
+</tr>
+<tr>
+<td>Arch、Manjaro</td>
+<td><code>sudo pacman -S --needed librime</code>（官方 librime 已內建）</td>
+</tr>
+<tr>
+<td>Debian、Ubuntu、Linux Mint</td>
+<td>無打包；腳本先裝編譯工具，koh用 librime ê <code>darts.h</code> 家己編（<a href="/articles/predict-install/">步驟</a>）</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="更新寫台文">更新寫台文</h3>
 <ul>
 <li><strong>Windows 安裝包</strong>：到 <a href="https://github.com/soanseng/rime-phah-taibun/releases">GitHub Releases</a> 下載最新版 <code>PhahTaiBunSetup.exe</code> 覆蓋安裝。</li>
@@ -762,6 +789,44 @@ Ctrl+Enter → 送出原始輸入（不組字）
 <li><strong>方向鍵</strong>：<code>←</code>/<code>→</code> 逐字移動游標、<code>Shift+←</code>/<code>Shift+→</code> 跳音節，移到哪候選就顯示到哪。</li>
 <li><strong>全羅整句</strong>：全羅模式確認整句時，輸出會依詞典分詞加詞界空白——詞內連字號、詞間空白，例如 <code>Sī-án-tsuánn lâng thè-tsiú liáu-āu</code>。</li>
 <li><strong>為什麼變準了</strong>：字典權重加入 iCorpus 平行語料的（漢字,讀音）詞身份詞頻，同音異詞（人/膿、代誌/事志）改按真實語料用法排序；聲調省略改用弱拼式邊，連打時帶調路徑優先。</li>
+</ul>
+<h3 id="預測下一个詞">預測下一个詞</h3>
+<p>選好一个詞送出了後，候選區會列出語料內底 tiānn-tiānn 接tī後壁ê詞（親像送出「台灣」，出現「的、人、教會、是、文學」）。Tse需要 librime-predict 外掛，無外掛輸入法照常ē使，kan-na無預測。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>按鍵</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space</code></td>
+<td>送出頭一个預測</td>
+</tr>
+<tr>
+<td>滑鼠／手指點</td>
+<td>送出彼个預測</td>
+</tr>
+<tr>
+<td><code>Esc</code>、<code>BackSpace</code></td>
+<td>收起來</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>收起來，koh換行（m̄ ē送出預測）</td>
+</tr>
+<tr>
+<td>繼續拍字</td>
+<td>預測消失，照常拍字</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>一擺kan-na預測一擺</strong>：選tio̍h預測ê詞了後，m̄ ē koh連suà預測。</li>
+<li><strong>開關</strong>：預設開。<code>F4</code> 開切換選單，揀「關閉預測」就停。</li>
+<li><strong>Kan-na看頭前一个詞</strong>：無學習，你選過siánn-mih，m̄ ē影響排序。</li>
+<li><strong>詳細</strong>：<a href="/articles/predict/">預測下一个詞</a>、<a href="/articles/predict-install/">預測功能安裝</a>。</li>
 </ul>
 <hr />
 <h2 id="三、輸出模式">三、輸出模式</h2>
@@ -1597,7 +1662,7 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 <p>漢羅／全漢模式下，直接按標點鍵即可輸入全形標點；全羅模式維持半形，適合羅馬字書寫。既有 <code>`</code> 符號清單仍可照常使用。</p>
 <p class="fig"><a href="/assets/img/guide/punct.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/punct.svg" alt="全形標點動畫：漢羅模式打 gua-beh-khi 按逗號送出我欲去，；Ctrl 加逗號臨時半形；全羅模式送出 Guá-beh-khì, 半形，Ctrl 加句點才是全形句號" /></a></p>
 <p>組字中按標點：整句先送出，再補上標點；沒有在組字時，標點直接輸出。<code>Ctrl+標點</code> 臨時翻轉寬度（漢羅預設全形、全羅預設半形）。</p>
-<p><strong>打台語詞，後面附加 Emoji：</strong> 台語詞也有對應的 Emoji，不只華語詞。例如 <code>gin-a</code> 的「囡仔」後面有 👶，<code>loh-hoo</code> 的「落雨」有 🌧️，<code>ji̍t-thâu</code> 的「日頭」有 ☀️，<code>tshù</code> 的「厝」有 🏠，<code>gue̍h-niû</code> 的「月娘」有 🌙。這些台語詞是人工審核過的（約 700 組，涵蓋人、親屬、動物、食物、台灣小吃、天氣、家居、交通地方、職業、運動休閒、情緒與表情、身體健康、錢、節慶、學校與文具、時間方位、動作與性質（冷、媠、懶屍、成功、歹勢……）、問候與常用語（食飽未、免驚、做伙、恭喜發財、新年快樂、身體部位與家電用品（跤、尻川、洗衫機、眠床……）），持續增加），詞目來自教育部《臺灣台語常用詞辭典》，並逐一用國家教育研究院公開查詢的盧廣誠《華台對照詞典》查證（只拿來核對，沒有收錄或轉載該詞典的內容，其版權屬原作者）。想補詞：在 <code>scripts/taigi_emoji.tsv</code> 加一行再重跑 <code>scripts/build_taigi_emoji.py</code>。</p>
+<p><strong>打台語詞，後面附加 Emoji：</strong> 台語詞也有對應的 Emoji，不只華語詞。例如 <code>gin-a</code> 的「囡仔」後面有 👶，<code>loh-hoo</code> 的「落雨」有 🌧️，<code>ji̍t-thâu</code> 的「日頭」有 ☀️，<code>tshù</code> 的「厝」有 🏠，<code>gue̍h-niû</code> 的「月娘」有 🌙。這些台語詞是人工審核過的（約 1340 組，涵蓋人、親屬、動物、食物、台灣小吃、天氣、家居、交通地方、職業、運動休閒、情緒與表情、身體健康、錢、節慶、學校與文具、時間（昨昏、下晡、暗時、春天……）與數字、顏色形狀、宗教民俗、玩具、蔬菜海產、運動（棒球、泳式、體操）、電腦用語、美妝、科學與學科術語（顯微鏡、電球、羅經、化石、跙流籠……）、方位、動作與性質（冷、媠、懶屍、成功、歹勢……）、問候與常用語（食飽未、免驚、做伙、恭喜發財、新年快樂、身體部位與家電用品（跤、尻川、洗衫機、眠床……）），持續增加），詞目來自教育部《臺灣台語常用詞辭典》，並逐一用國家教育研究院公開查詢的盧廣誠《華台對照詞典》查證（只拿來核對，沒有收錄或轉載該詞典的內容，其版權屬原作者）。想補詞：在 <code>scripts/taigi_emoji.tsv</code> 加一行再重跑 <code>scripts/build_taigi_emoji.py</code>。</p>
 <p><strong>直接打詞找台灣旗 🇹🇼（已由真 Rime 驗證）：</strong></p>
 <p class="fig"><a href="/assets/img/guide/emoji-word.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/emoji-word.svg" alt="Emoji 動畫：打 tai5-uan5，候選有台灣、臺員、臺灣，第四個是旗幟 Emoji，按 f 送出" /></a></p>
 <ol>
@@ -2004,7 +2069,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 </tr>
 <tr>
 <td><strong>下一詞預測</strong></td>
-<td>無（組句時用搭配表看前後文）</td>
+<td>有（選好一个詞後列出後一个詞，需 librime-predict 外掛；組句時另外用搭配表看前後文）</td>
 <td>有（手機版）</td>
 </tr>
 <tr>

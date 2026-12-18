@@ -518,8 +518,12 @@ function render(r) {
   preedit.replaceChildren(h, b, t);
 
   const keys = SCHEMES[scheme].selectKeys;
-  $('panel-mode').textContent = '候選';
-  $('panel-tip').innerHTML = `<kbd>空白</kbd> 送出反白，候選頭前的鍵（<kbd>${keys[0]}</kbd><kbd>${keys[1]}</kbd>…）揀別个`;
+  // 無預編輯字串 = 送出詞了後的「預測下一个詞」選單（librime-predict）：選字鍵無作用，空白送出頭一个、點選別个
+  const predicting = !r.head && !r.body && !r.tail;
+  $('panel-mode').textContent = predicting ? '預測' : '候選';
+  $('panel-tip').innerHTML = predicting
+    ? '<kbd>空白</kbd> 送出頭一个，點選別个；<kbd>Enter</kbd> 抑是繼續拍字就收起來'
+    : `<kbd>空白</kbd> 送出反白，候選頭前的鍵（<kbd>${keys[0]}</kbd><kbd>${keys[1]}</kbd>…）揀別个`;
   const page = r.page ?? 0;
   $('pg-no').textContent = `第 ${page + 1} 頁`;
   $('pg-prev').disabled = page === 0;
@@ -534,7 +538,7 @@ function render(r) {
     el.setAttribute('aria-selected', String(i === r.highlighted));
     const k = document.createElement('span'); k.className = 'k';
     // 逐个候選攏標伊的揀字鍵（隨時有效）
-    k.textContent = keys[i] ?? '';
+    k.textContent = predicting ? '' : (keys[i] ?? '');
     const t2 = document.createElement('span'); t2.className = 't'; t2.textContent = c.text;
     el.append(k, t2);
     if (c.comment) { const cc = document.createElement('span'); cc.className = 'c'; cc.textContent = c.comment.trim(); el.append(cc); }

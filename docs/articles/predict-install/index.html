@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>預測功能安裝：Windows、macOS、Linux、Android kah 網頁｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="預測下一个詞愛 librime-predict 外掛。Windows、macOS、Android 內建；Linux 看發行版，安裝腳本會問你；Debian／Ubuntu 無套件，教你按怎家己編。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/predict-install/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="預測功能安裝：Windows、macOS、Linux、Android kah 網頁｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="預測下一个詞愛 librime-predict 外掛。Windows、macOS、Android 內建；Linux 看發行版，安裝腳本會問你；Debian／Ubuntu 無套件，教你按怎家己編。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/predict-install/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="預測功能安裝：Windows、macOS、Linux、Android kah 網頁｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="預測下一个詞愛 librime-predict 外掛。Windows、macOS、Android 內建；Linux 看發行版，安裝腳本會問你；Debian／Ubuntu 無套件，教你按怎家己編。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/predict-install/",
+  "url": "https://taigi.anatomind.com/articles/predict-install/",
+  "headline": "預測功能安裝：Windows、macOS、Linux、Android kah 網頁",
+  "description": "預測下一个詞愛 librime-predict 外掛。Windows、macOS、Android 內建；Linux 看發行版，安裝腳本會問你；Debian／Ubuntu 無套件，教你按怎家己編。",
+  "datePublished": "2026-12-18",
+  "inLanguage": "nan",
+  "keywords": [
+    "教學",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "預測功能安裝：Windows、macOS、Linux、Android kah 網頁",
+        "item": "https://taigi.anatomind.com/articles/predict-install/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>預測功能安裝：Windows、macOS、Linux、Android kah 網頁</h1>
+          <p class="art-meta"><time datetime="2026-12-18">2026-12-18</time><a class="art-tag" href="../?tag=教學">教學</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">預測下一个詞愛 librime-predict 外掛。Windows、macOS、Android 內建；Linux 看發行版，安裝腳本會問你；Debian／Ubuntu 無套件，教你按怎家己編。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>先看有外掛無</h2>
+<p>預測功能有兩部分：<strong>資料</strong>（<code>phah_taibun_predict.db</code>，寫台文ē附）kah<strong>外掛</strong>（librime-predict，Rime 家己ê部分）。無外掛，寫台文照常ē使，kan-na無預測，mā bē出錯誤。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>外掛</th>
+<th>你ài做siánn-mih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows（小狼毫）</td>
+<td>內含</td>
+<td>免，裝寫台文就有</td>
+</tr>
+<tr>
+<td>macOS（鼠鬚管）</td>
+<td>內含</td>
+<td>免，裝寫台文就有</td>
+</tr>
+<tr>
+<td>Android（Trime）</td>
+<td>內含</td>
+<td>免，一鍵包已經附 <code>.db</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td>獨立套件 <code>librime-predict</code></td>
+<td>安裝腳本ē問，iah是家己裝</td>
+</tr>
+<tr>
+<td>Alpine</td>
+<td>獨立套件 <code>librime-plugin-predict</code></td>
+<td>仝上</td>
+</tr>
+<tr>
+<td>Arch、Manjaro</td>
+<td><code>librime</code> 內建</td>
+<td>更新 librime</td>
+</tr>
+<tr>
+<td>Debian、Ubuntu、Linux Mint</td>
+<td><strong>無打包</strong></td>
+<td>家己編，安裝腳本ē問，詳見後壁</td>
+</tr>
+<tr>
+<td>網頁試拍</td>
+<td>引擎有另外編入</td>
+<td>免</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Linux：安裝腳本ē問你</h2>
+<p>執行 <code>./install.sh</code>，揣無外掛ê時，腳本ē顯示：</p>
+<pre><code>[提示] 揣無 librime-predict 外掛：無「預測下一个詞」（輸入法照常會使）
+       欲安裝無？需要輸入 sudo 密碼 (Y/n)：
+</code></pre>
+<ul>
+<li>揀 Y（直接 Enter）：Fedora、Alpine 用套件管理員裝；Debian／Ubuntu 先裝編譯工具，koh家己編。</li>
+<li>揀 n：略過，後擺欲裝，腳本有印指令。</li>
+<li>用管線（<code>curl ... | bash</code>）執行，無法度問，kan-na印指令，bē家己執行 sudo。</li>
+</ul>
+<p>裝好了後，fcitx5 ài重開（<code>fcitx5 -r -d</code>）iah是重新登入，外掛tsiah ē載入。</p>
+<h2>Debian／Ubuntu：家己編（安裝腳本做ê代誌）</h2>
+<p>Debian kah Ubuntu kan-na打包 charcode、lua、octagram 三个外掛，無 predict。腳本做ê步驟如下，你mā ē-tàng手動做：</p>
+<pre><code class="language-bash">sudo apt-get install -y build-essential git curl librime-dev libx11-dev \
+  libgoogle-glog-dev libgflags-dev libboost-dev libboost-locale-dev \
+  libboost-regex-dev libyaml-cpp-dev libleveldb-dev libmarisa-dev libopencc-dev
+
+TRIPLET=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+nm -D /usr/lib/$TRIPLET/librime.so.1 | grep PluginManager   # ài有輸出
+
+mkdir -p ~/build-predict &amp;&amp; cd ~/build-predict
+git clone --depth 1 https://github.com/rime/librime-predict.git
+mkdir darts
+curl -fsSL -o darts/darts.h \
+  https://raw.githubusercontent.com/rime/librime/1.13.1/include/darts.h
+
+cd librime-predict
+g++ -shared -fPIC -std=c++17 -O2 -I ../darts -I /usr/include -I src \
+  src/predict_module.cc src/predict_db.cc src/predictor.cc \
+  src/predict_translator.cc src/predict_engine.cc \
+  -L /usr/lib/$TRIPLET -lrime -lmarisa -lglog -o librime-predict.so
+sudo install -D -m 0644 librime-predict.so \
+  /usr/lib/$TRIPLET/rime-plugins/librime-predict.so
+</code></pre>
+<p>注意兩件代誌：</p>
+<ul>
+<li><strong><code>-I ../darts</code> ài排tī <code>-I /usr/include</code> 頭前</strong>。m̄是ê話，編譯器ē提著 Debian <code>darts</code> 套件ê原版 Darts（8 bytes/unit），外掛載入「成功」，逐擺查詢lóng揣無，koh無錯誤訊息。詳細原因看<a href="/articles/predict-data/">預測詞庫按怎做</a>。</li>
+<li><strong>librime 升級了後，外掛ài重編</strong>。外掛kah編譯ê時ê librime 綁做伙。</li>
+</ul>
+<h2>檢查有成功無</h2>
+<ol>
+<li>重新部署，重開 fcitx5。</li>
+<li>拍 <code>tai-uan</code>，選「台灣」。</li>
+<li>候選區ē出現「的、人、教會…」。無，就看 Rime ê log（<code>~/.local/share/fcitx5/rime/rime.*.log</code>）有 <code>predictor</code> ê錯誤無。</li>
+</ol>
+<h2>Windows、macOS、Android</h2>
+<ul>
+<li><strong>Windows</strong>：用<a href="/guide.html#/packaged-installers">安裝包</a>裝，小狼毫官方 librime 有內含 predict。</li>
+<li><strong>macOS</strong>：鼠鬚管 CHANGELOG 寫明「本安裝包含 lua、octagram、predict 三个外掛」。</li>
+<li><strong>Android</strong>：Trime ê建置設定有 <code>librime-predict</code>，一鍵包已經附 <code>phah_taibun_predict.db</code>。</li>
+</ul>
+<p>Windows kah macOS 阮是照官方發行版ê內容判斷，猶無用逐个版本ê真機器試過。若你tī自己ê機器上試過（成功iah是失敗），歡迎tī專案ê Issues 講一聲。</p>
+<h2>網頁試拍</h2>
+<p>網頁試拍（<a href="https://taigi.anatomind.com/try/">https://taigi.anatomind.com/try/</a>）kah瀏覽器擴充功能，免做任何代誌。引擎（My RIME）有重新編譯，kā librime-predict 編入去，<code>.db</code> mā包tī資料包內底。</p>
+<p>網頁版kah桌面版有一點無仝：預測選單開著ê時，Enter kan-na kā選單收起來，ài koh按一擺tsiah換行。</p>
+<h2>參考</h2>
+<ul>
+<li>librime-predict：<a href="https://github.com/rime/librime-predict">https://github.com/rime/librime-predict</a></li>
+<li>預測功能介紹：<a href="/articles/predict/">預測下一个詞</a></li>
+<li>Debian 上編 predict 外掛ê社群經驗：<a href="https://github.com/orgs/rime/discussions/2174">rime/home 討論串 #2174</a></li>
+</ul>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../predict-data/">預測詞庫按怎做：詞→後一个詞，kah一个 Debian ê darts 陷阱</a><span class="art-more-date">2026-12-18</span></li><li><a href="../predict/">預測下一个詞：拍好一个詞，輸入法kā你提示後一个</a><span class="art-more-date">2026-12-18</span></li><li><a href="../taigi-ime-guide/">台語輸入法按怎揀：電腦、手機、Rime kah 其他選擇</a><span class="art-more-date">2026-12-18</span></li><li><a href="../install-desktop/">電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟</a><span class="art-more-date">2026-12-18</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../manual/">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>
