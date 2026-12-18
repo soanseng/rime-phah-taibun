@@ -635,6 +635,7 @@ SCHEMA_FILES=(
     "homograph_hints.txt"
     "phah_taibun.wordlist"
     "phah_taibun.gram"
+    "phah_taibun_predict.db"
 )
 
 for file in "${SCHEMA_FILES[@]}"; do

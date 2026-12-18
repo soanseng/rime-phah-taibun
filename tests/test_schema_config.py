@@ -246,6 +246,23 @@ def test_emoji_conversion_is_wired_and_default_on():
     assert saved and "emoji_conversion" in saved
 
 
+def test_prediction_is_wired_in_both_schemas_with_the_shipped_db():
+    """librime-predict: processor 佇 key_binder 頭前, translator 佇輸入翻譯頭前 (上游講法),
+    開關預設開 (reset 1: 每擺啟用方案就開, 所以毋入 save_options), predictor 指著出貨的 db 檔, 選預測了後袂連續預測。"""
+    for schema_name in ("phah_taibun", "phah_taibun_telex"):
+        schema = yaml.safe_load(Path(f"schema/{schema_name}.schema.yaml").read_text(encoding="utf-8"))
+        processors = schema["engine"]["processors"]
+        assert processors.index("predictor") < processors.index("key_binder"), schema_name
+        assert schema["engine"]["translators"][0] == "predict_translator", schema_name
+        switch = next(s for s in schema["switches"] if s["name"] == "prediction")
+        assert switch["reset"] == 1, schema_name
+        assert schema["predictor"]["db"] == "phah_taibun_predict.db", schema_name
+        assert schema["predictor"]["max_iterations"] == 1, schema_name
+    assert Path("schema/phah_taibun_predict.db").is_file()
+    custom = yaml.safe_load(Path("schema/default.custom.yaml").read_text(encoding="utf-8"))
+    assert "prediction" not in custom["patch"].values()  # reset 1 would override a saved choice anyway
+
+
 def test_emoji_opencc_assets_are_vendored_with_attribution():
     """opencc/ 內含 rime-emoji 三檔 + LGPL 授權與作者標示."""
     opencc = Path("opencc")

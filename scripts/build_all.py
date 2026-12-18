@@ -33,6 +33,7 @@ Usage:
 """
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -770,6 +771,30 @@ def main(argv: list[str] | None = None) -> None:
                 str(out / "phah_taibun.gram"),
             ],
         )
+    # Step 11a3: next-word prediction db (librime-predict). The db is written by
+    # librime-predict's own build_predict tool; without it the step is skipped
+    # and the shipped phah_taibun_predict.db stays as it is.
+    predict_tool = shutil.which("build_predict")
+    if dict_rebuilt and dict_yaml.exists() and predict_tool:
+        steps_ok &= run_step(
+            "Build next-word prediction db (phah_taibun_predict.db)",
+            [
+                python,
+                "scripts/build_predict.py",
+                "--data-dir",
+                str(data),
+                "--dict",
+                str(dict_yaml),
+                "--orthography",
+                str(data / "orthography_pairs.tsv"),
+                "--tool",
+                predict_tool,
+                "--output",
+                str(out / "phah_taibun_predict.db"),
+            ],
+        )
+    elif dict_rebuilt:
+        print("  [skip] phah_taibun_predict.db: build_predict (librime-predict) not on PATH")
     # Step 11b: Snapshot the dictionary key set for release diffing (PLAN 9-2H)
     if dict_rebuilt and dict_yaml.exists():
         try:

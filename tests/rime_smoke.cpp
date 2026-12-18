@@ -221,8 +221,18 @@ int main(int argc, char* argv[]) {
     }
   }
 
+  // librime-predict (預測下一个詞): optional, only when the test asks for it.
+  void* predict = nullptr;
+  if (const char* path = getenv("RIME_PREDICT_PLUGIN")) {
+    predict = dlopen(path, RTLD_NOW | RTLD_GLOBAL);
+    if (!predict) {
+      std::cerr << "cannot load librime-predict: " << dlerror() << '\n';
+      return 2;
+    }
+  }
+
   RimeApi* api = rime_get_api();
-  const char* modules[] = {"default", "lua", octagram ? "octagram" : nullptr, nullptr};
+  const char* modules[] = {"default", "lua", octagram ? "octagram" : nullptr, predict ? "predict" : nullptr, nullptr};
   RIME_STRUCT(RimeTraits, traits);
   const std::string build_dir = std::string(argv[3]) + "/build";
   traits.shared_data_dir = argv[2];
@@ -252,6 +262,36 @@ int main(int argc, char* argv[]) {
     api->finalize();
     dlclose(lua);
     return status;
+  }
+
+  if (predict) {
+    // 預測下一个詞 (librime-predict): 送出 台灣 了後, 空白組字會列出後一个詞。
+    drain_commit(api, session);
+    api->simulate_key_sequence(session, "tai-uan");
+    select_candidate_by_text(api, session, "台灣");
+    print_commit(api, session, "predict_commit_word");
+    print_state(api, session, "predict_after_word");
+    // 選預測的詞: 送出彼个詞, max_iterations 1 → 袂閣連續預測
+    api->process_key(session, 0x20, 0);  // Space: 揀預測選單的頭一个
+    print_commit(api, session, "predict_commit_prediction");
+    print_state(api, session, "predict_after_prediction");
+    api->clear_composition(session);
+    // 預測選單開著, 直接拍字愛照常組字, 毋是揀預測
+    drain_commit(api, session);
+    api->simulate_key_sequence(session, "tai-uan");
+    select_candidate_by_text(api, session, "台灣");
+    drain_commit(api, session);
+    api->simulate_key_sequence(session, "li");
+    print_state(api, session, "predict_then_type");
+    api->clear_composition(session);
+    // 關閉預測: 送出了後無預測選單
+    api->set_option(session, "prediction", false);
+    drain_commit(api, session);
+    api->simulate_key_sequence(session, "tai-uan");
+    select_candidate_by_text(api, session, "台灣");
+    print_state(api, session, "predict_off");
+    api->set_option(session, "prediction", true);
+    api->clear_composition(session);
   }
 
   api->simulate_key_sequence(session, "`");

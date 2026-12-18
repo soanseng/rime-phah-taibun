@@ -31,6 +31,9 @@ switches:
   - name: emoji_conversion
     reset: 1
     states: [ "🈚︎", "🈶︎" ]
+  - name: prediction
+    reset: 1
+    states: [ 關閉預測, 開啟預測 ]
 
 ascii_composer:
   switch_key:
@@ -44,6 +47,7 @@ engine:
     - lua_processor@*phah_taibun_input
     - ascii_composer
     - recognizer
+    - predictor
     - key_binder
     - speller
     - lua_processor@*phah_taibun_commit
@@ -58,6 +62,7 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - predict_translator
     - echo_translator
     - punct_translator
     - script_translator
@@ -141,6 +146,12 @@ translator:
   max_homophones: 7
   comment_format:
     - "xform/^(.*)$/ [$1]/"
+
+# 預測下一个詞（librime-predict）：同 phah_taibun.schema.yaml。
+predictor:
+  db: phah_taibun_predict.db
+  max_candidates: 5
+  max_iterations: 1
 
 # 組句搭配表（librime-octagram）：phah_taibun.gram 由 scripts/build_grammar.py 對
 # 漢字＋羅馬字對齊的語料統計（iCorpus、國教院、教典例句、課本、NMTL、楊允言…）。
