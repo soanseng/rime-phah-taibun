@@ -6,7 +6,7 @@ rime-emoji（opencc/emoji_word.txt）每个華語詞愛有狀態，證明「台�
 - native    華語詞本身就是主字典的台語詞（蝴蝶、鑽石……），拍出來就有 rime-emoji 的 Emoji
 - none      兩本華台對照典佮教育部辭典攏揣無主字典有收、而且無仝款的台語講法；
             備註 nodict 是有台語講法但主字典無收（打袂出來）
-- rejected  有候選台語詞，逐个看過毋收（備註寫原因：fw 功能詞／amb 意思有歧義／new Emoji 傷新／mis 意思毋貼）
+- rejected  有候選台語詞，逐个看過毋收（備註寫原因：amb 意思有歧義／new Emoji 傷新／mis 意思毋貼）
 - skip      華語詞含字母或罕用字，無法查詢
 
 這个檔案靠本機快取（data/naer_ctw_cache.json、data/ChhoeTaigiDatabase）產生，開發時才跑，毋是 CI 步驟；
@@ -30,14 +30,6 @@ NAER_CACHE = ROOT / "data" / "naer_ctw_cache.json"
 MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTaigi_KauiokpooTaigiSutian.csv"
 OUTPUT = ROOT / "scripts" / "rime_emoji_review.tsv"
 
-# 功能詞、程度詞、語氣詞：加 Emoji 會拍擾，逐个看過毋收
-_FUNCTION_TEXT = """
-一定 不一定 不准 不喜歡 不好意思 不對 不得 不懂 不會 不清楚 不爽 不知道 不管 不能看 不能說
-不行 不要 不見 不通 不錯 不高興 可以 怎麼會 怎麼樣 甚麼 是嗎 當然 隨便 無所謂 加 得 等於
-通過 返回 連接 少許 一點點 一個人 某人 一齊 向上 上面 上邊 上頭 下面 下邊 下頭 左邊 右邊
-左手邊 右手邊 算了 請 頂 足 高度 長度 寬度 零點 第一 立定
-"""
-FUNCTION_WORDS = frozenset(_FUNCTION_TEXT.split())
 # Unicode 14+ 的 Emoji：舊系統會顯示做方框，毋收
 NEW_EMOJI = frozenset(
     "🫠🫨🪾🪽🪭🫜🪉🪏🫛🫟🩷🩵🩶🫆🪹🪺🫷🫸🫎🫏🪼🪿🫚🫙🫗🫘🫖🫓🫒🫑🫐🫔🫕🫂🫃🫄🫅🫶🫵🫱🫲🫳🫴🪇🪈🪘🪗🪕🪙🪚🪛🪜🪝🪞🪟🪠🪡🪢🪣🪤🪥🪦🪧🪨🪩🪪🪫🪬🪮🪯🫧🫥🫤🫢🫣🫡"
@@ -123,9 +115,7 @@ def classify() -> list[tuple[str, str, str]]:
             typable = [f for f in forms if 2 <= len(f) <= 4 and f != key and not re.search("[A-Za-z0-9]", f)]
             rows.append((key, "none", "nodict" if typable else ""))
             continue
-        if key in FUNCTION_WORDS:
-            rows.append((key, "rejected", "fw"))
-        elif emoji and all(e in NEW_EMOJI for e in emoji[:1]):
+        if emoji and all(e in NEW_EMOJI for e in emoji[:1]):
             rows.append((key, "rejected", "new"))
         elif len(cands) >= 6:
             rows.append((key, "rejected", "amb"))
