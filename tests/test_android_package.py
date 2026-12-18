@@ -35,6 +35,7 @@ REQUIRED_PHAH = [
     "moe700.yaml",
     "phah_taibun.wordlist",
     "phah_taibun.gram",
+    "phah_taibun_predict.db",
 ]
 
 # `~` 注音反查閉包: phah_taibun.dependencies 有 bopomofo_tw,

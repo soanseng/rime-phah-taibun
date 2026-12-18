@@ -43,6 +43,7 @@ rime-phah-taibun/
 │   ├── phah_taibun_telex.schema.yaml # Telex 調鍵方案（共用主字典）
 │   ├── phah_taibun.dict.yaml         # 主字典（~220K 詞條）
 │   ├── phah_taibun.gram              # 組句搭配表（librime-octagram；build_grammar.py 產生，二進位，免手改）
+│   ├── phah_taibun_predict.db        # 預測下一个詞（librime-predict；build_predict.py 產生，二進位，免手改）
 │   ├── hanlo_rules.yaml              # LKK 漢羅分類表
 │   ├── hoabun_map.txt                # 華語對照（反查顯示用）
 │   ├── lighttone_rules.json          # 輕聲規則（111 條）
@@ -95,6 +96,7 @@ rime-phah-taibun/
 │   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply
 │   ├── build_homograph_hints.py   # 同字異音提示 homograph_hints.txt（文白＋例詞，例詞照語料用法排）
 │   ├── build_grammar.py           # ★ 組句搭配表 phah_taibun.gram：漢字＋羅馬字對齊語料（iCorpus、國教院訓練部分、教典例句、課本、900 例句、NMTL、楊允言、pojbh、讀文章）照字典寫法統計詞交界 ≤4 字的搭配；dartsclone 寫 Rime::Grammar/1.0（佮官方 build_grammar 位元組相仝）；build_all Step 11a2
+│   ├── build_predict.py           # ★ 預測下一个詞 phah_taibun_predict.db：用組句搭配表仝一批語料（build_grammar.corpus_runs），統計「詞→後一个詞」＋句首 `$`，剪枝（≥2 擺、每詞前 8）後交予 librime-predict 的 build_predict 寫 .db（無外掛工具袂使產生；build_all Step 11a3 揣無就略過）。Debian 無出 librime-plugin-predict，本機愛家己編（boost／darts／marisa／glog／X11 標頭）；tests/test_real_rime_predict.py 用 RIME_PREDICT_PLUGIN／RIME_PREDICT_TOOL 指，無就 skip
 │   ├── build_phrases.py           # bigram 詞組
 │   ├── build_lighttone_entries.py # 輕聲詞條
 │   ├── build_dictionary_supplement.py # 教育部輸入法詞庫增補

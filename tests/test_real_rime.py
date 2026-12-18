@@ -124,11 +124,13 @@ def _build_and_run(
     smoke_args: tuple[str, ...] = (),
     custom_patch: dict | None = None,
     emoji_markers: dict[str, str] | None = None,
+    extra_files: dict[str, Path] | None = None,
 ) -> dict[str, dict[str, object]]:
     """Compile the schemas + smoke binary in a fresh tmp user dir, run, parse.
 
     Extra `smoke_args` are appended after LUA_PLUGIN SHARED_DATA USER_DATA.
     `custom_patch` is written as phah_taibun.custom.yaml before deployment.
+    `extra_files` (name → source) overwrite files in the user dir after the schemas are copied.
     `emoji_markers` swaps the emoji of the named words in the copied
     opencc/emoji_taigi.txt for a unique marker, so a test can tell "this
     whole-phrase candidate got its own emoji" apart from emoji that rime-emoji
@@ -150,6 +152,8 @@ def _build_and_run(
             shutil.copy2(source, user_data / source.name)
     shutil.copytree(ROOT / "lua", user_data / "lua")
     shutil.copy2(ROOT / "rime.lua", user_data / "rime.lua")
+    for name, source in (extra_files or {}).items():
+        shutil.copy2(source, user_data / name)
     if custom_patch is not None:
         (user_data / "phah_taibun.custom.yaml").write_text(
             json.dumps(custom_patch, ensure_ascii=False), encoding="utf-8"

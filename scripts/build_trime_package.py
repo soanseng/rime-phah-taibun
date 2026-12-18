@@ -160,6 +160,7 @@ PHAH_SCHEMA_FILES = [
     "moe700.yaml",
     "phah_taibun.wordlist",
     "phah_taibun.gram",
+    "phah_taibun_predict.db",
 ]
 
 PHAH_OPENCC_FILES = [
