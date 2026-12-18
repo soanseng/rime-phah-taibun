@@ -2,7 +2,9 @@
 
 Source: 教育部「學科術語臺灣台語/臺灣客語對譯查詢」綜整檔
 (https://stti.moe.edu.tw/.galleries/file-download/ttg_20241219.ods),
-released under 創用CC-姓名標示 3.0 臺灣 (CC BY 3.0 TW). Only the
+used under the MOE 網站資料開放宣告 (free, non-exclusive, sublicensable;
+attribution required; no malicious alteration — see the announcement URL in
+AGENTS.md). Only the
 臺灣台語 columns are consumed (the sheet carries no 客語 columns).
 
 Each cell holds one paragraph per variant, so 詞彙/臺羅 columns are
