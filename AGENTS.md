@@ -97,6 +97,8 @@ rime-phah-taibun/
 │   ├── build_grammar.py           # ★ 組句搭配表 phah_taibun.gram：漢字＋羅馬字對齊語料（iCorpus、國教院訓練部分、教典例句、課本、900 例句、NMTL、楊允言、pojbh、讀文章）照字典寫法統計詞交界 ≤4 字的搭配；dartsclone 寫 Rime::Grammar/1.0（佮官方 build_grammar 位元組相仝）；build_all Step 11a2
 │   ├── build_phrases.py           # bigram 詞組
 │   ├── build_lighttone_entries.py # 輕聲詞條
+│   ├── taigitv_words.py           # 台語台新詞辭庫：fetch（爬站寫 scripts/taigitv_words.tsv 快照）／check（佮站比，有變 exit 1、連袂著 exit 2；發版前跑，亦有 .github/workflows/taigitv-words.yml 每半年（1、7 月）跑）／entries（快照→來源 TSV，build_all Step 3d 附加權重 600，免網路）
+│   ├── taigitv_words.tsv          # ★ 新詞辭庫快照（id／漢羅／TL／華語／標籤）；更新流程：taigitv_words.py fetch → 看 git diff → build_all 重建字典
 │   ├── build_dictionary_supplement.py # 教育部輸入法詞庫增補
 │   ├── build_hoabun_map.py        # 華語對照
 │   ├── parse_lkk_rules.py         # LKK 用字表 → hanlo_rules.yaml
@@ -189,6 +191,7 @@ rime-phah-taibun/
 | 教育部輸入法詞庫增補 | luke871016/Taigi-Input-method-dictionary-supplement | 待確認 |
 | 教育部學科術語臺灣台語對譯（STTI） | stti.moe.edu.tw（ttg_20241219.ods，僅取台語欄） | 教育部網站資料開放宣告（https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi）：無償、非專屬、可再授權，重製／改作／公開傳輸皆可，須註明出處、不得惡意變更原資訊（頁尾另有 All rights reserved，以開放宣告為準） |
 | 公視台語台《台語新詞辭庫》 | https://www.taigitv.org.tw/taigi-words（詞目快照 scripts/taigitv_words.json，已 commit 並標出處；CI 也驗證） | 文字內容 CC BY 4.0；須標示來源（公視台語台）；僅驗證 emoji 詞表詞目，備註「台語台新詞」 |
+|公視台語台「台語新詞辭庫」|https://www.taigitv.org.tw/taigi-words（專家學者定期討論的新興詞彙，約 2,100 詞；只取漢羅、TL 讀音、對應華語、標籤）|CC BY 4.0（網站明載）；須標示出處「公視台語台台語新詞辭庫」；快照 scripts/taigitv_words.tsv 進 repo|
 | 教育部以本土語言標注臺灣地名 | language.moe.gov.tw 地名計畫成果（*_list.zip，僅取台語欄） | CC BY 3.0 TW |
 | 芫荽字體 | ButTaiwan/iansui（ChhoeTaigi/iansui 為 fork） | SIL OFL 1.1（建議安裝；Android App 內附原版 v1.020，候選＋註解字型） |
 | Meta MMS-TTS 台灣台語（白話字 POJ；轉換頁語音） | facebook/mms-tts-nan；ONNX 轉換 willwade/mms-tts-multilingual-models-onnx | CC BY-NC 4.0（非商用） |
@@ -254,6 +257,9 @@ uv run pytest tests/test_xxx.py -x     # 單檔，遇錯即停
 uv run pytest --cov=scripts --cov-report=term-missing
 uv run ruff check scripts/ tests/      # lint
 uv run ruff format scripts/ tests/     # format
+
+# === 台語台新詞辭庫（發版前）===
+uv run python scripts/taigitv_words.py check   # 有新詞就 exit 1；再 fetch、看 diff、build_all 重建
 
 # === 網頁工具（改字典後照順序重跑再 commit）===
 uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
