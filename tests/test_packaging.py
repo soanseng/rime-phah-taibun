@@ -589,12 +589,7 @@ def test_macos_installer_piped_into_bash_does_not_start_with_an_unbound_variable
     assert "需要 curl" in proc.stderr, proc.stderr
 
 
-def test_macos_one_liner_runs_the_latest_release_own_installer(tmp_path):
-    """`curl main/install_macos.sh | bash` downloads the latest release's files; the script must match them.
-
-    When the latest tag differs from the piped script's version, the release's own
-    installer runs instead (and only once: it is not re-dispatched again).
-    """
+def _run_macos_one_liner(tmp_path, latest: str, serve_script: bool) -> tuple[subprocess.CompletedProcess, str]:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     for tool in ("bash", "mktemp", "sed", "head", "cat", "dirname", "rm"):
@@ -607,10 +602,14 @@ def test_macos_one_liner_runs_the_latest_release_own_installer(tmp_path):
         'url=""; out=""\n'
         'while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift 2;; http*) url="$1"; shift;; *) shift;; esac; done\n'
         'case "$url" in\n'
-        '  */releases/latest) echo \'{"tag_name": "v9.9.9"}\';;\n'
-        "  */v9.9.9/scripts/install_macos.sh)\n"
-        '    printf \'echo RELEASE-SCRIPT "$PHAH_TAIBUN_RELEASE_SCRIPT"\\n\' > "$out";;\n'
-        "  *) exit 22;;\n"
+        f'  */releases/latest) echo \'{{"tag_name": "v{latest}"}}\';;\n'
+        + (
+            f"  */v{latest}/scripts/install_macos.sh)\n"
+            '    printf \'echo RELEASE-SCRIPT "$PHAH_TAIBUN_RELEASE_SCRIPT"\\n\' > "$out";;\n'
+            if serve_script
+            else ""
+        )
+        + "  *) exit 22;;\n"
         "esac\n"
     )
     (bin_dir / "shasum").chmod(0o755)
@@ -623,10 +622,28 @@ def test_macos_one_liner_runs_the_latest_release_own_installer(tmp_path):
         env={"PATH": str(bin_dir), "HOME": str(tmp_path), "TMPDIR": str(tmp_path)},
         cwd=tmp_path,
     )
+    return proc, log.read_text()
+
+
+def _script_version() -> str:
+    return re.search(r'^RELEASE_VERSION="([^"]+)"', read("scripts/install_macos.sh"), re.M).group(1)
+
+
+@pytest.mark.parametrize("latest", ["9.9.9", "same"])
+def test_macos_one_liner_always_runs_the_release_own_installer(tmp_path, latest):
+    """`curl main/install_macos.sh | bash` installs the latest release's files, so the release's own
+    installer must run them: main may change after the tag without a version bump ("same")."""
+    proc, log = _run_macos_one_liner(tmp_path, _script_version() if latest == "same" else latest, True)
     assert proc.returncode == 0, proc.stderr
     assert "RELEASE-SCRIPT 1" in proc.stdout, proc.stdout + proc.stderr
-    # the piped main script stopped there: no file list was fetched by it
-    assert "git/trees" not in log.read_text()
+    # the piped main script stopped there: it fetched no file list itself
+    assert "git/trees" not in log
+
+
+def test_macos_one_liner_fails_closed_without_the_release_installer(tmp_path):
+    proc, log = _run_macos_one_liner(tmp_path, "9.9.9", False)
+    assert proc.returncode != 0
+    assert "git/trees" not in log, "must not install release files with a mismatched script"
 
 
 def _awk_filter_for_macos_tree(paths: list[str]) -> list[str]:
