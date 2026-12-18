@@ -133,7 +133,7 @@ def test_output_mode_choices_persist_across_sessions_and_restarts():
 
     custom = yaml.safe_load(Path("schema/default.custom.yaml").read_text(encoding="utf-8"))
     saved = {value for key, value in custom["patch"].items() if key.startswith("switcher/save_options/")}
-    assert saved == {"poj_mode", "full_romanization", "hanlo_manual", "emoji_conversion", "prediction"}
+    assert saved == {"poj_mode", "full_romanization", "hanlo_manual", "emoji_conversion"}
 
 
 def test_telex_schema_shares_main_dictionary_and_normalizes_input():
@@ -248,7 +248,7 @@ def test_emoji_conversion_is_wired_and_default_on():
 
 def test_prediction_is_wired_in_both_schemas_with_the_shipped_db():
     """librime-predict: processor 佇 key_binder 頭前, translator 佇輸入翻譯頭前 (上游講法),
-    開關預設開 (佮 save_options 存做使用者選擇), predictor 指著出貨的 db 檔, 選預測了後袂連續預測。"""
+    開關預設開 (reset 1: 每擺啟用方案就開, 所以毋入 save_options), predictor 指著出貨的 db 檔, 選預測了後袂連續預測。"""
     for schema_name in ("phah_taibun", "phah_taibun_telex"):
         schema = yaml.safe_load(Path(f"schema/{schema_name}.schema.yaml").read_text(encoding="utf-8"))
         processors = schema["engine"]["processors"]
@@ -259,6 +259,8 @@ def test_prediction_is_wired_in_both_schemas_with_the_shipped_db():
         assert schema["predictor"]["db"] == "phah_taibun_predict.db", schema_name
         assert schema["predictor"]["max_iterations"] == 1, schema_name
     assert Path("schema/phah_taibun_predict.db").is_file()
+    custom = yaml.safe_load(Path("schema/default.custom.yaml").read_text(encoding="utf-8"))
+    assert "prediction" not in custom["patch"].values()  # reset 1 would override a saved choice anyway
 
 
 def test_emoji_opencc_assets_are_vendored_with_attribution():
