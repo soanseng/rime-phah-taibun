@@ -139,7 +139,7 @@ rime-phah-taibun/
 │   ├── tts/                       # 語音模型（build_tts_model.py 產生）：manifest.json＋parts/ 含雜湊切塊（Cloudflare 單檔上限 25 MiB；_headers 永久快取）
 │   ├── thak/                      # 工具共用 JS/CSS/data-public（2026-10 由 soanseng/thak-tai-bun subtree 併入；舊 /thak/ 由 _redirects 301 去 /convert/）
 │   └── _redirects                 # Cloudflare 靜態資產轉址
-├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9＋librime-octagram 的 Dockerfile；官方 npm 版無 octagram）
+├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9＋librime-octagram＋librime-predict 的 Dockerfile＋patch；官方 npm 版兩个外掛攏無，My RIME 的 api.cpp 無預編輯字串就袂回報候選，愛 patch 才有預測選單）
 ├── extension/                     # 瀏覽器擴充功能原始碼（build_extension.py 打包）：content script 浮動候選框、engine-host（worker RPC）、controller、popup
 ├── agent/taigi-check/             # AI agent 台文檢查：SKILL.md＋scripts/taigi.mjs（CLI／程式庫：check、fix、roman、han、quiz、bundle；--style hanji|hanlo|tl|poj）＋scripts/mcp.mjs（stdio MCP，無相依）
 │                                   #   直接 import docs/check/check-core.js、docs/thak/js/dict.js；資料來源順序：包內 site/（離線包，release.yml 打 taigi-check.zip）→ repo docs/ → taigi.anatomind.com 靜態檔鏡像（ETag，一工一擺；毋用 Worker，維持 Cloudflare 免費方案）
@@ -265,7 +265,7 @@ uv run python scripts/taigitv_words.py check   # 有新詞就 exit 1；再 fetch
 # === 網頁工具（改字典後照順序重跑再 commit）===
 uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
 uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json、data/*_freq.tsv 與 data/orthography_pairs.tsv（推薦寫法入選，舊寫法綴入做較低候選）
-#   換引擎才加 --my-rime-dist <dist/>（引擎檔 vendor 進 docs/try/）：rime.js/wasm/data 用 packaging/web-engine/Dockerfile 編（含 octagram），worker.js 用 npm @libreservice/my-rime@0.10.9 原版
+#   換引擎才加 --my-rime-dist <dist/>（引擎檔 vendor 進 docs/try/）：rime.js/wasm/data 用 packaging/web-engine/Dockerfile 編（含 octagram、predict），worker.js 用 npm @libreservice/my-rime@0.10.9 原版
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
 
 # === 國教院 TAT_MOE（data/naer/apply-template.xlsx，申請取得，毋入 repo）===
@@ -317,6 +317,7 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 - 台語一字多音（文白讀）：白讀優先，文讀次要候選。
 - librime 的 `script_translator` 對「查無整詞、≥2 音節」一律自動組句（與 `enable_sentence` 旗標無關；1.6.0–1.13.1 原始碼驗證，見 tests/test_schema_config.py）；逐音節選字行為由 `tests/test_real_rime.py` 以真引擎釘住。
 - 組句搭配表（`grammar:` + `translator/max_homophones: 7`）需要 librime-octagram 外掛：Linux 套件 `librime-plugin-octagram`、Trime 內建；無外掛照常會使，干焦組句無看前後文。真引擎測試（rime_smoke）載入外掛，揣無外掛就 skip。`max_homophones` 預設 1 會予搭配表無同音詞通比，袂使拿掉。
+- 預測下一个詞（`phah_taibun_predict.db`＋`predictor`／`predict_translator`／`prediction` 開關）需要 librime-predict 外掛：Trime、官方 Windows／macOS 發行版含（Windows、macOS 猶未實機驗證）；Debian 無套件，`install_linux.sh` 會問愛毋愛家己編（每步明確檢查失敗就袂 `sudo install`；darts.h 愛用 librime 附的 darts-clone 版，Debian `darts` 套件是原版 Darts，編出來 .db 查詢全落空）；無外掛照常會使，干焦無預測。`prediction` 是 `reset: 1`，毋佇 `save_options`（兩个並用 reset 會蓋掉存的選擇）：每擺啟用方案預設開，關閉干焦該 session 有效。Return 干焦收預測選單，毋送出頭一个預測。預測選單毋可予長詞優先 filter 重排。國教院出處聲明愛隨 .db 一起出貨（授權使用者 2026-12-18 確認）。本機真引擎測試：`RIME_PREDICT_PLUGIN`／`RIME_PREDICT_TOOL` 指家己編的外掛佮 build_predict，無設就 skip。介紹文章佇 `docs/articles/predict*.md`。
 - 輸出模式（TL/POJ、漢羅/全羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`）。
 
 ## 改進計畫
