@@ -118,4 +118,4 @@ def test_review_done_examples_really_are_in_the_review_table():
         elif status == "native":
             assert key in dic, key
         elif status == "rejected":
-            assert note in {"fw", "amb", "new", "mis"}, (key, note)
+            assert note in {"amb", "new", "mis"}, (key, note)

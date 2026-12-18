@@ -16,7 +16,7 @@ X光	skip	非漢字或罕用字
 一個人	native	
 一分鐘	none	
 一卷報紙	none	
-一定	native	
+一定	done	無定著
 一定女	none	
 一定男	none	
 一家	native	
@@ -37,7 +37,7 @@ X光	skip	非漢字或罕用字
 一陣間	none	
 一點	native	
 一點半	none	
-一點點	rejected	fw
+一點點	done	一屑仔
 一齊	native	
 七	native	
 七夕	done	七娘媽生
@@ -66,10 +66,10 @@ X光	skip	非漢字或罕用字
 上課	done	讀冊
 上課女	none	
 上課男	none	
-上邊	rejected	fw
+上邊	done	頂面
 上鎖	none	
-上面	native	
-上頭	native	
+上面	done	頂面
+上頭	done	頂面
 下	done	跤
 下一首	none	
 下午好	none	
@@ -79,13 +79,13 @@ X光	skip	非漢字或罕用字
 下跪女	none	
 下跪男	none	
 下載郵件	none	
-下邊	rejected	fw
+下邊	done	下底
 下雨	done	落雨
 下雪	rejected	mis
-下面	native	
-下頭	native	
+下面	done	下底
+下頭	done	下底
 不	native	
-不一定	rejected	fw
+不一定	done	無定著
 不丹	none	
 不信	none	
 不准	done	毋准
@@ -97,7 +97,7 @@ X光	skip	非漢字或罕用字
 不可能	none	
 不告訴你	none	
 不哭	none	
-不喜歡	rejected	fw
+不喜歡	rejected	mis
 不女	none	
 不好	done	歹勢
 不好吧	none	
@@ -111,29 +111,29 @@ X光	skip	非漢字或罕用字
 不幹女	none	
 不幹男	none	
 不得	native	
-不懂	native	
+不懂	done	袂曉
 不敢看	none	
 不敢聽	none	
 不敢說	none	
 不是吧	none	
 不曉得	none	
-不會	rejected	fw
+不會	done	袂曉
 不會吧	none	
 不會啦	none	
-不清楚	rejected	fw
-不爽	rejected	fw
+不清楚	done	無清楚
+不爽	done	無爽
 不男	none	
 不看	none	
-不知道	rejected	fw
+不知道	done	毋知
 不知道女	none	
 不知道男	none	
 不管	native	
 不管女	none	
 不管男	none	
 不聽	native	
-不能看	rejected	fw
+不能看	rejected	mis
 不能聽	none	
-不能說	rejected	fw
+不能說	done	袂講得
 不行	done	毋好
 不行女	none	
 不行男	none	
@@ -147,13 +147,13 @@ X光	skip	非漢字或罕用字
 不說了	none	
 不講	none	
 不通	native	
-不錯	rejected	fw
+不錯	done	無毋著
 不錯啊	none	
 不開心	none	
 不關我事	none	
 不關我事女	none	
 不關我事男	none	
-不高興	rejected	fw
+不高興	done	起毛䆀
 世界	native	
 両替	none	
 並肩	native	
@@ -629,10 +629,10 @@ X光	skip	非漢字或罕用字
 右勾拳	none	
 右後	none	
 右手	done	正手
-右手邊	rejected	fw
+右手邊	done	正手爿
 右拳	none	
 右推	none	
-右邊	done	正爿
+右邊	done	正手爿
 右面	none	
 司南	none	
 叻仔	none	
@@ -1286,7 +1286,7 @@ X光	skip	非漢字或罕用字
 小黑方	none	
 小鼠	none	
 少兒不宜	none	
-少許	rejected	fw
+少許	done	淡薄仔
 尚比亞	none	
 就那樣	none	
 尺	native	
@@ -1363,7 +1363,7 @@ X光	skip	非漢字或罕用字
 左勾拳	none	
 左後	none	
 左手	done	倒手
-左手邊	rejected	fw
+左手邊	done	倒手爿
 左拳	none	
 左推	none	
 左邊	done	倒爿
@@ -1501,8 +1501,8 @@ X光	skip	非漢字或罕用字
 快餐盒	none	
 念珠	done	香珠
 怎麼可能	none	
-怎麼會	rejected	fw
-怎麼樣	rejected	fw
+怎麼會	done	怎會
+怎麼樣	done	按怎
 怒	native	
 思考	native	
 恐怖	native	
@@ -1927,7 +1927,7 @@ X光	skip	非漢字或罕用字
 星號	none	
 星號鍵	none	
 春心	native	
-是嗎	rejected	fw
+是嗎	done	是敢
 時計	none	
 晚安	done	暗安
 晴	native	
@@ -3065,7 +3065,7 @@ X光	skip	非漢字或罕用字
 窘	native	
 窩夫	none	
 窺	native	
-立定	rejected	fw
+立定	done	徛在
 立定女	none	
 立定男	none	
 立陶宛	none	
@@ -3106,7 +3106,7 @@ X光	skip	非漢字或罕用字
 等一會	none	
 等於	native	
 筷	none	
-算了	rejected	fw
+算了	done	準拄好
 算盤	native	
 箜篌	none	
 箭	native	
@@ -4278,7 +4278,7 @@ X光	skip	非漢字或罕用字
 雲	native	
 雲霄飛車	done	雲霄車
 零	native	
-零點	rejected	fw
+零點	done	翻點
 雷	done	雷公
 雷達	native	
 雷陣雨	done	西北雨
