@@ -15,7 +15,10 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={localappdata}\Phah Tai-bun
+; install_windows.ps1 與下方 [Code] 都固定使用 %LOCALAPPDATA%\Phah Tai-bun，不讓使用者改安裝位置。
+DisableDirPage=yes
 DisableProgramGroupPage=yes
+SetupIconFile=icons\icon.ico
 OutputBaseFilename=PhahTaiBunSetup
 OutputDir=packaging/windows/Output
 SourceDir=..\..
@@ -37,8 +40,28 @@ Source: "lua\*"; DestDir: "{app}\lua"; Flags: ignoreversion recursesubdirs creat
 Source: "icons\*"; DestDir: "{app}\icons"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "opencc\*"; DestDir: "{app}\opencc"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "packaging\windows\vendor\{#WeaselInstaller}"; Flags: dontcopy
+Source: "LICENSE"; DestDir: "{app}\licenses"; DestName: "LICENSE-PhahTaiBun.txt"; Flags: ignoreversion
 Source: "packaging\windows\vendor\weasel-LICENSE.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "packaging\windows\WEASEL-SOURCE.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
+
+; 解除安裝：只移除安裝程式放進 %APPDATA%\Rime 的寫台文檔案；使用者自己的詞庫
+; （phah_taibun.custom.dict.yaml、phah_taibun.phrase.dict.yaml）與 default.custom.yaml 不動。
+[UninstallDelete]
+Type: files; Name: "{userappdata}\Rime\phah_taibun*.schema.yaml"
+Type: files; Name: "{userappdata}\Rime\phah_taibun.dict.yaml"
+Type: files; Name: "{userappdata}\Rime\phah_taibun.gram"
+Type: files; Name: "{userappdata}\Rime\phah_taibun.wordlist"
+Type: files; Name: "{userappdata}\Rime\phah_taibun_predict.db"
+Type: files; Name: "{userappdata}\Rime\hanlo_rules.yaml"
+Type: files; Name: "{userappdata}\Rime\lighttone_rules.json"
+Type: files; Name: "{userappdata}\Rime\moe700.yaml"
+Type: files; Name: "{userappdata}\Rime\hoabun_map.txt"
+Type: files; Name: "{userappdata}\Rime\homograph_hints.txt"
+Type: files; Name: "{userappdata}\Rime\lua\phah_taibun_*.lua"
+Type: files; Name: "{userappdata}\Rime\opencc\phah_emoji.json"
+Type: files; Name: "{userappdata}\Rime\opencc\emoji_taigi.txt"
+Type: filesandordirs; Name: "{userappdata}\Rime\build\phah_taibun*"
+Type: filesandordirs; Name: "{app}"
 
 [Code]
 function WeaselInstalled(): Boolean;
@@ -115,6 +138,15 @@ begin
     RaiseException('寫台文安裝失敗，PowerShell 結束碼：' + IntToStr(ResultCode) + #13#10 +
       '詳細記錄：' + ExpandConstant('{app}\install.log'));
   end;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if (CurUninstallStep = usPostUninstall) and (not UninstallSilent()) then
+    MsgBox('已移除寫台文的方案檔與 Lua 腳本。' + #13#10 +
+      '若要把寫台文從方案清單拿掉，請編輯 %APPDATA%\Rime\default.custom.yaml，' + #13#10 +
+      '刪除 phah_taibun、phah_taibun_telex、phah_taibun_fluency 三筆後，右鍵工作列小狼毫圖示選「重新部署」。' + #13#10 +
+      '你自己的詞庫（phah_taibun.custom.dict.yaml、phah_taibun.phrase.dict.yaml）已保留。', mbInformation, MB_OK);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

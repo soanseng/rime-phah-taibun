@@ -253,6 +253,7 @@ LIUR_ROOT_EXCLUDE = {
     "rime_liur_installer.ps1",
     "rime_liur_installer_linux.sh",
     "squirrel.custom.yaml",
+    "user.yaml",
     "weasel.custom.yaml",
 }
 
@@ -287,9 +288,11 @@ def _default_custom_yaml(include_liur: bool) -> str:
     for index, schema in enumerate(schemas):
         key = "schema_list/@next" if index == 0 else f"schema_list/@next {index}"
         lines += [f"  {key}:", f"    schema: {schema}"]
+    # 與 schema/default.custom.yaml 同一組; emoji_conversion 每個 session 都重設 (reset: 1), 不放進來.
     lines += [
         "  switcher/save_options/@before 0: poj_mode",
         "  switcher/save_options/@next: full_romanization",
+        "  switcher/save_options/@next 1: hanlo_manual",
     ]
     return "\n".join(lines) + "\n"
 
@@ -389,8 +392,11 @@ def _write_third_party_notices(dest: Path, *, rime_data_dir: Path, common_licens
         lines.append("")
 
     lines += [
-        "寫台文自己的檔案 (schema/phah_taibun*, lua/, rime.lua, default.custom.yaml,",
+        "寫台文自己的程式與設定 (lua/, rime.lua, schema/*.schema.yaml, default.custom.yaml,",
         f"INSTALL-Trime.md) 為 MIT 授權, 見 {PROJECT_LICENSE}.",
+        "字典與統計資料 (schema/phah_taibun.dict.yaml, phah_taibun.gram, phah_taibun_predict.db,",
+        "hanlo_rules.yaml, moe700.yaml, opencc/ 等) 混合多種授權, 逐來源條款見",
+        f"{PROJECT_LICENSE} 的資料來源對照表.",
     ]
     (dest / THIRD_PARTY_NOTICE).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -427,6 +433,12 @@ def _copy_liur(dest: Path, liur_dir: Path) -> None:
         for src in sorted(lunar_dir.iterdir()):
             if src.is_file():
                 _copy_file(src, dest / "lua" / "lunar_calendar" / src.name)
+    # liu_emoji_filter.lua 讀 lua/data/emoji.txt
+    data_dir = lua_dir / "data"
+    if data_dir.is_dir():
+        for src in sorted(data_dir.iterdir()):
+            if src.is_file():
+                _copy_file(src, dest / "lua" / "data" / src.name)
 
     opencc_dir = liur_dir / "opencc"
     if opencc_dir.is_dir():

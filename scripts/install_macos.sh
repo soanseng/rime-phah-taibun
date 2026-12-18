@@ -50,8 +50,12 @@ if [ -n "$_PROJ_ROOT_OVERRIDE" ]; then
     fi
     PROJ_DIR="$(cd "$_PROJ_ROOT_OVERRIDE" && pwd)"
 else
-    SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-    if [ -d "$SCRIPT_ROOT/schema" ] && [ -d "$SCRIPT_ROOT/lua" ]; then
+    # curl | bash 時 BASH_SOURCE 是空的（set -u 會直接報錯），此時一定走下載路徑。
+    SCRIPT_ROOT=""
+    if [ -n "${BASH_SOURCE[0]:-}" ]; then
+        SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+    fi
+    if [ -n "$SCRIPT_ROOT" ] && [ -d "$SCRIPT_ROOT/schema" ] && [ -d "$SCRIPT_ROOT/lua" ]; then
         PROJ_DIR="$SCRIPT_ROOT"
     else
         command -v curl >/dev/null 2>&1 || {
@@ -82,7 +86,7 @@ else
             /"type":/ { t = $0; sub(/.*"type": "/, "", t); sub(/".*/, "", t) }
             /"size":/ {
                 s = $0; sub(/.*"size": /, "", s); sub(/,.*/, "", s)
-                if (t == "blob" && (p == "rime.lua" || p ~ /^lua\/phah_taibun_.*\.lua$/ || p ~ /^schema\//))
+                if (t == "blob" && (p == "rime.lua" || p ~ /^lua\/phah_taibun_.*\.lua$/ || p ~ /^schema\// || p ~ /^opencc\//))
                     print p "\t" s
                 p = ""; t = ""; s = ""
             }
@@ -158,6 +162,11 @@ echo "  4. 部署 RIME（自動重新編譯）"
 echo
 echo -e "${YELLOW}※ 若有自訂設定尚未備份，請按 Ctrl+C 終止${NC}"
 echo
+if [ -t 0 ]; then
+    printf '按 Enter 繼續安裝，或 Ctrl+C 終止：'
+    read -r _ || true
+    echo
+fi
 
 # ============================================================
 # 進階功能（與 install_windows.ps1 對齊）：安裝選單、時間戳備份、
@@ -251,7 +260,7 @@ installer_register_schema() {
         return
     fi
     if ! grep -q '^__patch:' "$dc"; then
-        if ! grep -q '^patch:[[:space:]]*\$' "$dc"; then
+        if ! grep -q '^patch:[[:space:]]*$' "$dc"; then
             if [ -s "$dc" ] && [ -n "$(tr -d '[:space:]#' < "$dc")" ]; then
                 printf '\npatch:\n' >> "$dc"
             else
@@ -371,12 +380,60 @@ installer_keep_which_prompt() {
     echo -e "  ${YELLOW}已移除未選擇的方案：${drop[*]}${NC}"
 }
 
-# 互動：注音（bopomofo）預設保留
+# 補齊 save_options 三項：poj_mode、full_romanization、hanlo_manual（只補缺的）。
+# emoji_conversion 每個 session 都重設（schema 的 reset: 1），不放進 save_options。
+# 使用者自己用區塊清單寫了 switcher/save_options: 就尊重，不插入。
+installer_ensure_save_options() {
+    local dc="$RIME_DIR/default.custom.yaml"
+    [ -f "$dc" ] || return 0
+    grep -Eq '^[[:space:]]*switcher/save_options:' "$dc" && return 0
+    local opt suffix idx add=""
+    local -a missing=()
+    for opt in poj_mode full_romanization hanlo_manual; do
+        grep -Eq "switcher/save_options/@[^:]*:[[:space:]]*${opt}[[:space:]]*\$" "$dc" || missing+=("$opt")
+    done
+    [ ${#missing[@]} -gt 0 ] || return 0
+    cp -f "$dc" "$dc.bak"
+    if grep -q '^__patch:' "$dc"; then
+        printf '\n  - patch/+:\n' >> "$dc"
+        for opt in "${missing[@]}"; do
+            suffix=""
+            idx=0
+            while grep -Fq "switcher/save_options/@next${suffix}:" "$dc"; do idx=$((idx + 1)); suffix=" $idx"; done
+            printf '      switcher/save_options/@next%s: %s\n' "$suffix" "$opt" >> "$dc"
+        done
+        return 0
+    fi
+    if ! grep -q '^patch:[[:space:]]*$' "$dc"; then
+        if [ -s "$dc" ] && [ -n "$(tr -d '[:space:]#' < "$dc")" ]; then
+            printf '\npatch:\n' >> "$dc"
+        else
+            printf 'patch:\n' > "$dc"
+        fi
+    fi
+    for opt in "${missing[@]}"; do
+        suffix=""
+        idx=0
+        while grep -Fq "switcher/save_options/@next${suffix}:" "$dc" || [[ "$add" == *"switcher/save_options/@next${suffix}:"* ]]; do
+            idx=$((idx + 1)); suffix=" $idx"
+        done
+        add="${add}  switcher/save_options/@next${suffix}: ${opt}"$'\n'
+    done
+    local tmp
+    tmp="$(mktemp)"
+    ADD_LINES="$add" awk '/^patch:[[:space:]]*$/ && !done { print; printf "%s", ENVIRON["ADD_LINES"]; done = 1; next } { print }' "$dc" > "$tmp" \
+        && mv -f "$tmp" "$dc"
+    return 0
+}
+
+# 互動：注音（bopomofo）預設保留。
+# 只有「明確列表」（- schema:）會蓋掉內建清單，注音才需要補；@next 形式內建注音原本就在，再加會重複。
 installer_bopomofo_prompt() {
     [ "$INSTALLER_IS_INTERACTIVE" = true ] || return 0
     local dc="$RIME_DIR/default.custom.yaml"
     [ -f "$dc" ] || return 0
-    grep -Eq 'schema:[[:space:]]*bopomofo[[:space:]]*\$' "$dc" && return 0
+    grep -q '^[[:space:]]*- schema:' "$dc" || return 0
+    grep -Eq 'schema:[[:space:]]*bopomofo[[:space:]]*$' "$dc" && return 0
     printf '要保留注音輸入法（bopomofo）嗎？(Y/n)：'
     local answer=""
     read -r answer || true
@@ -415,7 +472,8 @@ installer_normalize_default_custom() {
                 else if (L[i] ~ /^[[:space:]]*schema_list\/@next([[:space:]]+[0-9]+)?[[:space:]]*:[[:space:]]*$/) { nextok = 1 }
                 else if (nextok && L[i] ~ /^[[:space:]]+schema:[[:space:]]*[^[:space:]]+[[:space:]]*$/) { grab(L[i], 0); nextok = 0 }
                 else nextok = 0
-                if (L[i] ~ /switcher\/save_options/) hasopt = 1
+                if (L[i] ~ /^[[:space:]]*switcher\/save_options\/@[^:]*:[[:space:]]*(poj_mode|full_romanization|hanlo_manual|emoji_conversion)[[:space:]]*$/) hasopt = 1
+                if (L[i] ~ /^[[:space:]]*switcher\/save_options:/) userlist = 1
                 if (L[i] ~ /^[[:space:]]*- schema:/) dash = 1
             }
             emit("# default.custom.yaml — 寫台文安裝工具維護")
@@ -424,13 +482,14 @@ installer_normalize_default_custom() {
             emit("# 原始內容在每次安裝前都會備份成 default.custom.yaml.backup-<時間戳>。")
             emit("#")
             emit("# schema_list：可用的輸入方案，順序＝F4 選單順序。")
-            if (hasopt) emit("# switcher/save_options：記住 F4 選過的模式，重新部署或重開機不用重選。")
+            if (hasopt && !userlist) emit("# switcher/save_options：記住 F4 選過的模式（TL/POJ、漢羅/全羅、自動/手動漢羅），重新部署或重開機不用重選。")
             emit("")
             emit("patch:")
-            if (hasopt) {
+            if (hasopt && !userlist) {
                 emit("  # 記住 F4 的模式選擇")
                 emit("  switcher/save_options/@before 0: poj_mode")
                 emit("  switcher/save_options/@next: full_romanization")
+                emit("  switcher/save_options/@next 1: hanlo_manual")
             }
             if (n > 0) {
                 if (dash) {
@@ -465,7 +524,7 @@ installer_normalize_default_custom() {
                 }
                 if (nextok && line ~ /^[[:space:]]+schema:[[:space:]]*[^[:space:]]+[[:space:]]*$/) { nextok = 0; continue }
                 nextok = 0
-                if (line ~ /switcher\/save_options/) continue
+                if (line ~ /^[[:space:]]*switcher\/save_options\/@[^:]*:[[:space:]]*(poj_mode|full_romanization|hanlo_manual|emoji_conversion)[[:space:]]*$/) continue
                 emit(line)
             }
             printf "%s", out
@@ -540,6 +599,8 @@ except Exception:
         [ -n "$p" ] || continue
         case "$p" in
             docs/*|README.md|LICENSE|.gitignore|rime_liur_installer.sh|rime_liur_installer.ps1|rime_liur_installer_linux.sh) continue ;;
+            # 使用者自己的 Rime 狀態檔（同步 ID、sync_dir 等）：上游 repo 帶著別人的，絕不能蓋過去
+            installation.yaml|user.yaml) continue ;;
         esac
         case "$p" in
             lua/*) lua+=("$p") ;;
@@ -605,6 +666,7 @@ except Exception:
     installer_register_schema liur
     [ "$version" = "mixed" ] && installer_register_schema easy_en
     echo -e "  ${GREEN}[ok]${NC} 已將 liur 加入 default.custom.yaml（保留既有方案）"
+    local fonts_added=false
     for p in "${fonts[@]}"; do
         f="$(basename "$p")"
         if [ -f "$FONT_DIR/$f" ]; then
@@ -612,12 +674,16 @@ except Exception:
         else
             mkdir -p "$FONT_DIR"
             if curl -fsSL --connect-timeout 10 --max-time 300 "$base/$p" -o "$FONT_DIR/$f"; then
+                fonts_added=true
                 echo -e "  ${GREEN}[ok]${NC} $f（字體）"
             else
                 echo -e "  ${YELLOW}[失敗]${NC} $f（字體）"
             fi
         fi
     done
+    if [ "$fonts_added" = true ] && command -v fc-cache >/dev/null 2>&1; then
+        fc-cache -f "$FONT_DIR" 2>/dev/null || true
+    fi
 }
 # ---- 進階功能區塊結束 ----
 
@@ -812,7 +878,7 @@ fi
 # default.custom.yaml 有兩種格式：__patch:（patch 列表）與 patch:（單一 map）。
 # 直接把 schema_list/@next 1: 附加到檔尾會落在結構外，造成 YAML 解析失敗
 # （所有方案註冊失效），必須依格式插入。
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_telex' "$RIME_DIR/default.custom.yaml"; then
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_telex' "$RIME_DIR/default.custom.yaml"; then
     cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
     LAST_SCHEMA_LINE=$(grep -n '^[[:space:]]*- schema: phah_taibun[[:space:]]*$' "$RIME_DIR/default.custom.yaml" | tail -1 | cut -d: -f1)
     if [ -n "$LAST_SCHEMA_LINE" ]; then
@@ -831,7 +897,7 @@ fi
 # Step 2.56: 舊安裝補註冊 連打變體 phah_taibun_fluency（整句連打逐詞選字；
 # 主案已改 express_editor 逐詞直接上屏＝A-d，連打工作流由本變體保留）
 # ============================================================
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_fluency' "$RIME_DIR/default.custom.yaml"; then
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_fluency' "$RIME_DIR/default.custom.yaml"; then
     cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
     installer_register_schema phah_taibun_fluency
     echo -e "  ${GREEN}[ok]${NC} 已將 phah_taibun_fluency 追加到 default.custom.yaml（保留現有方案）"
@@ -840,17 +906,8 @@ fi
 # ============================================================
 # Step 2.6: save_options — 記住 F4 選過的 TL/POJ、漢羅/全羅
 # ============================================================
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'poj_mode' "$RIME_DIR/default.custom.yaml"; then
-    cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
-    if grep -q '^__patch:' "$RIME_DIR/default.custom.yaml"; then
-        printf '\n  - patch/+:\n      switcher/save_options/@before 0: poj_mode\n      switcher/save_options/@next: full_romanization\n' >> "$RIME_DIR/default.custom.yaml"
-    else
-        sed -i '' '/^patch:/a\
-  switcher/save_options/@before 0: poj_mode\
-  switcher/save_options/@next: full_romanization
-' "$RIME_DIR/default.custom.yaml"
-    fi
-    echo -e "  ${GREEN}[ok]${NC} 已將 poj_mode / full_romanization 加入 save_options（記住模式選擇）"
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ]; then
+    installer_ensure_save_options
 fi
 
 installer_keep_which_prompt

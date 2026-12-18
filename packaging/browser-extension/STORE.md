@@ -67,9 +67,13 @@ Toggle with Ctrl+Shift+Space (rebindable). All processing is local — no networ
 ## 授權
 
 - 擴充功能程式碼（`extension/`）：MIT（同 repo LICENSE）
-- `rime.js`／`rime.wasm`／`rime.data`／`worker.js`：**GPL-3.0**，未修改的
-  [My RIME](https://github.com/LibreService/my_rime) 0.10.9 build（隨包附 `LICENSE-my-rime.txt`）。
-  → 兩个商店攏愛佇「開源」欄位標 GPL-3.0-only／or-later 並附 source 連結（下節）。
+- `rime.js`／`rime.wasm`／`rime.data`：**AGPL-3.0-or-later**，[My RIME](https://github.com/LibreService/my_rime)
+  0.10.9（c73ea17）的**修改版** build：套 `packaging/web-engine/my_rime-octagram.patch`、加入
+  librime-octagram（BSD-3-Clause）佮 librime-predict（BSD-3-Clause，Copyright (c) 2023, RIME Developers）兩个外掛、
+  改 `wasm/api.cpp`（有候選就回報，預測選單才出現）。`worker.js` 是 npm `@libreservice/my-rime@0.10.9`
+  原版（AGPL-3.0-or-later，只改載入路徑做同源）。隨包附 `LICENSE-my-rime.txt`、`LICENSE-librime-octagram.txt`、
+  `LICENSE-librime-predict.txt`。
+  → 兩个商店攏愛佇「開源」欄位標 AGPL-3.0-or-later 並附 source 連結（下節）。
 - `pack/`（方案、字典、Lua、規則）：由本 repo 管線產生；來源授權對照表見 repo `LICENSE`
   （教典 CC BY-ND 3.0、iCorpus CC BY 4.0 等；**含 NC 來源 → 擴充功能免費、非商業**）。
 
@@ -77,8 +81,9 @@ Toggle with Ctrl+Shift+Space (rebindable). All processing is local — no networ
 
 > `rime.js`、`worker.js` 是 minified／build 產物，來源：
 
-1. 引擎：https://github.com/LibreService/my_rime （GPL-3.0，tag 0.10.9）
-   - build 指令照 upstream `web/`：emcc 編譯 librime＋librime-lua → `dist/`（rime.js、rime.wasm、rime.data、worker.js）。本擴充功能未修改內容，原封複製。
+1. 引擎：https://github.com/LibreService/my_rime （AGPL-3.0-or-later，0.10.9，commit c73ea17）＋ librime-octagram（BSD-3-Clause，57d18b9）＋ librime-predict（BSD-3-Clause，920bd41）
+   - 這不是未修改的上游 build：照本 repo `packaging/web-engine/Dockerfile`（emscripten 3.1.63；套 `my_rime-octagram.patch`、加兩个外掛、sed 改 `wasm/api.cpp`）編譯，產出 `rime.js`、`rime.wasm`、`rime.data`；`worker.js` 用 npm `@libreservice/my-rime@0.10.9` 原版。
+   - 重製指令：`docker build -t phah-taibun-web-engine packaging/web-engine`，再照 Dockerfile 開頭註解 `docker cp` 取出三个檔，接 `uv run python scripts/build_web_playground.py --my-rime-dist <dist>`。
 2. 方案／詞庫／Lua（`pack/`）：https://github.com/soanseng/rime-phah-taibun
    - 重製指令（貼佇 AMO「Original Sources」）：
    ```bash
@@ -97,7 +102,7 @@ Toggle with Ctrl+Shift+Space (rebindable). All processing is local — no networ
 
 ### Chrome Web Store（一次性 US$5 開發者費）
 1. https://chrome.google.com/webstore/devconsole → New item → 上傳 `phah-taibun-chrome-<ver>.zip`
-2. 類別 Productivity；語言 Chinese (Traditional)；GPL-3.0-only
+2. 類別 Productivity；語言 Chinese (Traditional)；授權 AGPL-3.0-or-later
 3. 貼說明文、傳截圖／縮圖
 4. Privacy：勾「不收集資料」；single purpose：輸入法；`<all_urls>` 理由抄頂表格
 5. Submit for review

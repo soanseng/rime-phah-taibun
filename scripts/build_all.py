@@ -782,7 +782,9 @@ def main(argv: list[str] | None = None) -> None:
         )
     # Step 11a3: next-word prediction db (librime-predict). The db is written by
     # librime-predict's own build_predict tool; without it the step is skipped
-    # and the shipped phah_taibun_predict.db stays as it is.
+    # and the shipped phah_taibun_predict.db stays as it is; the summary says so,
+    # because that db was built from the previous dictionary's spellings.
+    predict_stale = False
     predict_tool = shutil.which("build_predict")
     if dict_rebuilt and dict_yaml.exists() and predict_tool:
         steps_ok &= run_step(
@@ -803,6 +805,7 @@ def main(argv: list[str] | None = None) -> None:
             ],
         )
     elif dict_rebuilt:
+        predict_stale = True
         print("  [skip] phah_taibun_predict.db: build_predict (librime-predict) not on PATH")
     # Step 11b: Snapshot the dictionary key set for release diffing (PLAN 9-2H)
     if dict_rebuilt and dict_yaml.exists():
@@ -816,6 +819,10 @@ def main(argv: list[str] | None = None) -> None:
     print(f"\n{'=' * 60}")
     if steps_ok and dict_rebuilt:
         print("  BUILD COMPLETE")
+        if predict_stale:
+            print("  WARNING: phah_taibun_predict.db was NOT rebuilt (build_predict not on PATH);")
+            print("           the shipped db still reflects the previous dictionary. Install the")
+            print("           librime-predict tools and re-run before releasing.")
         print(f"  Output: {out}/")
         print("  Install: ./install.sh")
     else:

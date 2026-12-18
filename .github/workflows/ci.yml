@@ -1,0 +1,38 @@
+name: CI
+
+# 每次 push 到 main、每個 PR 都跑和 release.yml verify job 同一組檢查，
+# 不必等到打 tag 才發現測試壞掉。真引擎測試（real_rime）和 e2e 照舊只在本機跑。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install Lua (luac syntax check + lua-module behavior tests)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.4
+
+      - name: Validate Python, Lua, shell, dictionary, and Lua behavior
+        run: |
+          uv sync --locked
+          uv run ruff check scripts tests
+          for file in rime.lua lua/*.lua; do luac5.4 -p "$file"; done
+          bash -n install.sh scripts/*.sh packaging/macos/*.sh packaging/macos/scripts/*
+          uv run python scripts/validate_dict.py schema/phah_taibun.dict.yaml
+          uv run pytest

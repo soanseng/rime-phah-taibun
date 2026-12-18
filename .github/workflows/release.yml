@@ -5,14 +5,27 @@ on:
     tags:
       - 'v*'
 
+# 預設唯讀；只有建立／發佈 release 的 job 才給寫入權限（那些 job 不跑第三方建置腳本）。
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # tag 必須對得上 repo 內的版本（pyproject.toml）：v0.21.0、v0.21.0-beta.2 都對 0.21.0。
+      # 否則會出貨「安裝程式標 1.0.0、方案檔卻寫 0.21.0」的 release。
+      - name: Tag matches the in-repo version
+        run: |
+          set -euo pipefail
+          repo_version="$(grep -m1 '^version = ' pyproject.toml | sed 's/^version = "\(.*\)"$/\1/')"
+          tag_version="${GITHUB_REF_NAME#v}"
+          if [ "${tag_version%%-*}" != "$repo_version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match pyproject.toml version ${repo_version}; bump the version files first (see tests/test_packaging.py)"
+            exit 1
+          fi
 
       - name: Install uv
         uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
@@ -36,7 +49,7 @@ jobs:
           # verified on a local machine before tagging: the corpus-replay
           # tests run 1h+ on a 2-core runner. Owner decision 2026-09-25.
           # pyproject addopts deselects real_rime here; full local run
-          # (580 default + 84 real_rime): uv run pytest -o addopts=''.
+          # (default + real_rime + e2e): uv run pytest -o addopts=''.
           uv run pytest
 
   package-source:
@@ -49,7 +62,7 @@ jobs:
         run: |
           mkdir -p packaging/source/build
           git archive --format=zip --output=packaging/source/build/PhahTaiBun-source.zip HEAD \
-            schema lua icons opencc rime.lua install.sh install_windows.ps1 \
+            schema lua icons opencc rime.lua LICENSE install.sh install_windows.ps1 \
             scripts/install_linux.sh scripts/install_macos.sh docs/android.md
           cd packaging/source/build
           sha256sum PhahTaiBun-source.zip > PhahTaiBun-source.zip.sha256
@@ -174,32 +187,21 @@ jobs:
           path: packaging/windows/Output/PhahTaiBunSetup.exe
           if-no-files-found: error
 
+  # release 先建成草稿（/releases/latest 看不到，一行安裝不會抓到半成品），
+  # 資產與 SHA256SUMS 都上傳完、下載驗證通過，才由 publish job 公開。
   release:
     needs: [package-source, package-android, package-agent, package-windows]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      release_id: ${{ steps.create.outputs.id }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/download-artifact@v4
         with:
           path: release-assets
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          # v0.21.0-beta.1 這款 tag 標 prerelease：/releases/latest（一行安裝）猶原是穩定版
-          prerelease: ${{ contains(github.ref_name, '-') }}
-          draft: false
-          generate_release_notes: true
-          files: |
-            release-assets/PhahTaiBun-Windows-setup/PhahTaiBunSetup.exe
-            release-assets/PhahTaiBun-source/PhahTaiBun-source.zip
-            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip
-            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip.sha256
-            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip
-            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip.sha256
-            release-assets/taigi-check/taigi-check.zip
-            release-assets/taigi-check/taigi-check.zip.sha256
 
       - name: Generate SHA256SUMS for all release assets (PLAN 9-3J)
         run: |
@@ -213,26 +215,57 @@ jobs:
           cd release-assets/flat
           sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip > SHA256SUMS
 
-
-      - name: Attach SHA256SUMS to the release
+      - name: Create draft GitHub Release
+        id: create
         uses: softprops/action-gh-release@v2
         with:
           # v0.21.0-beta.1 這款 tag 標 prerelease：/releases/latest（一行安裝）猶原是穩定版
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: release-assets/flat/SHA256SUMS
-
-
+          draft: true
+          generate_release_notes: true
+          files: |
+            release-assets/PhahTaiBun-Windows-setup/PhahTaiBunSetup.exe
+            release-assets/PhahTaiBun-source/PhahTaiBun-source.zip
+            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip
+            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip.sha256
+            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip
+            release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip.sha256
+            release-assets/taigi-check/taigi-check.zip
+            release-assets/taigi-check/taigi-check.zip.sha256
+            release-assets/flat/SHA256SUMS
 
   verify-download:
     needs: release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # 草稿 release 要有寫入權限的 token 才看得到、下載得到
     steps:
-      - name: Anonymous download and hash verification (PLAN 9-3J)
+      - name: Download draft assets and verify hashes (PLAN 9-3J)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.release.outputs.release_id }}
         run: |
           set -euo pipefail
-          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
           mkdir dl && cd dl
+          gh api "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" --paginate --jq '.[] | "\(.id) \(.name)"' |
+            while read -r id name; do
+              gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" > "$name"
+            done
           for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip SHA256SUMS; do
-            curl -fL --retry 5 --retry-delay 3 -O "${base}/${f}"
+            test -s "$f"
           done
           sha256sum -c SHA256SUMS
+
+  publish:
+    needs: [release, verify-download]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.release.outputs.release_id }}
+        run: |
+          set -euo pipefail
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" -F draft=false

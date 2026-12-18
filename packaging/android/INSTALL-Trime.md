@@ -6,10 +6,10 @@
 
 | 包 | 內容 | 適合 |
 |----|------|------|
-| `PhahTaiBun-Trime.zip`（輕量版） | 寫台文（漢羅＋Telex）、注音 `bopomofo_tw`、`~` 反查依賴 | 只想打台文，下載快（約 3.5 MB） |
-| `PhahTaiBun-Trime-liur.zip`（嘸蝦米版） | 再加嘸蝦米 `liur`＋`easy_en` 英文詞庫（約 20 MB） | 台文＋中文都用嘸蝦米打 |
+| `PhahTaiBun-Trime.zip`（輕量版） | 寫台文（漢羅＋Telex）、注音 `bopomofo_tw`、`~` 反查依賴 | 只想打台文，下載快（約 16 MB，主要是組句搭配表 `phah_taibun.gram`） |
+| `PhahTaiBun-Trime-liur.zip`（嘸蝦米版） | 再加嘸蝦米 `liur`＋`easy_en` 英文詞庫（約 33 MB） | 台文＋中文都用嘸蝦米打 |
 
-兩種包的寫台文內容完全相同；差別只在嘸蝦米版多出 `liur.*`、`lua/liu_*.lua`、`opencc/` 與 `LIUR-PROVENANCE.txt`（記錄檔案集來源與 commit）。`~` 反查所需的 `terra_pinyin.dict.yaml` 與 bopomofo 方案檔兩種都附，不需另外下載。
+兩種包的寫台文內容完全相同（兩種都附 Emoji 用的 `opencc/`）；差別只在嘸蝦米版多出 `liur.*`、`lua/liu_*.lua`、`lua/data/`、`opencc/` 內的嘸蝦米詞表與 `LIUR-PROVENANCE.txt`（記錄檔案集來源與 commit）。`~` 反查所需的 `terra_pinyin.dict.yaml` 與 bopomofo 方案檔兩種都附，不需另外下載。
 
 **不含**：字體與使用者詞庫、學習紀錄。`trime.custom.yaml` 已經設定候選＋註解用芫荽（系統字型通常無 𪜶 等台文用字，會顯示做 X）：請下載 [芫荽 iansui](https://github.com/ButTaiwan/iansui/releases)，共 `Iansui-Regular.ttf` 囥佇 `rime/fonts/`，然後重新部署。若無放，就用系統字型。（寫台文 App 已經內附芫荽，免家己放。）
 
@@ -17,7 +17,7 @@
 
 ## 嘸蝦米版的來源標示
 
-嘸蝦米檔案集來自 [soanseng/rime-liur-arch](https://github.com/soanseng/rime-liur-arch)（fork 自 `ryanwuson/rime-liur`）。上游未附具名授權檔，README 宣告「本專案基於開源授權發佈，歡迎使用和改進」；本專案依該宣告隨包散布，並以 `LIUR-PROVENANCE.txt` 標示來源 repo、commit 與此宣告。若上游日後補上正式授權條款，以其條款為準。不想用嘸蝦米就下載輕量版；已裝了想移除，刪掉 `liur*`、`easy_en*`、`allbpm*`、`Mount_bopomo*`、`liur_symbols*`、`terra_pinyin_onion*`、`openxiami*`、`phrases.chtp.dict.yaml`、`essay-zh-hant-*`、`lua/liu_*.lua`、`lua/lunar_calendar/`、`opencc/`，並把 `default.custom.yaml` 裡的 `liur`／`easy_en` 兩行刪掉即可。
+嘸蝦米檔案集來自 [soanseng/rime-liur-arch](https://github.com/soanseng/rime-liur-arch)（fork 自 `ryanwuson/rime-liur`）。上游未附具名授權檔，README 宣告「本專案基於開源授權發佈，歡迎使用和改進」；本專案依該宣告隨包散布，並以 `LIUR-PROVENANCE.txt` 標示來源 repo、commit 與此宣告。若上游日後補上正式授權條款，以其條款為準。不想用嘸蝦米就下載輕量版；已裝了想移除，刪掉 `liur*`、`easy_en*`、`allbpm*`、`Mount_bopomo*`、`liur_symbols*`、`terra_pinyin_onion*`、`openxiami*`、`phrases.chtp.dict.yaml`、`essay-zh-hant-*`、`lua/liu_*.lua`、`lua/lunar_calendar/`、`lua/data/`、`opencc/liu_*`（`opencc/` 內寫台文的 Emoji 檔 `emoji*`、`phah_emoji.json` 要留），並把 `default.custom.yaml` 裡的 `liur`／`easy_en` 兩行刪掉即可。
 
 ---
 
@@ -36,6 +36,7 @@ Android 11+ 多數檔案總管進不去 `Android/data`，請用電腦 USB／MTP�
 rime/
 ├── phah_taibun.schema.yaml   phah_taibun_telex.schema.yaml
 ├── phah_taibun.dict.yaml     phah_taibun.wordlist    phah_taibun.gram
+├── phah_taibun_predict.db    homograph_hints.txt
 ├── hanlo_rules.yaml          hoabun_map.txt
 ├── lighttone_rules.json     moe700.yaml
 ├── bopomofo.schema.yaml      bopomofo_tw.schema.yaml  zhuyin.yaml
@@ -43,10 +44,11 @@ rime/
 ├── default.custom.yaml       rime.lua           INSTALL-Trime.md
 ├── trime.custom.yaml         THIRD-PARTY-NOTICES.txt   LICENSE-PhahTaiBun.txt
 ├── licenses/  （LGPL-3.0.txt、GPL-3.0.txt）
-└── lua/       （寫台文 22 個模組；嘸蝦米版另含 liu_* 與 lunar_calendar/）
+├── opencc/    （Emoji 候選資料：emoji.json、emoji_word.txt、emoji_taigi.txt、phah_emoji.json、emoji_category.txt）
+└── lua/       （寫台文 23 個模組；嘸蝦米版另含 liu_*、lunar_calendar/ 與 data/）
 ```
 
-（嘸蝦米版在此之上另有 `liur.schema.yaml`、`liur.custom.yaml`、詞表與 `opencc/`、`LIUR-PROVENANCE.txt`。）
+（嘸蝦米版在此之上另有 `liur.schema.yaml`、`liur.custom.yaml`、詞表、嘸蝦米的 `opencc/` 檔與 `LIUR-PROVENANCE.txt`。）
 
 ## 二、重新部署
 
@@ -127,7 +129,7 @@ Android **不是**桌面的 `F4`，也不要用桌面快捷鍵。
 
 ## 授權
 
-- 寫台文本體：MIT，全文見 `LICENSE-PhahTaiBun.txt`。
+- 寫台文本體：MIT，全文見 `LICENSE-PhahTaiBun.txt`；其中字典與統計資料（`phah_taibun.dict.yaml`、`phah_taibun.gram`、`phah_taibun_predict.db` 等）混合多種來源授權，逐來源條款見同檔的資料來源對照表。
 - `terra_pinyin`／`bopomofo`／`zhuyin`：LGPL-3.0，來自 [rime/rime-terra-pinyin](https://github.com/rime/rime-terra-pinyin)、[rime/rime-bopomofo](https://github.com/rime/rime-bopomofo)，著作權人 GONG Chen、Kunki Chiu。本包附 `licenses/LGPL-3.0.txt`、`licenses/GPL-3.0.txt` 全文與 `THIRD-PARTY-NOTICES.txt`（逐檔來源、版本與 sha256）。
 - 嘸蝦米：僅 `-liur` 版內含；上游無具名授權檔，依其 README「基於開源授權發佈」宣告散布，來源標示見 `LIUR-PROVENANCE.txt` 與上節。
 

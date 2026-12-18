@@ -36,16 +36,44 @@ else
     PROJ_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 fi
 
+# 使用者字型資料夾（嘸蝦米字體、芫荽字體都放這裡）
+FONT_DIR="${FONT_DIR:-$HOME/.local/share/fonts}"
+
 # ============================================================
 # 偵測 Rime 框架
 # ============================================================
+# RIME_DIR 環境變數可直接指定使用者目錄（例如 Flatpak 的 fcitx5：
+# ~/.var/app/org.fcitx.Fcitx5/data/fcitx5/rime）；框架依路徑名判斷，判斷不出來就看裝了哪一個。
+# 兩種框架都有時，優先用 Rime 資料夾已經存在的那一個。
 detect_rime() {
-    if [ -d "$HOME/.local/share/fcitx5/rime" ] || command -v fcitx5-remote &>/dev/null; then
+    local fcitx_dir="$HOME/.local/share/fcitx5/rime"
+    local ibus_dir="$HOME/.config/ibus/rime"
+    local has_fcitx=false has_ibus=false
+    if [ -d "$fcitx_dir" ] || command -v fcitx5-remote &>/dev/null; then has_fcitx=true; fi
+    if [ -d "$ibus_dir" ] || command -v ibus &>/dev/null; then has_ibus=true; fi
+
+    if [ -n "${RIME_DIR:-}" ]; then
+        case "$RIME_DIR" in
+            *ibus*) RIME_FRAMEWORK="ibus" ;;
+            *fcitx*) RIME_FRAMEWORK="fcitx5" ;;
+            *)
+                if [ "$has_fcitx" = true ]; then RIME_FRAMEWORK="fcitx5"
+                elif [ "$has_ibus" = true ]; then RIME_FRAMEWORK="ibus"
+                else RIME_FRAMEWORK=""; fi
+                ;;
+        esac
+        return
+    fi
+
+    if [ "$has_fcitx" = true ] && [ "$has_ibus" = true ]; then
+        if [ -d "$fcitx_dir" ] || [ ! -d "$ibus_dir" ]; then has_ibus=false; else has_fcitx=false; fi
+    fi
+    if [ "$has_fcitx" = true ]; then
         RIME_FRAMEWORK="fcitx5"
-        RIME_DIR="$HOME/.local/share/fcitx5/rime"
-    elif [ -d "$HOME/.config/ibus/rime" ] || command -v ibus &>/dev/null; then
+        RIME_DIR="$fcitx_dir"
+    elif [ "$has_ibus" = true ]; then
         RIME_FRAMEWORK="ibus"
-        RIME_DIR="$HOME/.config/ibus/rime"
+        RIME_DIR="$ibus_dir"
     else
         RIME_FRAMEWORK=""
         RIME_DIR=""
@@ -192,7 +220,7 @@ installer_register_schema() {
         return
     fi
     if ! grep -q '^__patch:' "$dc"; then
-        if ! grep -q '^patch:[[:space:]]*\$' "$dc"; then
+        if ! grep -q '^patch:[[:space:]]*$' "$dc"; then
             if [ -s "$dc" ] && [ -n "$(tr -d '[:space:]#' < "$dc")" ]; then
                 printf '\npatch:\n' >> "$dc"
             else
@@ -312,12 +340,60 @@ installer_keep_which_prompt() {
     echo -e "  ${YELLOW}已移除未選擇的方案：${drop[*]}${NC}"
 }
 
-# 互動：注音（bopomofo）預設保留
+# 補齊 save_options 三項：poj_mode、full_romanization、hanlo_manual（只補缺的）。
+# emoji_conversion 每個 session 都重設（schema 的 reset: 1），不放進 save_options。
+# 使用者自己用區塊清單寫了 switcher/save_options: 就尊重，不插入。
+installer_ensure_save_options() {
+    local dc="$RIME_DIR/default.custom.yaml"
+    [ -f "$dc" ] || return 0
+    grep -Eq '^[[:space:]]*switcher/save_options:' "$dc" && return 0
+    local opt suffix idx add=""
+    local -a missing=()
+    for opt in poj_mode full_romanization hanlo_manual; do
+        grep -Eq "switcher/save_options/@[^:]*:[[:space:]]*${opt}[[:space:]]*\$" "$dc" || missing+=("$opt")
+    done
+    [ ${#missing[@]} -gt 0 ] || return 0
+    cp -f "$dc" "$dc.bak"
+    if grep -q '^__patch:' "$dc"; then
+        printf '\n  - patch/+:\n' >> "$dc"
+        for opt in "${missing[@]}"; do
+            suffix=""
+            idx=0
+            while grep -Fq "switcher/save_options/@next${suffix}:" "$dc"; do idx=$((idx + 1)); suffix=" $idx"; done
+            printf '      switcher/save_options/@next%s: %s\n' "$suffix" "$opt" >> "$dc"
+        done
+        return 0
+    fi
+    if ! grep -q '^patch:[[:space:]]*$' "$dc"; then
+        if [ -s "$dc" ] && [ -n "$(tr -d '[:space:]#' < "$dc")" ]; then
+            printf '\npatch:\n' >> "$dc"
+        else
+            printf 'patch:\n' > "$dc"
+        fi
+    fi
+    for opt in "${missing[@]}"; do
+        suffix=""
+        idx=0
+        while grep -Fq "switcher/save_options/@next${suffix}:" "$dc" || [[ "$add" == *"switcher/save_options/@next${suffix}:"* ]]; do
+            idx=$((idx + 1)); suffix=" $idx"
+        done
+        add="${add}  switcher/save_options/@next${suffix}: ${opt}"$'\n'
+    done
+    local tmp
+    tmp="$(mktemp)"
+    ADD_LINES="$add" awk '/^patch:[[:space:]]*$/ && !done { print; printf "%s", ENVIRON["ADD_LINES"]; done = 1; next } { print }' "$dc" > "$tmp" \
+        && mv -f "$tmp" "$dc"
+    return 0
+}
+
+# 互動：注音（bopomofo）預設保留。
+# 只有「明確列表」（- schema:）會蓋掉內建清單，注音才需要補；@next 形式內建注音原本就在，再加會重複。
 installer_bopomofo_prompt() {
     [ "$INSTALLER_IS_INTERACTIVE" = true ] || return 0
     local dc="$RIME_DIR/default.custom.yaml"
     [ -f "$dc" ] || return 0
-    grep -Eq 'schema:[[:space:]]*bopomofo[[:space:]]*\$' "$dc" && return 0
+    grep -q '^[[:space:]]*- schema:' "$dc" || return 0
+    grep -Eq 'schema:[[:space:]]*bopomofo[[:space:]]*$' "$dc" && return 0
     printf '要保留注音輸入法（bopomofo）嗎？(Y/n)：'
     local answer=""
     read -r answer || true
@@ -356,7 +432,8 @@ installer_normalize_default_custom() {
                 else if (L[i] ~ /^[[:space:]]*schema_list\/@next([[:space:]]+[0-9]+)?[[:space:]]*:[[:space:]]*$/) { nextok = 1 }
                 else if (nextok && L[i] ~ /^[[:space:]]+schema:[[:space:]]*[^[:space:]]+[[:space:]]*$/) { grab(L[i], 0); nextok = 0 }
                 else nextok = 0
-                if (L[i] ~ /switcher\/save_options/) hasopt = 1
+                if (L[i] ~ /^[[:space:]]*switcher\/save_options\/@[^:]*:[[:space:]]*(poj_mode|full_romanization|hanlo_manual|emoji_conversion)[[:space:]]*$/) hasopt = 1
+                if (L[i] ~ /^[[:space:]]*switcher\/save_options:/) userlist = 1
                 if (L[i] ~ /^[[:space:]]*- schema:/) dash = 1
             }
             emit("# default.custom.yaml — 寫台文安裝工具維護")
@@ -365,13 +442,14 @@ installer_normalize_default_custom() {
             emit("# 原始內容在每次安裝前都會備份成 default.custom.yaml.backup-<時間戳>。")
             emit("#")
             emit("# schema_list：可用的輸入方案，順序＝F4 選單順序。")
-            if (hasopt) emit("# switcher/save_options：記住 F4 選過的模式，重新部署或重開機不用重選。")
+            if (hasopt && !userlist) emit("# switcher/save_options：記住 F4 選過的模式（TL/POJ、漢羅/全羅、自動/手動漢羅），重新部署或重開機不用重選。")
             emit("")
             emit("patch:")
-            if (hasopt) {
+            if (hasopt && !userlist) {
                 emit("  # 記住 F4 的模式選擇")
                 emit("  switcher/save_options/@before 0: poj_mode")
                 emit("  switcher/save_options/@next: full_romanization")
+                emit("  switcher/save_options/@next 1: hanlo_manual")
             }
             if (n > 0) {
                 if (dash) {
@@ -406,7 +484,7 @@ installer_normalize_default_custom() {
                 }
                 if (nextok && line ~ /^[[:space:]]+schema:[[:space:]]*[^[:space:]]+[[:space:]]*$/) { nextok = 0; continue }
                 nextok = 0
-                if (line ~ /switcher\/save_options/) continue
+                if (line ~ /^[[:space:]]*switcher\/save_options\/@[^:]*:[[:space:]]*(poj_mode|full_romanization|hanlo_manual|emoji_conversion)[[:space:]]*$/) continue
                 emit(line)
             }
             printf "%s", out
@@ -481,6 +559,8 @@ except Exception:
         [ -n "$p" ] || continue
         case "$p" in
             docs/*|README.md|LICENSE|.gitignore|rime_liur_installer.sh|rime_liur_installer.ps1|rime_liur_installer_linux.sh) continue ;;
+            # 使用者自己的 Rime 狀態檔（同步 ID、sync_dir 等）：上游 repo 帶著別人的，絕不能蓋過去
+            installation.yaml|user.yaml) continue ;;
         esac
         case "$p" in
             lua/*) lua+=("$p") ;;
@@ -546,6 +626,7 @@ except Exception:
     installer_register_schema liur
     [ "$version" = "mixed" ] && installer_register_schema easy_en
     echo -e "  ${GREEN}[ok]${NC} 已將 liur 加入 default.custom.yaml（保留既有方案）"
+    local fonts_added=false
     for p in "${fonts[@]}"; do
         f="$(basename "$p")"
         if [ -f "$FONT_DIR/$f" ]; then
@@ -553,12 +634,16 @@ except Exception:
         else
             mkdir -p "$FONT_DIR"
             if curl -fsSL --connect-timeout 10 --max-time 300 "$base/$p" -o "$FONT_DIR/$f"; then
+                fonts_added=true
                 echo -e "  ${GREEN}[ok]${NC} $f（字體）"
             else
                 echo -e "  ${YELLOW}[失敗]${NC} $f（字體）"
             fi
         fi
     done
+    if [ "$fonts_added" = true ] && command -v fc-cache >/dev/null 2>&1; then
+        fc-cache -f "$FONT_DIR" 2>/dev/null || true
+    fi
 }
 # ---- 進階功能區塊結束 ----
 
@@ -574,6 +659,11 @@ echo "  3. 部署 RIME（自動重新編譯）"
 echo
 echo -e "${YELLOW}※ 若有自訂設定尚未備份，請按 Ctrl+C 終止${NC}"
 echo
+if [ "$INSTALLER_IS_INTERACTIVE" = true ]; then
+    printf '按 Enter 繼續安裝，或 Ctrl+C 終止：'
+    read -r _ || true
+    echo
+fi
 
 # ============================================================
 # 偵測現有方案
@@ -915,8 +1005,8 @@ if [ "$NEED_REGISTER" = true ]; then
             # __patch: 列表檔：合併必須用 - patch/+，直接加 key 會落在列表外（壞 YAML）
             printf '\n  - patch/+:\n      schema_list/@next:\n        schema: phah_taibun\n' >> "$RIME_DIR/default.custom.yaml"
         else
-            # 沒有 schema_list，追加完整區塊
-            printf '\n  schema_list/+:\n    - schema: phah_taibun\n' >> "$RIME_DIR/default.custom.yaml"
+            # 沒有 schema_list：用 @next 追加在內建清單之後（寫 schema_list: 會蓋掉所有內建方案）
+            installer_register_schema phah_taibun
         fi
         echo -e "  ${GREEN}[ok]${NC} 已將 phah_taibun 追加到 default.custom.yaml（保留現有方案）"
     else
@@ -934,7 +1024,7 @@ fi
 # （所有方案註冊失效），必須依格式插入。
 # 注意：__patch: 列表中，`- patch:` 項目會「取代」先前累積的 patch 內容，
 # 合併進既有 patch 必須用 `- patch/+:`。
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_telex' "$RIME_DIR/default.custom.yaml"; then
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_telex' "$RIME_DIR/default.custom.yaml"; then
     cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
     LAST_SCHEMA_LINE=$(grep -n '^[[:space:]]*- schema: phah_taibun[[:space:]]*$' "$RIME_DIR/default.custom.yaml" | tail -1 | cut -d: -f1)
     if [ -n "$LAST_SCHEMA_LINE" ]; then
@@ -952,7 +1042,7 @@ fi
 # Step 2.56: 舊安裝補註冊 連打變體 phah_taibun_fluency（整句連打逐詞選字；
 # 主案已改 express_editor 逐詞直接上屏＝A-d，連打工作流由本變體保留）
 # ============================================================
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_fluency' "$RIME_DIR/default.custom.yaml"; then
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'phah_taibun_fluency' "$RIME_DIR/default.custom.yaml"; then
     cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
     installer_register_schema phah_taibun_fluency
     echo -e "  ${GREEN}[ok]${NC} 已將 phah_taibun_fluency 追加到 default.custom.yaml（保留現有方案）"
@@ -961,14 +1051,8 @@ fi
 # ============================================================
 # Step 2.6: save_options — 記住 F4 選過的 TL/POJ、漢羅/全羅
 # ============================================================
-if [ -f "$RIME_DIR/default.custom.yaml" ] && ! grep -q 'poj_mode' "$RIME_DIR/default.custom.yaml"; then
-    cp -f "$RIME_DIR/default.custom.yaml" "$RIME_DIR/default.custom.yaml.bak"
-    if grep -q '^__patch:' "$RIME_DIR/default.custom.yaml"; then
-        printf '\n  - patch/+:\n      switcher/save_options/@before 0: poj_mode\n      switcher/save_options/@next: full_romanization\n' >> "$RIME_DIR/default.custom.yaml"
-    else
-        sed -i '/^patch:/a\  switcher/save_options/@before 0: poj_mode\n  switcher/save_options/@next: full_romanization' "$RIME_DIR/default.custom.yaml"
-    fi
-    echo -e "  ${GREEN}[ok]${NC} 已將 poj_mode / full_romanization 加入 save_options（記住模式選擇）"
+if [ "$INSTALL_PHAH" = true ] && [ -f "$RIME_DIR/default.custom.yaml" ]; then
+    installer_ensure_save_options
 fi
 
 installer_keep_which_prompt
@@ -990,18 +1074,35 @@ if [ -d "$RIME_SHARED" ]; then
         fi
     done
 
-    # 注音反查需要 bopomofo_tw 字典
-    if [ -f "$RIME_SHARED/bopomofo_tw.schema.yaml" ] || [ -f "$RIME_DIR/bopomofo_tw.schema.yaml" ]; then
-        echo -e "  ${GREEN}[ok]${NC} bopomofo_tw（注音反查字典）"
+    # 注音反查需要 bopomofo_tw 方案，其字典是 terra_pinyin
+    if { [ -f "$RIME_SHARED/bopomofo_tw.schema.yaml" ] || [ -f "$RIME_DIR/bopomofo_tw.schema.yaml" ]; } \
+        && { [ -f "$RIME_SHARED/terra_pinyin.dict.yaml" ] || [ -f "$RIME_DIR/terra_pinyin.dict.yaml" ]; }; then
+        echo -e "  ${GREEN}[ok]${NC} bopomofo_tw + terra_pinyin（注音反查字典）"
     else
-        echo -e "  ${YELLOW}[warn]${NC} 找不到 bopomofo_tw 字典，注音反查功能將無法使用"
+        echo -e "  ${YELLOW}[warn]${NC} 找不到 bopomofo_tw 或 terra_pinyin 字典，注音反查功能將無法使用"
         echo -e "         安裝方式："
-        echo -e "           Arch:   sudo pacman -S librime-data"
-        echo -e "           Debian: sudo apt install librime-data-bopomofo"
+        echo -e "           Arch:   sudo pacman -S rime-bopomofo rime-terra-pinyin"
+        echo -e "           Debian: sudo apt install rime-data-bopomofo rime-data-terra-pinyin"
     fi
 else
     echo -e "  ${YELLOW}[warn]${NC} 找不到 $RIME_SHARED，可能缺少 rime-data 套件"
 fi
+
+# librime-lua 外掛：候選過濾、漢羅輸出、選字鍵全靠 Lua 模組，沒有外掛輸入法照常啟動但這些功能都不會動。
+# （Debian/Ubuntu 的 librime1 只「建議」安裝它，--no-install-recommends 的系統會漏裝。）
+LUA_PLUGIN_GLOBS="${LUA_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-lua.so /usr/lib/*/rime-plugins/librime-lua.so /usr/lib64/rime-plugins/librime-lua.so /usr/local/lib/rime-plugins/librime-lua.so}"
+installer_check_lua_plugin() {
+    local plugin
+    for plugin in $LUA_PLUGIN_GLOBS; do
+        [ -f "$plugin" ] && { echo -e "  ${GREEN}[ok]${NC} librime-lua 外掛"; return 0; }
+    done
+    echo -e "  ${RED}[warn]${NC} 找不到 librime-lua 外掛：沒有它，寫台文的漢羅輸出、候選註解、選字鍵都不會動"
+    echo -e "         安裝方式（若你的 librime 已內建 Lua 可忽略）："
+    echo -e "           Debian/Ubuntu: sudo apt install librime-plugin-lua"
+    echo -e "           Fedora:        sudo dnf install librime-lua"
+    echo -e "           Arch:          sudo pacman -S librime-lua"
+}
+installer_check_lua_plugin
 
 # 芫荽 iansui 字體（台文特殊漢字、方音符號正確顯示需要）
 IANSUI_INSTALLED=false
@@ -1010,18 +1111,18 @@ if fc-list 2>/dev/null | grep -qi "iansui\|芫荽"; then
     echo -e "  ${GREEN}[ok]${NC} 芫荽 iansui 字體"
 else
     echo -e "  ${YELLOW}[install]${NC} 正在下載芫荽 iansui 字體..."
-    FONT_DIR="$HOME/.local/share/fonts/iansui"
-    mkdir -p "$FONT_DIR"
+    IANSUI_DIR="$FONT_DIR/iansui"
+    mkdir -p "$IANSUI_DIR"
     IANSUI_REVISION="9d9a8e68bf1e138dd91e562eeff28d95bca33196"
     IANSUI_SHA256="7f1aa62e9dcbf40d0ce41a5d3f1e5ea602e66c295778ac6fefb6b84d8ed08bd5"
     IANSUI_URL="https://raw.githubusercontent.com/ButTaiwan/iansui/$IANSUI_REVISION/fonts/ttf/Iansui-Regular.ttf"
-    FONT_TMP="$FONT_DIR/.Iansui-Regular.ttf.download"
+    FONT_TMP="$IANSUI_DIR/.Iansui-Regular.ttf.download"
     if curl -fsSL "$IANSUI_URL" -o "$FONT_TMP" \
         && printf '%s  %s\n' "$IANSUI_SHA256" "$FONT_TMP" | sha256sum -c - >/dev/null; then
-        mv -f "$FONT_TMP" "$FONT_DIR/Iansui-Regular.ttf"
-        fc-cache -f "$FONT_DIR" 2>/dev/null || true
+        mv -f "$FONT_TMP" "$IANSUI_DIR/Iansui-Regular.ttf"
+        fc-cache -f "$IANSUI_DIR" 2>/dev/null || true
         IANSUI_INSTALLED=true
-        echo -e "  ${GREEN}[ok]${NC} 芫荽 iansui 字體已驗證並安裝到 $FONT_DIR"
+        echo -e "  ${GREEN}[ok]${NC} 芫荽 iansui 字體已驗證並安裝到 $IANSUI_DIR"
     else
         rm -f "$FONT_TMP"
         echo -e "  ${YELLOW}[warn]${NC} 字體下載或 SHA-256 驗證失敗，請手動安裝："

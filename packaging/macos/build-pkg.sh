@@ -14,6 +14,8 @@ mkdir -p "$PAYLOAD_DIR"
 cp -R "$ROOT/schema" "$PAYLOAD_DIR/schema"
 cp -R "$ROOT/lua" "$PAYLOAD_DIR/lua"
 cp -R "$ROOT/icons" "$PAYLOAD_DIR/icons"
+cp -R "$ROOT/opencc" "$PAYLOAD_DIR/opencc"
+cp "$ROOT/LICENSE" "$PAYLOAD_DIR/LICENSE"
 cp "$ROOT/rime.lua" "$PAYLOAD_DIR/rime.lua"
 cp "$ROOT/scripts/install_macos.sh" "$PAYLOAD_DIR/install_macos.sh"
 

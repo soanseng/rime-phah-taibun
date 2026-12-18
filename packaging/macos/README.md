@@ -7,7 +7,8 @@
 在 macOS 從 repo 根目錄執行：
 
 ```bash
-PHAH_TAIBUN_VERSION=0.6.2 packaging/macos/build-pkg.sh
+# 版本要跟 pyproject.toml 一致；沒設就用 build-pkg.sh 內的預設值
+PHAH_TAIBUN_VERSION=0.21.0 packaging/macos/build-pkg.sh
 ```
 
 產物會在 `packaging/macos/build/PhahTaiBun.pkg`。

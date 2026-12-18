@@ -71,6 +71,7 @@ REQUIRED_LIUR = [
 # 桌面專屬或使用者狀態檔不得進 zip (Android 端無用, 或會破壞 Trime 狀態).
 FORBIDDEN_NAMES = {
     "installation.yaml",
+    "user.yaml",
     "weasel.custom.yaml",
     "squirrel.custom.yaml",
     "rime_liur_installer.sh",
@@ -124,6 +125,10 @@ def test_phah_only_overlay_carries_core_and_reverse_deps(tmp_path: Path) -> None
     assert patch["schema_list/@next 1"] == {"schema": "phah_taibun_telex"}
     assert patch["switcher/save_options/@before 0"] == "poj_mode"
     assert patch["switcher/save_options/@next"] == "full_romanization"
+    # 與 schema/default.custom.yaml 同一組 (手動漢羅也要記住); emoji 開關每個 session 重設, 不存
+    assert patch["switcher/save_options/@next 1"] == "hanlo_manual"
+    saved = {v for k, v in patch.items() if k.startswith("switcher/save_options/@")}
+    assert "emoji_conversion" not in saved
 
 
 @pytest.mark.skipif(not RIME_DATA.exists(), reason="需要系統 rime-data (terra_pinyin/bopomofo 反查依賴)")
@@ -172,6 +177,9 @@ def test_liur_closure_is_complete_and_filtered(tmp_path: Path) -> None:
     assert opencc_src <= opencc_tree
     assert {"emoji.json", "emoji_word.txt", "emoji_category.txt"} <= opencc_tree
     assert "liu_w2c.txt" in opencc_tree
+
+    # liu_emoji_filter.lua 讀 lua/data/emoji.txt
+    assert "lua/data/emoji.txt" in names
 
     for forbidden in FORBIDDEN_NAMES:
         assert forbidden not in names, f"不應打包 {forbidden}"

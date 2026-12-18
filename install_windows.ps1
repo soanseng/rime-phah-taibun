@@ -24,6 +24,17 @@ $ErrorActionPreference = "Stop"
 # Windows PowerShell 5.1 會讓每個下載慢上數倍（嘸蝦米需要 100+ 個檔案）。
 $ProgressPreference = "SilentlyContinue"
 
+# 結束安裝程式。`irm | iex` 時 exit 會連 PowerShell 視窗一起關掉，使用者來不及讀錯誤訊息，
+# 所以命令列安裝先等使用者按 Enter；打包安裝器（Inno）非互動，直接以結束碼離開。
+function Exit-Installer {
+    param([int]$Code = 1)
+    if ($script:INTERACTIVE) {
+        Write-Host ""
+        Read-Host "按 Enter 鍵結束（視窗會一併關閉，請先看完上方訊息）" | Out-Null
+    }
+    exit $Code
+}
+
 # 任何未預期的終止錯誤：印出錯誤訊息、行號與 PowerShell 版本，方便使用者回報；
 # 不影響既有 try/catch（嘸蝦米、字體）與各步驟的 exit 流程。
 trap {
@@ -34,7 +45,7 @@ trap {
     Write-Host "發生位置：第 $($_.InvocationInfo.ScriptLineNumber) 行：$errLine" -ForegroundColor Red
     Write-Host "PowerShell 版本：$($PSVersionTable.PSVersion)" -ForegroundColor Red
     Write-Host "請將上方完整輸出（含行號）貼到 GitHub Issues：https://github.com/soanseng/rime-phah-taibun/issues" -ForegroundColor Yellow
-    exit 1
+    Exit-Installer 1
 }
 
 # 互動模式＝命令列安裝（irm | iex），必須在 $ProjectRoot 被填成解壓目錄前判定；
@@ -120,8 +131,25 @@ function Repair-RimeTextEncoding {
         } else {
             Write-Host "錯誤：$name 編碼已壞，且沒有可用的 .bak。" -ForegroundColor Red
             Write-Host "請先還原原本的 Rime 設定，再重跑安裝。安裝只會追加寫台文，不會取代方案清單。" -ForegroundColor Yellow
-            exit 1
+            Exit-Installer 1
         }
+    }
+}
+
+# 字體檔放進使用者 Fonts 資料夾還不夠：Windows 只列出登錄在
+# HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts 的字體（設定 App 安裝字體時寫的就是這裡）。
+# 登錄失敗不影響安裝（字體只是顯示用）。
+function Register-UserFont {
+    param([string]$Path, [string]$Name = "")
+    try {
+        if (-not (Test-Path $Path)) { return }
+        if ($Name -eq "") { $Name = [System.IO.Path]::GetFileNameWithoutExtension($Path) }
+        $kind = if ([System.IO.Path]::GetExtension($Path).ToLowerInvariant() -eq ".otf") { "OpenType" } else { "TrueType" }
+        $regKey = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+        if (-not (Test-Path $regKey)) { New-Item -Path $regKey -Force | Out-Null }
+        New-ItemProperty -Path $regKey -Name "$Name ($kind)" -Value $Path -PropertyType String -Force | Out-Null
+    } catch {
+        Write-Host "  字體登錄失敗（不影響輸入法）：$($_.Exception.Message)" -ForegroundColor Yellow
     }
 }
 
@@ -165,12 +193,17 @@ function Convert-RimeDefaultCustom {
     if ($bodyStart -ge $lines.Count -or $lines[$bodyStart] -notmatch '^patch:\s*$') { return }
 
     $schemaIds = @(Get-RimeSchemaIds -Path $Path)
+    # 只認安裝器自己寫的 @ 形式選項行；使用者自己的 switcher/save_options 設定原樣保留。
+    $saveOptionLine = '^\s*switcher/save_options/@[^:]*:\s*(poj_mode|full_romanization|hanlo_manual|emoji_conversion)\s*$'
     $hasSaveOptions = $false
+    $hasUserSaveList = $false
     $isDashList = $false
     foreach ($line in $lines) {
-        if ($line -match 'switcher/save_options') { $hasSaveOptions = $true }
+        if ($line -match $saveOptionLine) { $hasSaveOptions = $true }
+        if ($line -match '^\s*switcher/save_options:') { $hasUserSaveList = $true }
         if ($line -match '^\s*- schema:') { $isDashList = $true }
     }
+    if ($hasUserSaveList) { $hasSaveOptions = $false }
 
     $out = New-Object System.Collections.Generic.List[string]
     $out.Add("# default.custom.yaml — 寫台文安裝工具維護")
@@ -180,7 +213,7 @@ function Convert-RimeDefaultCustom {
     $out.Add("#")
     $out.Add("# schema_list：可用的輸入方案，順序＝F4 選單順序。")
     if ($hasSaveOptions) {
-        $out.Add("# switcher/save_options：記住 F4 選過的 TL/POJ、漢羅/全羅，重新部署或重開機不用重選。")
+        $out.Add("# switcher/save_options：記住 F4 選過的 TL/POJ、漢羅/全羅、自動/手動漢羅，重新部署或重開機不用重選。")
     }
     $out.Add("")
     $out.Add("patch:")
@@ -189,6 +222,7 @@ function Convert-RimeDefaultCustom {
         $out.Add("  # 記住 F4 的輸出模式選擇")
         $out.Add("  switcher/save_options/@before 0: poj_mode")
         $out.Add("  switcher/save_options/@next: full_romanization")
+        $out.Add("  switcher/save_options/@next 1: hanlo_manual")
     }
 
     if ($schemaIds.Count -gt 0) {
@@ -238,7 +272,7 @@ function Convert-RimeDefaultCustom {
             if ($i + 1 -lt $lines.Count -and $lines[$i + 1] -match '^\s+schema:\s*(\S+)\s*$') { $i++ }
             continue
         }
-        if ($line -match 'switcher/save_options') { continue }
+        if ($line -match $saveOptionLine) { continue }
         $out.Add($line)
     }
 
@@ -296,7 +330,7 @@ if ($ProjectRoot -ne "") {
         $ProjectRoot = $resolvedRootPath
     } else {
         Write-Host "錯誤：指定的 ProjectRoot 沒有 schema/ 與 lua/：$ProjectRoot" -ForegroundColor Red
-        exit 1
+        Exit-Installer 1
     }
 } else {
     # 單行安裝：自動跟隨 GitHub 最新 release（查詢失敗就退回上方固定版本），
@@ -399,7 +433,7 @@ if (-not $weaselExists) {
     Write-Host "  2. 執行安裝程式（需要系統管理員權限）"
     Write-Host "  3. 安裝完成後重新執行本腳本"
     Write-Host ""
-    exit 1
+    Exit-Installer 1
 }
 
 # ============================================================
@@ -417,7 +451,7 @@ if ($Schemas -eq "" -or $Schemas -eq "both") {
     $INSTALL_LIUR = $false
 } else {
     Write-Host "錯誤：-Schemas 必須是 phah、liur 或 both（目前：$Schemas）" -ForegroundColor Red
-    exit 1
+    Exit-Installer 1
 }
 
 if ($INTERACTIVE) {
@@ -507,12 +541,12 @@ if ($USE_LOCAL_PAYLOAD) {
         Write-Host "錯誤：GitHub API 連線失敗" -ForegroundColor Red
         Write-Host "       請檢查網路連線，或稍後再試"
         Write-Host "       https://github.com/$GITHUB_REPO"
-        exit 1
+        Exit-Installer 1
     }
 
     if (-not $response.tree) {
         Write-Host "錯誤：無法解析檔案清單" -ForegroundColor Red
-        exit 1
+        Exit-Installer 1
     }
 
     foreach ($item in $response.tree) {
@@ -740,23 +774,42 @@ if ($INSTALL_PHAH -and (Test-Path $defaultCustom) -and -not (Select-String -Path
 # ============================================================
 # Step 2.5: save_options — 記住 F4 選過的 TL/POJ、漢羅/全羅
 # ============================================================
+# emoji_conversion 每個 session 都重設（schema 的 reset: 1），不放進 save_options。
+# 使用者自己用區塊清單寫了 switcher/save_options: 就尊重，不插入。
 if ($INSTALL_PHAH -and (Test-Path $defaultCustom)) {
-    if (-not (Select-String -Path $defaultCustom -Pattern "poj_mode" -Quiet)) {
+    $saveText = Read-RimeText $defaultCustom
+    $userSaveList = $saveText -match '(?m)^\s*switcher/save_options:'
+    $missingOptions = @()
+    foreach ($opt in @("poj_mode", "full_romanization", "hanlo_manual")) {
+        if ($saveText -notmatch ("(?m)^\s*switcher/save_options/@[^:]*:\s*" + $opt + "\s*$")) { $missingOptions += $opt }
+    }
+    if (-not $userSaveList -and $missingOptions.Count -gt 0) {
         Copy-Item -Force $defaultCustom "$RIME_DIR\default.custom.yaml.bak"
-        if ((Get-RimeLines $defaultCustom | Select-Object -First 1) -match '^__patch:') {
-            Add-RimeText -Path $defaultCustom -Text "  - patch/+:`n      switcher/save_options/@before 0: poj_mode`n      switcher/save_options/@next: full_romanization"
+        $isPatchList = (Get-RimeLines $defaultCustom | Select-Object -First 1) -match '^__patch:'
+        $existingKeys = $saveText
+        $optionLines = @()
+        $nextIdx = 0
+        foreach ($opt in $missingOptions) {
+            $suffix = ""
+            while ($existingKeys -match [regex]::Escape("switcher/save_options/@next$suffix`:") -or ($optionLines -join "`n") -match [regex]::Escape("switcher/save_options/@next$suffix`:")) {
+                $nextIdx++
+                $suffix = " $nextIdx"
+            }
+            $optionLines += "switcher/save_options/@next$suffix`: $opt"
+        }
+        if ($isPatchList) {
+            Add-RimeText -Path $defaultCustom -Text ("`n  - patch/+:`n" + (($optionLines | ForEach-Object { "      $_" }) -join "`n") + "`n")
         } else {
             $lines = @(Get-RimeLines $defaultCustom)
             $newLines = foreach ($line in $lines) {
                 $line
-                if ($line -match '^patch:') {
-                    "  switcher/save_options/@before 0: poj_mode"
-                    "  switcher/save_options/@next: full_romanization"
+                if ($line -match '^patch:\s*$') {
+                    foreach ($optionLine in $optionLines) { "  $optionLine" }
                 }
             }
             Write-RimeText -Path $defaultCustom -Text (($newLines -join "`n") + "`n")
         }
-        Write-Host "  已將 poj_mode / full_romanization 加入 save_options（記住模式選擇）" -ForegroundColor Green
+        Write-Host "  已補齊 save_options：$($missingOptions -join ' / ')（記住模式選擇）" -ForegroundColor Green
     }
 }
 
@@ -832,7 +885,8 @@ if ($INTERACTIVE) {
 # ============================================================
 # Step 2.7: 保留注音輸入法（bopomofo）— 預設保留
 # ============================================================
-if ($INTERACTIVE -and -not (Select-String -Path $defaultCustom -Pattern "schema: bopomofo\s*$" -Quiet)) {
+# 只有「明確列表」（- schema:）會蓋掉內建清單，注音才需要補；@next 形式內建注音原本就在，再加會重複。
+if ($INTERACTIVE -and (Select-String -Path $defaultCustom -Pattern "^\s*- schema:" -Quiet) -and -not (Select-String -Path $defaultCustom -Pattern "schema: bopomofo\s*$" -Quiet)) {
     $bopomofoAnswer = Read-Host "要保留注音輸入法（bopomofo）嗎？(Y/n)"
     if ($bopomofoAnswer -notmatch '^[nN]') {
         Add-SchemaEntry -SchemaId "bopomofo"
@@ -851,6 +905,7 @@ if ($INSTALL_PHAH) {
 
     $fontPath = "$FONT_DIR\Iansui-Regular.ttf"
     if (Test-Path $fontPath) {
+        Register-UserFont -Path $fontPath -Name "Iansui"
         Write-Host "  芫荽字體（已安裝）" -ForegroundColor Green
     } else {
         Write-Host "  正在下載芫荽 iansui 字體..."
@@ -865,6 +920,7 @@ if ($INSTALL_PHAH) {
                 throw "Iansui-Regular.ttf SHA-256 驗證失敗。"
             }
             Move-Item -Force $fontTemp $fontPath
+            Register-UserFont -Path $fontPath -Name "Iansui"
             Write-Host "  芫荽字體已驗證並安裝" -ForegroundColor Green
         } catch {
             Remove-Item -Force $fontTemp -ErrorAction SilentlyContinue
@@ -905,7 +961,10 @@ if ($INSTALL_LIUR) {
             "^\.gitignore$",
             "^rime_liur_installer\.sh$",
             "^rime_liur_installer\.ps1$",
-            "^rime_liur_installer_linux\.sh$"
+            "^rime_liur_installer_linux\.sh$",
+            # 使用者自己的 Rime 狀態檔（同步 ID、sync_dir 等）：上游 repo 帶著別人的，絕不能蓋過去
+            "^installation\.yaml$",
+            "^user\.yaml$"
         )
         # 使用者的自訂檔一律保留，不覆蓋（同嘸蝦米安裝腳本的「保留」選項）。
         $LIUR_CUSTOM_FILES = @("openxiami_CustomWord.dict.yaml", "default.custom.yaml", "weasel.custom.yaml")
@@ -1051,6 +1110,7 @@ if ($INSTALL_LIUR) {
                 Show-Progress -Current $liurFontCurrent -Total $liurFontTotal -FileName $filename
                 Invoke-WebRequest -Uri "$LIUR_RAW/$file" -OutFile "$FONT_DIR\$filename" | Out-Null
             }
+            Register-UserFont -Path "$FONT_DIR\$filename"
         }
         foreach ($file in $liurFontsWin) {
             $liurFontCurrent++
@@ -1062,6 +1122,7 @@ if ($INSTALL_LIUR) {
                 $encodedPath = $file -replace " ", "%20"
                 Invoke-WebRequest -Uri "$LIUR_RAW/$encodedPath" -OutFile "$FONT_DIR\$filename" | Out-Null
             }
+            Register-UserFont -Path "$FONT_DIR\$filename"
         }
         if ($liurFontTotal -gt 0) { Write-Host "" }
     } catch {
@@ -1095,7 +1156,7 @@ if (-not $deployer -or -not (Test-Path $deployer)) {
     if ($USE_LOCAL_PAYLOAD) {
         Write-Host "方案檔已寫入 Rime 資料夾，安裝程式不會因此失敗。" -ForegroundColor Yellow
     } else {
-        exit 1
+        Exit-Installer 1
     }
 } else {
     $deployProcess = Start-Process -FilePath $deployer -ArgumentList "/deploy" -Wait -PassThru
@@ -1107,7 +1168,7 @@ if (-not $deployer -or -not (Test-Path $deployer)) {
         if ($USE_LOCAL_PAYLOAD) {
             Write-Host "方案檔已寫入 Rime 資料夾，安裝程式不會因此失敗。" -ForegroundColor Yellow
         } else {
-            exit 1
+            Exit-Installer 1
         }
     } else {
         Write-Host "已重新部署小狼毫。" -ForegroundColor Green

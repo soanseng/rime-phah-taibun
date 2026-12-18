@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -376,6 +377,389 @@ def test_release_version_is_consistent_across_runtime_and_packaging_metadata():
     assert f'#define MyAppVersion "{version}"' in read("packaging/windows/phah-taibun.iss")
 
 
+def test_source_and_windows_packages_ship_project_license():
+    """MIT code + CC data terms must travel with the source zip and the Windows exe (R-06)."""
+    workflow = yaml.safe_load(read(".github/workflows/release.yml"))
+    source_archive = "\n".join(step.get("run", "") for step in workflow["jobs"]["package-source"]["steps"])
+    iss = read("packaging/windows/phah-taibun.iss")
+
+    assert " LICENSE " in source_archive
+    assert 'Source: "LICENSE"; DestDir: "{app}\\licenses"' in iss
+    assert 'cp "$ROOT/LICENSE"' in read("packaging/macos/build-pkg.sh")
+
+
+def test_release_requires_tag_to_match_repo_version_and_publishes_only_after_verification():
+    """R-07 / R-16: a tag that disagrees with pyproject must fail before anything ships, and the
+    release stays a draft until the downloaded assets verified against SHA256SUMS."""
+    workflow = yaml.safe_load(read(".github/workflows/release.yml"))
+    verify_steps = workflow["jobs"]["verify"]["steps"]
+    tag_step = next(step for step in verify_steps if "pyproject.toml" in step.get("run", ""))
+    assert "GITHUB_REF_NAME" in tag_step["run"]
+    assert tag_step is verify_steps[1], "the tag check must run before anything expensive"
+
+    jobs = workflow["jobs"]
+    create = next(step for step in jobs["release"]["steps"] if step.get("id") == "create")
+    assert create["with"]["draft"] is True
+    assert "SHA256SUMS" in create["with"]["files"], "checksums must be attached before publication"
+    assert jobs["verify-download"]["needs"] == "release"
+    assert set(jobs["publish"]["needs"]) == {"release", "verify-download"}
+    assert "draft=false" in jobs["publish"]["steps"][0]["run"]
+    assert workflow["permissions"] == {"contents": "read"}, "write permission belongs to the release jobs only"
+    for job in ("release", "verify-download", "publish"):
+        assert jobs[job]["permissions"] == {"contents": "write"}, job
+
+
+def test_tag_version_check_logic_accepts_prerelease_suffix_and_rejects_other_versions():
+    """Run the workflow's own shell snippet against tags."""
+    workflow = yaml.safe_load(read(".github/workflows/release.yml"))
+    steps = workflow["jobs"]["verify"]["steps"]
+    snippet = next(step["run"] for step in steps if "pyproject.toml" in step.get("run", ""))
+    version = re.search(r'^version = "([^"]+)"', read("pyproject.toml"), re.M).group(1)
+
+    def run(tag: str) -> int:
+        env = {**os.environ, "GITHUB_REF_NAME": tag}
+        return subprocess.run(["bash", "-c", snippet], env=env, capture_output=True, cwd=".").returncode
+
+    assert run(f"v{version}") == 0
+    assert run(f"v{version}-beta.2") == 0
+    assert run("v99.0.0") != 0
+
+
+def test_ci_workflow_runs_the_verification_gate_on_push_and_pull_request():
+    ci = yaml.safe_load(read(".github/workflows/ci.yml"))
+    triggers = ci[True]  # PyYAML reads the key `on` as True
+    assert "push" in triggers and "pull_request" in triggers
+    commands = "\n".join(step.get("run", "") for step in ci["jobs"]["verify"]["steps"])
+    for needle in ("uv run pytest", "uv run ruff check", "luac5.4 -p", "bash -n"):
+        assert needle in commands, needle
+
+
+SHELL_INSTALLERS = ("scripts/install_linux.sh", "scripts/install_macos.sh")
+NEXT_FORM_YAML = "patch:\n  schema_list/@next:\n    schema: phah_taibun\n  menu/page_size: 7\n"
+
+
+def _installer_functions(script: str) -> str:
+    """The advanced-feature block shared (byte for byte) by the Linux and macOS installers."""
+    text = read(script)
+    return text[text.index("INSTALLER_IS_INTERACTIVE=false") : text.index("# ---- 進階功能區塊結束 ----")]
+
+
+def _run_installer_function(
+    tmp_path: Path, script: str, yaml_text: str, call: str, *, answer: str = ""
+) -> tuple[str, str]:
+    """Source the real installer functions against a scratch Rime dir; returns (file text, stdout)."""
+    rime = tmp_path / "rime"
+    rime.mkdir(exist_ok=True)
+    dc = rime / "default.custom.yaml"
+    dc.write_text(yaml_text, encoding="utf-8")
+    harness = (
+        'RED=""; GREEN=""; YELLOW=""; NC=""\n'
+        f'RIME_DIR="{rime}"\n'
+        f"{_installer_functions(script)}\n"
+        "INSTALLER_IS_INTERACTIVE=true; INSTALL_PHAH=true; INSTALL_LIUR=false\n"
+        f"{call}\n"
+    )
+    out = subprocess.run(["bash", "-c", harness], input=answer, capture_output=True, text=True, check=True)
+    return dc.read_text(encoding="utf-8"), out.stdout
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_registering_a_schema_never_adds_a_second_patch_key(tmp_path, script):
+    """R-01: a second `patch:` key made Rime ignore the whole default.custom.yaml."""
+    shipped = read("schema/default.custom.yaml")
+    text, _ = _run_installer_function(tmp_path, script, shipped, "installer_register_schema liur")
+
+    patch_lines = [line for line in text.splitlines() if line.startswith("patch:")]
+    assert patch_lines == ["patch:"], text
+    patch = yaml.safe_load(text)["patch"]
+    assert patch["schema_list/@next 3"] == {"schema": "liur"}
+    assert patch["schema_list/@next"] == {"schema": "phah_taibun"}
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_register_schema_creates_a_single_patch_anchor_for_comment_only_files(tmp_path, script):
+    text, _ = _run_installer_function(tmp_path, script, "# nothing yet\n", "installer_register_schema liur")
+    assert [line for line in text.splitlines() if line.startswith("patch:")] == ["patch:"]
+    assert yaml.safe_load(text)["patch"]["schema_list/@next"] == {"schema": "liur"}
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_normalizer_remembers_all_three_toggles_and_keeps_the_users_own_options(tmp_path, script):
+    """R-03 / decision 3: poj_mode, full_romanization, hanlo_manual are remembered; the
+    reset-every-session emoji switch is not, even when an older install saved it."""
+    legacy = (
+        "patch:\n"
+        "  schema_list/@next:\n    schema: phah_taibun\n"
+        "  switcher/save_options/@before 0: poj_mode\n"
+        "  switcher/save_options/@next: full_romanization\n"
+        "  switcher/save_options/@next 1: hanlo_manual\n"
+        "  switcher/save_options/@next 2: emoji_conversion\n"
+        "  menu/page_size: 7\n"
+    )
+    text, _ = _run_installer_function(tmp_path, script, legacy, "installer_normalize_default_custom")
+    patch = yaml.safe_load(text)["patch"]
+
+    saved = {value for key, value in patch.items() if key.startswith("switcher/save_options/@")}
+    assert saved == {"poj_mode", "full_romanization", "hanlo_manual"}
+    assert patch["menu/page_size"] == 7
+    assert text.count("poj_mode") == 1, "rerunning must stay idempotent"
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_normalizer_keeps_a_users_block_style_save_options_list(tmp_path, script):
+    """R-03: the old normalizer deleted the header of the user's own list and orphaned its items."""
+    mine = (
+        "patch:\n"
+        "  schema_list/@next:\n    schema: phah_taibun\n"
+        "  switcher/save_options:\n    - full_shape\n    - my_option\n"
+    )
+    text, _ = _run_installer_function(tmp_path, script, mine, "installer_normalize_default_custom")
+    patch = yaml.safe_load(text)["patch"]
+
+    assert patch["switcher/save_options"] == ["full_shape", "my_option"]
+    assert patch["schema_list/@next"] == {"schema": "phah_taibun"}
+    assert not [key for key in patch if key.startswith("switcher/save_options/@")]
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_save_options_upgrade_adds_only_the_missing_toggle(tmp_path, script):
+    """A 0.2x install saved two toggles; upgrading must add hanlo_manual without duplicating the rest."""
+    old = (
+        "patch:\n"
+        "  switcher/save_options/@before 0: poj_mode\n"
+        "  switcher/save_options/@next: full_romanization\n"
+        "  schema_list/@next:\n    schema: phah_taibun\n"
+    )
+    text, _ = _run_installer_function(tmp_path, script, old, "installer_ensure_save_options")
+    patch = yaml.safe_load(text)["patch"]
+
+    saved = sorted(value for key, value in patch.items() if key.startswith("switcher/save_options/@"))
+    assert saved == ["full_romanization", "hanlo_manual", "poj_mode"]
+    assert [line for line in text.splitlines() if line.startswith("patch:")] == ["patch:"]
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_bopomofo_prompt_only_appears_when_an_explicit_schema_list_replaced_the_builtins(tmp_path, script):
+    """R-21: with @next the built-in list already has bopomofo; adding it again duplicated the entry."""
+    text, out = _run_installer_function(tmp_path, script, NEXT_FORM_YAML, "installer_bopomofo_prompt", answer="\n")
+    assert text == NEXT_FORM_YAML and "注音" not in out
+
+    explicit = "patch:\n  schema_list:\n    - schema: luna_pinyin\n    - schema: phah_taibun\n"
+    text, out = _run_installer_function(tmp_path, script, explicit, "installer_bopomofo_prompt", answer="\n")
+    assert "注音" in out
+    assert text.count("schema: bopomofo") == 1
+
+    text, out = _run_installer_function(tmp_path, script, text, "installer_bopomofo_prompt", answer="\n")
+    assert "注音" not in out and text.count("schema: bopomofo") == 1, "already registered: do not ask again"
+
+
+@pytest.mark.parametrize("script", SHELL_INSTALLERS)
+def test_liur_download_never_overwrites_the_users_installation_state(script):
+    """R-05 (decision 4 keeps liur as the interactive default; only the overwrite is fixed)."""
+    body = read(script)
+    excluded = body[body.index("rime_liur_installer_linux.sh) continue ;;") :]
+    assert "installation.yaml|user.yaml) continue ;;" in excluded.split("esac", 1)[0]
+    assert '*) schemas="both" ;;' in body, "interactive default stays 寫台文 + 嘸蝦米"
+
+
+def test_windows_installer_never_overwrites_installation_state_or_resets_unknown_save_options():
+    installer = read("install_windows.ps1")
+    assert '"^installation\\.yaml$"' in installer and '"^user\\.yaml$"' in installer
+    assert "switcher/save_options/@next 1: hanlo_manual" in installer
+    # only the installer's own @-form lines are rewritten, never a blanket match on save_options
+    assert "if ($line -match 'switcher/save_options') { continue }" not in installer
+    assert "Exit-Installer" in installer and "function Register-UserFont" in installer
+
+
+def test_macos_installer_piped_into_bash_does_not_start_with_an_unbound_variable_error(tmp_path):
+    """R-22: under `set -u`, `curl | bash` has no BASH_SOURCE and the first output looked like a failure.
+    With no curl on PATH the script must reach its own 'needs curl' message instead."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "bash").symlink_to(shutil.which("bash"))
+    proc = subprocess.run(
+        [str(bin_dir / "bash"), "-s"],
+        input=read("scripts/install_macos.sh"),
+        capture_output=True,
+        text=True,
+        env={"PATH": str(bin_dir), "HOME": str(tmp_path)},
+        cwd=tmp_path,
+    )
+    assert "unbound variable" not in proc.stderr, proc.stderr
+    assert "需要 curl" in proc.stderr, proc.stderr
+
+
+def _awk_filter_for_macos_tree(paths: list[str]) -> list[str]:
+    """Run the real tree-JSON awk filter from install_macos.sh on a fake GitHub tree."""
+    macos = read("scripts/install_macos.sh")
+    start = macos.index('awk \'\n            /"truncated"')
+    program = macos[start + len("awk '") : macos.index('\n        \' "$tree_json"', start)]
+    tree = json.dumps(
+        {"tree": [{"path": p, "mode": "100644", "type": "blob", "size": 10} for p in paths]}, indent=2
+    )  # GitHub returns the tree pretty-printed; the filter is line based
+    out = subprocess.run(["awk", program], input=tree, capture_output=True, text=True, check=True).stdout
+    return [line.split("\t")[0] for line in out.splitlines()]
+
+
+def test_macos_one_line_install_selects_the_emoji_opencc_files():
+    kept = _awk_filter_for_macos_tree(
+        [
+            "opencc/phah_emoji.json",
+            "opencc/emoji_taigi.txt",
+            "schema/phah_taibun.dict.yaml",
+            "docs/index.html",
+            "rime.lua",
+        ]
+    )
+    assert "opencc/phah_emoji.json" in kept and "opencc/emoji_taigi.txt" in kept
+    assert "docs/index.html" not in kept
+
+
+RIME_STUB_TOOLS = (
+    "bash", "sh", "dirname", "basename", "sed", "head", "tail", "grep", "awk", "tr", "mktemp", "cp", "mv", "rm",
+    "date", "cat", "ls", "mkdir", "ln", "wc", "cut", "sort", "uniq", "sleep", "uname", "tee", "cmp", "env", "git",
+)  # fmt: skip
+
+
+def _run_linux_installer_scripted(tmp_path: Path, existing: str | None, *, schemas: str, extra_env=None, tools=()):
+    """Run the real install_linux.sh end to end in a scratch HOME with stubbed Rime front-ends."""
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for tool in RIME_STUB_TOOLS:
+        found = shutil.which(tool)
+        if found and not (bin_dir / tool).exists():
+            (bin_dir / tool).symlink_to(found)
+    for name, body in {
+        "fcitx5-remote": "exit 0",
+        "ibus": "exit 0",
+        "rime_deployer": "exit 0",
+        "fc-list": "echo Iansui",
+        **dict.fromkeys(tools, "exit 0"),
+    }.items():
+        stub = bin_dir / name
+        stub.write_text(f"#!/bin/sh\n{body}\n")
+        stub.chmod(0o755)
+    home = tmp_path / "home"
+    rime = home / "rime"
+    rime.mkdir(parents=True)
+    if existing is not None:
+        (rime / "default.custom.yaml").write_text(existing, encoding="utf-8")
+    env = {"PATH": str(bin_dir), "HOME": str(home), "TMPDIR": str(tmp_path), "RIME_DIR": str(rime)}
+    env.update(extra_env or {})
+    if schemas:
+        env["PHAH_TAIBUN_SCHEMAS"] = schemas
+    proc = subprocess.run(
+        [str(bin_dir / "bash"), "scripts/install_linux.sh"],
+        capture_output=True,
+        text=True,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        cwd=".",
+    )
+    return proc, rime
+
+
+def test_linux_install_registers_phah_with_next_so_builtin_schemas_survive(tmp_path):
+    """R-02: a file without any schema list used to get `schema_list/+:` + `- schema:`, which the
+    normalizer turned into an explicit list that removed every built-in schema."""
+    proc, rime = _run_linux_installer_scripted(tmp_path, "patch:\n  menu/page_size: 7\n", schemas="phah")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    text = (rime / "default.custom.yaml").read_text(encoding="utf-8")
+    patch = yaml.safe_load(text)["patch"]
+
+    assert [line for line in text.splitlines() if line.startswith("patch:")] == ["patch:"]
+    assert patch["menu/page_size"] == 7
+    assert "schema_list" not in patch and "schema_list/+" not in patch
+    registered = [value["schema"] for key, value in patch.items() if key.startswith("schema_list/@next")]
+    assert registered == ["phah_taibun", "phah_taibun_telex", "phah_taibun_fluency"]
+    saved = {value for key, value in patch.items() if key.startswith("switcher/save_options/@")}
+    assert saved == {"poj_mode", "full_romanization", "hanlo_manual"}
+    assert (rime / "phah_taibun.schema.yaml").is_file() and (rime / "opencc" / "phah_emoji.json").is_file()
+
+
+def test_linux_install_into_a_fresh_rime_dir_uses_the_shipped_file_and_keeps_one_patch(tmp_path):
+    proc, rime = _run_linux_installer_scripted(tmp_path, None, schemas="phah")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    text = (rime / "default.custom.yaml").read_text(encoding="utf-8")
+    assert [line for line in text.splitlines() if line.startswith("patch:")] == ["patch:"]
+    assert "emoji_conversion" not in yaml.safe_load(text)["patch"].values()
+
+
+def test_linux_liur_only_install_does_not_register_schemas_it_did_not_install(tmp_path):
+    """R-11."""
+    proc, rime = _run_linux_installer_scripted(tmp_path, "patch:\n  menu/page_size: 7\n", schemas="liur")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    text = (rime / "default.custom.yaml").read_text(encoding="utf-8")
+    assert "phah_taibun" not in text and "save_options" not in text
+    assert not (rime / "phah_taibun.schema.yaml").exists()
+
+
+def test_linux_installer_honors_rime_dir_and_prefers_the_framework_whose_dir_exists(tmp_path):
+    """R-20: RIME_DIR points anywhere (Flatpak fcitx5 etc.); with both frameworks installed and only
+    an ibus Rime dir present, ibus must win."""
+    proc, rime = _run_linux_installer_scripted(tmp_path / "override", None, schemas="phah")
+    assert "Rime 框架：fcitx5" in proc.stdout and (rime / "phah_taibun.schema.yaml").is_file()  # noqa: RUF001
+
+    both = tmp_path / "both"
+    both.mkdir()
+    proc, rime = _run_linux_installer_scripted(both, None, schemas="phah", extra_env={"RIME_DIR": ""})
+    # RIME_DIR="" is "unset" for the installer: ibus dir does not exist either -> fcitx5 default
+    assert "Rime 框架：fcitx5" in proc.stdout, proc.stdout + proc.stderr  # noqa: RUF001
+
+    ibus_only = tmp_path / "ibus_only"
+    ibus_only.mkdir()
+    home = ibus_only / "home"
+    (home / ".config" / "ibus" / "rime").mkdir(parents=True)
+    proc, _ = _run_linux_installer_scripted(
+        ibus_only, None, schemas="phah", extra_env={"RIME_DIR": "", "HOME": str(home)}
+    )
+    assert "Rime 框架：ibus" in proc.stdout, proc.stdout + proc.stderr  # noqa: RUF001
+    assert (home / ".config" / "ibus" / "rime" / "phah_taibun.schema.yaml").is_file()
+
+
+def test_linux_installer_warns_loudly_when_the_lua_plugin_is_missing(tmp_path):
+    """R-10: without librime-lua the install 'succeeds' but every lua_* component is dead."""
+    proc, _ = _run_linux_installer_scripted(
+        tmp_path / "missing", None, schemas="phah", extra_env={"LUA_PLUGIN_GLOBS": str(tmp_path / "nope.so")}
+    )
+    assert "librime-lua" in proc.stdout and "[warn]" in proc.stdout
+
+    plugin = tmp_path / "librime-lua.so"
+    plugin.write_text("")
+    (tmp_path / "present").mkdir()
+    proc, _ = _run_linux_installer_scripted(
+        tmp_path / "present", None, schemas="phah", extra_env={"LUA_PLUGIN_GLOBS": str(plugin)}
+    )
+    assert "librime-lua 外掛" in proc.stdout and "找不到 librime-lua" not in proc.stdout
+
+
+def test_linux_liur_fonts_go_to_a_defined_font_dir_even_when_iansui_is_already_installed():
+    """R-12: FONT_DIR used to be set only in the branch that downloads Iansui."""
+    linux = read("scripts/install_linux.sh")
+    assert linux.index('FONT_DIR="${FONT_DIR:-$HOME/.local/share/fonts}"') < linux.index("installer_install_liur() {")
+    assert 'FONT_DIR="$HOME/.local/share/fonts/iansui"' not in linux
+    assert 'fc-cache -f "$FONT_DIR"' in linux
+
+
+def test_installers_pause_before_continuing_so_ctrl_c_is_possible():
+    """R-21: 「按 Ctrl+C 終止」 used to scroll by with no chance to act."""
+    for script in SHELL_INSTALLERS:
+        assert "按 Enter 繼續安裝，或 Ctrl+C 終止" in read(script), script  # noqa: RUF001
+
+
+def test_windows_setup_is_fixed_to_its_per_user_dir_and_uninstalls_what_it_installed():
+    """R-14: the installer hard-codes %LOCALAPPDATA%\\Phah Tai-bun, so the wizard must not offer another folder."""
+    iss = read("packaging/windows/phah-taibun.iss")
+    assert "DisableDirPage=yes" in iss
+    assert "SetupIconFile=icons\\icon.ico" in iss
+    uninstall = iss.split("[UninstallDelete]", 1)[1].split("[Code]", 1)[0]
+    for name in ("phah_taibun*.schema.yaml", "phah_taibun.dict.yaml", "lua\\phah_taibun_*.lua", "phah_emoji.json"):
+        assert name in uninstall, name
+    assert "custom.dict" not in uninstall and "phrase.dict" not in uninstall, "the user's own dictionaries stay"
+    assert "CurUninstallStepChanged" in iss
+
+
 def test_release_packages_wait_for_complete_verification_gate():
     workflow = yaml.safe_load(read(".github/workflows/release.yml"))
     jobs = workflow["jobs"]
@@ -480,7 +864,7 @@ def test_android_community_install_is_documented_without_apk():
     assert "沒有官方 APK" in android or "沒有 APK" in android
     assert "android.md" in sidebar
     assert 'data-tab="android"' in homepage
-    assert 'href="guide.html#/android"' in homepage
+    assert 'href="manual/android/"' in homepage
     assert "android.md" in guide
     assert "docs/android.md" in readme
     assert "panel-android" in homepage

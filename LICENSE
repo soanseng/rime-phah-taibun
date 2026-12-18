@@ -24,24 +24,30 @@ SOFTWARE.
 
 ## 資料授權說明
 
-本專案的程式碼（scripts/、lua/、schema/*.schema.yaml）採用 MIT 授權。
+本專案自己寫的程式碼與設定（scripts/、lua/、rime.lua、schema/*.schema.yaml、schema/default.custom.yaml、
+extension/、agent/、packaging/、install*.sh、install_windows.ps1、docs/ 內的網站 JavaScript）採用 MIT 授權。
 生成的字典資料因包含上游資料，需遵守各自授權條款：
 
 | 檔案 | 上游資料 | 授權 |
 |------|----------|------|
-| phah_taibun.dict.yaml | 台華線頂對照典（CC BY-SA 4.0）；教育部台語辭典 KipSutian/Kauiokpoo（CC BY-ND 3.0 TW）；台日大辭典、甘字典（CC BY-NC-SA 3.0 TW，**非商用**）；教育部臺灣台語輸入法詞庫增補（luke871016，待確認）；教育部學科術語臺灣台語對譯（STTI，開放運用、標示來源）；教育部本土語言標注臺灣地名（CC BY 3.0 TW） | 混合；含 NC 成分 |
+| phah_taibun.dict.yaml | 台華線頂對照典（CC BY-SA 4.0）；教育部台語辭典 KipSutian/Kauiokpoo（CC BY-ND 3.0 TW）；台日大辭典、甘字典（CC BY-NC-SA 3.0 TW，**非商用**）；教育部臺灣台語輸入法詞庫增補（luke871016/Taigi-Input-method-dictionary-supplement，CC BY 4.0，須標示出處；GitHub 授權欄位查證 2026-12-18）；教育部學科術語臺灣台語對譯（STTI，開放運用、標示來源）；教育部本土語言標注臺灣地名（CC BY 3.0 TW） | 混合；含 NC 成分 |
 | phah_taibun.wordlist | 由主字典抽取漢字詞與讀音（來源同上） | 混合；含 NC 成分 |
 | （併入主字典）教育部學科術語臺灣台語對譯 | [STTI stti.moe.edu.tw](https://stti.moe.edu.tw/)：教育部[網站資料開放宣告](https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi)：無償、非專屬、可再授權，得重製、改作、編輯、公開傳輸及開發加值衍生物，須註明出處，不得惡意變更原資訊 | 開放運用、標示來源（非標準開源條款；頁尾另有 All rights reserved 字樣，以開放宣告為準） |
 | （併入主字典；亦驗證 emoji 詞表詞目）公視台語台「台語新詞辭庫」 | [台語台 taigitv.org.tw/taigi-words](https://www.taigitv.org.tw/taigi-words)（專家學者定期討論新興詞彙的台語講法；快照 `scripts/taigitv_words.tsv`，`scripts/taigitv_words.py` 更新；標示來源：公視台語台） | CC BY 4.0（網站明載文字內容以 CC-BY-4.0 授權開放） |
 | （併入主字典）教育部以本土語言標注臺灣地名 | [語言成果網地名計畫成果](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html)（第1階段站名清單×4＋第2階段地名清單，僅取臺灣台語欄） | CC BY 3.0 TW |
 | （併入主字典）教育部《咱來學臺灣台語 讀文章蓋趣味》01、02 冊官方讀音 | 手冊內文括號讀音＋詞彙學習詞條（`scripts/parse_moe_articles.py`）；文字經 [OpenFormosa/OpenTaigi](https://github.com/OpenFormosa/OpenTaigi) 版面抽取 | 著作權屬教育部（手冊無授權聲明；專案維護者同意標示來源收錄，2026-10-16） |
-| hanlo_rules.yaml | LKK 李江却基金會用字表 | 待確認 |
-| icorpus_freq.tsv | iCorpus 臺華平行語料 (CC BY 4.0) | CC BY 4.0 |
-| ungian_freq.tsv | 楊允言詞頻 (待確認) | 待確認 |
+| hanlo_rules.yaml | LKK 李江却台語文教基金會用字表 | 專案維護者確認可用，須標示出處（李江却台語文教基金會） |
+| moe700.yaml（推薦用字；`scripts/parse_moe700.py`） | 教育部《臺灣台語推薦用字700字詞》（經 yiufung/minnan-700 整理）；新北市104學年度閩南語字音字形900例句（Taiwanese-Corpus，MIT） | CC BY-NC-ND 2.5 TW（**非商用、禁止改作**）＋MIT |
+| lighttone_rules.json（輕聲規則；`scripts/parse_lighttone.py`） | [i3thuan5/khin1siann1-hun1sik4](https://github.com/i3thuan5/khin1siann1-hun1sik4) 輕聲分寫／連寫規則 | 上游未載明授權（GitHub 授權欄位 NOASSERTION），依專案維護者確認使用，標示來源 |
+| hoabun_map.txt（華語→台語讀音，注音反查顯示；`scripts/build_hoabun_map.py`） | ChhoeTaigi 各辭典的華語欄與教育部學科術語對譯（來源同 phah_taibun.dict.yaml） | 混合；含 NC 成分 |
+| 詞頻統計：iCorpus 臺華平行語料 | Taiwanese-Corpus/icorpus_ka1_han3-ji7（原檔不進 repo，只出貨併入字典權重的統計值） | CC BY 4.0（須標示出處） |
+| 詞頻統計：楊允言 (2009) 詞頻 | Taiwanese-Corpus/Ungian_2009_KIPsupin（原檔不進 repo，只出貨併入字典權重的統計值；含網頁試拍字典選詞） | 專案維護者確認可用（2026-10-07），須標示出處 |
 | （併入主字典權重）國教院整理文字檔例句詞身份頻率（`scripts/extract_naer_freq.py`；僅出貨統計次數與衍生的 `homograph_hints.txt` 不含原句） | 教育部閩南語語音語料庫建置計畫成果（計畫主持人：廖元甫教授），國家教育研究院「國教院整理文字檔」。引用：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications | 依申請條款標示出處；原始檔不隨專案散布 |
 | phah_taibun.gram（組句搭配表，`scripts/build_grammar.py`；只含漢字搭配的統計次數，不含原句） | iCorpus（CC BY 4.0）；國教院整理文字檔訓練部分（依申請條款標示出處，引用同上）；教育部台語辭典例句（CC BY-ND 3.0 TW）；國校仔課本（康軒、真平、巧兒、安可、翰林）；900 例句（MIT）；NMTL 台語文學、楊允言 2009 語料、白話字文獻館 pojbh（專案維護者確認可用，2026-12-16）；教育部《讀文章蓋趣味》 | 混合；不含 NC 來源（台日大辭典、甘字典不入） |
 | phah_taibun_predict.db（預測下一个詞，`scripts/build_predict.py`；只含「詞→後一个詞」的統計次數，不含原句） | 仝 phah_taibun.gram 的來源（含國教院整理文字檔訓練部分，依申請條款標示出處，引用同上） | 混合；不含 NC 來源 |
 | （網頁試拍、瀏覽器擴充功能內附）librime-octagram，編入 docs/try/rime.wasm（`packaging/web-engine/`） | [lotem/librime-octagram](https://github.com/lotem/librime-octagram) 57d18b9 | BSD-3-Clause |
+| （網頁試拍、瀏覽器擴充功能內附）librime-predict（預測下一个詞），編入 docs/try/rime.wasm（`packaging/web-engine/`） | [rime/librime-predict](https://github.com/rime/librime-predict) 920bd41 | BSD-3-Clause（Copyright (c) 2023, RIME Developers） |
+| （網頁試拍、瀏覽器擴充功能內附）My RIME 0.10.9 引擎：rime.js／rime.wasm／rime.data／worker.js；Dockerfile 套 `my_rime-octagram.patch`、加兩個外掛、改 `wasm/api.cpp`（有候選就回報）後重新編譯，做法佇 `packaging/web-engine/` | [LibreService/my_rime](https://github.com/LibreService/my_rime) c73ea17 | AGPL-3.0-or-later（本專案的修改版對應原始碼：本 repo 的 `packaging/web-engine/` ＋上游該 commit） |
 | （Android 一鍵包內附）terra_pinyin.dict.yaml | rime/rime-terra-pinyin | LGPL-3.0 |
 | （Android 一鍵包內附）bopomofo*.schema.yaml、zhuyin.yaml | rime/rime-bopomofo | LGPL-3.0 |
 | opencc/emoji.json、emoji_word.txt、emoji_category.txt（Emoji 候選） | rime/rime-emoji | LGPL-3.0 |
