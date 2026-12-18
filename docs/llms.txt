@@ -47,6 +47,11 @@
 - 讀文章（教育部《讀文章蓋趣味》59 篇，漢羅／台羅／白話字對照＋音檔）：https://taigi.anatomind.com/read/
 - 台語拼音發音教學（台羅聲母、韻母、聲調、變調）：https://taigi.anatomind.com/pronounce/
 - 台語輸入法比較（寫台文 vs TaigiKeyboard）：https://taigi.anatomind.com/articles/taigikeyboard/
+- 台語輸入法按怎揀（比較與選擇指南）：https://taigi.anatomind.com/articles/taigi-ime-guide/
+- 電腦裝台語輸入法（Windows、macOS、Linux）：https://taigi.anatomind.com/articles/install-desktop/
+- 手機（Android）按怎拍台語：https://taigi.anatomind.com/articles/android-taigi/
+- 白話字 POJ kah 台羅 TL 輸入差別：https://taigi.anatomind.com/articles/poj-tl-input/
+- 台語拍字免拍聲調：https://taigi.anatomind.com/articles/no-tone-typing/
 - 文章（輸入法技術、語料、AI 台文測試）：https://taigi.anatomind.com/articles/
 - 台文寫作檢查（TL／POJ／漢羅）：https://taigi.anatomind.com/check/
 - 台語檢定練習總覽：https://taigi.anatomind.com/study/

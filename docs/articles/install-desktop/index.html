@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文是 Rime 台語輸入法方案。Tsit 篇講 Windows 安裝包、macOS 指令、Linux 指令ê安裝步驟，koh講裝好了後按怎切換做寫台文，kah按 F4 無反應ê時按怎處理。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/install-desktop/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文是 Rime 台語輸入法方案。Tsit 篇講 Windows 安裝包、macOS 指令、Linux 指令ê安裝步驟，koh講裝好了後按怎切換做寫台文，kah按 F4 無反應ê時按怎處理。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/install-desktop/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文是 Rime 台語輸入法方案。Tsit 篇講 Windows 安裝包、macOS 指令、Linux 指令ê安裝步驟，koh講裝好了後按怎切換做寫台文，kah按 F4 無反應ê時按怎處理。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/install-desktop/",
+  "url": "https://taigi.anatomind.com/articles/install-desktop/",
+  "headline": "電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟",
+  "description": "寫台文是 Rime 台語輸入法方案。Tsit 篇講 Windows 安裝包、macOS 指令、Linux 指令ê安裝步驟，koh講裝好了後按怎切換做寫台文，kah按 F4 無反應ê時按怎處理。",
+  "datePublished": "2026-12-18",
+  "inLanguage": "nan",
+  "keywords": [
+    "教學",
+    "輸入法"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟",
+        "item": "https://taigi.anatomind.com/articles/install-desktop/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>電腦裝台語輸入法：Windows、macOS、Linux 安裝步驟</h1>
+          <p class="art-meta"><time datetime="2026-12-18">2026-12-18</time><a class="art-tag" href="../?tag=教學">教學</a><a class="art-tag" href="../?tag=輸入法">輸入法</a></p>
+          <p class="lead">寫台文是 Rime 台語輸入法方案。Tsit 篇講 Windows 安裝包、macOS 指令、Linux 指令ê安裝步驟，koh講裝好了後按怎切換做寫台文，kah按 F4 無反應ê時按怎處理。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>先知影：寫台文tī Rime 內底</h2>
+<p>寫台文<strong>m̄是</strong>系統輸入法清單內底獨立ê項目。伊是 Rime 輸入法ê一个方案，所以安裝了後ài做兩層切換：</p>
+<ol>
+<li>系統輸入法先切去 Rime ê前端（Windows ê小狼毫、macOS ê鼠鬚管、Linux ê fcitx5-rime iah是 ibus-rime）</li>
+<li>進入 Rime 了後，tsiah選「寫台文(台)」這个方案</li>
+</ol>
+<h2>Windows</h2>
+<ol>
+<li>去 <a href="https://github.com/soanseng/rime-phah-taibun/releases">GitHub Releases</a> 下載 <code>PhahTaiBunSetup.exe</code>。</li>
+<li>雙擊安裝。若是電腦iáu-bē裝小狼毫（Weasel），安裝包ē自動kā小狼毫 0.17.4 裝起來，中途ē跳一擺系統管理員權限ê確認。</li>
+<li>安裝完成，工作列ê語言圖示揀【小狼毫】。</li>
+<li>小狼毫選單點「重新部署」。</li>
+<li>按 <code>F4</code> iah是 <code>Ctrl+`</code> 開 Rime 方案選單，揀「寫台文(台)」。</li>
+</ol>
+<p>安裝包ē保留你本底ê Rime 輸入法、自訂詞庫kah <code>rime.lua</code>，m̄是kā伊覆蓋掉。若是安裝失敗，看 <code>%LOCALAPPDATA%\Phah Tai-bun\install.log</code>。</p>
+<h2>macOS</h2>
+<p>macOS 先裝<a href="https://github.com/rime/squirrel/releases">鼠鬚管（Squirrel）</a>，了後開終端機（Terminal）執行：</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh | bash
+</code></pre>
+<p>選單列ê輸入法揀【鼠鬚管】（圖示是「ㄓ」），重新部署，了後按 <code>F4</code> 揀「寫台文(台)」。</p>
+<p>macOS 版是 best-effort ê支援，維護者無實機測試過，若有問題歡迎tī GitHub 回報。</p>
+<h2>Linux</h2>
+<p>Linux 先裝 fcitx5-rime iah是 ibus-rime，了後：</p>
+<pre><code class="language-bash">git clone https://github.com/soanseng/rime-phah-taibun.git
+cd rime-phah-taibun
+./install.sh
+</code></pre>
+<p><code>install.sh</code> ē自動偵測你用 fcitx5 iah是 ibus。</p>
+<h2>按 F4 無反應？</h2>
+<p><code>F4</code> kan-na tī已經進入小狼毫iah是鼠鬚管ê時 tsiah有效。無反應就先看：</p>
+<ul>
+<li>工作列iah是選單列是m̄是真正ê Rime 前端。Windows ê微軟注音kah小狼毫lóng可能顯示「中」，ài看清楚。</li>
+<li>筆電可能ài按 <code>Fn+F4</code>。</li>
+<li>改試 <code>Ctrl+`</code>，<code>`</code> tī數字 <code>1</code> ê左爿。</li>
+</ul>
+<h2>第一句話</h2>
+<p>Rime 揀好「寫台文(台)」了後，試拍：</p>
+<pre><code>gua beh khi tshit tho
+</code></pre>
+<p>候選區ē出現「我欲去𨑨迌」，附拼音註解，按空白鍵送出。聲調免拍，白話字kah台羅lóng ē-thang。</p>
+<p>若是無想beh裝，ē-tàng先去<a href="/try/">網頁試拍</a>試看覓。完整ê操作看<a href="/manual/user-guide/">使用說明</a>，iah是<a href="/manual/quickstart-card/">一分鐘快速上手</a>。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../taigi-ime-guide/">台語輸入法按怎揀：電腦、手機、Rime kah 其他選擇</a><span class="art-more-date">2026-12-18</span></li><li><a href="../android-taigi/">手機（Android）按怎拍台語：寫台文 Trime 安裝教學</a><span class="art-more-date">2026-12-18</span></li><li><a href="../poj-tl-input/">白話字 POJ kah 台羅 TL 差tī佗？一个輸入法兩款攏會通拍</a><span class="art-more-date">2026-12-18</span></li><li><a href="../no-tone-typing/">台語拍字免拍聲調：本調、口訣 kah 束聲ê拍法</a><span class="art-more-date">2026-12-18</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../manual/">使用說明</a
+          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
+          ><a href="../../sitemap.xml">Sitemap</a
+          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=2"></script>
+  </body>
+</html>

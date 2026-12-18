@@ -39,7 +39,7 @@ SITE = "https://taigi.anatomind.com/"
 ARTS_TITLE = "台語輸入法文章：開發筆記、比較、語料｜寫台文 Siá Tâi-bûn"
 
 # 標籤照這个順序排; 新標籤愛先加佇遮 (打毋著的標籤會分出一个新分類)
-TAGS = ["技術分享", "輸入法", "語料資料", "AI"]
+TAGS = ["教學", "技術分享", "輸入法", "語料資料", "AI"]
 
 _md = MarkdownIt("commonmark", {"html": True}).enable("table")
 
