@@ -173,6 +173,26 @@ SENTENCE_WORDLIST = (
 )
 
 
+def test_lkk_recommend_does_not_match_a_latin_substring():
+    """A syllable containing the LKK key ``hu`` is not the whole LKK word."""
+    out = run_lua(
+        textwrap.dedent(
+            r"""
+        package.path = "lua/?.lua;" .. package.path
+        rime_api = {
+          get_user_data_dir = function() return "schema" end,
+          get_shared_data_dir = function() return "schema" end,
+        }
+        local data = require("phah_taibun_data")
+        local han, lo = data.check_lkk_recommend("khuánn", "khuann3")
+        assert(not han and not lo, "khuánn must not inherit the LKK hu badge")
+        print("OK")
+        """
+        )
+    )
+    assert out == "OK"
+
+
 def test_sentence_romanization_toneless_tl_gets_tones_and_word_hyphens():
     """全羅免調連打: 送出愛有聲調佮詞內連字號 (毋是照抄拍的鍵)。
 

@@ -11,9 +11,8 @@ local M = {}
 local data_mod = nil
 
 -- Global cache for parsed rules
-local _rules = nil           -- keyed by diacritical suffix (e.g., "lâi")
 local _rules_list = nil      -- keyed by diacritical suffix → list of {hanzi, rule}
-local _toneless_rules = nil  -- keyed by toneless suffix for matching
+local _tone_rules = nil      -- keyed by numbered TL suffix ("lai5", "tshut4-khi3")
 
 -- ============================================================
 -- JSON parsing (Rime Lua has no json module)
@@ -76,48 +75,74 @@ end
 -- Tone/diacritics utilities
 -- ============================================================
 
--- Strip combining diacritical marks (U+0300-U+036F range)
--- These are 2-byte sequences: \xCC\x80-\xCC\xBF and \xCD\x80-\xCD\x9F
--- NFC 預組母音 → 基本字母（UTF-8 位元組對）。涵蓋 TL 會出現的帶調拉丁母音。
-local _PRECOMPOSED_BASE = {
-  ["\195\161"]="a", ["\195\160"]="a", ["\195\162"]="a", ["\195\164"]="a",
-  ["\196\131"]="a", ["\196\129"]="a",
-  ["\195\169"]="e", ["\195\168"]="e", ["\195\170"]="e", ["\195\171"]="e",
-  ["\196\155"]="e", ["\196\147"]="e",
-  ["\195\173"]="i", ["\195\172"]="i", ["\195\174"]="i", ["\196\171"]="i",
-  ["\197\169"]="i",
-  ["\195\179"]="o", ["\195\178"]="o", ["\195\180"]="o", ["\195\182"]="o",
-  ["\197\141"]="o", ["\197\145"]="o",
-  ["\195\186"]="u", ["\195\185"]="u", ["\195\187"]="u", ["\195\188"]="u",
-  ["\197\171"]="u", ["\197\176"]="u",
+-- 規則的臺羅（lâi、tshut-khì、lo̍h）→ 數字調（lai5、tshut4-khi3、loh8），
+-- 與候選註解的字典讀音同一把鑰匙；比對連聲調一起比，
+-- 不是只比去調字母（e7 的「裡」不是 ê 的「的」）。無調符＝第 1 調，
+-- 入聲收尾（p t k h）無調符＝第 4 調。
+local MARK_TONE = {
+  [0x300] = 3, [0x301] = 2, [0x302] = 5, [0x304] = 7,
+  [0x306] = 9, [0x30B] = 9, [0x30D] = 8,
 }
-
-local function strip_diacritics(text)
-  if not text then return text end
-  -- Remove combining marks: U+0300-U+036F
-  -- \xCC[\x80-\xBF] covers U+0300-U+033F
-  -- \xCD[\x80-\x9F] covers U+0340-U+035F
-  -- \xCD[\xA0-\xAF] covers U+0360-U+036F (less common, but include)
-  local result = text:gsub("\204[\128-\191]", "")
-  result = result:gsub("\205[\128-\159]", "")
-  -- Also handle the dotless-i (ı, U+0131) → i
-  result = result:gsub("\196\177", "i")
-  -- Precomposed NFC vowels (á, â, ā, ê, ē, î, ō, ô, ū, ...) must reduce to
-  -- their base letter too — rules JSON is UTF-8 NFC (hexdump-verified), so a
-  -- suffix like "--lâng" would otherwise strip to "lâng" and never match a
-  -- numeric-tone candidate ("lang5" → toneless "lang").
-  result = result:gsub("([\193-\197][\128-\191])", _PRECOMPOSED_BASE)
-  return result
+-- 預組帶調字母 → {底字母, 調}
+local PRECOMPOSED_TONE = {}
+for _, row in ipairs({
+  { "a", 0xE1, 2, 0xE0, 3, 0xE2, 5, 0x101, 7 },
+  { "e", 0xE9, 2, 0xE8, 3, 0xEA, 5, 0x113, 7 },
+  { "i", 0xED, 2, 0xEC, 3, 0xEE, 5, 0x12B, 7 },
+  { "o", 0xF3, 2, 0xF2, 3, 0xF4, 5, 0x14D, 7, 0x151, 9 },
+  { "u", 0xFA, 2, 0xF9, 3, 0xFB, 5, 0x16B, 7, 0x171, 9 },
+  { "n", 0x144, 2, 0x1F9, 3 },
+  { "m", 0x1E3F, 2 },
+}) do
+  for i = 2, #row, 2 do
+    PRECOMPOSED_TONE[row[i]] = { row[1], row[i + 1] }
+  end
 end
 
--- Strip tone numbers from the end of syllables
--- e.g., "khi3" → "khi", "lai5" → "lai"
-local function strip_tone_numbers(text)
-  if not text then return text end
-  -- Remove trailing tone number from each syllable
-  local result = text:gsub("([a-z])([1-9])$", "%1")
-  result = result:gsub("([a-z])([1-9])([%s%-])", "%1%3")
-  return result
+local function numbered_syllable(syl)
+  local letters, tone = {}, nil
+  for _, cp in utf8.codes(syl) do
+    local pre = PRECOMPOSED_TONE[cp]
+    if pre then
+      letters[#letters + 1] = pre[1]
+      tone = tone or pre[2]
+    elseif MARK_TONE[cp] then
+      tone = tone or MARK_TONE[cp]
+    elseif cp == 0x358 then
+      -- o͘ 的點：TL 規則寫 oo，無對應字母
+    elseif cp == 0x207F then
+      letters[#letters + 1] = "nn"
+    elseif cp == 0x131 then
+      letters[#letters + 1] = "i"
+    elseif cp < 128 then
+      letters[#letters + 1] = string.char(cp):lower()
+    else
+      return nil
+    end
+  end
+  local base = table.concat(letters)
+  if not base:match("^[a-z]+$") then return nil end
+  if tone then return base .. tone end
+  return base .. (base:match("[ptkh]$") and "4" or "1")
+end
+
+local function numbered_suffix(suffix)
+  local parts = {}
+  for syl in suffix:gmatch("[^%-]+") do
+    local numbered = numbered_syllable(syl)
+    if not numbered then return nil end
+    parts[#parts + 1] = numbered
+  end
+  if #parts == 0 then return nil end
+  return table.concat(parts, "-")
+end
+
+-- 單一純漢字（不含拉丁字母、數字、標點）。
+local function is_han_char(char)
+  local ok, cp = pcall(utf8.codepoint, char)
+  if not ok then return false end
+  return (cp >= 0x3400 and cp <= 0x9FFF) or (cp >= 0xF900 and cp <= 0xFAFF)
+    or (cp >= 0x20000 and cp <= 0x3FFFF)
 end
 
 -- ============================================================
@@ -143,18 +168,6 @@ local function split_syllables(raw_roman)
   return syllables
 end
 
--- Insert "--" into hanzi text at the given position
--- prefix_syllable_count = number of syllables before "--"
-local function insert_lighttone_marker_text(text, prefix_syllable_count)
-  local chars = utf8_chars(text)
-  if prefix_syllable_count <= 0 or prefix_syllable_count >= #chars then
-    return nil
-  end
-  local prefix = table.concat(chars, "", 1, prefix_syllable_count)
-  local suffix = table.concat(chars, "", prefix_syllable_count + 1)
-  return prefix .. "--" .. suffix
-end
-
 -- Insert "--" into romanization comment
 -- syllables is an array, match_count is number of tail syllables that matched
 local function insert_lighttone_marker_roman(syllables, match_count)
@@ -175,16 +188,10 @@ local function load_rules()
   if _rules_list then return end
 
   local path = find_lighttone_path()
-  if not path then
-    _rules_list = {}
-    _toneless_rules = {}
-    return
-  end
-
-  local f = io.open(path, "r")
+  local f = path and io.open(path, "r")
   if not f then
     _rules_list = {}
-    _toneless_rules = {}
+    _tone_rules = {}
     return
   end
 
@@ -193,15 +200,19 @@ local function load_rules()
 
   _rules_list = parse_lighttone_json(content)
 
-  -- Build toneless lookup for matching against numeric-tone input
-  _toneless_rules = {}
+  -- 以數字調索引，與候選註解（字典讀音）逐音節同調才算符合
+  _tone_rules = {}
   for suffix, entries in pairs(_rules_list) do
-    local toneless = strip_diacritics(suffix):lower()
-    if not _toneless_rules[toneless] then
-      _toneless_rules[toneless] = {}
-    end
-    for _, entry in ipairs(entries) do
-      table.insert(_toneless_rules[toneless], entry)
+    local key = numbered_suffix(suffix)
+    if key then
+      local bucket = _tone_rules[key]
+      if not bucket then
+        bucket = {}
+        _tone_rules[key] = bucket
+      end
+      for _, entry in ipairs(entries) do
+        table.insert(bucket, entry)
+      end
     end
   end
 end
@@ -213,7 +224,7 @@ end
 -- Try to match the tail N syllables (1 to max_tail) against rules
 -- Returns: match_count, entries (list of {hanzi, rule}) or nil
 local function find_tail_match(syllables, max_tail)
-  if not _toneless_rules or not syllables or #syllables < 2 then
+  if not _tone_rules or not syllables or #syllables < 2 then
     return nil, nil
   end
 
@@ -222,12 +233,10 @@ local function find_tail_match(syllables, max_tail)
   for n = limit, 1, -1 do
     local tail_parts = {}
     for i = #syllables - n + 1, #syllables do
-      -- Strip tone number for matching
-      local syl = strip_tone_numbers(syllables[i]):lower()
-      table.insert(tail_parts, syl)
+      table.insert(tail_parts, (syllables[i]:lower()))
     end
     local tail_key = table.concat(tail_parts, "-")
-    local entries = _toneless_rules[tail_key]
+    local entries = _tone_rules[tail_key]
     if entries and #entries > 0 then
       return n, entries
     end
@@ -282,6 +291,13 @@ local function generate_variants(cand)
   local variants = {}
   local comment = cand.comment or ""
 
+  -- 只從純漢字、一字一音節的母詞造變體；羅馬字或夾雜的母詞
+  -- 切字會得到 t--矣、好---裡 這類碎片。
+  local chars = utf8_chars(cand.text or "")
+  for _, char in ipairs(chars) do
+    if not is_han_char(char) then return variants end
+  end
+
   -- Extract raw romanization from comment: " [khi3 lai5]"
   local raw_roman = comment:match("%[(.-)%]")
 
@@ -293,8 +309,8 @@ local function generate_variants(cand)
   -- Split into syllables
   local syllables = split_syllables(raw_roman)
 
-  -- Only process multi-syllable candidates
-  if #syllables < 2 then
+  -- Only process multi-syllable candidates, one character per syllable
+  if #syllables < 2 or #syllables ~= #chars then
     return variants
   end
 
@@ -305,20 +321,10 @@ local function generate_variants(cand)
     return variants
   end
 
-  local text = cand.text or ""
-
   -- Insert "--" into the romanization
   local new_roman = insert_lighttone_marker_roman(syllables, match_count)
 
   if not new_roman then
-    return variants
-  end
-
-  -- Insert "--" into the hanzi text
-  local prefix_count = #syllables - match_count
-  local new_text = insert_lighttone_marker_text(text, prefix_count)
-
-  if not new_text then
     return variants
   end
 
@@ -327,25 +333,44 @@ local function generate_variants(cand)
 
   -- Generate one candidate per hanzi variant from the rules
   -- (most rules have just one entry)
+  local prefix_count = #syllables - match_count
+  local prefix_text = table.concat(chars, "", 1, prefix_count)
   local yielded_texts = {}
   for _, entry in ipairs(entries) do
     -- Build hanzi-specific text: prefix hanzi + "--" + rule hanzi
-    local chars = utf8_chars(text)
-    if prefix_count <= #chars and prefix_count > 0 then
-      local prefix_text = table.concat(chars, "", 1, prefix_count)
-      local variant_text = prefix_text .. "--" .. entry.hanzi
-      -- Avoid yielding duplicate texts
-      if not yielded_texts[variant_text] then
-        yielded_texts[variant_text] = true
-        local new_cand = Candidate(cand.type, cand.start, cand._end,
-                                   variant_text, new_comment)
-        new_cand.quality = cand.quality - 0.3
-        new_cand.preedit = cand.preedit
-        variants[#variants + 1] = new_cand
-      end
+    local variant_text = prefix_text .. "--" .. entry.hanzi
+    -- Avoid yielding duplicate texts
+    if not yielded_texts[variant_text] then
+      yielded_texts[variant_text] = true
+      local new_cand = Candidate(cand.type, cand.start, cand._end,
+                                 variant_text, new_comment)
+      new_cand.quality = cand.quality - 0.3
+      new_cand.preedit = cand.preedit
+      variants[#variants + 1] = new_cand
     end
   end
   return variants
+end
+
+-- 詞典有沒有這個 -- 詞條的母詞（收合 -- 後同字、同讀音）？
+-- 回傳 true / false；無詞表可查（nil）時視為「不知道」，維持等母詞的舊行為。
+local function dictionary_has_parent(cand)
+  if not (data_mod and data_mod.has_wordlist and data_mod.wordlist_codes) then
+    return nil
+  end
+  -- 詞表只收漢字詞；羅馬字的 -- 詞條（tńg--lâi）查無母詞不代表字典沒有，
+  -- 仍維持等母詞（超過耐心就放行）的舊行為。
+  if not (cand.text or ""):find("[\227-\244]") then return nil end
+  if not data_mod.has_wordlist() then return nil end
+  local codes = data_mod.wordlist_codes(collapse_marker(cand.text))
+  if not codes then return false end
+  local raw = (cand.comment or ""):match("%[(.-)%]")
+  if not raw then return false end
+  local parent_code = raw:gsub("%-%-", " "):gsub("%s+", " ")
+  for code in codes:gmatch("[^|]+") do
+    if code:gsub("%s+", " ") == parent_code then return true end
+  end
+  return false
 end
 
 function M.func(input, env)
@@ -396,6 +421,10 @@ function M.func(input, env)
           slot[text] = true
           try_yield_variant(cand)
         end
+      elseif dictionary_has_parent(cand) == false then
+        -- 詞典根本無這个母詞（4,912 條 -- 詞中 3,837 條）: 無啥通等,
+        -- 照原位放出，毋是壓去尾溜。
+        try_yield_variant(cand)
       else
         held[#held + 1] = cand
       end

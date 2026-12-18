@@ -288,13 +288,13 @@ def test_store_roundtrip_and_corrupt_lines_skipped(tmp_path):
         for line in f:lines() do
           local identity, commits, last = line:match("^(.-)\t(%d+) (%d+)$")
           if identity == data.word_identity("飯", "png7") then
-            assert(commits == "2", "expected 2 commits on disk, got " .. commits)
+            -- append-only store: the last line of an identity wins
             assert(tonumber(last) > 0, "expected a real stamp on disk")
-            roundtripped = true
+            roundtripped = (commits == "2")
           end
         end
         f:close()
-        assert(roundtripped, "observed word must persist in TSV form")
+        assert(roundtripped, "observed word must persist in TSV form with 2 commits last")
 
         -- Fresh module state reloads from disk.
         package.loaded["phah_taibun_learn"] = nil
@@ -340,10 +340,10 @@ def test_empty_store_passthrough_is_byte_identical(tmp_path):
 
 
 def test_filter_reorders_learned_within_bounded_displacement(tmp_path):
-    """Bounded displacement: learned candidates rise by floor(B) slots (cap 3).
+    """Bounded displacement: learned candidates rise by ceil(B) slots (cap 2).
 
     Saturated (B=2.0) rises 2 slots — past nearby rivals but never floods
-    the window; a barely-learned word (B<1) does not move at all.
+    the window.
     """
     script = learn_harness(tmp_path) + textwrap.dedent(
         r"""
@@ -353,7 +353,7 @@ def test_filter_reorders_learned_within_bounded_displacement(tmp_path):
         local items = {
           Candidate("table", 0, 1, "糖", " [thn̂g]", 0),   -- pos1 slot1
           Candidate("table", 0, 1, "新", " [sin]", 0),     -- pos2 slot2
-          Candidate("table", 0, 1, "重", " [tāng]", 0),    -- pos3 -> slot1(tie, order3)
+          Candidate("table", 0, 1, "重", " [tāng]", 0),    -- pos3 -> two slots up
           Candidate("table", 0, 1, "鮮", " [tshinn]", 0),  -- pos4 slot4
           Candidate("table", 0, 1, "林", " [lîm]", 0),     -- pos5 slot5
         }
@@ -371,8 +371,7 @@ def test_filter_reorders_learned_within_bounded_displacement(tmp_path):
         learn.func(input, {})
         local order = {}
         for i, c in ipairs(out) do order[i] = c.text end
-        -- 糖(slot1,order1) then 重(slot1,order3): stable tie by original order
-        local expected = { "糖", "重", "新", "鮮", "林" }
+        local expected = { "重", "糖", "新", "鮮", "林" }
         for i = 1, 5 do
           assert(order[i] == expected[i],
                  "position " .. i .. ": expected " .. expected[i] .. ", got " .. order[i])
@@ -412,13 +411,13 @@ def test_observe_skips_origin_and_readingless_candidates(tmp_path):
 
 
 @pytest.mark.parametrize("schema_file", ["phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml"])
-def test_schema_registers_learn_filter_between_synonym_and_long_word(schema_file):
+def test_schema_registers_learn_filter_between_recommend_and_long_word(schema_file):
     """Both schemas learn from picks; the user guide promises it in every mode."""
     schema = yaml.safe_load((ROOT / "schema" / schema_file).read_text(encoding="utf-8"))
     filters = schema["engine"]["filters"]
     learn = "lua_filter@*phah_taibun_learn"
     assert learn in filters, "learn filter must be registered in the engine"
-    assert filters.index(learn) == filters.index("lua_filter@*phah_taibun_synonym") + 1
+    assert filters.index(learn) == filters.index("lua_filter@*phah_taibun_recommend") + 1
     assert filters.index(learn) == filters.index("lua_filter@*phah_taibun_long_word") - 1
 
 
@@ -457,35 +456,115 @@ def test_commit_processor_observes_committed_candidates():
     assert "observe(" not in ret, "the Return path must not observe"
 
 
-def test_learn_single_observe_does_not_displace(tmp_path):
-    """One selection (B < 1 -> floor 0) must not move the candidate at all.
+def test_learn_single_observe_moves_exactly_one_slot(tmp_path):
+    """One selection moves the word up exactly one slot, never past two rivals.
 
     The kio-tiann production incident: additive quality sorts flooded the
-    candidate window. Displacement is bounded and earned gradually.
+    candidate window, so displacement stays bounded; but learning must be
+    visible after the first pick (it took 20 picks before).
     """
     script = learn_harness(tmp_path) + textwrap.dedent(
         r"""
-        local cand = Candidate("table", 0, 1, "重", " [tāng]")
-        learn.observe(cand)   -- B = 2.0 * (1/40) = 0.05 -> floor 0
+        learn.observe(Candidate("table", 0, 1, "重", " [tāng]"))
 
         local items = {
           Candidate("table", 0, 1, "糖", " [thn̂g]", 0),
+          Candidate("table", 0, 1, "新", " [sin]", 0),
           Candidate("table", 0, 1, "重", " [tāng]", 0),
+          Candidate("table", 0, 1, "鮮", " [tshinn]", 0),
         }
         local pos = 0
-        local input = {
-          iter = function()
-            return function()
-              pos = pos + 1
-              return items[pos]
-            end
-          end,
-        }
+        local input = { iter = function() return function() pos = pos + 1; return items[pos] end end }
         local out = {}
-        yield = function(c) table.insert(out, c) end
+        yield = function(c) table.insert(out, c.text) end
         learn.func(input, {})
-        assert(out[1].text == "糖", "one observe must not displace, got " .. out[1].text)
-        assert(out[2].text == "重")
+        assert(table.concat(out) == "糖重新鮮", "got " .. table.concat(out))
+        print("OK")
+        """
+    )
+    assert run_lua(script).strip() == "OK"
+
+
+def test_learned_partial_word_never_passes_a_longer_span(tmp_path):
+    """Picking 橋 alone (kio) must not push it ahead of 橋頂 when typing kio5-tiann2.
+
+    Otherwise Space confirms only 橋 and the rest of the input is left over
+    (real-engine smoke: 全羅 Unikey collapse and Telex 台語 both broke).
+    """
+    script = learn_harness(tmp_path) + textwrap.dedent(
+        r"""
+        learn.observe(Candidate("table", 0, 3, "橋", " [kiô]"))
+
+        local items = {
+          Candidate("table", 0, 11, "橋頂", " [kiô-tiánn]", 0),
+          Candidate("table", 0, 5, "橋", " [kiô]", 0),
+          Candidate("table", 0, 5, "茄", " [kiô]", 0),
+        }
+        local pos = 0
+        local input = { iter = function() return function() pos = pos + 1; return items[pos] end end }
+        local out = {}
+        yield = function(c) table.insert(out, c.text) end
+        learn.func(input, {})
+        assert(table.concat(out, ",") == "橋頂,橋,茄", "got " .. table.concat(out, ","))
+        print("OK")
+        """
+    )
+    assert run_lua(script).strip() == "OK"
+
+
+def test_learn_boost_decays_back_to_no_displacement(tmp_path):
+    """A long-unused pick stops moving the word (B below MIN_BOOST)."""
+    script = learn_harness(tmp_path) + textwrap.dedent(
+        f"""
+        learn.observe(Candidate("table", 0, 1, "重", " [tāng]"))
+        __now__ = {BASE_EPOCH + 365 * 86400}
+        local items = {{
+          Candidate("table", 0, 1, "糖", " [thn̂g]", 0),
+          Candidate("table", 0, 1, "重", " [tāng]", 0),
+        }}
+        local pos = 0
+        local input = {{ iter = function() return function() pos = pos + 1; return items[pos] end end }}
+        local out = {{}}
+        yield = function(c) table.insert(out, c.text) end
+        learn.func(input, {{}})
+        assert(table.concat(out) == "糖重", "got " .. table.concat(out))
+        print("OK")
+        """
+    )
+    assert run_lua(script).strip() == "OK"
+
+
+def test_observe_appends_instead_of_rewriting_and_compacts_on_load(tmp_path):
+    """Each pick appends one line; a bloated store is compacted to one line per word."""
+    script = learn_harness(tmp_path) + textwrap.dedent(
+        r"""
+        local data = require("phah_taibun_data")
+        local path = rime_api.get_user_data_dir() .. "/phah_taibun_learning.tsv"
+        local function read_lines()
+          local f = assert(io.open(path, "r"))
+          local lines = {}
+          for line in f:lines() do lines[#lines + 1] = line end
+          f:close()
+          return lines
+        end
+
+        learn.observe(Candidate("table", 0, 1, "飯", " [png7]"))
+        local first = read_lines()
+        learn.observe(Candidate("table", 0, 1, "重", " [tāng]"))
+        local second = read_lines()
+        assert(#second == 2 and second[1] == first[1], "second pick must append, not rewrite")
+
+        -- Bloat the store with 100 stale lines for one word, then reload.
+        local f = assert(io.open(path, "a"))
+        local id = data.word_identity("飯", "png7")
+        for i = 2, 100 do f:write(string.format("%s\t%d %d\n", id, i, 1700000000)) end
+        f:close()
+        package.loaded["phah_taibun_learn"] = nil
+        local learn2 = require("phah_taibun_learn")
+        learn2.init({})
+        assert(learn2.get(id).commits == 100, "last line must win")
+        local compacted = read_lines()
+        assert(#compacted == 2, "bloated store must compact to one line per word, got " .. #compacted)
         print("OK")
         """
     )
@@ -495,7 +574,7 @@ def test_learn_single_observe_does_not_displace(tmp_path):
 def test_learn_streams_first_page_without_draining_input(tmp_path):
     """學過詞了後 filter 袂使先食了規串候選才吐 (提交了每鍵慢 10 倍)。
 
-    位移上限 3 格: 排序鍵細過「下一个序號 - 3」的候選已經定位, 會使隨時
+    位移上限 2 格: 排序鍵細過「下一个序號 - 2.5」的候選已經定位, 會使隨時
     yield。照 librime 用 coroutine 跑, 消費者取 10 个就停, 上游拉的數量愛有上限。
     """
     script = learn_harness(tmp_path) + textwrap.dedent(
@@ -516,4 +595,4 @@ def test_learn_streams_first_page_without_draining_input(tmp_path):
         print(pulled)
         """
     )
-    assert int(run_lua(script).strip()) <= 10 + 3 + 1
+    assert int(run_lua(script).strip()) <= 10 + 2 + 1

@@ -1,7 +1,8 @@
 # default.custom.yaml — 寫台文
 # 使用 @next 附加到現有方案列表，不會覆蓋其他輸入法
 # save_options：F4 選過的 TL/POJ、漢羅/全羅、自動/手動漢羅 會存到 user.yaml，
-# 重新部署／重開機後不用重選。
+# 重新部署／重開機後不用重選。emoji_conversion、prediction 是 reset: 1（每擺啟用方案就開），
+# 不佇 save_options：兩个並用，reset 會蓋掉存的選擇。
 patch:
   schema_list/@next:
     schema: phah_taibun
@@ -12,4 +13,3 @@ patch:
   switcher/save_options/@before 0: poj_mode
   switcher/save_options/@next: full_romanization
   switcher/save_options/@next 1: hanlo_manual
-  switcher/save_options/@next 2: emoji_conversion

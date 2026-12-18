@@ -12,6 +12,16 @@ function M.init(env)
   env.mem = Memory(env.engine, env.engine.schema)
 end
 
+-- 字典條目的讀音：使用者詞典條目帶 custom_code，靜態字典條目的
+-- custom_code 是空字串（Lua 的 "" 為真），讀音要從 entry.code 解回來。
+local function entry_reading(mem, entry, fallback)
+  local code = entry.custom_code
+  if code and code ~= "" then return code end
+  local syllables = entry.code and mem:decode(entry.code)
+  if syllables and #syllables > 0 then return table.concat(syllables, " ") end
+  return fallback
+end
+
 function M.func(input, seg, env)
   -- Only process inputs starting with ;
   if not input:match("^;") then
@@ -23,7 +33,7 @@ function M.func(input, seg, env)
   if phrase_input == "" then
     -- Show guidance when only ; is typed
     local hints = {
-      { ";", "造詞模式：輸入拼音查字典" },
+      { ";", "查字模式：輸入拼音查字典" },
       { "用法", "; + 拼音 → 查字（例：;tsiah → 食）" },
       { "提示", "選字後直接輸出，可連續查多個字" },
     }
@@ -39,7 +49,7 @@ function M.func(input, seg, env)
   if env.mem:dict_lookup(phrase_input, true, 100) then
     local seen = {}
     for entry in env.mem:iter_dict() do
-      local code = entry.custom_code or phrase_input
+      local code = entry_reading(env.mem, entry, phrase_input)
       -- Only show single-syllable entries for character-by-character composition
       -- Identity is the (char, reading) pair: one char may carry several readings.
       local k = entry.text .. "\t" .. code

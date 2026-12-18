@@ -11,6 +11,13 @@ import csv
 from pathlib import Path
 from typing import TextIO
 
+# Known errors in the upstream sheet: (臺羅, 漢字 as listed) -> correct 漢字.
+# `--tshut-lâi` is 出來 and `--tshut-khì` is 出去; the sheet has them swapped.
+SOURCE_CORRECTIONS = {
+    ("--tshut-lâi", "出去"): "出來",
+    ("--tshut-khì", "出來"): "出去",
+}
+
 
 def parse_lighttone_csv(csvfile: TextIO) -> list[dict]:
     """Parse light-tone rules CSV.
@@ -29,6 +36,7 @@ def parse_lighttone_csv(csvfile: TextIO) -> list[dict]:
         rule = row.get("分連不處理", "").strip()
         if not tl:
             continue
+        hanzi = SOURCE_CORRECTIONS.get((tl, hanzi), hanzi)
         rules.append(
             {
                 "tl": tl,

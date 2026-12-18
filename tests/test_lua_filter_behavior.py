@@ -548,7 +548,9 @@ def test_full_romanization_return_commits_typed_romanization_directly():
     assert run_lua(script).splitlines() == ["1", "Tsng-kio\u0302", "true"]
 
 
-def test_origin_selection_capitalizes_once_and_consumes_sentence_state():
+def test_origin_selection_in_han_lo_mode_keeps_case_and_consumes_sentence_state():
+    # Capitalising the first word is a 全羅 (Unikey-style) rule; 漢羅 output is
+    # mixed text, where the first romanized word keeps its own case.
     script = textwrap.dedent(
         r"""
         package.path = "lua/?.lua;" .. package.path
@@ -597,7 +599,7 @@ def test_origin_selection_capitalizes_once_and_consumes_sentence_state():
         """
     )
 
-    assert run_lua(script).splitlines() == ["1", "Tsng-kiô", "true", "false"]
+    assert run_lua(script).splitlines() == ["1", "tsng-kiô", "true", "false"]
 
 
 def test_lookup_uses_shared_tl_to_poj_converter():

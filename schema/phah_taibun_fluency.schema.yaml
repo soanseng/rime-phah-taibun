@@ -16,13 +16,13 @@ __include: phah_taibun.schema.yaml:/
 schema:
   schema_id: phah_taibun_fluency
   name: 寫台文・連打
-  version: "1.0"
 
 engine:
   processors:
     - lua_processor@*phah_taibun_input
     - ascii_composer
     - recognizer
+    - predictor
     - key_binder
     - speller
     - lua_processor@*phah_taibun_commit
@@ -30,3 +30,8 @@ engine:
     - selector
     - navigator
     - fluency_editor
+
+# Return 送出組好的整句（fluency_editor 的 commit_composition）；
+# 主方案的 Return 送出所拍的羅馬字音，這裡關掉。
+phah_taibun_commit:
+  return_roman: false

@@ -133,7 +133,7 @@ def test_output_mode_choices_persist_across_sessions_and_restarts():
 
     custom = yaml.safe_load(Path("schema/default.custom.yaml").read_text(encoding="utf-8"))
     saved = {value for key, value in custom["patch"].items() if key.startswith("switcher/save_options/")}
-    assert saved == {"poj_mode", "full_romanization", "hanlo_manual", "emoji_conversion"}
+    assert saved == {"poj_mode", "full_romanization", "hanlo_manual"}  # emoji: reset 1 wins over a saved value
 
 
 def test_telex_schema_shares_main_dictionary_and_normalizes_input():
@@ -243,7 +243,9 @@ def test_emoji_conversion_is_wired_and_default_on():
 
     custom = yaml.safe_load(Path("schema/default.custom.yaml").read_text(encoding="utf-8"))
     saved = [value for key, value in custom["patch"].items() if key.startswith("switcher/save_options")]
-    assert saved and "emoji_conversion" in saved
+    # reset: 1 re-applies on every session, so a saved value could never survive;
+    # the switch is documented as not remembered (like prediction).
+    assert saved and "emoji_conversion" not in saved
 
 
 def test_prediction_is_wired_in_both_schemas_with_the_shipped_db():
@@ -304,3 +306,39 @@ def test_sentence_composition_uses_the_shipped_octagram_grammar():
         schema = yaml.safe_load(Path(f"schema/{name}.schema.yaml").read_text(encoding="utf-8"))
         assert schema["grammar"]["language"] == "phah_taibun", name
         assert schema["translator"]["max_homophones"] > 1, name
+
+
+def _schema(name: str) -> dict:
+    return yaml.safe_load(Path(f"schema/{name}.schema.yaml").read_text(encoding="utf-8"))
+
+
+def test_prediction_menu_keeps_brackets_as_text_keys():
+    """librime-predict keeps a menu open on empty input: [ ] must type 「」 then, not page."""
+    for name in ("phah_taibun", "phah_taibun_telex"):
+        bindings = _schema(name)["key_binder"]["bindings"]
+        for key in ("bracketleft", "bracketright"):
+            predicting = next(
+                i for i, b in enumerate(bindings) if b["when"] == "predicting" and b["accept"] == key
+            )
+            paging = next(i for i, b in enumerate(bindings) if b["when"] == "has_menu" and b["accept"] == key)
+            assert bindings[predicting]["send"] == key, name
+            assert predicting < paging, name
+
+
+def test_fluency_variant_predicts_and_returns_the_composed_sentence():
+    """連打: has the prediction switch, so it needs the predictor; Return commits the sentence."""
+    fluency = _schema("phah_taibun_fluency")
+    processors = fluency["engine"]["processors"]
+    assert processors.index("predictor") < processors.index("key_binder")
+    assert fluency["phah_taibun_commit"]["return_roman"] is False
+    # the version comes from the included main schema, never a second literal
+    assert "version" not in fluency["schema"]
+    assert _schema("phah_taibun")["schema"]["version"] == _schema("phah_taibun_telex")["schema"]["version"]
+
+
+def test_dead_scaffolding_is_out_of_the_schemas():
+    """The pass-through synonym filter and the dictionary-less melt_eng block do nothing."""
+    for name in ("phah_taibun", "phah_taibun_telex"):
+        schema = _schema(name)
+        assert "lua_filter@*phah_taibun_synonym" not in schema["engine"]["filters"], name
+        assert "melt_eng" not in schema, name

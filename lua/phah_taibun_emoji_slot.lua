@@ -14,16 +14,18 @@ function M.init(env)
   env.before_emoji = config:get_int(env.name_space .. "/after") or 3
 end
 
--- 至少含一個 emoji 區碼位，且其餘只能是 emoji 組合用碼位（ZWJ、VS16、keycap、數字、#、*）。
+-- 至少含一個 emoji 區碼位，且其餘只能是 emoji 組合用碼位（ZWJ、VS16、keycap、數字、#、*、
+-- 旗幟的 tag 字元）。U+1F000–1FAFF 以外（如 U+20000 起的漢字擴展區）不是 emoji。
 local function is_emoji(text)
   if text == "" then return false end
   local ok, result = pcall(function()
     local has_symbol = false
     for _, cp in utf8.codes(text) do
-      if cp >= 0x1F000 or (cp >= 0x2190 and cp <= 0x2BFF) or cp == 0x20E3
+      if (cp >= 0x1F000 and cp <= 0x1FAFF) or (cp >= 0x2190 and cp <= 0x2BFF) or cp == 0x20E3
          or cp == 0xA9 or cp == 0xAE then
         has_symbol = true
       elseif not (cp == 0xFE0F or cp == 0x200D or cp == 0x23 or cp == 0x2A
+                  or (cp >= 0xE0020 and cp <= 0xE007F)
                   or (cp >= 0x30 and cp <= 0x39)) then
         return false
       end

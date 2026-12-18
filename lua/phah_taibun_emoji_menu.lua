@@ -3850,7 +3850,7 @@ function M.func(input, seg, env)
   if code == "e" then
     for _, g in ipairs(GROUPS) do
       local label = string.format("e%s %s (%d)", g.key, g.name, #g.emojis)
-      yield(Candidate("emoji_menu", seg.start, seg._end, label, "Emoji"))
+      yield(Candidate("emoji_hint", seg.start, seg._end, label, "Emoji"))
     end
     return
   end

@@ -22,8 +22,38 @@ function M.init(env)
   env.name_space = env.name_space or ""
 end
 
+-- 重新標示引擎產生的候選：ShadowCandidate 保住原 Phrase，使用者詞典
+-- 學習與音節導覽才認得（見 phah_taibun_filter.lua 的 reshape）。
+local function reshape(cand, comment)
+  if ShadowCandidate and cand.get_genuine then
+    local shadow = ShadowCandidate(cand:get_genuine(), cand.type, cand.text, comment)
+    shadow.quality = cand.quality
+    return shadow
+  end
+  local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, comment)
+  new_cand.quality = cand.quality
+  new_cand.preedit = cand.preedit
+  return new_cand
+end
+
+-- 只有注音反查（tag reverse_lookup，輸入以 ~ 開頭）的候選註解是
+-- 「數字調讀音」；說明、符號標籤、日期的註解雖然有數字，不是讀音。
+local function in_reverse_lookup(context)
+  local comp = context and context.composition
+  if comp and not comp:empty() then
+    local seg = comp:back()
+    if seg and seg:has_tag("reverse_lookup") then return true end
+  end
+  local code = context and context.input
+  return type(code) == "string" and code:sub(1, 1) == "~"
+end
+
 function M.func(input, env)
   local context = env.engine.context
+  if not in_reverse_lookup(context) then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
   local poj = context and context:get_option("poj_mode")
 
   for cand in input:iter() do
@@ -59,10 +89,7 @@ function M.func(input, env)
 
       local new_comment = table.concat(tokens, " ")
       if new_comment ~= comment then
-        local new_cand = Candidate(cand.type, cand.start, cand._end, cand.text, new_comment)
-        new_cand.quality = cand.quality
-        new_cand.preedit = cand.preedit
-        yield(new_cand)
+        yield(reshape(cand, new_comment))
       else
         yield(cand)
       end

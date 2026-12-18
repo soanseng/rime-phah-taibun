@@ -81,7 +81,6 @@ engine:
     - lua_filter@*phah_taibun_filter
     - lua_filter@*phah_taibun_lookup
     - lua_filter@*phah_taibun_recommend
-    - lua_filter@*phah_taibun_synonym
     - lua_filter@*phah_taibun_learn
     - lua_filter@*phah_taibun_long_word
     - lua_filter@*phah_taibun_homograph
@@ -265,6 +264,9 @@ key_binder:
     - { when: composing, accept: Shift+Tab, send: Shift+Left }
     # 翻頁：`]`／`[` 在任何選單即翻頁（含詞典候選第 1 頁、`e emoji、`NN 符號）；
     # 以詞定字已移除，[ ] 不再被攔截。
+    # 預測選單（librime-predict）佇輸入是空的時猶開著：這時 [ ] 是打「」，毋是翻頁。
+    - { when: predicting, accept: bracketleft, send: bracketleft }
+    - { when: predicting, accept: bracketright, send: bracketright }
     - { when: has_menu, accept: bracketleft, send: Page_Up }
     - { when: has_menu, accept: bracketright, send: Page_Down }
     # 逐字標點（移植 rime-liur）：選單開啟時 `,` `.` 維持標點鍵，不翻頁。
