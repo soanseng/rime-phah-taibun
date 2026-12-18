@@ -52,7 +52,7 @@ rime-phah-taibun/
 │   ├── moe700.yaml                   # 教育部 700 推薦用字
 │   └── default.custom.yaml           # 預設配置（含 switcher/save_options）
 │
-├── lua/                          # 23 個 Lua 模組（一功能一檔；rime.lua 逐一註冊）
+├── lua/                          # 24 個 Lua 模組（一功能一檔；rime.lua 逐一註冊）
 │   ├── phah_taibun_filter.lua        # 核心：拼音註解 + 輸出模式 + 漢羅轉換
 │   ├── phah_taibun_input.lua         # 輸入前處理 processor
 │   ├── phah_taibun_commit.lua        # 送出 processor
@@ -71,6 +71,7 @@ rime-phah-taibun/
 │   ├── phah_taibun_reverse_format.lua# 反查格式
 │   ├── phah_taibun_symbols.lua       # 符號選單 `
 │   ├── phah_taibun_emoji_menu.lua    # Emoji 分類瀏覽（`e；Unicode 官方清單）
+│   ├── phah_taibun_menus.lua         # 六个特殊輸入 translator（help/date/symbols/emoji_menu/wildcard/phrase）合一个：每个 lua_translator 每鍵固定約 2.5 ms
 │   ├── phah_taibun_help.lua          # 按鍵說明 vvh
 │   ├── phah_taibun_date.lua          # 台語日期 vvjit
 │   ├── phah_taibun_toneless.lua     # 無調整詞優先（0.8.0）

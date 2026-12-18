@@ -1270,7 +1270,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | **Emoji** | 內建詞語附加候選＋分類瀏覽（`` `e ``；含 🇹🇼） | 無 | 有 |
 | **英文候選** | 未內建；按 `Ctrl+Space` 切至英文模式 | 無 | 無 |
 | **輕聲辨識** | **29K 詞條 + 即時產生** | 無 | 無 |
-| **自訂擴充** | Lua 模組(23 個) | 無 | 無 |
+| **自訂擴充** | Lua 模組(24 個) | 無 | 無 |
 
 ### 寫台文的核心差異
 
@@ -1542,7 +1542,7 @@ ls ~/Library/Rime/lua/phah_taibun_*.lua
 dir %AppData%\Rime\lua\phah_taibun_*.lua
 ```
 
-應該要有 23 個 `phah_taibun_*.lua` 檔案。
+應該要有 24 個 `phah_taibun_*.lua` 檔案。
 
 ### 注音反查 `~` 沒有反應
 

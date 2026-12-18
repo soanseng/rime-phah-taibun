@@ -207,6 +207,22 @@ function M.get_moe700()
   return _moe700_single, _moe700_multi
 end
 
+local CACHE_LIMIT = 20000
+
+local function new_cache()
+  return { map = {}, n = 0 }
+end
+
+local function remember(cache, text, ...)
+  if cache.n >= CACHE_LIMIT then
+    cache.map = {}
+    cache.n = 0
+  end
+  cache.n = cache.n + 1
+  cache.map[text] = { ... }
+  return ...
+end
+
 -- Is the whole text one MOE 700 word? Word identity, not containment:
 -- 氣油 is not 氣, 汽油費 is not 汽油.
 function M.check_moe700(text)
@@ -326,8 +342,7 @@ end
 -- e.g. "gua2 ai3 li2" → "guá-ài-lí"
 -- Light-tone marker "--" in input is preserved in output:
 -- e.g. "tng2--lai5" → "tǹg--lâi"
-function M.format_romanization(roman)
-  if not roman or roman == "" then return roman end
+local function format_romanization_uncached(roman)
   -- Split on "--" first to preserve light-tone boundaries
   local groups = {}
   local start = 1
@@ -372,6 +387,15 @@ local function typed_to_tl(syl)
   local tl = tl_spelling(letters)
   if letters:match("^%u") then tl = tl:sub(1, 1):upper() .. tl:sub(2) end
   return tl .. tone
+end
+
+local _format_cache = new_cache()
+
+function M.format_romanization(roman)
+  if not roman or roman == "" then return roman end
+  local cached = _format_cache.map[roman]
+  if cached then return cached[1] end
+  return remember(_format_cache, roman, format_romanization_uncached(roman))
 end
 
 local function add_implicit_tone(syl)
@@ -561,19 +585,35 @@ local MARKED_I_TO_E = {
   { "i", "e" }, { "I", "E" },
 }
 
-local function i_to_e_before_ng_k(text)
-  for _, pair in ipairs(MARKED_I_TO_E) do
-    local from, to = pair[1], pair[2]
-    -- i + combining mark (U+0300–U+033F), e.g. i̍ (i + U+030D)
-    text = text:gsub(from .. "(\204[\128-\191])ng([^a-z])", to .. "%1ng%2")
-    text = text:gsub(from .. "(\204[\128-\191])ng$", to .. "%1ng")
-    text = text:gsub(from .. "(\204[\128-\191])k([^a-z])", to .. "%1k%2")
-    text = text:gsub(from .. "(\204[\128-\191])k$", to .. "%1k")
+-- 每个候選每鍵都會轉 POJ（filter／roman_mode／lighttone），12 對 × 8 gsub 佔去
+-- 每鍵大半 Lua 時間。pattern 先組好；文字內底無這个字，就免掃（結果仝款）。
+local I_TO_E_RULES = {}
+for _, pair in ipairs(MARKED_I_TO_E) do
+  local from, to = pair[1], pair[2]
+  I_TO_E_RULES[#I_TO_E_RULES + 1] = {
+    from = from,
+    { from .. "(\204[\128-\191])ng([^a-z])", to .. "%1ng%2" },
+    { from .. "(\204[\128-\191])ng$", to .. "%1ng" },
+    { from .. "(\204[\128-\191])k([^a-z])", to .. "%1k%2" },
+    { from .. "(\204[\128-\191])k$", to .. "%1k" },
     -- bare or precomposed i
-    text = text:gsub(from .. "ng([^a-z])", to .. "ng%1")
-    text = text:gsub(from .. "ng$", to .. "ng")
-    text = text:gsub(from .. "k([^a-z])", to .. "k%1")
-    text = text:gsub(from .. "k$", to .. "k")
+    { from .. "ng([^a-z])", to .. "ng%1" },
+    { from .. "ng$", to .. "ng" },
+    { from .. "k([^a-z])", to .. "k%1" },
+    { from .. "k$", to .. "k" },
+  }
+end
+
+local function i_to_e_before_ng_k(text)
+  if not (text:find("k", 1, true) or text:find("ng", 1, true)) then
+    return text
+  end
+  for _, rule in ipairs(I_TO_E_RULES) do
+    if text:find(rule.from, 1, true) then
+      for _, step in ipairs(rule) do
+        text = text:gsub(step[1], step[2])
+      end
+    end
   end
   return text
 end
@@ -590,7 +630,7 @@ local PRECOMPOSED_O = {
 }
 
 -- TL → POJ conversion (case-preserving for a capitalized first letter)
-function M.tl_to_poj(tl_text)
+local function tl_to_poj_uncached(tl_text)
   if not tl_text or tl_text == "" then
     return tl_text
   end
@@ -693,6 +733,25 @@ function M.respell_mixed(text, raw_roman, poj)
   end
   if pos - 1 ~= #syllables then return nil end
   return table.concat(out)
+end
+
+local _poj_cache = {}
+local _poj_cache_n = 0
+
+function M.tl_to_poj(tl_text)
+  if not tl_text or tl_text == "" then
+    return tl_text
+  end
+  local cached = _poj_cache[tl_text]
+  if cached then return cached end
+  local result = tl_to_poj_uncached(tl_text)
+  if _poj_cache_n >= CACHE_LIMIT then
+    _poj_cache = {}
+    _poj_cache_n = 0
+  end
+  _poj_cache[tl_text] = result
+  _poj_cache_n = _poj_cache_n + 1
+  return result
 end
 
 -- Capitalize the first letter of romanization text

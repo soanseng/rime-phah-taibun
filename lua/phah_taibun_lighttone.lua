@@ -200,9 +200,17 @@ local function load_rules()
 
   _rules_list = parse_lighttone_json(content)
 
-  -- 以數字調索引，與候選註解（字典讀音）逐音節同調才算符合
+  -- 以數字調索引，與候選註解（字典讀音）逐音節同調才算符合。
+  -- 排序後才走：pairs 的順序佇每个 Lua 狀態攏無仝（字串雜湊種子），
+  -- 兩个輕聲詞共一个鍵時，變體候選的先後就會逐擺無仝款。
   _tone_rules = {}
-  for suffix, entries in pairs(_rules_list) do
+  local suffixes = {}
+  for suffix in pairs(_rules_list) do
+    suffixes[#suffixes + 1] = suffix
+  end
+  table.sort(suffixes)
+  for _, suffix in ipairs(suffixes) do
+    local entries = _rules_list[suffix]
     local key = numbered_suffix(suffix)
     if key then
       local bucket = _tone_rules[key]

@@ -1,5 +1,5 @@
 {
- "version": "43dde981204c8d29",
+ "version": "a0d31b9eb9519f7a",
  "dir": "pack",
  "files": [
   "default.yaml",
@@ -18,6 +18,7 @@
   "lua/phah_taibun_lighttone.lua",
   "lua/phah_taibun_long_word.lua",
   "lua/phah_taibun_lookup.lua",
+  "lua/phah_taibun_menus.lua",
   "lua/phah_taibun_origin.lua",
   "lua/phah_taibun_phrase.lua",
   "lua/phah_taibun_recommend.lua",
@@ -36,6 +37,5 @@
   "phah_taibun_predict.db",
   "phah_taibun_telex.custom.yaml",
   "phah_taibun_telex.schema.yaml"
- ],
- "engine_version": "9d4bfa527c564c71"
+ ]
 }

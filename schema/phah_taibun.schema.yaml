@@ -65,12 +65,7 @@ engine:
     - script_translator
     - reverse_lookup_translator
     - table_translator@custom_phrase
-    - lua_translator@*phah_taibun_help
-    - lua_translator@*phah_taibun_date
-    - lua_translator@*phah_taibun_symbols
-    - lua_translator@*phah_taibun_emoji_menu
-    - lua_translator@*phah_taibun_wildcard
-    - lua_translator@*phah_taibun_phrase
+    - lua_translator@*phah_taibun_menus  # 按鍵說明、日期、符號、Emoji 目錄、萬用查字、造詞（合一个，見該檔）
   filters:
     - lua_filter@*phah_taibun_lighttone
     - lua_filter@*phah_taibun_toneless
@@ -111,19 +106,20 @@ speller:
     - derive/oo/ou/
 
     # === POJ 無調拼式（與 TL 無調輸入對齊） ===
-    # 單規則直接自原碼 derive「無調 POJ」。ts/ch 家族免調 POJ 輸入若只能
+    # 單規則直接自原碼 abbrev「無調 POJ」：和 TL 無調一樣扣可信度（國教院基準：
+    # derive 免扣，chiong 會切成 chio+ng）；單規則是為了免扣兩擺。ts/ch 家族免調 POJ 輸入若只能
     # 靠兩層規則組合，會被可行的雙音節切分壓過（chhia→chhi a、chat→cha t）。
-    - derive/^ts([a-z]*)ua([a-z]*)[1-9]$/ch$1oa$2/
-    - derive/^ts([a-z]*)ue([a-z]*)[1-9]$/ch$1oe$2/
-    - derive/^ts([a-z]*)ing[1-9]$/ch$1eng/
-    - derive/^ts([a-z]*)ik[1-9]$/ch$1ek/
-    - derive/^ts([a-z]*)oo([a-z]*)[1-9]$/ch$1ou$2/
-    - derive/^ts([a-z]+)[1-9]$/ch$1/
-    - derive/^([a-z]*)ing[1-9]$/$1eng/
-    - derive/^([a-z]*)ik[1-9]$/$1ek/
-    - derive/^([a-z]*)ua([a-z]*)[1-9]$/$1oa$2/
-    - derive/^([a-z]*)ue([a-z]*)[1-9]$/$1oe$2/
-    - derive/^([a-z]*)oo([a-z]*)[1-9]$/$1ou$2/
+    - abbrev/^ts([a-z]*)ua([a-z]*)[1-9]$/ch$1oa$2/
+    - abbrev/^ts([a-z]*)ue([a-z]*)[1-9]$/ch$1oe$2/
+    - abbrev/^ts([a-z]*)ing[1-9]$/ch$1eng/
+    - abbrev/^ts([a-z]*)ik[1-9]$/ch$1ek/
+    - abbrev/^ts([a-z]*)oo([a-z]*)[1-9]$/ch$1ou$2/
+    - abbrev/^ts([a-z]+)[1-9]$/ch$1/
+    - abbrev/^([a-z]*)ing[1-9]$/$1eng/
+    - abbrev/^([a-z]*)ik[1-9]$/$1ek/
+    - abbrev/^([a-z]*)ua([a-z]*)[1-9]$/$1oa$2/
+    - abbrev/^([a-z]*)ue([a-z]*)[1-9]$/$1oe$2/
+    - abbrev/^([a-z]*)oo([a-z]*)[1-9]$/$1ou$2/
 
     # === 進一步模糊 ===
     # 泉腔等來源可能以 l 對應 j；這是腔口模糊，不是 POJ/TL 差異
