@@ -8,7 +8,7 @@
 
 ```bash
 # 版本要跟 pyproject.toml 一致；沒設就用 build-pkg.sh 內的預設值
-PHAH_TAIBUN_VERSION=1.0.0 packaging/macos/build-pkg.sh
+PHAH_TAIBUN_VERSION=1.0.1 packaging/macos/build-pkg.sh
 ```
 
 產物會在 `packaging/macos/build/PhahTaiBun.pkg`。
