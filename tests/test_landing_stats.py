@@ -91,7 +91,7 @@ def test_research_page_holds_moved_details():
     sidebar = (ROOT / "docs" / "_sidebar.md").read_text(encoding="utf-8")
     assert "research.md" in sidebar
     sitemap = (ROOT / "docs" / "sitemap.xml").read_text(encoding="utf-8")
-    assert "research.md" in sitemap
+    assert "/manual/research/" in sitemap
 
 
 def test_landing_dense_research_blocks_moved_off():
