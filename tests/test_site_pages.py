@@ -223,6 +223,116 @@ def test_site_css_and_js_carry_a_version_query():
             assert "?v=" in url, f"{page}: {url}"
 
 
+def test_site_css_and_js_version_is_one_value_per_file():
+    """仝一个檔案佇逐頁愛仝一个 ?v=: 改 CSS/JS 了後若有頁猶指舊 ?v=, 彼頁的訪客會拄著 186 工的舊快取
+    (導覽選單修好矣, 猶有頁袂使用)。"""
+    seen: dict[str, dict[str, list[str]]] = {}
+    for page in PAGES:
+        parser = _Assets()
+        parser.feed((ROOT / page).read_text(encoding="utf-8"))
+        for url in parser.urls:
+            if url.startswith(("http:", "https:", "//")) or "?v=" not in url:
+                continue
+            path, version = url.split("?v=")
+            name = (ROOT / page).parent.joinpath(path).resolve().relative_to(ROOT).as_posix()
+            seen.setdefault(name, {}).setdefault(version, []).append(page)
+    stale = {n: v for n, v in seen.items() if len(v) > 1}
+    assert not stale, stale
+
+
+class _Footer(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.inside = False
+        self.links: list[list[str]] = []
+        self._open = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "nav" and a.get("aria-label") == "頁尾連結":
+            self.inside = True
+        elif tag == "a" and self.inside:
+            self._open = True
+            self.links.append([a.get("href") or "", ""])
+
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.inside = False
+        elif tag == "a":
+            self._open = False
+
+    def handle_data(self, data):
+        if self._open:
+            self.links[-1][1] += data.strip()
+
+
+def test_guide_page_third_party_scripts_are_pinned_with_sri():
+    """Docsify 佮外掛 (jsdelivr) 愛釘版號加 integrity: 浮動版本一更新使用說明就壞, 抑是予人換掉。"""
+    import re
+
+    html = (ROOT / "docs/guide.html").read_text(encoding="utf-8")
+    cdn = re.findall(r"<(?:script|link)\b[^>]*(?:src|href)=\"(https://cdn\.jsdelivr\.net/[^\"]+)\"[^>]*>", html)
+    cdn = [u for u in cdn if not u.endswith("/")]
+    assert len(cdn) >= 5
+    for tag in re.findall(r"<(?:script|link)\b[^>]*cdn\.jsdelivr\.net/npm/[^>]*>", html):
+        assert re.search(r"@\d+\.\d+\.\d+/", tag), f"版號無釘死: {tag}"
+        assert 'integrity="sha384-' in tag and "crossorigin" in tag, tag
+
+
+def test_footer_links_are_identical_on_every_page():
+    """逐頁頁尾愛仝一組連結 (原本六款, 有的重複「寫作檢查」佮「檢定練習」, 有的無使用說明)。"""
+    expected = None
+    for page, url in PAGES.items():
+        parser = _Footer()
+        parser.feed((ROOT / page).read_text(encoding="utf-8"))
+        got = [(urljoin(url, href).replace("/index.html", "/"), text) for href, text in parser.links]
+        assert len({t for _, t in got}) == len(got), f"{page}: 頁尾連結重複"
+        expected = expected or got
+        assert got == expected, page
+
+
+def _manual_heading_ids(slug: str) -> set[str]:
+    """靜態使用說明頁 (scripts/build_guide_pages.py) 照原稿算出的標題 id."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_guide_pages as bgp
+    from build_articles import _md
+
+    tokens = _md.parse((ROOT / f"docs/{slug}.md").read_text(encoding="utf-8"))
+    seen: dict[str, int] = {}
+    ids = set()
+    for i, tok in enumerate(tokens):
+        if tok.type == "heading_open":
+            s = bgp.docsify_slug(bgp._inline_text(tokens[i + 1]))
+            n = seen.get(s, 0)
+            seen[s] = n + 1
+            ids.add(s if n == 0 else f"{s}-{n}")
+    return ids
+
+
+def test_landing_manual_links_point_at_static_manual_sections():
+    """首頁內文連去使用說明愛用靜態頁 /manual/<slug>/#章節 (有頂懸導覽), 毋是無導覽的 guide.html Docsify;
+    #章節 愛真正存在 (標題改名了, 連結就斷)。"""
+    import re
+    from urllib.parse import unquote
+
+    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    body = html.split('<main id="main">', 1)[1]
+    assert "guide.html" not in body
+    links = re.findall(r'href="manual/([\w-]+)/#([^"]+)"', body)
+    assert links, "首頁愛有連去使用說明章節的連結"
+    missing = [(slug, frag) for slug, frag in links if unquote(frag) not in _manual_heading_ids(slug)]
+    assert not missing, missing
+
+
+def test_download_button_opens_latest_stable_release_not_the_release_list():
+    """「下載」愛去最新正式版 (releases/latest): releases 列表上頭是 beta 預告版, 初次來的人會當做愛裝彼个。"""
+    latest = "https://github.com/soanseng/rime-phah-taibun/releases/latest"
+    for page in PAGES:
+        assert nav_targets(page)[-1] == (latest, "下載"), page
+
+
 def test_study_data_files_are_not_gitignored():
     """根目錄 .gitignore 的 data/ 會吞著 docs/study/data/ (2026-10 首擺部署 JSON 全無去, 回首頁 HTML)。"""
     import subprocess

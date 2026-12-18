@@ -667,6 +667,12 @@ html.js .wl-row.inview .wl-fill {
   max-width: 100%;
 }
 
+/* 安裝指令 (| iex、| bash 愛看會著)：逐個寬度攏照欄寬斷行，毋是予 .install-tabs 切掉；<pre> 維持原樣橫拖 */
+.tab-panel :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .ai-install-card {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -855,11 +861,6 @@ html.js .wl-row.inview .wl-fill {
   }
 
   .ai-install-card code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  .tab-panel code {
     white-space: normal;
     overflow-wrap: anywhere;
   }

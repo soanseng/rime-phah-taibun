@@ -22,6 +22,7 @@ from build_articles import (
     DOCS,
     ROOT,
     SITE,
+    SITE_JS,
     _md,
     esc,
     finish_html,
@@ -71,6 +72,22 @@ def _fix_href(href: str) -> str:
     return "/" + href
 
 
+_RAW_URL_ATTR = re.compile(r'\b(src|href|poster)="([^"]*)"')
+
+
+def _fix_raw_html_urls(html: str) -> str:
+    """原稿內底直接寫的 HTML (<video src="demo/x.mp4">、<a href="check/">) 嘛愛照網站根目錄算,
+    毋是對 /manual/<slug>/ 算 (Docsify 是對 / 算)。"""
+
+    def fix(m: re.Match) -> str:
+        value = m.group(2)
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|#|/)", value):
+            return m.group(0)
+        return f'{m.group(1)}="{_fix_href(value)}"'
+
+    return _RAW_URL_ATTR.sub(fix, html)
+
+
 def _inline_text(tok) -> str:
     return "".join(c.content for c in tok.children or [] if c.type in ("text", "code_inline"))
 
@@ -94,7 +111,9 @@ def render(markdown: str) -> tuple[str, str, list[tuple[str, str]]]:
                 toc.append((hid, text))
             tok.attrSet("id", hid)
         for t in [tok, *(tok.children or [])]:
-            if t.type == "link_open":
+            if t.type in ("html_block", "html_inline"):
+                t.content = _fix_raw_html_urls(t.content)
+            elif t.type == "link_open":
                 t.attrSet("href", _fix_href(t.attrGet("href") or ""))
                 t.attrs.pop("title", None)
             elif t.type == "image":
@@ -182,7 +201,7 @@ def render_page(slug: str, title: str, body: str, toc: list[tuple[str, str]], ti
     </main>
 """
     )
-    return out + footer("../../", ["assets/js/landing.js?v=2"])
+    return out + footer("../../", [SITE_JS])
 
 
 def render_index(titles: dict[str, str]) -> str:
@@ -244,7 +263,7 @@ def render_index(titles: dict[str, str]) -> str:
     </main>
 """
     )
-    return out + footer("../", ["assets/js/landing.js?v=2"])
+    return out + footer("../", [SITE_JS])
 
 
 def render_sitemap(xml: str) -> str:

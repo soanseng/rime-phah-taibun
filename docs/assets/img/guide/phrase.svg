@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" role="img" aria-labelledby="t d">
-  <title id="t">造詞模式：; 加拼音，一個字一個字查</title>
+  <title id="t">查字模式：; 加拼音，一個字一個字查</title>
   <desc id="d">1. ;tsiah：只查字，不組詞；2. Space 送出反白的第一個「食」；3. 再 ;ho 查下一個字；4. ↓ 反白「好」；5. Space 送出：食好</desc>
   <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10201a" flood-opacity="0.14"/></filter></defs>
   <style>
@@ -25,7 +25,7 @@
     @media (prefers-reduced-motion: reduce) { .a { animation: none; } .fin { opacity: 1; } }
   </style>
   <rect width="720" height="472" rx="18" fill="#fff"/>
-  <text x="24" y="40" class="ttl">造詞模式：; 加拼音，一個字一個字查</text>
+  <text x="24" y="40" class="ttl">查字模式：; 加拼音，一個字一個字查</text>
   <rect x="24" y="64" width="672" height="324" rx="12" fill="#fff" stroke="#c9d0cb"/>
   <path d="M24 92 H696" stroke="#e3e7e4"/>
   <circle cx="42" cy="78" r="5" fill="#d9ddda"/><circle cx="59" cy="78" r="5" fill="#d9ddda"/><circle cx="76" cy="78" r="5" fill="#d9ddda"/>

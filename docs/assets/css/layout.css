@@ -234,6 +234,19 @@
   padding-block: 1.5rem;
 }
 
+/* 桌面兩欄（≤980px 由 landing.css／下面 media 折做一欄） */
+@media (min-width: 981px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+    align-items: center;
+  }
+
+  .split-grid,
+  .creator-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
 .footer-grid {
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -273,6 +286,11 @@
 
   .site-nav.is-open {
     display: flex;
+    /* 24 个連結比螢幕懸：選單家己捲，毋是頁面捲 (sticky 標頭袂跟咧走) */
+    max-height: calc(100vh - 72px - 1rem);
+    max-height: calc(100dvh - 72px - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .site-nav a {

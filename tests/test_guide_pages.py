@@ -45,3 +45,37 @@ def test_no_docsify_leftovers_in_static_html():
         assert ".md" not in " ".join(re.findall(r'href="([^"]*)"', page)), s
         assert ":size=" not in page and ":ignore" not in page, s
         assert page.count("<h1") == 1, s
+
+
+def test_raw_html_urls_in_static_manual_resolve_from_site_root():
+    """Raw HTML attributes in Markdown must not resolve beneath /manual/<slug>/."""
+    source = """
+<video src="demo/demo-part2.mp4"></video>
+<a href="check/">寫作檢查</a>
+<img src="/assets/img/quickstart.svg" alt="快速上手">
+"""
+    _, body, _ = bgp.render(source)
+    assert 'src="/demo/demo-part2.mp4"' in body
+    assert 'href="/check/"' in body
+    assert 'src="/assets/img/quickstart.svg"' in body
+
+
+def test_local_urls_in_static_manual_point_at_existing_files():
+    """Every local src/href in a generated manual page (resolved from its own URL) must exist in docs/
+    (S03: demo videos and tool links 404ed under /manual/<slug>/)."""
+    from urllib.parse import urljoin, urlsplit
+
+    bad = []
+    for s in bgp.ORDER:
+        page_url = f"{bgp.SITE}manual/{s}/"
+        for ref in re.findall(r'\b(?:href|src)="([^"]*)"', _html(s)):
+            url = urljoin(page_url, ref)
+            if not url.startswith(bgp.SITE):
+                continue
+            path = unquote(urlsplit(url).path[1:])
+            target = bgp.DOCS / path
+            if path == "" or path.endswith("/"):
+                target = target / "index.html"
+            if not (target.is_file() or target.with_suffix(".html").is_file()):
+                bad.append((s, ref))
+    assert not bad, bad

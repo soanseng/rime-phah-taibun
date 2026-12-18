@@ -70,8 +70,8 @@
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
     </noscript>
-    <link rel="stylesheet" href="../../assets/css/base.css?v=2" />
-    <link rel="stylesheet" href="../../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
     <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
     <link rel="stylesheet" href="../../articles/articles.css?v=2" />
     <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
@@ -110,7 +110,7 @@
           ><a href="../../articles/">文章</a><a href="../../manual/" aria-current="page">使用說明</a
           ><a
             class="nav-cta"
-            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
             >下載</a
           >
         </nav>
@@ -264,6 +264,22 @@ git submodule update --init --recursive
 <td>根目錄（全羅整句詞界格式需要）</td>
 </tr>
 <tr>
+<td><code>schema/homograph_hints.txt</code></td>
+<td>根目錄（同字異音提示；沒有就沒有「白·例詞｜另」註解）</td>
+</tr>
+<tr>
+<td><code>schema/phah_taibun.gram</code></td>
+<td>根目錄（組句搭配表，連打組句看前後文；沒有就只逐詞組句）</td>
+</tr>
+<tr>
+<td><code>schema/phah_taibun_predict.db</code></td>
+<td>根目錄（預測下一个詞；沒有就沒有預測選單）</td>
+</tr>
+<tr>
+<td><code>opencc/emoji.json</code>、<code>emoji_word.txt</code>、<code>emoji_category.txt</code>、<code>emoji_taigi.txt</code>、<code>phah_emoji.json</code></td>
+<td><code>opencc/</code> 子目錄（Emoji 候選；沒有就沒有 Emoji）</td>
+</tr>
+<tr>
 <td><code>schema/hanlo_rules.yaml</code></td>
 <td>根目錄</td>
 </tr>
@@ -289,12 +305,12 @@ git submodule update --init --recursive
 </tr>
 </tbody>
 </table></div>
-<p><code>schema/default.custom.yaml</code>：<strong>不要直接覆蓋</strong>既有檔。見下一節。</p>
+<p><code>schema/default.custom.yaml</code>：<strong>不要直接覆蓋</strong>既有檔，也不要原樣複製給 Android 用——它還註冊了桌面專用的「寫台文・連打」（<code>phah_taibun_fluency</code>），Android 不出貨它的方案檔，會多出一個選不動的方案。照下一節只註冊 <code>phah_taibun</code>、<code>phah_taibun_telex</code>。</p>
 <p>自訂詞庫 <code>phah_taibun.custom.dict.yaml</code>、<code>phah_taibun.phrase.dict.yaml</code> 若已存在就保留。</p>
 <hr />
 <h2 id="註冊方案">註冊方案</h2>
 <p>編輯使用者資料夾的 <code>default.custom.yaml</code>。</p>
-<p><strong>還沒有這個檔</strong>：複製 <code>schema/default.custom.yaml</code>。</p>
+<p><strong>還沒有這個檔</strong>：新建一個，內容照下面的 <code>@next</code> 寫法（只列 <code>phah_taibun</code>、<code>phah_taibun_telex</code>）。</p>
 <p><strong>已經有</strong>：在既有 <code>patch:</code> 底下追加（不要另開第二個 <code>patch:</code> 根）。若檔裡已是完整 <code>schema_list:</code> 陣列，在末尾加兩項：</p>
 <pre><code class="language-yaml">patch:
   schema_list:
@@ -311,7 +327,7 @@ git submodule update --init --recursive
   switcher/save_options/@before 0: poj_mode
   switcher/save_options/@next: full_romanization
 </code></pre>
-<p><code>poj_mode</code> / <code>full_romanization</code> 讓漢羅／全羅、TL／POJ 會記住。檔裡已有就不必再加。</p>
+<p><code>poj_mode</code> / <code>full_romanization</code> 讓漢羅／全羅、TL／POJ 會記住（<code>hanlo_manual</code> 同理，要記住自動／手動漢羅也加 <code>switcher/save_options/@next 1: hanlo_manual</code>）。emoji 開關和預測每次開始都重設為開，不會記。檔裡已有就不必再加。</p>
 <p>切方案：同文的方案選單，或小企鵝 Rime 狀態列／設定。不是桌面的 <code>F4</code>。</p>
 <hr />
 <h2 id="可選：注音反查-">可選：注音反查 <code>~</code></h2>
@@ -383,15 +399,24 @@ git submodule update --init --recursive
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
         <nav aria-label="頁尾連結">
-          <a href="../../">首頁</a><a href="../../articles/">文章</a><a href="../../manual/">使用說明</a
-          ><a href="../../try/">網頁試拍</a><a href="../../convert/">轉換</a><a href="../../check/">寫作檢查</a
-          ><a href="../../sitemap.xml">Sitemap</a
-          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
         </nav>
       </div>
     </footer>
 
     <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-    <script defer src="../../assets/js/landing.js?v=2"></script>
+    <script defer src="../../assets/js/landing.js?v=3"></script>
   </body>
 </html>

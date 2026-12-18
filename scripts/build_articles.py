@@ -183,12 +183,39 @@ def header(prefix: str, articles_href: str) -> str:
           ><a href="{articles_href}" aria-current="page">文章</a><a href="{p}manual/">使用說明</a
           ><a
             class="nav-cta"
-            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            href="{RELEASES_LATEST}"
             >下載</a
           >
         </nav>
       </div>
     </header>"""
+
+
+RELEASES_LATEST = "https://github.com/soanseng/rime-phah-taibun/releases/latest"
+GITHUB = "https://github.com/soanseng/rime-phah-taibun"
+
+# 全站頁尾連結 (逐頁仝一組, tests/test_site_pages.py 守): (文字, 站內相對網址)
+FOOTER_LINKS = [
+    ("首頁", ""),
+    ("白話字 POJ", "poj.html"),
+    ("文章", "articles/"),
+    ("使用說明", "manual/"),
+    ("快速上手", "manual/quickstart-card/"),
+    ("網頁試拍", "try/"),
+    ("轉換", "convert/"),
+    ("詞彙", "vocab/"),
+    ("文法", "grammar/"),
+    ("寫作檢查", "check/"),
+    ("檢定練習", "study/"),
+    ("Sitemap", "sitemap.xml"),
+]
+
+
+def footer_nav(prefix: str) -> str:
+    links = [f'<a href="{prefix}{href}">{text}</a>' for text, href in FOOTER_LINKS]
+    links.append(f'<a href="{GITHUB}">GitHub</a>')
+    body = "\n          ".join(links)
+    return f'<nav aria-label="頁尾連結">\n          {body}\n        </nav>'
 
 
 def footer(prefix: str, scripts: list[str]) -> str:
@@ -197,12 +224,7 @@ def footer(prefix: str, scripts: list[str]) -> str:
     return f"""    <footer class="site-footer">
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
-        <nav aria-label="頁尾連結">
-          <a href="{p}">首頁</a><a href="{p}articles/">文章</a><a href="{p}manual/">使用說明</a
-          ><a href="{p}try/">網頁試拍</a><a href="{p}convert/">轉換</a><a href="{p}check/">寫作檢查</a
-          ><a href="{p}sitemap.xml">Sitemap</a
-          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
-        </nav>
+        {footer_nav(p)}
       </div>
     </footer>
 
@@ -213,9 +235,10 @@ def footer(prefix: str, scripts: list[str]) -> str:
 """
 
 
+SITE_JS = "assets/js/landing.js?v=3"
 CSS = [
-    "assets/css/base.css?v=2",
-    "assets/css/layout.css?v=3",
+    "assets/css/base.css?v=3",
+    "assets/css/layout.css?v=4",
     "assets/css/components.css?v=2",
     "articles/articles.css?v=2",
 ]
@@ -290,7 +313,7 @@ def render_index(arts: list[Article]) -> str:
     </main>
 """
     )
-    return page + footer("../", ["assets/js/landing.js?v=2", "articles/articles.js?v=1"])
+    return page + footer("../", [SITE_JS, "articles/articles.js?v=1"])
 
 
 def render_article(a: Article, arts: list[Article]) -> str:
@@ -353,7 +376,7 @@ def render_article(a: Article, arts: list[Article]) -> str:
     </main>
 """
     )
-    return page + footer("../../", ["assets/js/landing.js?v=2"])
+    return page + footer("../../", [SITE_JS])
 
 
 def render_sitemap(xml: str, arts: list[Article]) -> str:

@@ -32,10 +32,17 @@
       content="免費開源 RIME 台語輸入方案：POJ／TL 混打、聲調可省略、漢羅混寫、整句輸入。"
     />
     <meta name="theme-color" content="#0b6f55" />
-    <link rel="stylesheet" href="assets/css/base.css?v=2" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=4" />
     <link rel="stylesheet" href="assets/css/components.css?v=2" />
-    <link rel="stylesheet" href="assets/css/landing.css?v=5" />
+    <link rel="stylesheet" href="assets/css/landing.css?v=6" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -66,10 +73,10 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "0.20.0",
+            "softwareVersion": "0.21.0",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
-            "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases",
+            "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
             "codeRepository": "https://github.com/soanseng/rime-phah-taibun",
             "license": "https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE",
             "description": "給電腦與 Android 使用的 RIME 台語輸入法方案，支援臺灣台語（Tâi-uân Tâi-gí）的白話字（Pe̍h-ōe-jī）與台語羅馬字（Tâi-lô）混打、聲調可省略、漢羅混寫、注音反查台語，整合 4 本開源辭典與 7 個語料庫詞頻。",
@@ -211,7 +218,7 @@
           ><a href="articles/">文章</a><a href="manual/">使用說明</a
           ><a
             class="nav-cta"
-            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
             >下載</a
           >
         </nav>
@@ -230,11 +237,12 @@
             <div class="hero-actions" aria-label="主要行動">
               <a
                 class="btn btn-primary"
-                href="https://github.com/soanseng/rime-phah-taibun/releases"
+                data-download
+                href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
                 >下載安裝包</a
               ><a class="btn btn-secondary" href="try/">免安裝，網頁試拍</a
               ><a class="btn btn-secondary" href="convert/#tts">🔊 台語唸予你聽</a
-              ><a class="btn btn-secondary" href="guide.html">看使用說明</a>
+              ><a class="btn btn-secondary" href="manual/">看使用說明</a>
             </div>
             <dl class="hero-facts">
               <div>
@@ -278,7 +286,7 @@
           ><a href="#typing-schemes">我要用台羅 TL 打字</a
           ><a href="#telex">我想用 Telex 調鍵（可選）</a
           ><a href="#reverse">我只知道華語想查台語</a
-          ><a href="#install">我要在 Android 打台文</a
+          ><a href="#install" data-install-tab="android">我要在 Android 打台文</a
           ><a href="try/#practice">我想練習拍台文</a
           ><a href="convert/">我想共漢羅轉做羅馬字</a
           ><a href="convert/#tts">我想聽台語發音（唸出來）</a
@@ -293,7 +301,7 @@
             <p>
               揀「寫台文」、免聲調直接拍、揀字送出。安裝、Telex 佮排錯看<a
                 class="text-link"
-                href="guide.html#/quickstart-card"
+                href="manual/quickstart-card/"
                 >快速上手小卡</a
               >，抑是先<a class="text-link" href="try/">網頁試拍</a>。
             </p>
@@ -421,7 +429,7 @@
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="convert/#tts">🔊 開轉換頁唸看覓</a
-            ><a class="btn btn-secondary" href="guide.html#/tts">原理、授權佮限制</a>
+            ><a class="btn btn-secondary" href="manual/tts/">原理、授權佮限制</a>
           </div>
         </div>
       </section>
@@ -501,7 +509,7 @@
                 <li><strong>免費。</strong>檢查佇你家己的電腦跑，無經過伺服器、免帳號。Claude、ChatGPT、Codex、Cursor、Gemini CLI 攏會用得。</li>
               </ul>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="guide.html#/agent">安裝佮使用說明</a>
+                <a class="btn btn-primary" href="manual/agent/">安裝佮使用說明</a>
                 <a class="btn btn-secondary" href="articles/llm-taigi-2026-12/">AI 模型的台語考試</a>
               </div>
             </div>
@@ -591,7 +599,7 @@
               <p class="funnel">
                 ChhoeTaigi 4 本辭典 240K 筆原始字詞 → 清洗、去重、驗證 →
                 <strong>217,458</strong> 个詞條；排序閣加權 7 个語料庫詞頻、21
-                个外部資源。<a class="text-link" href="guide.html#/research"
+                个外部資源。<a class="text-link" href="manual/research/"
                   >看資料按怎來、統計按怎算</a
                 >
               </p>
@@ -676,7 +684,7 @@
               簡寫 <code>ts</code>，<kbd>f</kbd>
               做音節連字號。完整鍵位佮調類頻率圖見<a
                 class="text-link"
-                href="guide.html#/user-guide?id=%e9%80%b2%e9%9a%8e%ef%bc%9a%e5%af%ab%e5%8f%b0%e6%96%87telex-%e8%aa%bf%e9%8d%b5%e8%bc%b8%e5%85%a5"
+                href="manual/user-guide/#%e9%80%b2%e9%9a%8e%ef%bc%9a%e5%af%ab%e5%8f%b0%e6%96%87telex-%e8%aa%bf%e9%8d%b5%e8%bc%b8%e5%85%a5"
                 >使用說明</a
               >。
             </p>
@@ -729,7 +737,7 @@
             Rime、抑是主要用手機拍字，揀伊上直接。寫台文是 Rime
             方案，已經用 Rime 拍嘸蝦米、注音的人免閣加裝輸入法。<a
               class="text-link"
-              href="guide.html#/user-guide?id=%e5%af%ab%e5%8f%b0%e6%96%87%e8%88%87-taigikeyboard-%e5%8f%b0%e8%aa%9e%e9%bd%92%e7%9b%a4"
+              href="manual/user-guide/#%e5%af%ab%e5%8f%b0%e6%96%87%e8%88%87-taigikeyboard-%e5%8f%b0%e8%aa%9e%e9%bd%92%e7%9b%a4"
               >詳細比較</a
             >。
           </p>
@@ -752,7 +760,7 @@
             >、<a href="https://stti.moe.edu.tw/">學科術語臺灣台語對譯</a>、<a
               href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/mhigeonames/twplacename.html"
               >本土語言標注臺灣地名</a
-            >；完整清單佮授權看<a class="text-link" href="guide.html#/research"
+            >；完整清單佮授權看<a class="text-link" href="manual/research/"
               >資料來源說明</a
             >。
           </p>
@@ -835,10 +843,10 @@
                 </li>
                 <li>
                   注意：<code>F大調</code>、<code>維生素D</code> 這款拼音內底有選字字母的外文詞，請切英文模式拍。
-                  測試版佇
-                  <a href="https://github.com/soanseng/rime-phah-taibun/releases/tag/v0.21.0-beta.2"
-                    >GitHub Releases</a
-                  >，一行安裝指令猶原裝 0.20.0；設計過程看
+                  下載佇
+                  <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+                    >GitHub Releases 最新版</a
+                  >；設計過程看
                   <a href="articles/select-keys/">選字鍵按怎揀</a>。
                 </li>
               </ul>
@@ -928,6 +936,8 @@
               <button
                 type="button"
                 role="tab"
+                id="tab-windows"
+                aria-controls="panel-windows"
                 aria-selected="true"
                 data-tab="windows"
               >
@@ -935,6 +945,8 @@
               ><button
                 type="button"
                 role="tab"
+                id="tab-macos"
+                aria-controls="panel-macos"
                 aria-selected="false"
                 data-tab="macos"
               >
@@ -942,6 +954,8 @@
               ><button
                 type="button"
                 role="tab"
+                id="tab-linux"
+                aria-controls="panel-linux"
                 aria-selected="false"
                 data-tab="linux"
               >
@@ -949,19 +963,26 @@
               ><button
                 type="button"
                 role="tab"
+                id="tab-android"
+                aria-controls="panel-android"
                 aria-selected="false"
                 data-tab="android"
               >
                 Android
               </button>
             </div>
-            <div class="tab-panel is-active" id="panel-windows" role="tabpanel">
+            <div class="tab-panel is-active" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows">
               <h3>Windows：小狼毫 Weasel ＋ 安裝包或 PowerShell</h3>
               <ol>
                 <li>
                   一般使用者：從 Releases 下載
                   <code>PhahTaiBunSetup.exe</code> 雙擊安裝。電腦還沒有小狼毫
                   Weasel 時，安裝包會自動一起安裝（會跳一次系統管理員權限確認，按「是」）。
+                </li>
+                <li>
+                  安裝包猶未簽章，Windows 可能出現「Windows 已保護您的電腦」：按
+                  「其他資訊」→「仍要執行」。擔心的話，先照 Release 附的
+                  <code>SHA256SUMS</code> 驗證下載。
                 </li>
                 <li>
                   或先自行安裝小狼毫，再於 PowerShell 貼上：<code>irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 | iex</code>（互動式：會詢問要安裝寫台文、嘸蝦米 rime-liur 或兩者都裝；修改設定前會先備份 <code>default.custom.yaml</code>，既有輸入法可保留）。
@@ -972,7 +993,7 @@
                 </li>
               </ol>
             </div>
-            <div class="tab-panel" id="panel-macos" role="tabpanel" hidden>
+            <div class="tab-panel" id="panel-macos" role="tabpanel" aria-labelledby="tab-macos" hidden>
               <h3>macOS：鼠鬚管 Squirrel ＋ 指令（沒有 .pkg）</h3>
               <ol>
                 <li>先裝鼠鬚管 Squirrel。</li>
@@ -995,13 +1016,13 @@
                 </li>
               </ol>
             </div>
-            <div class="tab-panel" id="panel-linux" role="tabpanel" hidden>
+            <div class="tab-panel" id="panel-linux" role="tabpanel" aria-labelledby="tab-linux" hidden>
               <h3>Linux：fcitx5-rime 或 ibus-rime</h3>
               <pre><code>git clone https://github.com/soanseng/rime-phah-taibun.git
 cd rime-phah-taibun
 ./install.sh</code></pre>
             </div>
-            <div class="tab-panel" id="panel-android" role="tabpanel" hidden>
+            <div class="tab-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
               <h3>Android：寫台文 Trime APK（只在 GitHub）或官方同文＋一鍵包</h3>
               <ol>
                 <li>
@@ -1030,13 +1051,13 @@ cd rime-phah-taibun
                 <a href="https://f-droid.org/packages/com.osfans.trime"
                   >com.osfans.trime</a
                 >，從<a
-                  href="https://github.com/soanseng/rime-phah-taibun/releases"
+                  href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
                   >本專案 Releases</a
                 >
                 下載 <code>PhahTaiBun-Trime.zip</code>（或加嘸蝦米的
                 <code>-liur</code> 版）解壓到
                 <code>Android/data/com.osfans.trime/files/rime</code>，重新部署後選「寫台文(台)」。
-                <a href="guide.html#/android">完整步驟、路徑與按鍵對照</a>。
+                <a href="manual/android/">完整步驟、路徑與按鍵對照</a>。
               </p>
             </div>
           </div>
@@ -1054,16 +1075,16 @@ cd rime-phah-taibun
             </div>
             <a
               class="btn btn-secondary"
-              href="guide.html#/user-guide?id=更新寫台文"
+              href="manual/user-guide/#更新寫台文"
               >查看完整更新方法</a
             >
           </div>
           <div class="center-actions">
             <a
               class="btn btn-primary"
-              href="https://github.com/soanseng/rime-phah-taibun/releases"
-              >前往 GitHub Releases</a
-            ><a class="btn btn-secondary" href="guide.html#/packaged-installers"
+              href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+              >下載最新版</a
+            ><a class="btn btn-secondary" href="manual/packaged-installers/"
               >安裝包說明</a
             >
           </div>
@@ -1115,7 +1136,7 @@ cd rime-phah-taibun
               寫台文由
               <a href="https://anatomind.com">陳璿丞醫師</a>
               發起——一个屏東大漢囡仔，想共母語揣轉來，嘛想共台語書寫對「懂規則的人才會用」推向前「會講台語就會曉開始」。專案整合
-              Rime、ChhoeTaigi 詞庫、語料頻率、LKK 用字規範佮 21 个 Lua 模組。
+              Rime、ChhoeTaigi 詞庫、語料頻率、LKK 用字規範佮 23 个 Lua 模組。
             </p>
             <p>
               本底我攏用嘸蝦米，用甲真慣勢；Linux、Windows、Mac
@@ -1187,7 +1208,7 @@ cd rime-phah-taibun
                 Obtainium 自動追新版；或安裝官方同文 Trime／小企鵝 5 ＋ RIME
                 外掛，再從本專案 Releases 下載
                 <code>PhahTaiBun-Trime.zip</code> 一鍵包放入後重新部署。完整步驟見
-                <a href="guide.html#/android">Android 部署</a>。
+                <a href="manual/android/">Android 部署</a>。
               </p>
             </details>
             <details>
@@ -1209,7 +1230,7 @@ cd rime-phah-taibun
             <details>
               <summary>可以把台語文字唸出來（台語發音）嗎？</summary>
               <p>
-                可以。到<a href="convert/#tts">「漢羅轉換・台語發音」</a>頁勾「🔊 唸予我聽」，漢羅、台羅 TL、白話字 POJ 都能一句一句或整篇唸出來。語音在瀏覽器本機合成（Meta MMS-TTS 台灣台語模型（白話字 POJ），CC BY-NC 4.0 非商用），第一次下載約 30 MB 模型並存在瀏覽器，之後通常不必再下載。說明見<a href="guide.html#/tts">台語發音・語音合成</a>。
+                可以。到<a href="convert/#tts">「漢羅轉換・台語發音」</a>頁勾「🔊 唸予我聽」，漢羅、台羅 TL、白話字 POJ 都能一句一句或整篇唸出來。語音在瀏覽器本機合成（Meta MMS-TTS 台灣台語模型（白話字 POJ），CC BY-NC 4.0 非商用），第一次下載約 30 MB 模型並存在瀏覽器，之後通常不必再下載。說明見<a href="manual/tts/">台語發音・語音合成</a>。
               </p>
             </details>
             <details>
@@ -1228,15 +1249,22 @@ cd rime-phah-taibun
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
         <nav aria-label="頁尾連結">
-          <a href="poj.html">白話字 POJ</a><a href="manual/">使用說明</a
-          ><a href="guide.html#/quickstart-card">快速上手</a
-          ><a href="try/">網頁試拍</a><a href="convert/">轉換</a><a href="vocab/">詞彙</a><a href="grammar/">文法</a><a href="check/">寫作檢查</a><a href="study/">檢定練習</a><a href="check/">寫作檢查</a><a href="study/">檢定練習</a
-          ><a href="sitemap.xml">Sitemap</a
-          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+          <a href="">首頁</a>
+          <a href="poj.html">白話字 POJ</a>
+          <a href="articles/">文章</a>
+          <a href="manual/">使用說明</a>
+          <a href="manual/quickstart-card/">快速上手</a>
+          <a href="try/">網頁試拍</a>
+          <a href="convert/">轉換</a>
+          <a href="vocab/">詞彙</a>
+          <a href="grammar/">文法</a>
+          <a href="check/">寫作檢查</a>
+          <a href="study/">檢定練習</a>
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
         </nav>
       </div>
     </footer>
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js" defer></script>
-    <script src="assets/js/landing.js?v=2" defer></script>
+    <script src="assets/js/landing.js?v=3" defer></script>
   </body>
 </html>

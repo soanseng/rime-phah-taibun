@@ -65,12 +65,12 @@
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
     </noscript>
-    <link rel="stylesheet" href="../assets/css/base.css?v=2" />
-    <link rel="stylesheet" href="../assets/css/layout.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/layout.css?v=4" />
     <link rel="stylesheet" href="../assets/css/components.css?v=2" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=2" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=6" />
     <link rel="stylesheet" href="../thak/css/tools.css?v=2" />
-    <link rel="stylesheet" href="../thak/css/widgets.css?v=3" />
+    <link rel="stylesheet" href="../thak/css/widgets.css?v=4" />
     <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
   </head>
   <body>
@@ -107,7 +107,7 @@
           ><a href="../articles/">文章</a><a href="../manual/">使用說明</a
           ><a
             class="nav-cta"
-            href="https://github.com/soanseng/rime-phah-taibun/releases"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
             >下載</a
           >
         </nav>
@@ -170,7 +170,7 @@
             <h3 class="gr-sub">語法點檢索（TGGL 索引，外連原文）</h3>
             <p class="hint">來源：臺灣台語語料庫應用檢索系統（國家教育研究院）。本表只收語法點索引（編號、名稱、臺羅），語法說明佮例句依原站授權條款無佇咧重刊——點「原文」去查完整內容；謹此致謝教育部。</p>
             <div class="row">
-              <input id="gr-in" placeholder="揣語法點，親像「阮」「sī」「006」…" autocomplete="off" spellcheck="false" />
+              <input id="gr-in" aria-label="揣語法點" placeholder="揣語法點，親像「阮」「sī」「006」…" autocomplete="off" spellcheck="false" />
               <select id="gr-group" aria-label="群組分類"></select>
             </div>
             <div id="gr-count" class="hint"></div>
@@ -196,17 +196,25 @@
       <div class="container footer-grid">
         <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
         <nav aria-label="頁尾連結">
-          <a href="../">首頁</a><a href="../manual/">使用說明</a
-          ><a href="../guide.html#/quickstart-card">快速上手</a
-          ><a href="../try/">網頁試拍</a><a href="../convert/">轉換</a><a href="../vocab/">詞彙</a><a href="../grammar/">文法</a><a href="../check/">寫作檢查</a><a href="../study/">檢定練習</a><a href="../check/">寫作檢查</a><a href="../study/">檢定練習</a
-          ><a href="../sitemap.xml">Sitemap</a
-          ><a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+          <a href="../">首頁</a>
+          <a href="../poj.html">白話字 POJ</a>
+          <a href="../articles/">文章</a>
+          <a href="../manual/">使用說明</a>
+          <a href="../manual/quickstart-card/">快速上手</a>
+          <a href="../try/">網頁試拍</a>
+          <a href="../convert/">轉換</a>
+          <a href="../vocab/">詞彙</a>
+          <a href="../grammar/">文法</a>
+          <a href="../check/">寫作檢查</a>
+          <a href="../study/">檢定練習</a>
+          <a href="../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
         </nav>
       </div>
     </footer>
 
     <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-    <script defer src="../assets/js/landing.js?v=2"></script>
-    <script type="module" src="../thak/js/main.js?v=43"></script>
+    <script defer src="../assets/js/landing.js?v=3"></script>
+    <script type="module" src="../thak/js/main.js?v=44"></script>
   </body>
 </html>

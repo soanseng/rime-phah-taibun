@@ -402,6 +402,8 @@ textarea:focus,
 }
 .gr-notes {
   display: grid;
+  /* contain-intrinsic-size 的 520px 袂使變做欄位的上細闊度（手機橫拖） */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
   margin-top: 0.7rem;
 }
@@ -465,7 +467,7 @@ textarea:focus,
 .gr-src-tag {
   display: inline-block;
   margin-inline-start: 0.45rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
   border: 1px solid var(--line);
   border-radius: 6px;
