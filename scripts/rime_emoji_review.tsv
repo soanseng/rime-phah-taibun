@@ -1,0 +1,4670 @@
+# rime-emoji 華語詞逐鍵審查（scripts/build_rime_emoji_review.py 產生；狀態說明看該檔 docstring）
+AB型血	skip	非漢字或罕用字
+A型血	skip	非漢字或罕用字
+B型血	skip	非漢字或罕用字
+DNA	skip	非漢字或罕用字
+ID	skip	非漢字或罕用字
+K歌	skip	非漢字或罕用字
+O型血	skip	非漢字或罕用字
+WIFI	skip	非漢字或罕用字
+X光	skip	非漢字或罕用字
+〇	skip	非漢字或罕用字
+㖿	skip	非漢字或罕用字
+㞎㞎	skip	非漢字或罕用字
+一	native	
+一人	native	
+一個人	native	
+一分鐘	none	
+一卷報紙	none	
+一定	native	
+一定女	none	
+一定男	none	
+一家	native	
+一家三口	none	
+一家四口	none	
+一小撮	done	一簇仔
+一小會	none	
+一摞書	none	
+一摞課本	none	
+一撮	native	
+一束花	none	
+一杯酒	none	
+一百分	none	
+一碗飯	none	
+一碗麪	none	
+一羣人	none	
+一邊去	none	
+一陣間	none	
+一點	native	
+一點半	none	
+一點點	rejected	fw
+一齊	native	
+七	native	
+七夕	done	七娘媽生
+七夕樹	none	
+七星瓢蟲	done	七星龜仔
+七點	native	
+七點半	none	
+丈夫	done	頭家
+三	native	
+三分褲	none	
+三戟叉	none	
+三文治	none	
+三明治	done	俗麭𩛩
+三葉草	none	
+三角尺	native	
+三角旗	none	
+三輪車	native	
+三點	native	
+三點半	none	
+三點裝	none	
+上	native	
+上一首	none	
+上下顛倒	rejected	mis
+上廁所	rejected	mis
+上弦月	done	頂弦月
+上課	done	讀冊
+上課女	none	
+上課男	none	
+上邊	rejected	fw
+上鎖	none	
+上面	native	
+上頭	native	
+下	done	跤
+下一首	none	
+下午好	none	
+下大雨	none	
+下弦月	native	
+下跪	native	
+下跪女	none	
+下跪男	none	
+下載郵件	none	
+下邊	rejected	fw
+下雨	done	落雨
+下雪	rejected	mis
+下面	native	
+下頭	native	
+不	native	
+不一定	rejected	fw
+不丹	none	
+不信	none	
+不准	done	毋准
+不准吸煙	none	
+不准吸菸	none	
+不准看	none	
+不准聽	none	
+不准說	none	
+不可能	none	
+不告訴你	none	
+不哭	none	
+不喜歡	rejected	fw
+不女	none	
+不好	done	歹勢
+不好吧	none	
+不好女	none	
+不好意思	done	歹勢
+不好玩	none	
+不好男	none	
+不對	native	
+不對吧	none	
+不幹	none	
+不幹女	none	
+不幹男	none	
+不得	native	
+不懂	native	
+不敢看	none	
+不敢聽	none	
+不敢說	none	
+不是吧	none	
+不曉得	none	
+不會	rejected	fw
+不會吧	none	
+不會啦	none	
+不清楚	rejected	fw
+不爽	rejected	fw
+不男	none	
+不看	none	
+不知道	rejected	fw
+不知道女	none	
+不知道男	none	
+不管	native	
+不管女	none	
+不管男	none	
+不聽	native	
+不能看	rejected	fw
+不能聽	none	
+不能說	rejected	fw
+不行	done	毋好
+不行女	none	
+不行男	none	
+不要	done	毋通
+不要怕	none	
+不見	native	
+不許看	none	
+不許聽	none	
+不許說	none	
+不說	none	
+不說了	none	
+不講	none	
+不通	native	
+不錯	rejected	fw
+不錯啊	none	
+不開心	none	
+不關我事	none	
+不關我事女	none	
+不關我事男	none	
+不高興	rejected	fw
+世界	native	
+両替	none	
+並肩	native	
+中午好	none	
+中國	native	
+中國大陸	none	
+中學	native	
+中指	native	
+中方塊	none	
+中產	native	
+中產女	none	
+中產男	none	
+中秋	native	
+中秋節	done	八月半
+中等白方	none	
+中等黑方	none	
+中華人民共和國	none	
+中華民國	native	
+中非	native	
+串燒	none	nodict
+丸子	done	丸仔
+丹麥	native	
+主廚	none	
+主廚女	none	
+主廚男	none	
+主意	native	
+乍得	none	
+乒乓	native	
+乒乓球	none	
+乒乓球拍	none	
+乖	native	
+乖孩子	none	
+乘	native	
+九	native	
+九枝燈台	none	
+九枝燈臺	none	
+九點	native	
+九點半	none	
+也就這樣	none	
+也門	none	
+乳	native	
+乳液	native	
+乳酪	rejected	mis
+乾杯	native	
+亂噏	none	
+亂講	done	烏白講
+二	native	
+二孩	none	
+二胎	none	
+五	native	
+五弦琴	none	
+五指	native	
+五絃琴	native	
+五角星	none	
+五點	native	
+五點半	none	
+井號	none	
+井號鍵	none	
+亞塞拜然	none	
+亞森欣	none	
+亞洲	native	
+亞美尼亞	none	
+亞軍	native	
+交通燈	none	
+享受	native	
+亮蛋	none	
+亮蛋女	none	
+亮蛋男	none	
+人字拖	none	
+人工智能	none	
+人民幣	native	
+人造衛星	native	
+人魚	none	
+人魚女	none	
+人魚男	none	
+仔	native	
+仔細	done	斟酌
+他	native	
+他們	none	
+仙人	native	
+仙人女	none	
+仙人掌	done	仙人草
+仙人男	none	
+仙女	native	
+仙女棒	none	
+仙子	native	
+以色列	native	
+仲秋	native	
+企	native	
+企女	none	
+企男	none	
+企鵝	done	徛鵝
+伊拉克	native	
+伊斯蘭	native	
+伊斯蘭教	native	
+伊朗	native	
+休息	native	
+休旅車	none	
+伯利茲	none	
+估吓	none	
+伸縮喇叭	none	
+伸縮號	none	
+低溫	native	
+低音量	none	
+住宅區	native	
+住宿	done	過暝
+住店	none	
+佛堂	native	
+佛得角	none	
+佛殿	native	
+佛珠	done	數珠
+作弄	native	
+作曲	native	
+你	native	
+你也是	none	
+你大爺	none	
+你好	native	
+你妹	none	
+你媽	rejected	mis
+你媽屄	none	
+你猜	none	
+來信	native	
+來郵件	none	
+便便	native	
+便利店	none	
+便條	done	字條仔
+便當	done	飯包
+便餐	none	
+俄國	native	
+俄羅斯	done	露西亞
+保加利亞	native	
+保齡	none	
+保齡球	native	
+信	done	批信
+信件	done	批信
+信你有鬼	none	
+信封	done	批殼
+信用卡	native	
+信箱	done	批桶
+信號	done	號頭
+信號燈	native	
+倉鼠	none	
+倒	native	
+倒帶	native	
+倒彩	none	
+倒掛列車	none	
+倒楣	rejected	amb
+倒水	native	
+倒退	native	
+借記卡	none	
+假肢	native	
+假面	native	
+做夢	native	
+做禮拜	none	
+停	native	
+停止	done	恬去
+停止播放	none	
+停車	native	
+停車場	native	
+偵探	done	探偵
+偵探女	none	
+偵探男	none	
+偷看	native	
+偷瞄	rejected	new
+偷窺	rejected	new
+偷笑	none	
+傍晚	done	欲暗仔
+傘	native	
+備忘錄	native	
+傳呼機	none	
+傳真	native	
+傳真機	native	
+傷	native	
+傷了	none	
+傷心	done	心酸
+傻	native	
+傻冒	none	
+傻屄	none	
+傻逼	none	
+像素遊戲	none	
+僞裝	none	
+儲蓄卡	none	
+元宵	done	上元
+兄妹	native	
+兄弟	native	
+兄弟姊妹	native	
+兄弟姐妹	none	
+充電	native	
+先生	done	頭家
+光明	native	
+光明節	none	
+光環	none	
+光盤	none	
+光碟	native	
+光頭	native	
+光頭女	none	
+光頭男	none	
+克爾白	none	
+克羅地亞	none	
+克羅埃西亞	none	
+兌換	native	
+免打擾	none	
+免費	done	無料
+免費電話	none	
+兒	native	
+兒子	done	後生
+兒童	done	囡仔
+兔	done	兔仔
+兔女	none	
+兔女郎	none	
+兔子	done	兔仔
+兔年	none	
+兔男	none	
+兔肉	none	
+兔頭	none	
+入場券	native	
+內褲	native	
+全家	native	
+兩人	native	
+兩儀	native	
+兩邊打開	none	
+兩點	native	
+兩點半	none	
+八	native	
+八帶魚	none	
+八爪魚	none	
+八角星	none	
+八點	native	
+八點半	none	
+公主	native	
+公交車	none	
+公交車站	none	
+公園	native	
+公放	none	
+公文包	none	
+公牛	done	牛犅
+公羊	done	羊犅
+公車	native	
+公車站	none	
+公雞	done	雞公
+六	native	
+六芒星	none	
+六點	native	
+六點半	native	
+円	none	
+冇眼睇	none	
+再見	done	再會
+冒泡	done	起泡
+冠軍	native	
+冥想	done	坐禪
+冥想女	none	
+冥想男	none	
+冰	done	霜仔
+冰冷	native	
+冰刀	none	
+冰塊	done	冰角
+冰壺	native	
+冰島	none	
+冰淇淋	done	芋冰
+冰激淋	none	
+冰球	none	
+冰鞋	native	
+冷	done	凊
+冷漠	native	
+冷笑	done	凊笑
+凋謝	native	
+凋零	none	
+凍	native	
+出事了	none	
+出國	done	過鹹水
+出汗	done	流汗
+出洋相	rejected	amb
+出海	native	
+出租車	none	
+出色	native	
+出警	none	
+出遊	native	
+出醜	native	
+刀	done	喙
+刀叉	none	
+分手	native	
+分析報告	none	
+切	native	
+划船	done	扒船
+划船女	none	
+划船男	none	
+划艇	none	
+划艇女	none	
+划艇男	none	
+列印機	none	
+列支敦士登	none	
+列支敦斯登	none	
+初中	native	
+別亂說	none	
+別亂講	none	
+別出聲	none	
+別在意	none	
+別墅	done	別莊
+別墅區	none	
+別煩我	none	
+別理我	none	
+別說	none	
+別說了	none	
+別說話	none	
+別針	done	鉼針
+別騙我	none	
+刨冰	done	礤冰
+利是	none	
+利比亞	native	
+利比里亞	none	
+刮鬍刀	none	nodict
+刺猥	native	
+剃頭	done	剪頭
+剃頭女	none	
+剃頭男	none	
+剃鬚刀	none	
+前	native	
+剛果	none	
+剛果金	none	
+剪	done	鉸刀
+剪刀	done	鉸刀
+剪切板	none	
+剪子	none	
+剪貼板	none	
+剪輯	native	
+剪頭髮	none	
+剪頭髮女	none	
+剪頭髮男	none	
+剪髮	native	
+剪髮女	none	
+剪髮男	none	
+割	native	
+創可貼	none	
+劍	native	
+力量	native	
+加	native	
+加冕	none	
+加冕女	none	
+加冕男	none	
+加密	none	
+加彭	none	
+加拿大	native	
+加油	done	催油
+加油站	native	
+加納	none	
+加蓬	none	
+加那利羣島	none	
+助聽器	native	
+動車	none	
+勝利	native	
+勞作	native	
+勞動	native	
+勞工	native	
+勞工女	none	
+勞工男	none	
+勢利	rejected	mis
+勳章	native	
+勺	native	
+勾	native	
+勾選	none	
+勿丟垃圾	none	
+勿扔垃圾	none	
+勿擾	none	
+包穀	none	
+包米	none	
+包裝盒	none	
+包裹	native	
+匈牙利	native	
+匕首	done	刀首
+化妝室	none	
+化學	native	
+化學物質	native	
+化粧室	none	
+北朝鮮	none	
+北極熊	rejected	mis
+北韓	native	
+北馬利安納羣島	none	
+北馬里亞納羣島	none	
+匙	done	湯匙
+匯兌	native	
+匿名	native	
+十	native	
+十一點	native	
+十一點半	none	
+十二點	native	
+十二點半	none	
+十八禁	none	
+十字架	native	
+十字路口	done	十字路頭
+十字鎬	done	尖喙掘仔
+十點	native	
+十點半	none	
+千里達及多巴哥	none	
+千里達及托巴哥	none	
+半月	none	
+半獸人	none	
+南喬治亞和南桑威奇羣島	none	
+南喬治亞與南三明治羣島	none	
+南帽	none	
+南朝鮮	none	
+南極	native	
+南極洲	native	
+南瓜	done	金瓜
+南瓜人	none	
+南瓜燈	none	
+南瓜臉	none	
+南蘇丹	none	
+南非	native	
+南韓	native	
+博士	native	
+博士女	none	
+博士男	none	
+博奈爾	none	
+博茨瓦納	none	
+卡塔爾	none	
+卡士達	none	
+卡車	native	
+卡達	none	
+印尼	native	
+印度	native	
+印度寺廟	none	
+印度尼西亞	rejected	mis
+印度廟	none	
+印度教	none	
+印度神廟	none	
+危地馬拉	none	
+危險	native	
+厄利垂亞	none	
+厄瓜多	none	
+厄瓜多爾	none	
+厄立特里亞	none	
+原子	native	
+原子彈	native	
+原子筆	native	
+原子能	native	
+原諒我	none	
+厲害	native	
+去氧核糖核酸	none	
+參禪	native	
+參禪女	none	
+參禪男	none	
+叉	native	
+叉叉	native	
+友誼	native	
+取款	native	
+取款機	none	
+取錢	none	
+受傷	done	著傷
+受傷了	none	
+口	native	
+口岸	none	
+口紅	done	胭脂
+口罩	done	喙罨
+古堡	native	
+古巴	native	
+可	native	
+可以	native	
+可回收	none	
+可怕	native	
+可惜	done	無捨施
+可愛	done	古錐
+可憐	done	無捨施
+可樂	native	
+可真	none	
+台灣	native	
+史巴克	none	
+史波克	none	
+史瓦濟蘭	none	
+右	done	正爿
+右上	native	
+右下	native	
+右前	none	
+右勾拳	none	
+右後	none	
+右手	done	正手
+右手邊	rejected	fw
+右拳	none	
+右推	none	
+右邊	done	正爿
+右面	none	
+司南	none	
+叻仔	none	
+叻女	none	
+合	native	
+合什	none	
+合作	native	
+吉他	none	
+吉士	none	
+吉它	none	
+吉布地	none	
+吉布提	none	
+吉爾吉斯	none	
+吉爾吉斯斯坦	none	
+吉里巴斯	none	
+同學	done	同窗
+同學女	none	
+同學男	none	
+同志	native	
+同性戀	native	
+同意	done	贊成
+吐	done	反腹
+吐司	done	俗麭
+吐瓦魯	none	
+吐舌	native	
+吐舌頭	none	
+向上	native	
+向下	native	
+向右	none	
+向左	none	
+向日葵	done	日頭花
+向錢看	none	
+吓	none	
+含蓄	native	
+吸把	none	
+吸血鬼	native	
+吸血鬼女	none	
+吸血鬼男	none	
+吹	native	
+吹氣	done	歕氣
+吹風	done	搧風
+吻	done	相唚
+吻你	none	
+呂宋	native	
+呃	native	
+呲牙	none	
+呵呵	native	
+呵護	done	疼惜
+呼機	none	
+命中	native	
+和平	native	
+和平鴿	none	nodict
+和服	native	
+咖啡	native	
+咖喱飯	none	
+咦	native	
+咧嘴	none	nodict
+咬嘴脣	none	
+咬脣	none	
+哀悼	native	
+哆嗦	done	懼懼顫
+哇	native	
+哇哦	none	
+哇喔	none	
+哈	done	哈唏
+哈哈	native	
+哈哈哈	none	
+哈哈哈哈	none	
+哈密瓜	done	網仔瓜
+哈欠	done	哈唏
+哈薩克	none	
+哈薩克斯坦	none	
+哈雷彗星	none	
+哎	native	
+哥倆	none	
+哥倆好	none	
+哥倫比亞	native	
+哥妹	none	
+哥弟	none	
+哥斯大黎加	none	
+哥斯達黎加	none	
+哦	native	
+哦哦	none	
+哦耶	none	
+哭	done	吼
+哭了	none	
+哭泣	done	啼哭
+哭笑	none	
+哺乳	done	飼奶
+哼	native	
+唉	native	
+唓	none	
+唔好意思	none	
+唔好講	none	
+唔明	none	
+唔畀睇	none	
+唔畀聽	none	
+唔畀講	none	
+唔知	none	
+唔知女	none	
+唔知男	none	
+唔關我事	none	
+唔關我事女	none	
+唔關我事男	none	
+唯利是圖	native	
+唱	native	
+唱K	skip	非漢字或罕用字
+唱歌	done	唱曲
+唵	native	
+商場	native	
+商標	done	號頭
+商販	done	販仔
+啊	native	
+啊嚏	none	
+問歎號	none	
+問號	native	
+啤酒	done	麥仔酒
+啥也沒說	none	
+啥啊	none	
+啦啦隊	native	
+啦啦隊女	none	
+啦啦隊男	none	
+喀麥隆	none	
+喂奶	none	
+喂奶女	none	
+喂奶男	none	
+喇叭	done	鼓吹
+喊	native	
+喊話	done	喊喝
+喔	native	
+喔耶	none	
+喜愛	done	佮意
+喜歡	done	佮意
+喜歡你	none	
+喜馬紅	none	
+喝采	done	拍噗仔
+喧譁	rejected	mis
+喫吧	none	
+喫飯	none	
+喫麪	none	
+喬治亞	none	
+單峯駱駝	none	
+單曲循環	none	
+單板	none	
+單板滑雪	none	
+單親二孩	none	
+單親家庭	native	
+單車	done	自轉車
+單軌電車	none	
+單選框	none	
+喲	native	
+営	none	
+嗚嗚	none	
+嗚嗚嗚	none	
+嗯	none	
+嗯哼	none	
+嗯嗯	none	
+嘆惜	none	
+嘆氣	done	吐大氣
+嘟嘴	done	翹喙
+嘪	native	
+嘴	done	喙
+嘴脣	done	喙唇
+嘻嘻	native	
+嘿嘿	none	
+噁心	done	反腹
+噓	native	
+噘嘴	done	翹喙
+噘嘴女	none	
+噘嘴男	none	
+噢	native	
+噢噢	none	
+噢耶	none	
+噴嚏	done	咳啾
+噴氣	native	
+噴泉	native	
+噴頭	done	蓮花頭
+嚇人	rejected	mis
+嚇死	done	驚死
+四	native	
+四腳蛇	done	四跤杜定
+四葉草	native	
+四點	native	
+四點半	none	
+回到開始	none	
+回到頂部	none	
+回形針	none	
+回收	native	
+回族	native	
+回民	none	
+囧	none	
+圈圈	native	
+國家公園	native	
+國際	native	
+國際象棋	none	
+圍巾	done	頷巾
+圍脖	none	
+圍頸	none	
+圓圈	done	圓箍仔
+圓月	none	
+圓珠筆	none	
+圖瓦盧	none	
+圖釘	native	
+土克斯及開科斯羣島	none	
+土庫曼	none	
+土庫曼斯坦	none	
+土星	native	
+土耳其	native	
+土豆	native	
+土豪	none	
+在建	none	
+圭亞那	none	
+地下鐵	native	
+地圖	native	
+地球	native	
+地瓜	done	蕃薯
+地鐵	rejected	mis
+坐車	native	
+坦尚尼亞	none	
+坦桑尼亞	none	
+垂斯坦昆哈	none	
+垃圾	done	糞埽
+垃圾桶	done	糞埽桶
+垃圾筒	none	
+埃及	native	
+埃塞俄比亞	none	
+城	native	
+城堡	native	
+城市	native	
+城軌	none	
+城郊	none	
+城門	native	
+培根	none	nodict
+培養基	none	
+培養皿	native	
+基佬	none	
+基因	native	
+基林	none	
+基督教	native	
+基里巴斯	none	
+堅強	native	
+堆雪人	none	
+堡壘	native	
+報紙	native	
+報表	native	
+報警	native	
+塔可	none	
+塔吉克	none	
+塔吉克斯坦	none	
+塗指甲	none	
+塞內加爾	none	
+塞席爾	none	
+塞拉利昂	none	
+塞浦路斯	none	
+塞爾維亞	none	
+塞着	none	
+塞舌爾	none	
+塢	native	
+墓	native	
+墓碑	done	墓牌
+增高	native	
+墨西哥	none	
+墨西哥捲	none	
+墨西哥捲餅	none	
+墨西哥糉	none	
+墨鏡	done	烏仁目鏡
+墨魚	done	花枝
+墳	native	
+墳地	done	墓地
+墳墓	done	塚仔
+壁爐鐘	none	
+壁虎	done	蟮蟲仔
+壄人	none	
+壓縮	native	
+壓路機	done	研路機
+壘球	native	
+壞蛋	done	歹人
+壞蛋女	none	
+壞蛋男	none	
+士多啤梨	none	
+壺	native	
+壽司	done	臭酸飯
+外匯	native	
+外套	done	裘仔
+外星人	none	
+外蒙	native	
+外蒙古	native	
+外賣	none	
+多哥	none	
+多明尼加	native	
+多米尼克	none	
+多米尼加	none	
+多選框	native	
+多雲	none	
+多雲間晴	none	
+夜	native	
+夜晚	done	暝時
+夜景	native	
+夜總會	native	
+夜色	native	
+夜間的橋	none	
+夢	native	
+大不列顛	none	
+大人	native	
+大便	done	放屎
+大哭	none	
+大喊	none	
+大學生	native	
+大學生女	none	
+大學生男	none	
+大寫字母	none	
+大巴	none	
+大幅增高	none	
+大幅降低	none	
+大廈	native	
+大廚	none	
+大廚女	none	
+大廚男	none	
+大恩	native	
+大恩大德	none	
+大拇指	done	指頭拇公
+大樓	native	
+大法官	none	
+大法官女	none	
+大法官男	none	
+大洋洲	native	
+大浪	done	大湧
+大海	native	
+大漠	none	
+大灰狼	none	
+大熊貓	none	
+大狀	none	
+大狀女	none	
+大狀男	none	
+大猩猩	native	
+大白菜	done	山東白
+大眼睛	rejected	mis
+大笑	none	
+大老鼠	none	
+大聲	done	響亮
+大肚子	done	大腹肚
+大肚子女	none	
+大肚子男	none	
+大腦	native	
+大腳怪	none	
+大腿	native	
+大英	native	
+大蒜	done	蒜頭
+大蝦	none	
+大衣	native	
+大象	native	
+大閘蟹	none	
+大陸	native	
+大雨	native	
+大雪	native	
+大韓民國	native	
+大頭釘	native	
+大餅	native	
+大馬	none	
+大鬍子	rejected	mis
+大鬍子女	none	
+大鬍子男	none	
+大麻煩	none	
+大麻煩女	none	
+大麻煩男	none	
+天主教堂	none	
+天使	native	
+天吶	none	
+天啊	native	
+天婦羅	none	nodict
+天平	done	天平秤
+天房	native	
+天才	native	
+天晴	done	好天
+天枰座	none	
+天秤座	none	
+天線	native	
+天蠍座	native	
+天陰	none	
+天鵝	native	
+太可怕	none	
+太好了	none	
+太好了女	none	
+太好了男	none	
+太子	native	
+太感謝	none	
+太極	done	太極拳
+太熱	none	
+太空人	native	
+太空人女	none	
+太空人男	none	
+太陰	done	月娘
+太陽	done	日頭
+太陽傘	none	
+太陽帽	none	
+太陽神	done	太陽公
+太陽花	native	
+太陽菊	none	
+太陽鏡	none	
+太難	none	
+太難了	none	
+夫妻	done	翁某
+夫婦	done	翁某
+失戀	native	
+失望	native	
+失眠	native	
+奇異果	done	猴桃仔
+奈及利亞	native	
+奔跑	none	
+奔跑女	none	
+奔跑男	none	
+奔馬	none	
+套娃	none	
+套餐	none	
+奧地利	native	
+奧蘭羣島	none	
+女人	done	查某人
+女仔	none	
+女兒	done	查某囝
+女兒節	none	
+女同	none	
+女同性戀	none	
+女子	done	查某人
+女孩	done	查某囡仔
+女工	native	
+女帽	none	
+女廁	none	
+女性	done	查某
+女星	native	
+女王	native	
+女穆斯林	none	
+女童	none	
+女裝	native	
+女鞋	native	
+奶	native	
+奶嘴	done	奶喙仔
+奶奶	done	阿媽
+奶油麪包	none	
+奶牛	native	
+奶瓶	done	牛奶罐仔
+奶茶	native	
+奶酪	done	牛奶凍
+奶酪火鍋	none	
+奶黃	none	
+奸笑	native	
+她	none	
+她們	none	
+好	native	
+好㖿	skip	非漢字或罕用字
+好假	none	
+好勁	none	
+好可怕	none	
+好叻	none	
+好吧	done	好啦
+好味	native	
+好啊	none	
+好喫	none	
+好嘢	none	
+好囧	none	
+好奇	done	好玄
+好好笑	none	
+好學生	none	
+好棒	none	
+好無聊	none	
+好熱	none	
+好玩	done	好耍
+好的	native	
+好窘	none	
+好笑	native	
+好糾結	none	
+好萌	none	
+好複雜	none	
+好評	native	
+好讚	none	
+好難	none	
+好難過	none	
+如廁	native	
+妃	native	
+妃嬪	done	皇妃
+妃子	done	皇妃
+妊娠	done	帶身
+妊娠女	none	
+妊娠男	none	
+妖怪	native	
+妖物	done	歹物仔
+妖精	native	
+妻	done	某
+妻子	done	某
+姊妹	native	
+姊弟	none	
+姐妹	rejected	mis
+姐弟	none	
+委內瑞拉	none	
+委屈	done	冤屈
+委屈女	none	
+委屈男	none	
+姥姥	done	外媽
+姥爺	done	外公
+威士忌	native	
+威爾士	none	
+娃	native	
+娃娃	done	紅嬰仔
+娥眉月	none	
+婗	none	
+婚禮	native	
+婚紗	none	
+婚紗男	none	
+媽	native	
+媽咪	none	
+媽媽	done	阿母
+媽屄	none	
+媽的	none	
+嬪妃	none	
+嬰	native	
+嬰兒	done	紅嬰仔
+嬰兒廁所	none	
+嬰孩	done	嬰仔
+子彈頭	none	
+孔雀	native	
+孕婦	done	帶身人
+字母	native	
+存入手機	none	
+孟加拉	native	
+孟加拉國	none	
+季軍	native	
+孩子	done	囡仔
+孫女	done	查某孫
+孫子	done	孫
+孲𤘅	skip	非漢字或罕用字
+孵化	done	孵出來
+孵化器	none	
+學士	native	
+學士女	none	
+學士帽	none	
+學士男	none	
+學姐	none	
+學校	done	學堂
+學生	native	
+學生女	none	
+學生男	none	
+學長	native	
+宅	native	
+宅女	none	
+宅男	none	
+宇航員	none	
+宇航員女	none	
+宇航員男	none	
+守衛	native	
+守衛女	none	
+守衛男	none	
+安全帽	native	
+安哥拉	native	
+安圭拉	none	
+安地卡及巴布達	none	
+安慰	done	安搭
+安提瓜和巴布達	none	
+安道爾	none	
+安靜	done	恬恬
+完了	native	
+宏都拉斯	none	
+定食	none	
+客氣	done	謹慎
+客輪	native	
+宣誓	native	
+室女座	native	
+宮燈	done	繡宮燈
+害羞	done	閉思
+家	native	
+家庭	done	大口灶
+密克羅尼西亞	none	
+密碼	done	暗碼
+密鑰	none	
+富士山	none	
+寒冷	done	寒凊
+實驗服	none	
+寫	native	
+寫作	native	
+寫作業	none	
+寫信	done	寫批
+寫字	native	
+寫字樓	none	
+寬度	done	闊身
+寮國	native	
+寵物犬	none	
+寵物狗	none	
+寶	native	
+寶石	done	紅寶石
+寶箱	none	
+寶藏	native	
+寶貝	native	
+寺廟	done	廟寺
+寺院	done	廟寺
+封口	done	封喙
+封路	none	
+射手座	done	人馬座
+射箭	native	
+專家	native	
+專家女	none	
+專家男	none	
+對	native	
+對上	native	
+對不對	none	nodict
+對不起	done	歹勢
+對比	native	
+對決	done	對削
+對白	native	
+對話	native	
+導入手機	none	
+導彈	none	nodict
+導盲杖	none	
+導盲犬	none	
+小三角	none	
+小包	native	
+小區	none	
+小喇叭	done	小吹
+小孩	done	囡仔
+小學	done	國校
+小寫字母	none	
+小島	native	
+小巴	none	
+小強	none	
+小心	done	頂真
+小心兒童	none	
+小憩	none	nodict
+小推車	none	
+小提琴	native	
+小方塊	none	
+小樣	native	
+小氣	native	
+小氣鬼	native	
+小白兔	none	
+小白方	none	
+小白鼠	none	
+小票	native	
+小童	none	
+小童廁所	none	
+小聲	done	細聲
+小菱形	none	
+小號	done	小吹
+小蛋糕	none	
+小行星	none	
+小說	native	
+小販	done	販仔
+小費	native	
+小轎車	none	
+小醜	none	
+小雞	done	雞仔囝
+小飛機	none	
+小魚	done	魚仔囝
+小鳥	done	鳥仔
+小黑方	none	
+小鼠	none	
+少兒不宜	none	
+少許	rejected	fw
+尚比亞	none	
+就那樣	none	
+尺	native	
+尺子	none	
+尼加拉瓜	native	
+尼日	none	
+尼日利亞	none	
+尼日爾	none	
+尼泊爾	native	
+屁	native	
+屋	native	
+屋企	none	
+屎	native	
+屬兔	none	
+屬牛	none	
+屬狗	none	
+屬猴	none	
+屬虎	none	
+屬蛇	none	
+屬豬	none	
+屬貓	none	
+屬雞	none	
+屬馬	none	
+屬鼠	none	
+屬龍	none	
+山	native	
+山地單車	none	
+山地單車女	none	
+山地單車男	none	
+山地自行車	none	
+山地自行車女	none	
+山地自行車男	none	
+山地車	none	
+山地車女	none	
+山地車男	none	
+山地騎行	none	
+山地騎行女	none	
+山地騎行男	none	
+山峯	none	
+山嶺	native	
+山水	native	
+山羊	done	羊仔
+山脈	done	中央山脈
+山軌	none	
+山頂纜車	none	
+山體滑坡	none	
+岡比亞	none	
+岩石	done	石岩
+島	native	
+島國	native	
+島嶼	native	
+崇拜	native	
+崇拜女	none	
+崇拜男	none	
+巢	native	
+工人	done	工仔
+工人女	none	
+工人男	none	
+工具盒	none	
+工具箱	none	
+工地	native	
+工字釘	none	
+工廠	done	工場
+工程師	native	
+工程師女	none	
+工程師男	none	
+工薪階層	none	
+工薪階層女	none	
+工薪階層男	none	
+左	native	
+左上	none	
+左下	none	
+左前	none	
+左勾拳	none	
+左後	none	
+左手	done	倒手
+左手邊	rejected	fw
+左拳	none	
+左推	none	
+左邊	done	倒爿
+左面	none	
+巧克力	done	之龜力
+巧克力圈	none	
+巧克力棒	none	
+巧克力餅	none	
+巨石像	none	
+巨蟹座	native	
+巨魔	none	
+差	done	䆀
+差人	none	
+差人女	none	
+差人男	none	
+差佬	none	
+巴勒斯坦	none	
+巴哈馬	none	
+巴基斯坦	native	
+巴士	done	客運
+巴士站	none	
+巴巴多斯	none	
+巴布亞新幾內亞	none	
+巴布亞紐幾內亞	none	
+巴拉圭	native	
+巴拉圭茶	none	
+巴拿馬	native	
+巴林	native	
+巴西	native	
+巴西茶	none	
+巴貝多	none	
+布丁	native	
+布吉納法索	none	
+布基納法索	none	
+布隆迪	none	
+帆	native	
+帆船	done	篷船
+希臘	native	
+帕勞	none	
+帚	native	
+帛琉	none	
+帳本	done	數簿
+帳篷	done	布篷
+帳簿	done	數簿
+帶鎖行李	none	
+帽	done	帽仔
+帽子	done	帽仔
+平底鞋	none	
+幸運	done	好運
+幸運草	none	
+幸運餅	none	
+幼兒	done	幼稚園
+幼稚	done	幼稚園
+幼童	done	囡仔囝
+幼蟲	native	
+幽浮	none	
+幽靈	done	魔神仔
+幽魂	none	
+幾內亞	native	
+幾內亞比索	none	
+幾內亞比紹	none	
+底片	native	
+度假	none	
+座椅	native	
+座機	none	
+庫克羣島	none	
+庫拉索	none	
+廁所	done	便所
+廁所泵	none	
+廚子	native	
+廚子女	none	
+廚子男	none	
+廚師	done	總舖
+廚師女	none	
+廚師男	none	
+廢了	none	
+廢紙籮	none	
+廢話	native	
+廣播	done	放送
+建築工	none	
+建築工人	none	
+建築工人女	none	
+建築工人男	none	
+建築工地	none	
+建築工女	none	
+建築工男	none	
+建設中	none	
+弓	native	
+張開	done	弓開
+張開雙手	none	
+彈出	none	
+彈琴	native	
+彎月	done	月眉
+彗星	done	長尾星
+彩禮	none	
+彩虹	done	五彩虹
+彩虹旗	none	
+影片	native	
+影相	none	
+影院	none	
+律師	done	辯護士
+律師女	none	
+律師男	none	
+後	native	
+得	native	
+得意	done	榮影
+循環	native	
+循環播放	none	
+微生物	done	微生菌
+微笑	done	微微仔笑
+微風	done	微微仔風
+德國	native	
+德意志	none	
+心	native	
+心之舞	none	
+心動	native	
+心心相印	none	nodict
+心有靈犀	none	
+心歎號	none	
+心煩	native	
+心田	native	
+心疼	done	疼惜
+心痛	done	悲傷
+心碎	none	nodict
+心臟	native	
+心跳	native	
+心間	none	
+忍者	native	
+快件	none	
+快艇	native	
+快退	none	
+快進	none	
+快遞	done	快送
+快遞盒	none	
+快餐盒	none	
+念珠	done	香珠
+怎麼可能	none	
+怎麼會	rejected	fw
+怎麼樣	rejected	fw
+怒	native	
+思考	native	
+恐怖	native	
+恐龍	native	
+悄悄地	done	暗靜
+悠悠球	none	
+悶着	none	
+情侶酒店	none	
+情書	native	
+惡魔	native	
+想不通	none	
+想吐	done	欲吐
+想喫	none	
+想想	native	
+想法	native	
+想要	rejected	mis
+意大利	native	
+意麪	none	
+愚鳩	none	
+愛	native	
+愛你	native	
+愛心	native	
+愛情	done	情愛
+愛情賓館	none	
+愛意	done	意愛
+愛沙尼亞	none	
+愛爾蘭	none	
+感人	native	
+感冒	done	感著
+感動	done	感心
+感恩	native	
+感恩節	native	
+感情	native	
+感歎號	none	
+感激不盡	none	
+感謝	done	多謝
+慘	native	
+慢走	done	順行
+慢走女	none	
+慢走男	none	
+慶典	done	鬧熱
+慶祝	native	
+憋屈	none	
+憋屈女	none	
+憋屈男	none	
+憑條	native	
+憨	native	
+懇求	done	姑情
+懇請	native	
+懷孕	done	大腹肚
+懷孕女	none	
+懷孕男	none	
+懸浮	none	
+懸浮列車	none	
+戀愛	native	
+戀愛中	none	
+戇居	none	
+成人	native	
+成年人	native	
+成雙成對	none	
+我愛你	none	
+我的天	none	
+我肏	none	
+戒指	native	
+戲劇	done	戲齣
+戲曲	done	戲文
+戲法	done	魔術
+戲法女	none	
+戲法男	none	
+戲院	done	戲園
+戴口罩	none	nodict
+戶	native	
+房子	done	厝
+所以呢	none	
+所以呢女	none	
+所以呢男	none	
+扇	native	
+手	native	
+手套	done	手囊
+手寫	none	
+手指	done	指頭仔
+手掌	done	手板
+手推車	none	
+手提包	done	皮包仔
+手杖	done	枴仔
+手柄	none	
+手機	done	手機仔
+手球	native	
+手球女	none	
+手球男	none	
+手背	done	手盤
+手臂	native	
+手舞足蹈	none	nodict
+手錶	done	錶仔
+手雷	none	
+手電	native	
+手電筒	done	電火
+手風琴	native	
+才怪	none	
+打	native	
+打你	none	
+打傘	done	攑雨傘
+打勾	none	
+打印機	none	
+打叉	done	拍枷
+打哈欠	done	哈唏
+打噴嚏	done	拍咳啾
+打圈	none	
+打坐	done	坐禪
+打坐女	none	
+打坐男	none	
+打招呼	done	相借問
+打招呼女	none	
+打招呼男	none	
+打撲克	none	
+打旋	none	
+打曲棍球	none	
+打板球	none	
+打架	rejected	mis
+打機	none	
+打死你	none	
+打水戰	none	
+打牌	native	
+打球	done	拍球
+打球女	none	
+打球男	none	
+打疫苗	none	
+打的	none	
+打瞌睡	done	盹瞌睡
+打籃球	none	
+打籃球女	none	
+打籃球男	none	
+打結	done	拍結
+打給我	none	
+打草地曲棍球	none	
+打車	none	
+打遊戲	none	
+打針	done	注射
+打開文件夾	none	
+打開檔案夾	none	
+打雷	done	霆雷
+打電話	done	敲電話
+打靶	done	射靶
+打響指	none	
+打麻將	done	拍麻雀
+打麻雀	done	拍麻雀
+打鼓	done	挵鼓
+托	native	
+托克勞	none	
+扣在一起	none	
+扯謊	done	講白賊
+扳手	done	扳仔
+找換	none	
+找死	rejected	mis
+技工	done	烏手
+技工女	none	
+技工男	none	
+技師	native	
+技師女	none	
+技師男	none	
+把戲	native	
+把戲女	none	
+把戲男	none	
+抓	done	掠狂
+抓狂	done	掠狂
+投票	native	
+投票箱	none	
+披薩	none	
+抱	native	
+抱一抱	none	
+抱抱	native	
+抽煙	done	灸薰
+抽菸	none	
+拇指	done	指頭拇
+拉弓	native	
+拉拉	none	
+拉炮	none	
+拉脫維亞	none	
+拍戲	native	
+拍手	done	拍噗仔
+拍電影	none	
+拖拉機	none	
+拖鞋	done	淺拖仔
+招呼	done	相借問
+招呼女	none	
+招呼男	none	
+招手	done	擛手
+招手女	none	
+招手男	none	
+拜拜	done	鬧熱
+拜託	native	
+拳	done	拳頭拇
+拳套	native	
+拳擊	none	
+拳頭	done	拳頭拇
+拼圖	none	nodict
+拿	native	
+指	native	
+指南針	done	子午針
+指數	native	
+指環	rejected	mis
+指紋	native	
+按摩	done	掠龍
+按摩女	none	
+按摩師	done	掠龍的
+按摩師女	none	
+按摩師男	none	
+按摩男	none	
+挎包	none	
+挪威	native	
+振動模式	none	
+捂嘴	none	
+捂耳朵	none	
+捂臉	none	
+捏	native	
+捏着	none	
+捕鼠器	done	鳥鼠觸仔
+捧	native	
+捲紙	none	
+捲蝦	none	
+捲軸	native	
+捲餅	none	
+捲髮	done	虯毛
+捲髮女	none	
+捲髮男	none	
+捷克	native	
+捷運	native	
+掃帚	done	掃梳
+掌心	native	
+排球	native	
+掛曆	done	月曆
+掛鏡	none	
+探長	none	
+探長女	none	
+探長男	none	
+接吻	done	相唚
+接納	native	
+推杯換盞	none	
+掬	native	
+提款	native	
+提款機	none	
+提琴	native	
+提示牌	none	
+提醒	native	
+插頭	native	
+揚聲器	none	
+換匯	none	nodict
+換臉	none	
+握手	native	
+握筆	none	
+揮手	done	搖手
+揮灑	none	
+搋子	none	
+搖搖	native	
+搖桿	native	
+搖滾	native	
+搖頭	native	
+搜尋	done	掰揣
+搜索	done	搜揣
+搭的	none	
+摔跤	done	相偃
+摔跤女	none	
+摔跤男	none	
+摩天輪	done	紡車輪
+摩托	none	
+摩托艇	none	
+摩托車	done	機車
+摩洛哥	native	
+摩爾多瓦	none	
+摩納哥	none	
+摩羯座	none	nodict
+摺扇	rejected	new
+撅嘴	done	翹喙
+撐傘	none	
+撒拉威阿拉伯	none	
+撒花	none	
+撞擊	none	
+撣指	none	
+撤回	native	
+撤銷	native	
+播放	done	放送
+撮	native	
+撲克	none	
+擁抱	done	相攬
+擊中	none	
+擊劍	native	
+擊掌	rejected	mis
+擕手	none	
+擴音器	done	放送頭
+攀巖	none	
+攀巖女	none	
+攀巖男	none	
+攀登	native	
+攀登女	none	
+攀登男	none	
+攝像	none	
+攝像機	none	
+攝影機	done	翕相機
+攤手	none	
+攤手女	none	
+攤手男	none	
+攪基	none	
+收件匣	none	
+收件箱	none	
+收信	none	
+收據	done	收條
+收聲	none	
+收費服務	none	
+收郵件	none	
+收音機	native	
+改錐	none	
+放大鏡	done	譀鏡
+放射	native	
+放射性	native	
+放射線	native	
+放映機	none	
+救命	native	
+救火	done	拍火
+救火車	done	水龍車
+救火隊	none	
+救火隊女	none	
+救火隊男	none	
+救生圈	none	nodict
+救生服	none	
+救生衣	native	
+救護車	native	
+敘利亞	native	
+教堂	done	禮拜堂
+教師	done	查埔人
+教師女	none	
+教師男	none	
+教書	done	教冊
+教書女	none	
+教書男	none	
+敬禮	done	行禮
+數字	native	
+數字光盤	none	
+數字光碟	none	
+數字鍵盤	none	
+數碼光盤	none	
+數碼光碟	none	
+文件	native	
+文件夾	none	
+文件檔	none	
+文件櫃	none	
+文件袋	none	
+文書	native	
+文檔	none	
+斐濟	none	
+斑馬	done	花斑馬
+斑鳩琴	none	
+斜眼	rejected	mis
+斧	native	
+斧子	none	
+斯威士蘭	none	
+斯洛伐克	none	
+斯洛維尼亞	none	
+斯諾克	none	
+斯里蘭卡	native	
+新	native	
+新加坡	native	
+新喀里多尼亞	none	
+新娘	native	
+新娘中性	none	
+新娘子	rejected	mis
+新娘男	none	
+新婦	native	
+新年	done	新正
+新手	done	菜鳥仔
+新月	done	月眉
+新款	done	新樣
+新聞	done	新聞報導
+新西蘭	none	
+新郎	done	新囝婿
+新郎女	none	
+新郵件	none	
+斷	native	
+斷鏈	none	
+斷開	none	
+方塊	rejected	mis
+方片	none	
+方程式	none	
+施工	native	
+旄牛	none	
+旅舍	done	客棧
+旅舘	none	
+旅館	done	旅社
+旋律	native	
+旋轉木馬	none	
+旋鈕	none	
+旋風	done	捲螺仔風
+日	native	
+日元	none	
+日光	done	日頭光
+日円	none	
+日出	native	
+日圓	native	
+日暮	native	
+日曆	done	日誌
+日本	native	
+日本國	none	
+日本娃娃	none	
+日本郵局	none	
+日火	none	
+日落	native	
+早上好	none	
+早晨	done	早起
+旱冰鞋	none	
+昆蟲	done	蟲豸
+明亮	native	
+明星	native	
+明星女	none	
+明星男	none	
+星	native	
+星光	native	
+星國	none	
+星型	none	
+星星	done	天星
+星星眼	none	
+星空	native	
+星系	none	
+星號	none	
+星號鍵	none	
+春心	native	
+是嗎	rejected	fw
+時計	none	
+晚安	done	暗安
+晴	native	
+晴時多雲	none	
+晴朗	done	好天
+晴空	rejected	mis
+智利	native	
+智慧	native	
+暈	native	
+暈車	done	眩車
+暗夜精靈	none	
+暗夜精靈女	none	
+暗夜精靈男	none	
+暫停	native	
+暮光	none	
+暮色	done	紅霞
+曉不得	none	
+曉不得女	none	
+曉不得男	none	
+曱甴	none	
+曲別針	none	
+曲奇	none	
+曲棍球	native	
+曲棍網球	none	
+曲譜	native	
+曳引機	done	鐵牛仔
+書	done	冊
+書包	done	冊包
+書卷	none	
+書呆子	done	書呆
+書寫	native	
+書本	done	冊
+書籤	native	
+曼哈頓	none	
+曼島	none	
+月	done	月娘
+月亮	done	月娘
+月光	native	
+月圓	native	
+月夜	done	月光暝
+月彎彎	none	
+月牙	done	月痕仔
+月球	native	
+月神	none	nodict
+月老	native	
+月色	native	
+月芽	none	
+月蝕	done	蝕月
+月食	done	蝕月
+月餅	done	中秋餅
+月黑風高	none	
+有	native	
+有償服務	none	
+有毒	native	
+有病	native	
+有軌電車	none	
+有郵件	none	
+有錢	done	好額
+有錢人	done	好額人
+有雨	none	
+有雲	none	
+有電	none	
+有霧	none	
+服務員	native	
+服務員女	none	
+服務員男	none	
+朔	native	
+望遠鏡	done	召鏡
+朝陽	native	
+朝鮮	native	
+木	done	棺柴
+木星	native	
+木柴	rejected	mis
+木槿	done	水錦
+木頭	done	柴箍
+未睡醒	none	
+未瞓醒	none	
+朱古力	none	
+朱古力圈	none	
+朱古力棒	none	
+朱古力餅	none	
+朱雀	rejected	mis
+杖	native	
+杧	none	
+杧果	none	
+杯	done	杯仔
+杯式蛋糕	none	
+東京	native	
+東加	none	
+東帝汶	none	
+東正教	none	
+松樹	none	
+松鼠	done	火鼠
+板札	none	
+板栗	rejected	mis
+板球	native	
+板球棒	none	
+果嶺	native	
+果汁	native	
+果酒	none	
+枝	native	
+枝條	none	
+枯木	native	
+枯萎	rejected	amb
+枯葉	done	焦葉
+架子鼓	none	
+柏樹	native	
+某人	native	
+柑橘	native	
+柔道	native	
+柔道女	none	
+柔道男	none	
+查德	none	
+查找	none	
+柬埔寨	native	
+柴	native	
+柺杖	none	
+栗	native	
+栗子	native	
+校巴	none	
+校車	native	
+核子	native	
+核子彈	native	
+核子能	none	
+核彈	native	
+核武器	none	
+核突	none	
+核能	native	
+核輻射	none	
+核電	native	
+根西	none	
+格恩濟	none	
+格林納達	none	
+格瑞那達	none	
+格陵蘭	none	
+格魯吉亞	none	
+桃	done	桃仔
+桃花	native	
+桌球	native	
+桌遊	native	
+桌遊卡	none	
+桑拿	none	
+桑拿女	none	
+桑拿男	none	
+桶	done	鐵桶
+梅花	done	花鹿
+梅花鹿	done	花鹿
+條城	none	
+條子	rejected	mis
+條子女	none	
+條子男	none	
+梟	native	
+梨	done	水梨仔
+梯	native	
+梯子	native	
+梳	native	
+梵蒂岡	none	
+梵鈴	none	
+棍網球	none	
+棒	done	糖仔攕
+棒呆	none	
+棒棒糖	done	糖仔攕
+棒球	done	野球
+棕圓	none	
+棕心	none	
+棕櫚	done	山棕
+棕熊	done	赤熊
+森林	done	樹林
+棺	done	棺柴
+棺材	done	棺木
+椅	done	椅仔
+椅子	done	椅仔
+椒鹽捲餅	none	
+椪柑	done	年柑
+椰	native	
+椰子樹	native	
+椰汁	none	
+椰肉	native	
+椰蓉	none	
+楓	native	
+楓葉	none	nodict
+榔頭	done	槌仔
+槓鈴	native	
+槓鈴女	none	
+槓鈴男	none	
+槽耐	none	
+樂曲	done	曲調
+標籤	native	
+模糊	native	
+模里西斯	none	nodict
+樹	done	樹仔
+樹幹	rejected	new
+樹懶	none	nodict
+樹木	done	樹欉
+樹枝	done	樹椏
+樹獺	none	
+樹苗	done	樹栽
+樹袋熊	none	
+樽	native	
+橄欖	native	
+橄欖枝	none	
+橄欖球	native	
+橘子	done	柑仔
+橘心	none	
+橘色	none	
+橘黃	done	柑黃
+橘黃色	done	柑仔色
+橙	native	
+橙圓	none	
+橙子	none	
+橙心	none	
+橙色	done	柑仔色
+機器人	native	
+機器腿	none	
+機器臂	none	
+機械腿	none	
+機械臂	none	
+機長	native	
+機長女	none	
+機長男	none	
+機靈	rejected	amb
+檔案	native	
+檔案夾	none	
+檔案櫃	none	
+檔案盒	none	
+檔案箱	none	
+檔案袋	none	
+檢察	native	
+檯曆	none	
+檯球	done	撞球
+檸檬	native	
+櫻桃	native	
+櫻花	native	
+歌廳	native	
+歌手	native	
+歌手女	none	
+歌手男	none	
+歌星	native	
+歌星女	none	
+歌星男	none	
+歌舞廳	none	
+歎問號	none	
+歎號	none	
+歐元	none	
+歐圓	none	
+歐洲	native	
+歐盟	native	
+歡呼	native	
+歡呼女	none	
+歡呼男	none	
+歡慶	none	
+歡迎	native	
+歡迎女	none	
+歡迎男	none	
+止血膠布	none	
+正	native	
+正中紅心	done	對烏
+正裝	none	
+武術服	none	
+歪嘴	native	
+死定了	none	
+死火山	none	
+死豬	native	
+殘月	done	月眉尾
+殘杖	none	
+殘疾	none	
+殘疾人	none	
+殘疾人女	none	
+殘疾人男	none	
+殘疾人設施	none	
+殘疾女	none	
+殘疾男	none	
+殘陽	none	
+殭屍	done	蔭身
+殭屍女	none	
+殭屍男	none	
+毆	native	
+毆打	native	
+母	native	
+母親	done	阿母
+母雞	done	雞母
+毒蘑菇	none	
+比	native	
+比利時	native	
+比基尼	native	
+比心	none	
+比愛心	none	
+比薩	none	
+毛毛蟲	done	刺毛蟲
+毛線	done	膨紗
+毛線團	none	
+毛里塔尼亞	none	
+毛里求斯	none	
+氂牛	none	
+民主剛果	none	
+民國	native	
+民工	none	
+民工女	none	
+民工男	none	
+民警	native	
+民警女	none	
+民警男	none	
+氣泡	native	
+氣泡酒	none	
+氣球	done	雞胿仔
+氣餒	done	失志
+氫彈	none	
+水	native	
+水彩	native	
+水戰	native	
+水族館	native	
+水晶球	none	
+水桶	done	拔桶
+水槍	done	水銃
+水母	native	
+水滴	native	
+水漬	none	
+水牛	native	
+水獺	done	狗獺仔
+水球	native	
+水球女	none	
+水球男	none	
+水瓶座	none	
+水筆	native	
+水蜜桃	native	
+水餃	native	
+水龍頭	done	水道頭
+求	native	
+求救	done	喝救人
+求求你	none	
+汗	native	
+汙染	native	
+江豚	none	nodict
+汶萊	none	
+汽水	done	涼水
+汽艇	native	
+沐浴	done	洗身軀
+沐浴乳	none	
+沐浴露	none	
+沒了	native	
+沒事的	none	
+沒問題	none	
+沒想好	none	
+沒意思	rejected	mis
+沒懂	none	
+沒戲	none	
+沒有新郵件	none	
+沒有郵件	none	
+沒眼看	none	
+沒睡醒	none	
+沒聽看	none	
+沒臉見人	none	
+沒興趣	none	
+沒說	none	
+沒錢	none	
+沒錢了	none	
+沒門	none	
+沒門女	none	
+沒門男	none	
+沒電	none	
+沖涼	none	
+沙冰	none	
+沙拉	native	
+沙漏	done	漏壺
+沙漠	native	
+沙灘	done	沙埔
+沙灘傘	none	
+沙灘陽傘	none	
+沙烏地阿拉伯	native	
+沙特阿拉伯	none	
+沙發	done	膨椅
+沮喪	done	失志
+沮喪女	none	
+沮喪男	none	
+河狸	none	nodict
+河豚	done	吸風魚
+河馬	native	
+油桶	done	油筒仔
+油燈	native	
+油畫棒	none	
+油站	none	
+油筒	none	
+泊位	none	
+泊車	done	拋車
+法國	native	
+法國王室	none	
+法官	done	司法官
+法官女	none	
+法官男	none	
+法屬南方屬地	none	
+法屬圭亞那	none	
+法屬玻里尼西亞	none	
+法師	native	
+法師女	none	
+法師男	none	
+法拉利	none	
+法棍	none	
+法羅羣島	none	
+法蒂瑪之手	none	
+法蘭西	native	
+法輪	none	
+法輪功	none	
+法輪大法	none	
+泛舟	native	
+泛舟女	none	
+泛舟男	none	
+泡	done	電球仔
+波利維亞	none	
+波士尼亞赫塞哥維納	none	
+波多黎各	none	
+波奈	none	
+波斯	native	
+波斯尼亞和黑塞哥維納	none	
+波札那	none	
+波浪	done	水湧
+波浪號	none	
+波羅	none	
+波蘭	native	
+波黑	none	
+泥石流	rejected	mis
+注目	native	
+注視	done	金金看
+泰國	native	
+泰迪熊	none	
+泳衣	done	游泳衫
+泳裝	native	
+泳褲	none	
+洋服	native	
+洋服女	none	
+洋服男	none	
+洋竽	none	
+洋蒜	none	
+洋蔥	done	蔥頭
+洋酒	native	
+洗浴	native	
+洗澡	done	洗身軀
+洗髮露	none	
+洞	native	
+津巴布韋	none	
+洪都拉斯	none	
+派	native	
+流口水	done	流瀾
+流星	done	飛星
+流星雨	none	nodict
+流涎	none	
+流淚	done	流目屎
+流鼻涕	done	流鼻水
+浣熊	none	
+浪	done	風湧
+浮潛	none	nodict
+海	native	
+海上日出	none	
+海嘯	done	海漲
+海地	native	
+海島	native	
+海底世界	none	
+海棠	native	
+海洋世界	none	
+海浪	done	海湧
+海灘	done	海埔
+海灘傘	none	
+海灘陽傘	none	
+海獅	none	
+海產	done	海味
+海盜	done	海賊
+海盜旗	none	
+海綿	done	海絨
+海綿擦	none	
+海蜇	native	
+海螺	native	
+海豚	done	海豬
+海豹	native	
+海邊	done	海墘
+海關	native	
+海鮮	done	魚鮮
+消防員	done	消防人員
+消防員女	none	
+消防員男	none	
+消防車	done	拍火車
+涼鞋	native	
+淋浴	done	灇浴
+淚	done	目屎
+深夜	done	半暝
+混亂	native	
+淺藍心	none	
+清晨	done	天光早
+清真寺	native	
+清空	none	
+清酒	native	
+清除	native	
+減	native	
+渡口	done	棑仔頭
+渡渡鳥	none	
+渡輪	done	渡船
+渴望	rejected	mis
+游泳	done	泅水
+游泳圈	none	
+游泳女	none	
+游泳男	none	
+湯加	none	
+湯麪	none	
+満	none	
+準確	native	
+溜冰	done	趨冰
+溜溜球	none	
+溫度計	done	磅針
+溫泉	done	磺水
+溶劑	native	
+溶液	native	
+滅火器	native	
+滅火隊	none	
+滅火隊女	none	
+滅火隊男	none	
+滑冰	done	跙冰
+滑動開關	none	
+滑坡	none	
+滑板	done	趨枋
+滑板車	none	nodict
+滑桿	rejected	mis
+滑梯	done	流籠
+滑稽	done	心適
+滑雪	done	趨雪
+滑雪板	none	
+滑雪靴	none	
+滑鼠	done	鳥鼠仔
+滷煮	none	
+滾	native	
+滾犢子	none	
+滾粗	none	
+滿	native	
+滿分	done	滿點
+滿月	native	
+漁	native	
+漂亮	done	媠氣
+演講	done	講演
+漠然	rejected	mis
+漢堡	done	美國割包
+漢堡包	none	
+漢服	none	
+漫步	done	散步
+漫步女	none	
+漫步男	none	
+漲	native	
+潑水	done	戽水
+潛水	done	藏水沬
+潛水鏡	none	
+潮女	none	
+潮男	none	
+澡盆	done	跤桶
+澤西	none	
+澳大利亞	native	
+澳洲	native	
+澳門	done	馬口
+激動	native	
+激情	native	
+濺	native	
+灌木	done	樹仔
+灑水	done	戽水
+火	native	
+火山	native	
+火山噴發	none	
+火烈鳥	none	
+火焰	done	火鬚
+火熱	rejected	mis
+火着	none	
+火箭	native	
+火花	done	火屎
+火苗	done	火舌
+火警	native	
+火警女	none	
+火警男	none	
+火車站	native	
+火車箱	none	
+火車頭	done	火車母
+火鍋	native	
+火雀	none	
+火雞	native	
+灰心	done	失志
+灰老鼠	none	
+灰鼠	none	
+炎熱	done	熱沸沸
+炮仗	done	炮仔
+炸了	none	
+炸彈	native	
+炸蝦	none	
+烏克蘭	native	
+烏孜別克	none	
+烏干達	none	
+烏拉圭	native	
+烏茲別克	none	
+烏茲別克斯坦	none	
+烏賊	done	花枝
+烏龜	native	
+烤地瓜	none	
+烤紅薯	none	
+烤薄餅	none	
+烤雞腿	none	
+烤餅	none	
+焗飯	none	
+無	native	
+無助	none	
+無助女	none	
+無助男	none	
+無所謂	native	
+無所謂女	none	
+無所謂男	none	
+無望	native	
+無望女	none	
+無望男	none	
+無窮	done	無窮盡
+無窮大	none	
+無線網	none	
+無聊	native	
+無能爲力	none	
+無能爲力女	none	
+無能爲力男	none	
+無語	none	
+無辜	native	
+無郵件	none	
+無障礙	none	
+無障礙設施	none	
+焦糖奶油	none	
+焰火	native	
+煎蛋	none	
+煎雞蛋	none	
+煎餅	native	
+煙	native	
+煙囪	done	煙筒
+煙火	done	火炮
+煙花	native	
+照相	done	翕相
+照相機	done	翕相機
+熊	done	山熊
+熊市	native	
+熊貓	none	nodict
+熔化	rejected	new
+熬夜	done	拚暝工
+熱	native	
+熱帶魚	none	
+熱心	native	
+熱情	native	
+熱愛	native	
+熱戀中	none	
+熱狗	done	美國煙腸
+熱茶	done	燒茶
+燈	done	欲暗仔
+燈泡	done	電球仔
+燈神	none	
+燈神女	none	
+燈神男	none	
+燈籠	done	鼓仔燈
+燒火	done	燃火
+燒瓶	none	
+燒着	none	
+燙	native	
+燙口	none	
+營	native	
+爆炸	native	
+爆竹	done	炮仔
+爆米花	done	磅米芳
+爛	done	䆀
+爛房子	none	
+爛玩意	none	
+爛玩意兒	none	
+爪	done	跤
+爬泳	none	
+爬泳女	none	
+爬泳男	none	
+爲何	none	
+爲啥	none	
+爲甚麼	none	
+父	done	阿爸
+父親	done	阿爸
+爸	done	阿爸
+爸爸	done	阿爹
+爺爺	done	內公
+爽	native	
+牀	native	
+牆磚	none	
+版權	native	
+牙	native	
+牙刷	done	齒抿
+牙買加	none	nodict
+牙齒	done	喙齒
+牛	done	地牛翻身
+牛乳	native	
+牛仔	done	拍鐵仔褲
+牛仔褲	done	拍鐵仔褲
+牛奶	native	
+牛市	native	
+牛年	none	
+牛排	native	
+牛油	native	
+牛油果	none	
+牛肉	native	
+牛頭	native	
+牡羊座	none	nodict
+牡蠣	rejected	mis
+特克斯和凱科斯羣島	none	
+特立尼達和多巴哥	none	
+特里斯坦達庫尼亞	none	
+牽手	done	某
+犀	native	
+犀牛	done	獨角牛
+犛牛	native	
+犬	done	狗仔
+狀師	native	
+狀師女	none	
+狀師男	none	
+狂笑	none	
+狐	native	
+狐狸	native	
+狗	done	狗仔
+狗孃養的	none	
+狗年	none	
+狗日的	none	
+狗狗	none	
+狗繩	none	
+狗肉	native	
+狗雜種	none	
+狗頭	native	
+狡黠	none	
+狸	native	
+狼	native	
+狼狗	done	軍用狗
+猛獁	none	
+猛瑪象	none	
+猥	native	
+猩猩	native	
+猴	done	猴山仔
+猴子	done	猴山仔
+猴年	native	
+猴頭	native	
+猶太教	none	
+猶太教堂	none	
+猿	native	
+獅	native	
+獅子	native	
+獅子山國	none	
+獅子座	done	獅仔座
+獅子頭	native	
+獎牌	native	
+獎盃	native	
+獎章	native	
+獎項	native	
+獨木舟	done	獨木船
+獨生子女	none	
+獨角獸	none	
+獸人	none	
+獼猴桃	done	羊桃
+獾	native	
+玄武	native	
+玄鳥	none	
+玉米	done	番麥
+玉蜀黍	done	番麥
+王	native	
+王儲	done	儲君
+王冠	done	王帽
+王冠女	none	
+王冠男	none	
+王后	native	
+王女	native	
+王妃	native	
+王子	native	
+王爺	native	
+王男	none	
+玩具槍	none	
+玩具熊	none	
+玩火	native	
+玩笑	done	耍笑
+玩遊戲	none	
+玫瑰	native	
+玻璃罐	native	
+玻璃鏡	native	
+珊瑚	native	
+珊瑚礁	native	
+珍珠奶茶	none	
+班主住	none	
+班主住女	none	
+班主住男	none	
+班卓琴	none	
+球員	native	
+球員女	none	
+球員男	none	
+球拍	done	球桮
+球桿	done	球箠
+球洞	none	
+球門	native	
+球鞋	native	
+理髮	done	剪頭
+理髮女	none	
+理髮店	done	剃頭店
+理髮男	none	
+琴	native	
+琴譜	native	
+瑙魯	none	
+瑞典	native	
+瑞士	done	瑞西
+瑪利亞之手	none	
+瑪黛茶	none	
+環保	native	
+瓜地洛普	none	
+瓜地馬拉	native	
+瓜德羅普	none	
+瓜皮帽	native	
+瓢蟲	done	珠仔龜
+瓦利斯和富圖納	none	
+瓦努阿圖	none	
+瓦肯	none	
+甘比亞	none	
+甚麼	native	
+甜品	done	甜湯
+甜瓜	done	芳瓜
+甜甜圈	done	甜箍仔
+甜筒	none	
+甜點	native	
+生化	native	
+生化品	none	
+生化武器	none	
+生化物質	none	
+生日	native	
+生日蛋糕	none	
+生氣	done	受氣
+生物科技	native	
+生病	done	著病
+生蠔	native	
+田徑	native	
+田徑女	none	
+田徑男	none	
+甲蟲	done	金龜
+申	native	
+男人	done	查埔人
+男仔	none	
+男同	none	
+男同性戀	none	
+男子	native	
+男孩	done	查埔囡仔
+男工	none	
+男廁	none	
+男性	done	查埔
+男星	none	
+男童	none	
+男裝	native	
+男靴	none	
+男鞋	none	
+留尼旺	none	
+畢業	done	畢業生
+番茄	done	柑仔蜜
+番茄醬	none	
+番薯	native	
+畫	native	
+畫家	native	
+畫家女	none	
+畫家男	none	
+畫框	none	
+畫畫	native	
+畫筆	native	
+異形	native	
+當心	done	斟酌
+當心兒童	none	
+當然	native	
+疑問	native	
+疫苗	native	
+疼心	native	
+病了	none	
+病原體	native	
+病毒	native	
+病菌	native	
+病院	native	
+痛心	native	
+登山列車	none	
+登山靴	none	
+發件匣	none	
+發件箱	none	
+發夢	none	
+發火	done	起性地
+發燒	done	發熱
+發狂	done	起痟
+發票	native	
+發言	native	
+發誓	native	
+白	native	
+白中有黑	none	
+白俄羅斯	native	
+白兔	none	
+白圓	none	
+白大褂	none	
+白子	rejected	mis
+白心	none	
+白方	none	
+白旗	native	
+白熊	native	
+白珠	none	
+白癡	none	
+白目	native	
+白眼	native	
+白羅斯	none	
+白羊座	native	
+白色	native	
+白花	none	
+白菜	native	
+白領	none	
+白領女	none	
+白領男	none	
+白頭髮	none	
+白頭髮女	none	
+白頭髮男	none	
+白飯	done	清飯
+白髮	done	白頭毛
+白髮女	none	
+白髮男	none	
+白鼠	none	
+百合花飾	none	
+百慕大	none	
+百慕達	none	
+百貨	native	
+百貨大樓	none	
+皂	native	
+的士	none	
+皇儲	done	皇太子
+皇冠	native	
+皇子	native	
+皮包	native	
+皮卡	none	nodict
+皮特凱恩羣島	none	
+皮特肯羣島	none	
+皮納塔	none	
+皮鞋	native	
+皺眉	none	
+皺眉女	none	
+皺眉男	none	
+盆景	native	
+盆栽	native	
+盆浴	none	
+盈月	none	
+盒裝飲料	none	
+盒飯	none	
+盔	native	
+監聽	native	
+盤腿	done	疊環
+盤腿女	none	
+盤腿男	none	
+盧安達	none	
+盧旺達	none	
+盧森堡	native	
+目	native	
+目光	native	
+盯	native	
+盲	done	青盲
+盲人	none	
+盲人女	none	
+盲人男	none	
+盲女	none	
+盲杖	none	
+盲男	none	
+直升機	native	
+直尺	none	
+直布羅陀	none	
+直昇機	native	
+直梯	none	
+直飲水	none	
+相框	none	
+相機	done	翕相機
+盾	native	
+盾牌	native	
+省省吧	none	
+看不懂	rejected	mis
+看守	native	
+看守女	none	
+看守男	none	
+看書	native	
+真好	native	
+真好女	none	
+真好玩	none	
+真好男	none	
+真心	native	
+真棒	none	
+真的假的	none	
+真的嗎	none	
+真龍	none	
+眼	native	
+眼光	native	
+眼淚	done	目屎
+眼睛	done	目睭
+眼袋	none	nodict
+着火	none	
+着陸	none	
+睇唔明	none	
+睇戲	none	
+睏	done	愛睏
+睏了	none	
+睏覺	none	
+睡不著	none	nodict
+睡了	none	
+睡吧	none	
+睡着	none	
+睡睰睰	none	
+睡蓮	done	子午蓮
+睡覺	done	睏眠
+睰睰	none	
+瞌睡	done	啄龜
+瞎子	done	青盲牛
+瞎子女	none	
+瞎子男	none	
+瞪眼	rejected	mis
+矇眼睛	none	
+知識份子	done	讀冊人
+知道了	none	
+短袖	done	短䘼
+短褲	native	
+石	native	
+石像	native	
+石塊	done	石角
+石彫	none	
+石頭	native	
+砂漏	native	
+砂鍋	rejected	mis
+研究	native	
+研究員	none	
+研究員女	none	
+研究員男	none	
+破屋	none	
+破殼	native	
+破玩意	none	
+破玩意兒	none	
+砸了	none	
+硬幣	done	銀角仔
+硴	none	
+碗	done	碗公
+碗筷	done	碗箸
+碧心	none	
+碧藍心	none	
+碩鼠	none	
+碰撞	rejected	mis
+碰杯	none	
+碼錶	none	
+碼頭	done	埠頭
+磁帶	native	
+磁懸浮	none	
+磁盤	none	
+磁碟	none	
+磁鐵	done	吸鐵
+磕頭	done	叩頭
+磕頭女	none	
+磕頭男	none	
+磚	done	磚仔
+祈禱	native	
+祖母	done	阿媽
+祖父	done	內公
+祝	native	
+祝日	native	
+祝賀	done	慶賀
+神廟	done	廟寺
+神探	none	
+神探女	none	
+神探男	none	
+神社	native	
+神祕	native	
+票	native	
+祭典	native	
+禁	native	
+禁打電話	none	
+禁止	native	
+禁止丟垃圾	none	
+禁止單車	none	
+禁止扔垃圾	none	
+禁止行人	none	
+禁止飲水	none	
+禁止飲用	none	
+禁止騎行	none	
+禁煙	done	禁薰
+禁用手機	none	
+禁聲	none	
+禁菸	done	禁薰
+禁行	none	
+福克蘭羣島	none	
+禮品	native	
+禮品盒	none	
+禮帽	native	
+禮服	native	
+禮物	done	伴手
+禮花	none	
+禿	native	
+禿女	none	
+禿男	none	
+禿頭	done	禿額
+禿頭女	none	
+禿頭男	none	
+科威科	none	
+科學家	native	
+科學家女	none	
+科學家男	none	
+科摩羅	none	
+科特迪瓦	none	
+科研人員	none	
+科研人員女	none	
+科研人員男	none	
+科科斯	none	
+科索沃	none	
+秒錶	native	
+秘	native	
+秘密	native	
+秘語	none	
+秘鑰	none	
+秘魯	native	
+秤	done	秤仔
+移動熱點	none	
+移動的星	none	
+程序員	none	
+程序員女	none	
+程序員男	none	
+稍	native	
+種地	done	種作
+種地女	none	
+種地男	none	
+種田	done	種作
+種田女	none	
+種田男	none	
+稻	native	
+稻子	done	稻仔
+稻田	done	水田
+穆斯林	native	
+空	native	
+空手道	native	
+空杯	none	
+空氣不好	none	
+空氣汙染	native	
+空碗	none	
+空電池	none	
+突尼斯	none	
+突尼西亞	none	
+窗	done	窗仔
+窗子	none	
+窗戶	done	窗仔
+窘	native	
+窩夫	none	
+窺	native	
+立定	rejected	fw
+立定女	none	
+立定男	none	
+立陶宛	none	
+站	native	
+站女	none	
+站男	none	
+站立	native	
+站立女	none	
+站立男	none	
+章魚	done	石距
+競技場	native	
+竹	done	竹仔
+竹籃	native	
+笑	native	
+笑一個	none	
+笑了	none	
+笑哭	none	
+笑死	none	
+笑臉	done	笑面
+笛	done	烏
+笤帚	none	
+符號鍵盤	none	
+笨蛋	done	戇人
+第一	done	頭一
+第一卷	none	
+第一名	rejected	mis
+第三	native	
+第三卷	none	
+第三名	none	
+第二	native	
+第二卷	none	
+第二名	none	
+第四卷	none	
+筆記本	native	
+筆記本電腦	none	
+筆記簿	native	
+筆電	none	
+等一會	none	
+等於	native	
+筷	none	
+算了	rejected	fw
+算盤	native	
+箜篌	none	
+箭	native	
+箸	native	
+節哀	none	
+節哀順變	none	
+簡直了	none	
+簡餐	none	
+簫	native	
+簽語餅	none	
+籃	done	籃仔
+籃球	done	框球
+籤	native	
+米國	none	
+米果	native	
+米飯	done	飯
+粉心	none	
+粉藍旗	none	
+粗氣	native	
+精靈	native	
+精靈女	none	
+精靈族	none	
+精靈族女	none	
+精靈族男	none	
+精靈男	none	
+糊塗	native	
+糕點	done	糕仔
+糖	done	包糖
+糖果	done	糖仔
+糖葫蘆	done	糖仔攕
+糞	native	
+糞便	done	屎尿
+糯米丸子	none	
+糾結	native	
+糾結女	none	
+糾結男	none	
+約旦	native	
+紅	native	
+紅中	none	
+紅包	done	硩年錢
+紅圓	native	
+紅娘	done	媒人
+紅心	native	
+紅猩猩	none	
+紅玫瑰	none	
+紅綠燈	done	青紅燈
+紅色	native	
+紅葉	native	
+紅薯	none	
+紅蘋果	none	
+紅蘿蔔	done	紅菜頭
+紅豆	done	紅豆仔
+紅酒	native	
+紅頭髮	none	
+紅頭髮女	none	
+紅頭髮男	none	
+紅髮	none	
+紅髮女	none	
+紅髮男	none	
+紅鶴	native	
+紅鸛	none	
+納扎爾球	none	
+納扎爾護身符	none	
+納扎護身符	none	
+納米比亞	none	
+紐埃	none	
+紐約	native	
+紐西蘭	native	
+紗麗	none	
+紙鳶	done	風吹
+紙鷂	none	
+索引卡	none	
+索羅門羣島	none	
+索馬利亞	none	
+索馬里	none	
+紫	native	
+紫圓	none	
+紫心	none	
+紫色	done	茄仔色
+累了	none	
+細菌	native	
+紳士	native	
+結	native	
+結他	none	
+結婚	done	成親
+結婚戒指	none	
+絡腮鬍	rejected	mis
+絡腮鬍女	none	
+絡腮鬍男	none	
+給錢	none	
+綠	native	
+綠圓	none	
+綠帽	none	
+綠心	none	
+綠色	native	
+綠茶	native	
+綠菜	none	
+綠藻	none	
+維德角	none	
+網	native	
+網球	native	
+綵帶	none	
+綵旗	none	
+綵球	none	
+綵蛋	none	
+綿羊	native	
+緊急	native	
+線	native	
+線圈本	none	
+線團	none	
+線蟲	none	
+線軸	done	車線絪
+線輪	none	
+緬甸	native	
+縫衣針	none	
+繁星	none	
+繡珍光盤	none	
+繡珍光碟	none	
+繩結	none	
+繪畫	done	畫圖
+纏頭	native	
+纏頭女	none	
+纏頭男	none	
+纜車	done	流籠
+缺月	none	
+罐	done	罐仔
+罐頭	native	
+羅馬尼亞	none	
+羊	done	羊仔
+羊皮紙	none	
+羊肉	native	
+羊角麪包	none	
+羊駝	done	羊駱駝
+美人魚	none	
+美元	native	
+美刀	none	
+美利堅	native	
+美味	done	好食
+美國	native	
+美圓	none	
+美女	native	
+美屬維京羣島	none	
+美屬維爾京羣島	none	
+美屬薩摩亞	none	
+美式九球	none	
+美式足球	none	
+美洲	done	中南美洲
+美甲	none	
+美金	native	
+美鈔	native	
+羞	native	
+羞澀	done	驚見笑
+羞羞	native	
+羣島	none	
+羣架	none	
+義大利	native	
+義大利麪	none	
+羽	native	
+羽毛	done	鳥毛
+羽毛球	native	
+羽毛球拍	none	
+羽翼	native	
+翅	native	
+翅膀	rejected	new
+習題	done	宿題
+翼	native	
+老	native	
+老人	done	老大人
+老倌	none	
+老太	native	
+老女人	done	老查某
+老奶	none	
+老媽	native	
+老師	native	
+老師女	none	
+老師男	none	
+老撾	none	
+老母	native	
+老火車	none	
+老爸	native	
+老男人	none	
+老竇	none	
+老花鏡	native	
+老虎	rejected	mis
+老虎機	none	
+老豆	none	
+老遊戲	none	
+老頭	done	老歲仔
+老鷹	done	鴟鴞
+老鼠	done	鳥鼠
+考拉	none	
+耳	native	
+耳仔	native	
+耳放	none	
+耳朵	done	耳空
+耳機	native	
+耳聾	done	臭耳聾
+耳聾女	none	
+耳聾男	none	
+耶	native	
+耿西	none	
+聊天	done	話仙
+聊天氣泡	none	
+聖佑達修斯	none	
+聖克里斯多福及尼維斯	none	
+聖基茨和尼維斯	none	
+聖多美和普林西比	none	
+聖多美普林西比	none	
+聖嬰	native	
+聖尤斯特歇斯	none	
+聖巴泰勒米	none	
+聖巴瑟米	none	
+聖文森及格瑞那丁	none	
+聖文森特和格林納丁斯	none	
+聖皮埃爾和密克隆	none	
+聖皮耶與密克隆	none	
+聖盧西亞	none	
+聖誕奶奶	none	
+聖誕島	none	
+聖誕樹	native	
+聖誕老人	native	
+聖誕老奶奶	none	
+聖誕老爺爺	none	
+聖赫倫那	none	
+聖赫勒拿	none	
+聖露西亞	none	
+聖馬利諾	none	
+聖馬力諾	none	
+聘禮	done	聘金
+聚會	native	
+聯合國	native	
+聯結	none	
+聰明	done	精光
+職員	native	
+職員女	none	
+職員男	none	
+聽不下去	none	
+聽不懂	rejected	mis
+聽不見	none	
+聽不見女	none	
+聽不見男	none	
+聽唔到	none	
+聽診器	done	聽筒
+聽音樂	none	
+聾	done	臭耳聾
+聾啞	none	
+聾啞人	none	
+聾啞人女	none	
+聾啞人男	none	
+聾啞女	none	
+聾啞男	none	
+聾女	none	
+聾子	done	臭耳聾
+聾子女	none	
+聾子男	none	
+聾男	none	
+肉捲	none	
+肋排	none	
+肌	native	
+肌肉	done	筋肉
+肏	native	
+肏你媽	none	
+肥皂	done	雪文
+肥豬	native	
+肩並肩	none	
+肯亞	none	
+肯尼亞	none	
+肺	done	肺癆
+背包	native	
+背心	native	
+胡扯	done	臭彈
+胡蘿蔔	done	紅菜頭
+胡說	done	烏白講
+胸片	none	
+胸透	none	
+胸針	none	nodict
+能見度低	none	
+脛	native	
+脣	done	喙脣
+脣印	none	
+脣彩	none	
+脣膏	done	胭脂
+脫扣	none	
+脫氧核糖核酸	none	
+脷	none	
+腦	native	
+腦子	none	
+腳	done	跤
+腳印	done	跤印
+腳底	done	跤底
+腳掌	done	跤蹄
+腳步	done	跤步
+腿	done	跤
+膏布	none	
+膠卷	none	
+膠布	done	黏布
+膠片	none	
+臉紅	done	面紅
+臍橙	none	
+自來水	done	水道水
+自動輪椅	none	
+自拍	none	
+自然風光	none	
+自由女神	none	
+自由泳	none	
+自由泳女	none	
+自由泳男	none	
+自行車	done	跤踏車
+臭鼬	none	nodict
+致命	native	
+致敬	native	
+臺式機	none	
+臺曆	none	
+臺灣	native	
+舉起拳頭	none	
+舉重	done	夯石碾
+舉重女	none	
+舉重男	none	
+舉鐵	none	
+舉鐵女	none	
+舉鐵男	none	
+舊屋	none	
+舊房子	none	
+舌	native	
+舌頭	done	喙
+舒服	done	爽神
+舞動之心	none	
+舞女	native	
+舞娘	none	
+舞廳	native	
+舞男	native	
+舞蹈	native	
+船塢	done	船澳
+船帆	native	
+船長	done	舵公
+船長女	none	
+船長男	none	
+艦長	none	
+艦長女	none	
+艦長男	none	
+色士風	none	
+色子	done	十八骰仔
+色拉	none	
+芒果	done	檨仔
+芙蓉	done	木芙蓉
+芝士火鍋	none	
+芬蘭	native	
+芭蕾	native	
+芭蕾舞	native	
+芭蕾舞鞋	none	
+芭蕾鞋	none	
+花園	native	
+花園房	none	
+花束	done	生花球
+花椰菜	done	花仔菜
+花瓶	done	花矸
+花生	done	塗豆
+花菜	native	
+苗	native	
+英國	native	
+英屬印度洋領地	none	
+英屬維京羣島	none	
+英屬維爾京羣島	none	
+英文鍵盤	none	
+英格蘭	native	
+英聯邦	none	
+英鎊	native	
+英雄	native	
+英雄女	none	
+英雄男	none	
+茄	native	
+茄子	done	紅茄
+茅利塔尼亞	none	
+茅屋	done	草厝仔
+茅房	done	屎礐仔
+茅舍	none	
+茅草屋	none	
+茅草房	none	
+茈花	none	
+茫然	native	
+茶	native	
+茶壺	done	茶鈷
+草	done	草仔
+草地曲棍球	none	
+草屋	done	草厝仔
+草帽	native	
+草舍	none	
+草莓	done	莓仔
+草藥	done	青草藥
+荒漠	done	荒埔
+荷包蛋	done	卵包
+荷屬沙巴	none	
+荷屬聖馬丁	none	
+荷屬阿魯巴	none	
+荷蘭	native	
+莫三比克	none	
+莫桑比克	none	
+菊	native	
+菊花	native	
+菌	native	
+菌類	none	
+菜刀	native	
+菜籃	native	
+菜花	native	
+菜青蟲	none	
+華夫	none	
+華夫餅	none	
+菱形	done	麻芳斜
+菲律賓	native	
+菸	native	
+萊索托	none	
+萌	done	古錐
+萬歲	native	
+萬聖節	none	
+萬那杜	none	
+落石	none	
+落葉	native	
+落雪	native	
+葉門	native	
+葛摩	none	
+葡國	none	
+葡萄	native	
+葡萄牙	native	
+葡萄酒	native	
+葡萄酒杯	none	
+葬禮	rejected	mis
+蒙古	native	
+蒙古國	none	
+蒙哲臘	none	
+蒙特內哥羅	none	
+蒙特塞拉特	none	
+蒜	native	
+蒲隆地	none	
+蒸桑拿	none	
+蒸桑拿女	none	
+蒸桑拿男	none	
+蒸汽機車	none	
+蒸汽船	none	
+蒸餾瓶	none	
+蒼蠅	done	胡蠅
+蓋亞那	none	
+蓋飯	none	
+蓮	native	
+蓮花	done	水蓮花
+蔬菜沙拉	none	
+蔬菜球	none	
+蔬菜色拉	none	
+蕃茄	done	柑仔蜜
+蕃茄醬	none	
+蕪菁	native	
+薄餅	native	
+薑	native	
+薔薇	done	綢春
+薩克	none	
+薩克斯	none	
+薩克斯風	none	
+薩巴	none	
+薩摩亞	none	
+薩爾瓦多	none	
+薯仔	none	
+薯條	rejected	mis
+藍	native	
+藍圓	none	
+藍心	none	
+藍眼睛	none	
+藍色	done	紺色
+藍色小菱形	none	
+藍莓	native	
+藍菱	none	
+藍藻	none	
+藝人	native	
+藝人女	none	
+藝人男	none	
+藝術家	native	
+藝術家女	none	
+藝術家男	none	
+藥	done	藥仔
+藥丸	done	藥圓
+藻	native	
+蘇丹	none	
+蘇利南	none	nodict
+蘇格蘭	native	
+蘇蝦	none	
+蘇里南	none	
+蘋果	done	平果
+蘑菇	native	
+蘿蔔	native	
+虎	native	
+虎年	none	
+虎頭	native	
+虎鯨	native	
+處女座	none	
+虛僞	none	
+虛化	none	
+號	native	
+虹	native	
+虺	native	
+蚊	done	蠓仔
+蚊子	done	蠓仔
+蚱蜢	done	草蜢
+蚵仔	done	蚵仔煎
+蛇	native	
+蛇夫座	none	
+蛇年	none	
+蛇杖	none	
+蛇頭	native	
+蛋	done	卵
+蛋奶凍	none	
+蛋治	none	
+蛋糕	done	雞卵糕
+蛋餅	none	nodict
+蛐蛐	done	杜猴
+蛔	native	
+蛔蟲	native	
+蛙	native	
+蛛	native	
+蛛網	none	
+蛤蟆	rejected	mis
+蛸	native	
+蜂	native	
+蜂蜜	native	
+蜇	native	
+蜘蛛	native	
+蜘蛛網	native	
+蜙蝑	none	
+蜜	done	蜜月
+蜜瓜	none	
+蜜蜂	native	
+蜥	native	
+蜥蜴	done	四跤杜定
+蝙蝠	done	夜婆
+蝠	native	
+蝦	done	蝦仔
+蝦捲	done	蝦繭
+蝦米	native	
+蝦蟆	done	水雞
+蝴蝶	done	尾蝶仔
+蝴蝶結	none	
+蝴蝶脆餅	none	
+蝴蝶餅	none	
+蝶	native	
+蝸	native	
+蝸牛	done	露螺
+螃蟹	done	蟳仔
+融化	rejected	new
+螞蚱	done	草蜢
+螞蟻	done	狗蟻
+螺	done	螺仔
+螺旋槳飛機	none	
+螺絲刀	done	螺絲絞
+螺號	done	螺哨角
+螽斯	native	
+蟈蟈	none	
+蟋蟀	done	杜猴
+蟑螂	done	虼蚻
+蟹	native	
+蟻	native	
+蠅	native	
+蠍	native	
+蠍子	done	蠍仔
+蠔	native	
+蠕	native	
+蠕蟲	none	
+蠟燭	done	蠟條
+蠟筆	done	畫圖筆
+蠢	native	
+蠢材	rejected	mis
+血	done	捐血
+血液	native	
+血滴	none	
+行	native	
+行人	native	
+行人女	none	
+行人止歩	none	
+行人男	none	
+行啊	none	
+行李	native	
+行李箱	native	
+行走	done	行路
+行走女	none	
+行走男	none	
+衛士	none	
+衛士女	none	
+衛士男	none	
+衛星	native	
+衛生紙	done	綿仔紙
+衛生間	none	
+衛門	none	
+衛門女	none	
+衛門男	none	
+衝浪	done	衝湧
+衝浪女	none	
+衝浪男	none	
+衣索比亞	none	
+袋棍球	none	
+袋鼠	native	
+被騙	done	佳哉
+裁判	native	
+裇	none	
+裙	native	
+裙子	none	
+裹頭	none	
+裹頭女	none	
+裹頭男	none	
+複選框	none	
+複雜	native	
+褲	done	拍鐵仔褲
+褲子	none	
+褲頭	native	
+襪	done	襪仔
+襪子	done	襪仔
+襯衣	none	
+襯衫	rejected	amb
+西服	native	
+西服女	none	
+西服男	none	
+西班牙	native	
+西瓜	native	
+西紅柿	done	柑仔蜜
+西裝	native	
+西裝女	none	
+西裝男	none	
+西部	native	
+西部牛仔	none	
+要哭了	none	
+要得	none	
+見鬼	native	
+親	native	
+親一個	none	
+親吻	done	相唚
+親嘴	done	相唚
+親愛	native	
+親親	native	
+觀賞魚	none	
+解鎖	none	
+觸電	done	電著
+言和	done	講和
+計時	native	
+計時器	native	
+計程車	native	
+計算機	native	
+討厭	native	
+託運	none	
+許可證	native	
+註冊商標	none	
+詐騙	native	
+試劑	native	
+試管	native	
+詭計	native	
+話筒	native	
+認不得	none	
+認不得女	none	
+認不得男	none	
+認真	done	頂真
+誒	native	
+誕生	done	出世
+誘餌	native	
+語言	native	
+誤	native	
+說不出	none	
+說話	native	
+說謊	done	講白賊
+課堂	done	教室
+課堂女	none	
+課堂男	none	
+課室	native	
+課室女	none	
+課室男	none	
+課本	native	
+調亮	none	
+調低	native	
+調暗	none	
+調皮	rejected	amb
+調羹	done	湯匙
+調色	native	
+調色板	none	
+調色盤	none	
+調高	native	
+請	native	
+請女	none	
+請男	none	
+諮詢	native	
+諾福克島	none	
+諾魯	none	
+講大話	native	
+講話	native	
+謝謝	done	多謝
+謝頂	none	
+謝頂女	none	
+謝頂男	none	
+證件	native	
+識別卡	none	
+譜曲	native	
+警告	native	
+警察	done	管區的
+警察女	none	
+警察男	none	
+警示牌	none	
+警車	native	
+護士	done	看護婦
+護士女	none	
+護士服	none	
+護士男	none	
+護目鏡	native	
+讀書	done	讀冊
+讀書人	done	讀冊人
+讓人失望	none	
+讚	native	
+豆	native	
+豆莢	native	
+豌	native	
+豌豆	done	荷蘭豆
+豎中指	rejected	mis
+豎琴	rejected	new
+豐收	native	
+豕	native	
+象	native	
+象牙海岸	none	
+豪豬	native	
+豬	done	跤
+豬年	none	
+豬排	native	
+豬肉	native	
+豬頭	native	
+豬頭三	none	
+豬鼻	none	
+豬鼻子	none	
+豸	native	
+豹	native	
+豹子	none	
+貂	native	
+貍	native	
+貓	done	貓仔
+貓咪	done	貓仔
+貓年	none	
+貓熊	none	
+貓肉	none	
+貓頭	none	
+貓頭鷹	done	貓頭鳥
+貝	native	
+貝南	none	
+貝寧	none	
+貝殼	done	螺仔殼
+貝里斯	none	
+貝類	native	
+財迷	none	
+貨	native	
+貨卡	none	
+貨幣	native	
+貨車	native	
+貨運	native	
+貴賓犬	none	
+貴賓狗	native	
+賀禮	native	
+資訊	native	
+資金	native	
+賓館	native	
+賣萌	none	
+賣藝	done	王祿仔
+賣藝女	none	
+賣藝男	none	
+賤人	native	
+賬本	done	數簿
+賬簿	native	
+賭博	done	跋筊
+賭博機	none	
+賭場	done	筊場
+賭錢	native	
+賭馬	none	
+賴比瑞亞	none	
+賴索托	none	
+購物	done	採購
+購物袋	none	
+購物車	none	
+賽普勒斯	none	
+賽艇	none	
+賽艇女	none	
+賽艇男	none	
+賽車	native	
+賽車比賽	none	
+賽馬	native	
+贊比亞	none	
+赤	native	
+赤心	native	
+赤道幾內亞	none	
+赭圓	none	
+赭心	none	
+走	native	
+走女	none	
+走男	none	
+起始符	none	
+起子	done	螺絲絞
+起泡酒	none	
+起火	done	著火
+起霧	done	罩雺
+起飛	native	
+超人	native	
+超人女	none	
+超人男	none	
+越南	native	
+足	native	
+足印	none	
+足球	done	跤球
+足跡	done	跤印
+跆拳道	native	
+跌	native	
+跑	native	
+跑女	none	
+跑男	none	
+跑男女	none	
+跑男男	none	
+跑車	native	
+跑馬	done	走馬
+跛	native	
+跛女	none	
+跛男	none	
+跨性別	none	
+跪	native	
+跪下	none	
+跪下女	none	
+跪下男	none	
+跪女	none	
+跪拜	native	
+跪拜女	none	
+跪拜男	none	
+跪求	none	
+跪男	none	
+路口	native	
+路障	native	
+跳傘	native	
+跳舞	native	
+踏板車	none	
+踩	native	
+蹙眉	done	結目頭
+蹙眉女	none	
+蹙眉男	none	
+蹤跡	done	跤跡
+蹦迪	none	
+身份證	native	
+身分證	native	
+身孕	native	
+身孕女	none	
+身孕男	none	
+身體乳	none	
+車	native	
+車來了	none	
+車厘子	none	
+車站	done	驛頭
+車箱	native	
+車胎	done	奶胎
+車輪	done	輪仔
+車頭	native	
+軋路機	none	
+軌跡球	none	
+軌道車	none	
+軟盤	none	
+軟碟	none	
+軟飲	none	
+輕軌	done	輕鐵
+輕點	none	
+輪	done	輪仔
+輪椅	native	
+輪渡	none	
+輪滑	none	
+輪胎	done	奶胎
+輪船	done	火輪船
+輻射	native	
+轉上	none	
+轉下	none	
+轎車	done	烏頭仔車
+辛巴威	none	
+辣	done	薟
+辣椒	done	番仔薑
+辦公樓	none	
+農戶	native	
+農戶女	none	
+農戶男	none	
+農民	done	作田人
+農民女	none	
+農民工	none	
+農民工女	none	
+農民工男	none	
+農民男	none	
+近視眼鏡	none	
+返回	done	轉去
+迦納	none	nodict
+迪廳	none	
+迴力鏢	none	
+迴旋鏢	none	
+迷你光盤	none	
+迷你光碟	none	
+迷糊	rejected	mis
+迷茫	none	
+逆戟鯨	none	
+逗你玩	none	
+這	native	
+這裏	none	
+這邊	none	
+這邊女	none	
+這邊男	none	
+通宵	done	透暝
+通心粉	done	空心麵
+通話中	none	
+通過	native	
+連接	native	
+連結	native	
+連衣裙	none	nodict
+連體衣	none	
+進城務工人員	none	
+進城務工人員女	none	
+進城務工人員男	none	
+遊戲	native	
+遊戲手柄	none	
+遊戲機	none	
+遊戲牌	none	
+遊樂場	native	
+運動場	done	運動埕
+運動帽	none	
+運動背心	none	
+運動鞋	none	
+運貨	done	運送
+過山車	none	
+道教	native	
+道觀	none	
+道路施工	none	
+達瑪爾	none	
+選舉	native	
+遺傳物質	none	
+邊檢	none	
+邊防	native	
+邪惡	native	
+邱比特	none	nodict
+郊區	native	
+郵件	native	
+郵便所	none	
+郵局	done	郵便局
+郵政局	native	
+郵筒	done	批桶
+郵箱	none	
+郵號	none	
+郵輪	none	
+都市	native	
+都行	none	
+鄙視	rejected	mis
+酒店	native	
+酒杯	done	酒甌
+酒盞	native	
+酢漿草	none	
+酷	native	
+酷炫	none	
+酷炫狂跩	none	
+醒目	native	
+醫學	native	
+醫生	done	查埔人
+醫生女	none	
+醫生男	none	
+醫療	native	
+醫神權杖	none	
+醫者	none	
+醫者女	none	
+醫者男	none	
+醫院	done	醫生館
+重做	native	
+野營	rejected	mis
+野牛	native	
+野狗	native	
+野狼	native	
+野豬	done	山豬
+野馬	native	
+金牌	native	
+金牛座	native	
+金鑰	none	
+金髮	none	
+金髮女	none	
+金髮男	none	
+金龜子	done	金龜
+針	native	
+針線	native	
+釣魚	native	
+釵	native	
+鈴	done	警鈴
+鉛筆	native	
+鉤	native	
+銀河	done	天河
+銀牌	native	
+銀行	native	
+銀行卡	none	
+銅牌	native	
+銼冰	none	
+鋤	native	
+鋤頭	done	掘仔
+鋸	native	
+鋸子	done	鋸仔
+鋼琴	done	西洋琴
+鋼筆	done	萬年筆
+鋼鏰	none	
+錄像	none	
+錄像機	none	
+錄影帶	native	
+錄影機	native	
+錄音帶	native	
+錢	native	
+錢丟了	none	
+錢包	done	荷包
+錢包丟了	none	
+錢夾	none	
+錢幣	done	銅仙
+錢袋	done	皮包仔
+錢飛了	none	
+錨	done	碇索
+錫克教	none	
+錯	native	
+錯誤	native	
+錶	done	夜光錶
+鍋貼	native	
+鍵板	none	
+鍵盤	native	
+鎖	done	鎖頭
+鎖匙	native	
+鎚	native	
+鎚子	none	
+鎬	native	
+鏈接	none	
+鏈條	done	鍊仔
+鏍絲	none	
+鏟	native	
+鏟子	rejected	new
+鏡	native	
+鏡子	none	
+鐵塔	native	
+鐵索	none	
+鐵路	done	鐵枝路
+鐵軌	done	鐵枝
+鐵道	native	
+鐵道車	none	
+鐵鎚	native	
+鐵鏈	native	
+鑰匙	rejected	mis
+鑽戒	done	璇石手指
+鑽石	done	璇仔
+長度	native	
+長明燈	done	長壽燈
+長曲棍球	none	
+長棍麪包	none	
+長筒靴	done	長桶靴
+長者	done	序大
+長號	done	伸勼喇叭
+長褲	native	
+長貨車	none	
+長頸鹿	done	長頷鹿
+長鼓	none	
+門	native	
+門松	none	
+門票	native	
+門衛	none	
+門衛女	none	
+門衛男	none	
+閃亮	none	
+閃亮之心	none	
+閃光燈	native	
+閃爍	done	爁光
+閃閃發光	none	
+閃電	done	爍爁
+閉口	native	
+閉嘴	done	恬去
+閉目養神	none	
+開始錄像	none	
+開始錄音	none	
+開心	done	歡喜
+開曼	none	
+開曼羣島	none	
+開玩笑	done	講笑
+開車	done	駛車
+開鎖	native	
+開飯	none	
+間諜	native	
+間諜女	none	
+間諜男	none	
+閱讀	native	
+關島	native	
+關東煮	none	
+關機	native	
+防疫	native	
+防護鏡	none	
+阿公	native	
+阿塞拜彊	none	
+阿婆	native	
+阿富汗	none	
+阿拉丁燈神	none	
+阿拉丁燈神女	none	
+阿拉丁燈神男	none	
+阿拉伯	none	
+阿拉伯女人	none	
+阿曼	none	
+阿根廷	none	
+阿根廷茶	none	
+阿森松	none	
+阿爺	none	
+阿爾及利亞	native	
+阿爾巴尼亞	none	
+阿聯	none	
+阿聯酋	none	
+降低	native	
+降落	native	
+降落傘	native	
+陣列	none	
+陣雨	done	西北雨
+除	native	
+陰	native	
+陰天	done	烏陰天
+陰暗	native	
+陰暗面	none	
+陰謀	native	
+陰陽	native	
+陷阱	done	陷坑
+陽傘	done	花仔傘
+陽謀	none	
+隨便	native	
+隨機播放	none	
+隱祕	none	
+隱身	rejected	mis
+雄獅	native	
+雕像	native	
+雙人	native	
+雙子座	none	
+雙峯駱駝	none	
+雙板	none	
+雙板滑雪	none	
+雙歎號	none	
+雙目	none	
+雙眼	none	
+雙肩包	none	
+雙魚座	none	
+雛雞	done	雞仔囝
+雜技	rejected	mis
+雜技女	none	
+雜技男	none	
+雜種	native	
+雜耍	rejected	mis
+雞	done	雞仔
+雞尾酒	none	
+雞年	none	
+雞翅	none	
+雞翼	native	
+雞肉	native	
+雞腿	native	
+雞蛋	done	雞卵
+雞蛋餅	none	
+雞頭	native	
+難	native	
+難受	done	艱苦
+難喫	none	
+難想	none	
+難過	done	艱苦
+難題	native	
+雨	done	落雨
+雨傘	native	
+雪人	native	
+雪山	native	
+雪嶺	none	
+雪怪	none	
+雪松	none	
+雪橇	done	雪車
+雪糕	done	霜糕
+雪花	native	
+雪花片	none	
+雪靴	none	
+雪頂	none	
+雲	native	
+雲霄飛車	done	雲霄車
+零	native	
+零點	rejected	fw
+雷	done	雷公
+雷達	native	
+雷陣雨	done	西北雨
+雷雨	done	西北雨
+電	native	
+電力火車	none	
+電動火車	none	
+電動輪椅	native	
+電台	native	
+電單車	none	
+電塔	none	
+電子郵件	done	電子批
+電影	done	影戲
+電影院	done	戲園
+電摩托	none	
+電梯	done	流籠
+電池	native	
+電燈	done	電火
+電燈泡	done	電球仔
+電腦	native	
+電腦包	none	
+電臺	rejected	mis
+電視	native	
+電視塔	none	
+電視機	native	
+電話	native	
+電話亭	none	
+電話機	native	
+電話筒	none	
+電話線	none	
+電車	native	
+電郵	none	
+震撼	native	
+震驚	done	驚惶
+霜淇淋	native	
+霧	done	雺霧
+霧霾	none	
+露宿	done	睏天路
+露營	native	
+霸王龍	none	
+霾	native	
+靈魂	native	
+青	native	
+青圓	none	
+青心	native	
+青椒	done	青薟椒
+青檸	none	
+青檸檬	none	
+青色	native	
+青菜	done	菜蔬
+青蘋果	rejected	mis
+青蛙	done	水雞
+青蟲	done	烏鴨蟲
+靚仔	none	
+靚女	none	
+靚瞎	none	
+靜坐	done	坐禪
+靜坐女	none	
+靜坐男	none	
+靜音	native	
+非常感謝	none	
+非洲	native	
+非飲用水	none	
+靠	native	
+靠椅	none	
+面具	done	小鬼仔殼
+靴	native	
+靴子	none	
+鞠躬	native	
+鞠躬女	none	
+鞠躬男	none	
+鞭炮	done	炮仔
+韓國	native	
+音樂	native	
+音符	native	
+音箱	none	
+音響	native	
+響指	none	
+響鈴	done	鈃仔
+頂	native	
+頑皮	native	
+頭名	native	
+頭大	native	
+頭大女	none	
+頭大男	none	
+頭巾	native	
+頭巾女	none	
+頭巾男	none	
+頭疼	native	
+頭疼女	none	
+頭疼男	none	
+頭盔	native	
+頭骨	done	頭殼骨
+額	native	
+顛倒	native	
+顯微鏡	done	譀鏡
+風	native	
+風信子	native	
+風景	done	景色
+風景區	native	
+風箏	done	風吹
+風衣	native	
+風鈴	done	鐵馬
+風颱	native	
+颱風	done	中度風颱
+飄舞	done	颺颺飛
+飄落	native	
+飛吻	none	
+飛彈	native	
+飛機	done	飛行機
+飛盤	native	
+飛碟	native	
+飛鏢	none	
+飛鳥	native	
+食指	done	二指
+食鹽	native	
+飯店	done	餐廳
+飯碗	native	
+飯糰	done	飯丸
+飲品	native	
+飲料	done	涼水
+飲杯	none	
+飲物	none	
+飲用水	native	
+餃	native	
+餅	native	
+餅乾	native	
+養神	native	
+養魚	none	
+餌	native	
+餐盤	none	
+餐鈴	none	
+餓了	none	
+餡餅	native	
+饞	native	
+饢	none	
+香檳	native	
+香波	none	
+香港	native	
+香瓜	done	芳瓜
+香菇	done	冬菇
+香蕉	done	弓蕉
+香鍋	none	
+馬	done	馬仔
+馬丁尼克	none	
+馬來西亞	native	
+馬其頓	none	
+馬利	native	
+馬年	native	
+馬恩島	none	
+馬戲	native	
+馬戲團	native	
+馬拉卡斯	none	
+馬拉烕	none	
+馬拉維	none	
+馬提尼克	none	
+馬桶	done	屎桶
+馬爾他	none	
+馬爾代夫	none	
+馬爾地夫	none	
+馬約特	none	
+馬紹爾羣島	none	
+馬肉	native	
+馬蜂	done	虎頭蜂
+馬術	native	
+馬達加斯加	none	
+馬里	none	
+馬鈴薯	done	番仔番薯
+馬頭	native	
+馬𤠑	skip	非漢字或罕用字
+駐車	none	
+駙馬	native	
+駝鹿	none	
+駱駝	native	
+騎單車	none	
+騎單車女	none	
+騎單車男	none	
+騎自行車	none	
+騎自行車女	none	
+騎自行車男	none	
+騎行	none	
+騎行女	none	
+騎行男	none	
+騎車	native	
+騎車女	none	
+騎車男	none	
+騎馬	native	
+騙人	native	
+騙你的	none	
+騙子	done	佬仔
+騙錢	none	
+驚	native	
+驚喜	native	
+驚悚	none	
+驚歎號	none	
+驚艷	none	
+驚訝	done	驚疑
+驛	native	
+驢	native	
+骨	native	
+骨灰	done	骨頭烌
+骨灰瓶	none	
+骨頭	native	
+骰子	done	十八骰仔
+骷髏	done	骷髏骨
+骷髏頭	none	
+體操	native	
+體操女	none	
+體操男	none	
+體溫計	done	磅針
+體育場	native	
+體育館	native	
+高中	native	
+高壓	native	
+高壓電	native	
+高帽	none	
+高度	native	
+高溫	native	
+高燒	done	重熱
+高爾夫	done	山球
+高爾夫女	none	
+高爾夫球	done	𣁳仔球
+高爾夫球女	none	
+高爾夫球男	none	
+高爾夫男	none	
+高腳杯	none	
+高興	done	歡喜
+高跟鞋	done	懸踏仔
+高速	native	
+高速公路	native	
+高速路	none	
+高鐵	native	
+高音量	none	
+髮卡	none	
+髮釵	none	
+髯	native	
+髯女	none	
+髯男	none	
+鬆餅	rejected	mis
+鬍	native	
+鬍女	none	
+鬍子	done	喙鬚
+鬍子女	none	
+鬍子男	none	
+鬍男	none	
+鬍鬚	done	喙鬚
+鬍鬚女	none	
+鬍鬚男	none	
+鬚	native	
+鬚女	none	
+鬚男	none	
+鬥	native	
+鬥毆	rejected	mis
+鬧鈴	none	
+鬧鐘	done	亂鐘仔
+鬱悶	native	
+鬱金香	native	
+鬼	done	鬼仔
+鬼怪	done	魔神仔
+鬼火	native	
+鬼臉	done	小鬼仔面
+鬼話	native	
+鬼話連篇	done	講鬼話
+鬼魂	done	亡魂
+魂	native	
+魂魄	native	
+魔杖	none	
+魔棒	none	
+魔法	native	
+魔法女	none	
+魔法師	none	
+魔法師女	none	
+魔法師男	none	
+魔法棒	none	
+魔法男	none	
+魔術帽	none	
+魔頭	none	
+魔頭女	none	
+魔頭男	none	
+魚板	none	
+魚類	native	
+魚餅	none	
+鮨	none	
+鯉魚旗	none	
+鯊	native	
+鯊魚	done	大鯊
+鯨	native	
+鯨魚	done	海翁
+鯨魚噴水	none	
+鯨魚座	none	
+鰂	native	
+鰌魚	none	
+鰞鰂	none	
+鰞鱡	none	
+鱡	native	
+鱷	native	
+鱷魚	done	覓仔
+鳥巢	native	
+鳥羽	native	
+鳥蛋	none	
+鳥類	native	
+鳩鴿	none	
+鳳凰	native	
+鳳梨	done	王梨
+鳶尾花	rejected	mis
+鴞	done	暗光鳥
+鴨	done	鴨仔
+鴨子	done	鴨咪仔
+鴨舌帽	done	拍鳥帽
+鴿	native	
+鴿子	done	粉鳥
+鵝	done	鵝卵石
+鷄蛋	none	
+鷹	native	
+鷹嘴豆餅	none	
+鸚鵡	done	鸚哥
+鹽	native	
+鹿	done	鹿仔
+麋	native	
+麋鹿	native	
+麒麟	native	
+麥	native	
+麥克風	none	
+麪	native	
+麪包	none	
+麪包圈	none	
+麪包車	none	
+麪條	none	
+麮𪌽	skip	非漢字或罕用字
+麻將	done	拍麻雀
+麻煩	native	
+麻煩女	none	
+麻煩男	none	
+麻雀	done	厝角鳥仔
+黃	native	
+黃包車	done	手車仔
+黃圓	none	
+黃心	none	
+黃昏	done	暗頭仔
+黃油	rejected	mis
+黃瓜	done	刺瓜仔
+黃絲帶	native	
+黃色	native	
+黃色小菱形	none	
+黃菱	none	
+黃葉	none	
+黃蜂	done	虎頭蜂
+黃鼠狼	rejected	mis
+黎巴嫩	none	
+黑	done	烏
+黑中有白	none	
+黑圓	none	
+黑子	native	
+黑山	none	
+黑心	done	烏心肝
+黑方	none	
+黑旗	none	
+黑桃	none	
+黑珠	none	
+黑色	done	烏色
+黑貓	done	烏貓
+黑鳥	none	
+點火	done	燃火
+點煙	none	
+點着	none	
+點菸	none	
+點頭	rejected	mis
+鼅鼄	none	
+鼓	done	鼓吹
+鼓掌	done	拍噗仔
+鼓點	none	
+鼠	done	鳥鼠
+鼠年	none	
+鼠標	none	
+鼠頭	none	
+鼬	native	
+鼻	done	鼻仔
+鼻子	done	鼻仔
+齒	native	
+齒輪	done	狗齒仔
+龍	native	
+龍年	native	
+龍捲風	done	捲螺仔風
+龍蝦	native	
+龍頭	done	水道頭
+龜	native	
+𠏉	skip	非漢字或罕用字
+𨋢	skip	非漢字或罕用字
+𫙠	skip	非漢字或罕用字

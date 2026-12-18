@@ -128,6 +128,7 @@ rime-phah-taibun/
 │   │                               #   讀文章官方讀音 TL→漢 回歸（exact-match 基準）：bun scripts/thak/article-r2h.mjs
 │   │                               #   漢→羅分詞評測（教典例句金標：詞段 F1＋預設讀音）：bun scripts/thak/segment-eval.mjs
 │   ├── build_tts_model.py         # 轉換頁語音：MMS-TTS nan ONNX（釘 revision＋sha256）→ 細版 int8／原版 fp16 權重 → 切塊 ≤20 MiB → docs/tts/（uv run --with onnx --with 'numpy<2.4'）
+│   ├── build_rime_emoji_review.py # rime-emoji 4,669 个華語詞逐鍵審查 → scripts/rime_emoji_review.tsv（done/native/none/rejected/skip）；靠本機 data/naer_ctw_cache.json＋教典 CSV 產生（開發用，毋是 CI），tests/test_taigi_emoji.py 驗逐鍵有狀態
 │   └── install_linux.sh / install_macos.sh
 │
 ├── data/                          # 原始資料（gitignore，不下載不進 repo）

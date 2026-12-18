@@ -87,3 +87,35 @@ def test_taigitv_words_come_from_the_shared_snapshot():
     """emoji 驗證佮主字典用仝一份快照；快照有的詞就是揣會著。"""
     words = taigi.taigitv_words()
     assert {"矽砂", "超音波"} <= words
+
+
+def _review_rows():
+    review = ROOT / "scripts" / "rime_emoji_review.tsv"
+    rows = {}
+    for line in review.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            key, status, *note = line.split("\t")
+            rows[key] = (status, "\t".join(note))
+    return rows
+
+
+def test_every_rime_emoji_word_has_a_reviewed_status():
+    """rime-emoji 每个華語詞愛有審查狀態，免得「台語版完成」干焦是嘴講。"""
+    review = _review_rows()
+    upstream = taigi.upstream_keys()
+    assert upstream == set(review), (sorted(upstream - set(review))[:10], sorted(set(review) - upstream)[:10])
+    assert {status for status, _ in review.values()} <= {"done", "native", "none", "rejected", "skip"}
+
+
+def test_review_done_examples_really_are_in_the_review_table():
+    """done 的例詞愛真的佇審核表；native 的詞愛是主字典拍會出來的詞。"""
+    review = _review_rows()
+    words = {w for w, _, _, _ in taigi.read_source()}
+    dic = taigi.dict_words()
+    for key, (status, note) in review.items():
+        if status == "done":
+            assert note in words, (key, note)
+        elif status == "native":
+            assert key in dic, key
+        elif status == "rejected":
+            assert note in {"fw", "amb", "new", "mis"}, (key, note)
