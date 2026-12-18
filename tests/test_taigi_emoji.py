@@ -60,3 +60,10 @@ def test_compound_words_carry_a_typing_so_the_real_engine_can_check_them():
     for line in text.splitlines():
         if "組合=" in line:
             assert "\t拍=" in line, line
+
+
+def test_stti_flag_rejects_a_word_missing_from_the_glossary(monkeypatch):
+    """備註寫「學科術語」就是頭一擺免查教育部辭典；若術語表無這个詞，build 愛報錯，毋是悄悄放過。"""
+    monkeypatch.setattr(taigi, "stti_words", lambda: {"顯微鏡"})
+    _, problems = taigi.build()
+    assert any("學科術語對譯表無這个詞" in p for p in problems)

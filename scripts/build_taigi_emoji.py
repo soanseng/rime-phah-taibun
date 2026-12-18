@@ -6,6 +6,8 @@ rime-emoji 的 emoji_word.txt 干焦識華語詞，台語詞（囡仔、厝、�
 - 來源是人工翻譯，毋是華台對照表機器對：機器對會出現「不要→毋挃」這類錯配。
 - 每个詞愛佇教育部《臺灣台語常用詞辭典》（ChhoeTaigi KauiokpooTaigiSutian）有詞目；
   辭典無收的，查國教院兩本華台對照典（只查證，內容毋收進 repo），備註寫「華台對照」；
+  學科術語（顯微鏡、電球、羅經……）查教育部《學科術語臺灣台語對譯》（CC BY 3.0 TW），備註寫「學科術語」，
+  有 data/stti_ttg 的時 build 會逐詞驗證有佇術語表；
   佮主字典（引擎 candidate 的漢字）有收；無就失敗，免予 emoji 掛佇無人拍得出的字頂。
 - rime-emoji 已經有的詞（西瓜、冰）略過，毋改伊的結果。
 
@@ -30,6 +32,7 @@ SOURCE = ROOT / "scripts" / "taigi_emoji.tsv"
 UPSTREAM = ROOT / "opencc" / "emoji_word.txt"
 OUTPUT = ROOT / "opencc" / "emoji_taigi.txt"
 MAIN_DICT = ROOT / "schema" / "phah_taibun.dict.yaml"
+STTI_ODS = ROOT / "data" / "stti_ttg" / "ttg_20241219.ods"
 MOE_CSV = ROOT / "data" / "ChhoeTaigiDatabase" / "ChhoeTaigiDatabase" / "ChhoeTaigi_KauiokpooTaigiSutian.csv"
 
 
@@ -40,6 +43,7 @@ SUFFIXES = {"家", "店", "場", "員", "師", "器"}
 def read_source() -> list[tuple[str, list[str], bool, list[str]]]:
     """(詞, emoji, 免查教育部詞目)。備註欄寫「常用詞組」的是辭典無獨立詞目的常用組合（食飯、好食）；
     寫「華台對照」的是教育部辭典無收、但盧廣誠《華台對照詞典》佮《新編華台語對照典》（國教院公開查詢）有的詞；
+    寫「學科術語」的是教育部辭典無收、但教育部《學科術語臺灣台語對譯》有的詞（build 另外驗）；
     寫「組合=甲+乙」的是辭典無獨立詞目、由兩个有收的部件組成的詞（咖啡店＝咖啡＋店），部件逐个驗；
     組合詞愛閣寫「拍=拍法」，tests/test_real_rime 用真引擎、用獨特記號替換 emoji，確認整个詞出現佇候選的時 emoji 有綴著
     （部件 emoji 無算，Emoji 干焦會比對單一 candidate 的全文）。"""
@@ -58,7 +62,7 @@ def read_source() -> list[tuple[str, list[str], bool, list[str]]]:
         if word in seen:
             raise SystemExit(f"重複的詞：{word}")
         seen.add(word)
-        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note, parts))
+        rows.append((word, emoji.split(), "常用詞組" in note or "華台對照" in note or "學科術語" in note, parts))
     return rows
 
 
@@ -78,6 +82,24 @@ def dict_words() -> set[str]:
     return words
 
 
+def stti_flagged() -> list[str]:
+    """備註寫「學科術語」的詞（要佇教育部學科術語對譯表揣會著）。"""
+    words = []
+    for line in SOURCE.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#") and "學科術語" in line.split("\t", 3)[-1]:
+            words.append(line.split("\t", 1)[0])
+    return words
+
+
+def stti_words() -> set[str] | None:
+    if not STTI_ODS.exists():
+        return None  # data/ 無進 repo；CI 無就跳過這層檢查
+    from parse_stti import parse_stti_ods
+
+    entries, _ = parse_stti_ods(STTI_ODS)
+    return {entry.han for entry in entries}
+
+
 def moe_words() -> set[str] | None:
     if not MOE_CSV.exists():
         return None  # data/ 無進 repo；CI 無就跳過這層檢查
@@ -95,7 +117,12 @@ def build() -> tuple[str, list[str]]:
     skip = upstream_keys()
     have = dict_words()
     moe = moe_words()
+    stti = stti_words()
     problems: list[str] = []
+    if stti is not None:
+        problems += [
+            f"{w}：備註寫「學科術語」，但教育部學科術語對譯表無這个詞" for w in stti_flagged() if w not in stti
+        ]
     lines: list[str] = []
     for word, emoji, phrase, parts in read_source():
         if word in skip:

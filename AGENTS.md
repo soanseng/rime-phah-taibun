@@ -75,7 +75,7 @@ rime-phah-taibun/
 │
 ├── opencc/                       # Emoji 詞語候選資料（rime-emoji，含 LGPL-3.0 授權）
 │   ├── emoji.json / emoji_word.txt / emoji_category.txt   # rime-emoji 原檔（LGPL，勿改）
-│   ├── phah_emoji.json / emoji_taigi.txt                  # 本專案：schema 用 phah_emoji.json 載兩份；emoji_taigi.txt 由 scripts/build_taigi_emoji.py 從 scripts/taigi_emoji.tsv（人工審核，詞目對教育部常用詞辭典；盧廣誠《華台對照詞典》僅供查詢核對，其內容毋收進 repo）產生
+│   ├── phah_emoji.json / emoji_taigi.txt                  # 本專案：schema 用 phah_emoji.json 載兩份；emoji_taigi.txt 由 scripts/build_taigi_emoji.py 從 scripts/taigi_emoji.tsv（人工審核，詞目對教育部常用詞辭典；盧廣誠《華台對照詞典》僅供查詢核對，其內容毋收進 repo；科學詞彙查教育部學科術語對譯，備註「學科術語」，build 有 data/stti_ttg 時逐詞驗證）產生
 │   └── rime-emoji-LICENSE.txt
 ├── scripts/                      # Python 資料處理（開發用，不隨輸入法部署）
 │   ├── build_all.py               # ★ 一鍵管線：語料詞頻 → 字典 → 規則 → 驗證
