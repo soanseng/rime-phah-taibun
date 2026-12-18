@@ -117,6 +117,43 @@ class TestVariantPairing:
         assert entries == []
         assert stats["skipped_mismatch"] == 1
 
+    def test_variants_merged_into_one_han_paragraph_split_by_syllables(self, tmp_path):
+        """Source row 104226 writes 異味怪味 in one paragraph beside two readings.
+
+        Pairing the whole string with each reading would ship 異味怪味/kuai3 bi7,
+        a 詞身份 the source never meant; split by syllable count instead.
+        """
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("104226", "異味", ["異味怪味"], ["ī-bī", "kuài-bī"])])
+        entries, _ = parse_stti_ods(ods)
+        assert [(e.han, e.code) for e in entries] == [("異味", "i7 bi7"), ("怪味", "kuai3 bi7")]
+
+    def test_han_syllable_count_mismatch_skipped(self, tmp_path):
+        """海邊仔 read hái-pinn drops 仔: typing hai pinn must not commit 海邊仔."""
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100200", "海邊", ["海邊仔"], ["hái-pinn"])])
+        entries, stats = parse_stti_ods(ods)
+        assert entries == []
+        assert stats["skipped_mismatch"] == 1
+
+    def test_parenthetical_note_stripped_from_han(self, tmp_path):
+        """(家禽) is a usage note, not part of the word to commit."""
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100300", "受精卵", ["受精卵", "有雄卵(家禽)"], ["siū-tsing-luán", "ū-hîng-nn̄g"])])
+        entries, _ = parse_stti_ods(ods)
+        assert [(e.han, e.code) for e in entries] == [
+            ("受精卵", "siu7 tsing1 luan2"),
+            ("有雄卵", "u7 hing5 nng7"),
+        ]
+
+    def test_latin_letters_skipped(self, tmp_path):
+        """C tuā-tiāu would ship the non-syllable key c1; skip, count."""
+        ods = tmp_path / "stti.ods"
+        make_ods(ods, [("100400", "C大調", ["C大調"], ["C tuā-tiāu"])])
+        entries, stats = parse_stti_ods(ods)
+        assert entries == []
+        assert stats["skipped_invalid"] == 1
+
     def test_numeric_term_kept(self, tmp_path):
         ods = tmp_path / "stti.ods"
         make_ods(ods, [("100001", "110", ["110"], ["it it khòng"])])

@@ -15,6 +15,17 @@ the source does not attest (詞身份 invariant):
 - single 詞彙 variant: attach every 臺羅 variant.
 - otherwise: skip the row and count it in ``skipped_mismatch``.
 
+Source-data repairs (each case verified against the 2024-12-19 file):
+
+- A single 詞彙 paragraph that fuses several variants (異味怪味 beside
+  ī-bī / kuài-bī) is split by the readings' syllable counts.
+- Parenthetical usage notes (有雄卵(家禽)) are stripped from the 詞彙.
+- 詞彙 with Latin letters (C大調, 5W1H) is skipped: their "syllables" are
+  not Taiwanese syllables.
+- A 詞彙 whose character count differs from its reading's syllable count
+  (海邊仔 / hái-pinn) is skipped as mismatch: it would commit the wrong
+  word for the typed syllables.
+
 Codes reuse build_dictionary_supplement.romanization_to_rime_key, so
 Unicode TL diacritics become numeric tones and 連讀 ``--`` markers
 collapse exactly like the supplement track. Output lines are
@@ -25,6 +36,7 @@ stage from the same file.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import unicodedata
 import zipfile
@@ -43,6 +55,9 @@ TABLE_NS = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
 TEXT_NS = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
 _Q_TABLE = f"{{{TABLE_NS}}}"
 _Q_TEXT = f"{{{TEXT_NS}}}"
+
+_NOTE_RE = re.compile(r"[(\uff08][^)\uff09]*[)\uff09]")
+_LATIN_RE = re.compile(r"[A-Za-z]")
 
 TERM_HEADER = "學科術語"
 HAN_HEADER = "臺灣台語詞彙"
@@ -87,6 +102,27 @@ def _column_indices(header_cells: list[list[str]]) -> tuple[int, int, int]:
         raise SystemExit(f"STTI ODS missing expected header column: {exc}") from exc
 
 
+def _split_fused(han: str, lo_variants: list[str]) -> list[tuple[str, str]] | None:
+    """Split one fused 詞彙 paragraph across several readings, or None.
+
+    Only when no reading matches the whole string and the readings' syllable
+    counts add up to its length (異味怪味 = ī-bī + kuài-bī).
+    """
+    counts = []
+    for lo in lo_variants:
+        code = romanization_to_rime_key(lo)
+        if code is None:
+            return None
+        counts.append(len(code.split()))
+    if len(counts) < 2 or len(han) in counts or sum(counts) != len(han):
+        return None
+    pairs, start = [], 0
+    for lo, n in zip(lo_variants, counts, strict=True):
+        pairs.append((han[start : start + n], lo))
+        start += n
+    return pairs
+
+
 def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
     """Parse the STTI ODS into entries plus a skipped-row report."""
     with zipfile.ZipFile(path) as archive:
@@ -124,10 +160,11 @@ def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
             stats["skipped_empty"] += 1
             continue
 
+        han_variants = [_NOTE_RE.sub("", han).strip() for han in han_variants]
         if len(han_variants) == len(lo_variants):
             pairs = list(zip(han_variants, lo_variants, strict=True))
         elif len(han_variants) == 1:
-            pairs = [(han_variants[0], lo) for lo in lo_variants]
+            pairs = _split_fused(han_variants[0], lo_variants) or [(han_variants[0], lo) for lo in lo_variants]
         else:
             stats["skipped_mismatch"] += 1
             continue
@@ -135,8 +172,11 @@ def parse_stti_ods(path: Path) -> tuple[list[SttiEntry], dict[str, int]]:
         for han, lo in pairs:
             code = romanization_to_rime_key(lo)
             # PUA glyphs are font-specific (render as tofu elsewhere).
-            if code is None or any(unicodedata.category(ch) == "Co" for ch in han):
+            if code is None or any(unicodedata.category(ch) == "Co" for ch in han) or _LATIN_RE.search(han):
                 stats["skipped_invalid"] += 1
+                continue
+            if len(han) != len(code.split()):
+                stats["skipped_mismatch"] += 1
                 continue
             key = (han, code)
             if key in seen:
