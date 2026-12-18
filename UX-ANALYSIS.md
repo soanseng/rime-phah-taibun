@@ -1,5 +1,19 @@
 # 寫台文 UX 分析：切換、送字、送詞
 
+> **狀態（2026-12，0.21.0 pre-1.0）**：這份是 2026 年初的分析紀錄，保留做歷史。下面「現象」欄描述的是當時的行為；多數項目已解決，以這張狀態表為準。**內文的選字鍵（Tab 後按數字／`asdf`／`1234567890`）已被取代**：現在選字鍵是候選前的 `q w d f z x v y`（Telex 用 `1`–`8`），隨時有效、免 Tab；`;` 是造詞，不是選字鍵。
+>
+> | # | 狀態 | 備註 |
+> |---|---|---|
+> | B1／B2 `;` 當選字鍵 | ✅ 已解決 | 真引擎重放：`li2ho2;` → 「你好；」 |
+> | B3 翻頁時逗號被吞 | ✅ 已解決 | 兩個方案都有 `when: paging` 中和綁定 |
+> | B4 部分選取＋標點丟字 | ✅ 標點已解決；Space／`\` 與長全羅句後接標點列入 1.0 檢查表（roadmap.md） | |
+> | U1 選字鍵標籤 | ✅ 已解決（`q w d f z x v y`） | 查詢模式（`?`、`;`、`~`、`vv…`）與 Telex 符號選單的標籤另列 1.0 檢查表 |
+> | U2 前幾位被 emoji、羅馬字占走 | ✅ emoji 已解決；推薦徽章造成的羅馬字插隊列入 1.0 檢查表 | |
+> | U3 Enter 意義不一 | ✅ 已統一（送出帶調號的照打羅馬字，`Ctrl+Enter` 送原始輸入） | |
+> | U4 切換 | ✅ 單按 Shift、`Ctrl+Shift+P`／`L`／`M` 已做；emoji 開關決定維持 `reset: 1` 並從 `save_options` 拿掉（不記憶，和預測一樣）；快捷鍵切換不跨 session，只有 F4 選單會記；preedit 切換提示決定不做 | |
+> | U5 說明和行為不符 | ✅ 文件已重新對齊；`Tab`／`Shift+Tab` 音節跳動隨 1.0 學習修正恢復 | |
+> | U6 Ctrl+Backspace、preedit 空格 | ✅ Ctrl+Backspace 刪整個音節；含連字號輸入時的邊角與 preedit 空格消失仍在 1.0 檢查表／小問題 | |
+
 - 範圍：主方案 `phah_taibun`（express_editor）、`phah_taibun_telex`、`phah_taibun_fluency`。
 - 方法：先讀設定和 Lua，再用真 librime 1.13.1＋librime-lua 逐鍵實測（拋棄式探針 `/tmp/uxprobe/probe.cpp`，用 `simulate_key_sequence` 輸入，印出 commit、preedit、候選和 `menu.select_keys`）。
 - 標 [INFERENCE] 的項目是推論，沒有實測。

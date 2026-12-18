@@ -124,6 +124,10 @@ zip / repo 對應 Linux 安裝器會鋪的內容：
 | `schema/phah_taibun_telex.schema.yaml` | 根目錄 |
 | `schema/phah_taibun.dict.yaml` | 根目錄 |
 | `schema/phah_taibun.wordlist` | 根目錄（全羅整句詞界格式需要） |
+| `schema/homograph_hints.txt` | 根目錄（同字異音提示；沒有就沒有「白·例詞｜另」註解） |
+| `schema/phah_taibun.gram` | 根目錄（組句搭配表，連打組句看前後文；沒有就只逐詞組句） |
+| `schema/phah_taibun_predict.db` | 根目錄（預測下一个詞；沒有就沒有預測選單） |
+| `opencc/emoji.json`、`emoji_word.txt`、`emoji_category.txt`、`emoji_taigi.txt`、`phah_emoji.json` | `opencc/` 子目錄（Emoji 候選；沒有就沒有 Emoji） |
 | `schema/hanlo_rules.yaml` | 根目錄 |
 | `schema/lighttone_rules.json` | 根目錄 |
 | `schema/moe700.yaml` | 根目錄 |
@@ -131,7 +135,7 @@ zip / repo 對應 Linux 安裝器會鋪的內容：
 | `lua/phah_taibun_*.lua` | `lua/` 子目錄（只覆蓋這些檔） |
 | `rime.lua` | 根目錄：沒有就複製；已有就**追加合併** |
 
-`schema/default.custom.yaml`：**不要直接覆蓋**既有檔。見下一節。
+`schema/default.custom.yaml`：**不要直接覆蓋**既有檔，也不要原樣複製給 Android 用——它還註冊了桌面專用的「寫台文・連打」（`phah_taibun_fluency`），Android 不出貨它的方案檔，會多出一個選不動的方案。照下一節只註冊 `phah_taibun`、`phah_taibun_telex`。
 
 自訂詞庫 `phah_taibun.custom.dict.yaml`、`phah_taibun.phrase.dict.yaml` 若已存在就保留。
 
@@ -141,7 +145,7 @@ zip / repo 對應 Linux 安裝器會鋪的內容：
 
 編輯使用者資料夾的 `default.custom.yaml`。
 
-**還沒有這個檔**：複製 `schema/default.custom.yaml`。
+**還沒有這個檔**：新建一個，內容照下面的 `@next` 寫法（只列 `phah_taibun`、`phah_taibun_telex`）。
 
 **已經有**：在既有 `patch:` 底下追加（不要另開第二個 `patch:` 根）。若檔裡已是完整 `schema_list:` 陣列，在末尾加兩項：
 
@@ -165,7 +169,7 @@ patch:
   switcher/save_options/@next: full_romanization
 ```
 
-`poj_mode` / `full_romanization` 讓漢羅／全羅、TL／POJ 會記住。檔裡已有就不必再加。
+`poj_mode` / `full_romanization` 讓漢羅／全羅、TL／POJ 會記住（`hanlo_manual` 同理，要記住自動／手動漢羅也加 `switcher/save_options/@next 1: hanlo_manual`）。emoji 開關和預測每次開始都重設為開，不會記。檔裡已有就不必再加。
 
 切方案：同文的方案選單，或小企鵝 Rime 狀態列／設定。不是桌面的 `F4`。
 

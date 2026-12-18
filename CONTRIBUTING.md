@@ -1,5 +1,7 @@
 # 貢獻指南 Contributing Guide
 
+專案規範、目錄結構佮資料來源授權的唯一事實來源是 [AGENTS.md](AGENTS.md)；技術設計看 [PLAN.md](PLAN.md)，1.0 前後要做的事看 [roadmap.md](roadmap.md)。下面是貢獻者上常用的部分。
+
 ## 技術棧
 
 | 層 | 語言 | 用途 |
@@ -7,6 +9,7 @@
 | Rime schema | YAML | 輸入法方案定義、speller algebra、字典格式 |
 | Runtime 腳本 | Lua | 候選過濾、輸出模式切換、漢羅轉換、反查邏輯、造詞、符號 |
 | 資料前處理 | Python 3.10+（uv 管理） | ChhoeTaigi CSV→Rime dict 轉換、詞頻統計、LKK用字表解析 |
+| 網站與瀏覽器擴充 | JavaScript（Docsify、`docs/thak/` 工具頁、`extension/`；測試用 node／bun） | 網頁試拍、轉換、寫作檢查、練習；`node --test tests/js/` |
 
 ## 編碼與設計原則
 
@@ -22,14 +25,18 @@
 # 安裝依賴
 uv sync
 
-# 下載外部資料（20 個語言資源）
+# 下載外部資料（約 2GB）
 chmod +x scripts/download_resources.sh
 ./scripts/download_resources.sh
 ```
 
 ## 字典貢獻流程
 
-字典修正請開 GitHub Issue 或 Pull Request，並盡量附上可重現的輸入與來源。每一筆修正至少包含：
+字典修正請開 GitHub Issue 或 Pull Request，並盡量附上可重現的輸入與來源。
+
+注意 `schema/phah_taibun.dict.yaml` 是 `scripts/build_all.py` 重建出來的，直接手改會在下次重建時被蓋掉。維護者會把修正放進對應的來源檔：寫法與讀音審核放 `scripts/orthography_overrides.tsv`，權重放 `scripts/weight_overrides.tsv`，新詞放審核表（如 `scripts/naer_lexicon_review.tsv`）、`scripts/taigi_emoji.tsv` 等，再重建字典。你不用自己跑 `build_all`，開 Issue／PR 說明就好。
+
+每一筆修正至少包含：
 
 - input spelling
 - expected candidate

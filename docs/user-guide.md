@@ -12,7 +12,7 @@
   <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 
-<video src="demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video>
+<video src="/demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video>
 
 ---
 
@@ -20,10 +20,10 @@
 
 ### 安裝需求
 
+- **Android（最省事）**：裝客製 APK「寫台文 Trime」（[rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)），寫台文已預裝，不必先裝別的。想留在官方同文 Trime 或 fcitx5-android + RIME 外掛，改用 Releases 的 `PhahTaiBun-Trime.zip` 一鍵包。步驟見[Android 部署](android.md)
+- **Windows**：用 `PhahTaiBunSetup.exe` 免先裝（沒有小狼毫 ([Weasel](https://github.com/rime/weasel/releases)) 時安裝包會自動一起裝）；只有用 PowerShell 單行指令安裝時才要先自己裝小狼毫
 - **macOS**：鼠鬚管 ([Squirrel](https://github.com/rime/squirrel/releases))
-- **Windows**：小狼毫 ([Weasel](https://github.com/rime/weasel/releases))
 - **Linux**：fcitx5-rime 或 ibus-rime
-- **Android（社群維護）**：同文 Trime，或 fcitx5-android + RIME 外掛；用 Releases 的 `PhahTaiBun-Trime.zip` 一鍵包。步驟見[Android 部署](android.md)
 
 ### 一般使用者：Windows 安裝包／macOS 指令
 
@@ -34,7 +34,9 @@ Windows 從 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 | Windows | `PhahTaiBunSetup.exe` | 雙擊安裝。尚未安裝小狼毫時，安裝包會自動安裝小狼毫 0.17.4（跳一次系統管理員權限確認）。失敗時看 `%LOCALAPPDATA%\Phah Tai-bun\install.log`。 |
 | macOS（best-effort，維護者未實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 先裝鼠鬚管。也可 `git clone` 後 `./install.sh`，或把 `schema/`、`lua/`、`rime.lua` 複製到 `~/Library/Rime/` 後重新部署。 |
 
-Windows 安裝包仍使用 Rime 作為輸入法核心，不用手動複製檔案。安裝器會保留既有 Rime 輸入法、自訂詞庫和 `rime.lua`。
+Windows 安裝包仍使用 Rime 作為輸入法核心，不用手動複製檔案。安裝器會保留既有 Rime 輸入法、自訂詞庫和 `rime.lua`。安裝位置固定在 `%LOCALAPPDATA%\Phah Tai-bun`（個人資料夾，不能改），並有解除安裝程式；解除安裝只移除寫台文檔案，自訂詞庫與 `default.custom.yaml` 保留。安裝包的固定下載網址是 `https://github.com/soanseng/rime-phah-taibun/releases/latest/download/PhahTaiBunSetup.exe`。
+
+Linux／macOS 腳本開始前會停在「按 Enter 繼續安裝，或 Ctrl+C 終止」讓你確認；注音（`bopomofo`）只有在你的 `default.custom.yaml` 已有明確方案清單時才會詢問是否保留。`F4` 選單切的 TL/POJ、漢羅/全羅、自動/手動漢羅會記住，Emoji 開關不記（每次開始都回到「開」）。
 
 安裝完成後，要分兩層切換。寫台文**不是**系統輸入法清單裡的獨立項目；系統層先進入小狼毫／鼠鬚管，進到 Rime 之後，才用方案選單選「寫台文(台)」。
 
@@ -190,7 +192,7 @@ Font="Iansui 12"
 送出: 我欲去𨑨迌
 ```
 
-漢羅混寫自動處理：整句依詞典與 LKK 規範決定寫漢字或羅馬字（這句全部寫成漢字）。
+漢羅混寫自動處理：整句連打出的是漢字；LKK 規範的功能詞（如 `beh`、`kah`）單獨打時，羅馬字候選 `★` 排第一，連在整句裡則出漢字（這句全部寫成漢字）。
 
 ### POJ 和 TL 都通
 
@@ -422,7 +424,7 @@ ziahv pngw     # 寫台文(Telex)：再加 ts 簡寫
 ```
 
 - **選字就是選調**：每個音節分開挑字，候選註解會顯示該字讀音（橋 [kiô]、鼎 [tiáⁿ]）。
-- 逐字流程：`kio` → `Tab` → `d` 選「橋」→ 繼續打 `tiann` → `Tab` → `d` 選「鼎」→ `Space` 送出「橋鼎」。
+- 逐字流程：打 `kio`，按「橋」前面的字母（例如 `w`）選「橋」並上屏 → 繼續打 `tiann`，按「鼎」前面的字母（例如 `q`）→ 得到「橋鼎」。看候選前面標的字母，不必先按 `Tab`；選了就上屏，不必再按 `Space`（有預測選單時 `Space` 會送出第一個預測，見下面「預測下一个詞」）。
 - `-` 連字號可明確斷音節（`kio-tiann`、`gua-ai-li`）；不打 `-` 直接連打也會自動切音節。
 - 短句也一樣：整句連打，候選給出整句組合，也可逐音節改選。
 
@@ -443,6 +445,17 @@ Ctrl+Enter → 送出原始輸入（不組字）
 - **全羅整句**：全羅模式確認整句時，輸出會依詞典分詞加詞界空白——詞內連字號、詞間空白，例如 `Sī-án-tsuánn lâng thè-tsiú liáu-āu`。
 - **為什麼變準了**：字典權重加入 iCorpus 平行語料的（漢字,讀音）詞身份詞頻，同音異詞（人/膿、代誌/事志）改按真實語料用法排序；聲調省略改用弱拼式邊，連打時帶調路徑優先。
 
+### 寫台文・連打（桌面整句連打，可選）
+
+Windows、macOS、Linux 的安裝器會多裝第三個方案「**寫台文・連打**」（`phah_taibun_fluency`），在 `F4` 方案選單切換。它繼承「寫台文(台)」：字典、詞頻、搭配表、使用者詞庫、輸出模式、預測全部共用，按鍵也一樣；唯一差別是選字的語意：
+
+| 方案 | 按候選前的字母（或點候選） |
+|------|----------------------------|
+| 寫台文(台)（預設） | 選到的詞涵蓋全部輸入時，**直接上屏** |
+| 寫台文・連打 | 選到的詞**只確認進組字**，不上屏；整句都選好，按 `Space` 或 `Enter` 才一次送出 |
+
+適合在電腦上整句、整段連打，再回頭逐詞修正的人。`Space` 和 `Enter` 都送出組好的整句（這個方案的 `Enter` 送出組好的句子，不是「照打的羅馬字」）；`Esc` 取消。手機（Android）不出貨這個方案：Android 的 Trime 一鍵包與客製 APK 都只有「寫台文(台)」和「寫台文(Telex)」，點候選即上屏。
+
 ### 預測下一个詞
 
 選好一个詞送出了後，候選區會列出語料內底 tiānn-tiānn 接tī後壁ê詞（親像送出「台灣」，出現「的、人、教會、是、文學」）。Tse需要 librime-predict 外掛，無外掛輸入法照常ē使，kan-na無預測。
@@ -454,6 +467,7 @@ Ctrl+Enter → 送出原始輸入（不組字）
 | `Esc`、`BackSpace` | 收起來 |
 | `Enter` | 收起來，koh換行（m̄ ē送出預測） |
 | 繼續拍字 | 預測消失，照常拍字 |
+| `[`、`]` | 預測選單出現時，打出「」引號（不翻頁） |
 
 - **一擺kan-na預測一擺**：選tio̍h預測ê詞了後，m̄ ē koh連suà預測。
 - **開關**：預設開。`F4` 開切換選單，揀「關閉預測」就停。
@@ -475,7 +489,7 @@ Ctrl+Enter → 送出原始輸入（不組字）
 | | 全羅 | 全部輸出羅馬字 |
 | TL/POJ | TL | 使用台羅拼音 |
 | | POJ | 使用白話字拼音 |
-| 自動/手動漢羅 | 自動（預設） | 漢羅模式下，哪些詞輸出羅馬字由 LKK 規範自動決定 |
+| 自動/手動漢羅 | 自動（預設） | 漢羅模式下輸出漢字；LKK 規範推薦用羅馬字的單詞，羅馬字候選（★）排第一（見下「漢羅混寫」） |
 | | 手動漢羅 | 漢羅模式下，整句預設輸出漢字；你用 `↑↓` 反白、`\` 把個別詞標記為羅馬字 |
 
 組合出四種基本模式（手動漢羅是漢羅模式下的第三個開關，同樣影響輸出）：
@@ -488,17 +502,17 @@ Ctrl+Enter → 送出原始輸入（不組字）
 | 全羅 POJ | Góa-beh-khì-chhit-thô |
 | 手動漢羅 TL（標記 beh） | 我 beh 去（beh 為你標記的詞，其餘漢字） |
 
-切換一次就會記住：選過的模式會存進 Rime 使用者設定（`user.yaml`），重新部署、重開機或開新的視窗後都會維持你的選擇，不必每次重選。要換模式時，再按 `F4`（或 `` Ctrl+` ``）開方案選單切換即可。既有安裝請先重跑安裝指令（或更新 `default.custom.yaml`）並重新部署，才會吃到這個設定。
+**哪些會記住**：從 `F4`（或 `` Ctrl+` ``）方案選單切的 TL/POJ、漢羅/全羅、自動/手動漢羅，會存進 Rime 使用者設定（`user.yaml`），重新部署、重開機或開新的視窗後都維持。**不會記住**的：組字中按 `Ctrl+Shift+P`／`L`／`M` 的臨時切換（只對目前這個 session 有效，重開回到 `F4` 存的狀態）、Emoji 🈚／🈶 開關和預測開關（每次開始都重設為開）。要永久改，用 `F4` 方案選單。既有安裝請先重跑安裝指令（或更新 `default.custom.yaml`）並重新部署，才會吃到這個設定。
 
 ### 漢羅混寫
 
-漢羅混寫是寫台文的核心功能。依照 LKK（李江却台語文教基金會）的用字規範：
+漢羅混寫是寫台文的核心功能。依照 LKK（李江却台語文教基金會）的用字規範，輸入法把兩種寫法都列給你，並用 ◆／★ 標出規範推薦哪一種：
 
-- **常用漢字**（如：我、你、食、去、來）→ 輸出漢字
-- **功能詞/虛詞**（如：kah、hōo）→ 輸出羅馬字
-- **無固定漢字的詞** → 輸出羅馬字
+- **常用漢字**（如：我、你、食、去、來）→ 輸出漢字，候選標 ◆（推薦用漢字）
+- **功能詞/虛詞**（如：kah、hōo）→ **單獨打這個詞時**，羅馬字候選 `kah ★` 排第一，漢字（佮、甲…）在後面
+- **整句連打** → 組出的句子一律輸出漢字（`gua beh khi` → 我欲去），不會把句中的功能詞自動換成羅馬字
 
-你不需要記住哪些字該用漢字、哪些用羅馬字——輸入法自動處理。
+要在句子裡把某個詞寫成羅馬字，單獨打那個詞選羅馬字候選，或改用下一節的「手動漢羅」自己標。
 
 ### 手動漢羅：自己決定哪個詞寫羅馬字
 
@@ -555,9 +569,9 @@ POJ 模式輸入: goa2-kio5  → 候選最後： Góa-kiô 〔羅馬字原文〕
 要點：
 
 - 支援 `-` 音節連字符與 `--` 輕聲標記，數字調（1–9）自動轉成 Unicode 調符。
-- 首字母大小寫跟著你的輸入：句首、或先按 `Shift` 打首字母 → 大寫（適合人名地名）；否則小寫。
-- TL/POJ 跟著目前模式：POJ 模式下會用 POJ 拼法（如 `goa2` → `Góa`）。
-- 特殊模式不出現：注音反查 `~`、萬用查字 `?`、造詞 `;`、說明 `vv*`、英文模式。
+- 首字母大小寫：只有**全羅模式**會自動把句首（和句號等之後）的首字母大寫；漢羅模式不自動大寫，要大寫就先按 `Shift` 打首字母（適合人名地名）。
+- TL/POJ 跟著目前模式：POJ 模式下會用 POJ 拼法（如 `koann2` → `kóaⁿ`）。
+- 特殊模式不出現：注音反查 `~`、萬用查字 `?`、查字 `;`、說明 `vv*`、英文模式。
 - 不想要可關閉：方案設定 `phah_taibun_origin/enabled: false`。
 
 ### 反斜線 `\`：切換輸出模式（當前候選）
@@ -597,7 +611,7 @@ POJ 模式輸入: goa2-kio5  → 候選最後： Góa-kiô 〔羅馬字原文〕
 
 按 `Ctrl+Space` 切換台文和英文輸入模式。
 
-> 注意：Shift 鍵**不會**切換到英文模式。Shift+字母 是用來打大寫字母的（見下方「大寫字母」）。
+> 單按 `Shift`（不搭配其他鍵）也能切換台文／英文；`Shift+字母` 是打大寫字母，不會切換（見下方「大寫字母」）。
 
 ---
 
@@ -613,7 +627,8 @@ POJ 模式輸入: goa2-kio5  → 候選最後： Góa-kiô 〔羅馬字原文〕
 
 ### 學習強度有上限、也會退色
 
-- 0.9.x 起，選滿約 **40 次**就到達上限——常用的字不會無限膨脹、排擠其他候選。
+- 加成有上限——常用的字不會無限膨脹、排擠其他候選。
+- 選一次，該詞往前移一格；同一個詞累積選到 **21 次以上**，最多往前移兩格。
 - 約 **30 天**沒選，影響力會衰減一半；隔很久沒用的字會自然退回原本的排序。
 - 學習以「漢字＋讀音」成對記憶：選過「重 tāng」不會讓「重 tîng」跟著提前。
 - 加成只在同分或差距很小時生效——不會讓只選過一次的字越過字典裡明顯更常見的詞。
@@ -636,13 +651,13 @@ POJ 模式輸入: goa2-kio5  → 候選最後： Góa-kiô 〔羅馬字原文〕
 | 寫台文(台) | `q w d f z x v y`（第 1–8 個候選） | 聲調；聲調打好後再按數字＝選字 | 數字 `1`–`9` |
 | 寫台文(Telex) | `1`–`8` | 選字 | 字母（`v x y d w q`） |
 
-為什麼是這 8 個字母？台羅和白話字**拼不出** `q w d f z x v y`，打字時用不到，拿來選字不會和拼音打架（`r` 有 `ir`／`er` 要用，`;` 是造詞，都不當選字鍵）。這個「聲調用哪組鍵、另一組就拿來選字」的分法，和越南文 Telex 輸入法、[taigikeyboard](https://github.com/taigikeyboard/taigikeyboard) 的做法一樣。每頁 8 個候選，每個都有鍵。
+為什麼是這 8 個字母？台羅和白話字**拼不出** `q w d f z x v y`，打字時用不到，拿來選字不會和拼音打架（`r` 有 `ir`／`er` 要用，`;` 是查字模式，都不當選字鍵）。這個「聲調用哪組鍵、另一組就拿來選字」的分法，和越南文 Telex 輸入法、[taigikeyboard](https://github.com/taigikeyboard/taigikeyboard) 的做法一樣。每頁 8 個候選，每個都有鍵。
 
 ### 流程
 
 ![選字動畫：tsiah 後按 d 選第三個候選隻，tsiah8 後按 3 選第三個候選炸](assets/img/guide/select-keys.svg)
 
-<video src="demo/demo-part2.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：選字與候選" style="max-width:100%;height:auto;border-radius:8px"></video>
+<video src="/demo/demo-part2.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：選字與候選" style="max-width:100%;height:auto;border-radius:8px"></video>
 
 ```
 Step 1: 打拼音 tsiah → 候選字出現（q 食、w tsiah、d 隻…）
@@ -666,7 +681,7 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 >
 > **舊習慣**：0.21 以前要先按 `Tab` 進「選字模式」再按數字或 `asdf`；現在不用 `Tab`，`asdf` 也恢復成一般拼音字母。
 >
-> **切換與送出**：單按 `Shift` 切換台文／英文（`Shift+字母` 仍是大寫）；組字中按 `Ctrl+Shift+P`／`L`／`M` 直接切 TL/POJ、漢羅/全羅、自動/手動漢羅（沒在組字時用 `F4`）。`Enter` 送出照打的羅馬字（帶調號，例如 `Tâi-uân`），`Space` 才送出候選。`Ctrl+Backspace` 刪整個音節。標點遇到只涵蓋部分輸入的候選時，會先把剩下的輸入用首選補完再送出。
+> **切換與送出**：單按 `Shift` 切換台文／英文（`Shift+字母` 仍是大寫）；組字中按 `Ctrl+Shift+P`／`L`／`M` 直接切 TL/POJ、漢羅/全羅、自動/手動漢羅（沒在組字時用 `F4`；這三個快捷鍵只對目前這個 session 有效，不會記住，只有 `F4` 選單切的才記）。`Enter` 送出照打的羅馬字（帶調號，例如 `Tâi-uân`），`Space` 才送出候選。`Ctrl+Backspace` 刪整個音節。標點遇到只涵蓋部分輸入的候選時，會先把剩下的輸入用首選補完再送出。
 
 ### 大寫字母
 
@@ -717,8 +732,10 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 
 | 標記 | 意義 | 來源 |
 |------|------|------|
-| ◆ | 推薦用漢字 | LKK 用字規範（type: han）、[教育部臺灣台語推薦用字700字詞](https://mhi.moe.edu.tw/resource/TSMhiResource-000933/) 或常用900例句詞條（同一詞不重複加成；LKK 層優先） |
+| ◆ | 推薦用漢字 | LKK 用字規範（type: han），或[教育部臺灣台語推薦用字700字詞](https://mhi.moe.edu.tw/resource/TSMhiResource-000933/)（同一詞不重複加成；LKK 層優先） |
 | ★ | 推薦用羅馬字 | LKK 用字規範（type: lo） |
+
+標記看的是**整個詞**：候選的文字本身要正好是 LKK 規範或教育部700字表裡的那個詞，羅馬字候選則是它的讀音正好等於 LKK 規範列的羅馬字寫法，才會標。只是詞裡面含有某個推薦字、或羅馬字裡剛好含有規範詞的幾個字母（例如 `kok-ka` 裡的 `ka`），都不會標。
 
 ### 標記會影響排序
 
@@ -815,6 +832,8 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 注意：Step 1 這一步字母鍵不能選音節（字母會接在 ?iah 後面變成輸入），要用 ↑↓ 加 Space，或直接用滑鼠點。
 ```
 
+`?` 前面如果是**多音節詞**（例如 `tsiah8png7?`），`?` 不是萬用查字，而是送出這個詞再加「？」；只有單一音節後面接 `?`（`iah?`）才是萬用查字。
+
 ### 使用情境
 
 **情境 1**：知道韻母但不確定聲母
@@ -841,13 +860,13 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 
 ---
 
-## 十、造詞模式
+## 十、查字模式（`;`）
 
-按 `;`（分號）+ 拼音，直接從字典查字，逐字選取組詞。
+按 `;`（分號）+ 拼音，依讀音從字典查單字：一次查一個字，不是造新詞。
 
 ### 基本用法
 
-![造詞模式動畫：打分號 tsiah，Space 送出食；再打分號 ho，向下反白好，Space 送出，結果食好](assets/img/guide/phrase.svg)
+![查字模式動畫：打分號 tsiah，Space 送出食；再打分號 ho，向下反白好，Space 送出，結果食好](assets/img/guide/phrase.svg)
 
 ```
 ;tsiah → 從字典查 tsiah，出現候選：
@@ -857,7 +876,7 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 
 ### 使用情境
 
-**逐字組詞**：想打一個字典裡沒有的新詞，可以用造詞模式一個字一個字選：
+**一個字一個字查**：連續查幾個字，每次送出一個字：
 
 ```
 ;tsiah → 選「食」→ 輸出「食」
@@ -865,13 +884,13 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 結果：食好
 ```
 
-**查找單字**：不確定某個拼音對應哪些字時，用造詞模式快速瀏覽：
+**查找單字**：不確定某個拼音對應哪些字時，用查字模式快速瀏覽：
 
 ```
 ;ho → 出現 ho 的字：熇、好、hô...
 ```
 
-> 造詞模式不會影響你的使用者詞庫。若想永久保存新詞，請編輯 Rime 使用者目錄中的自訂詞庫。
+> 查字模式不會影響你的使用者詞庫。要打字典裡沒有的新詞，直接整串連打讓輸入法逐音節組字（見「字典查無的詞組」）；若想永久保存新詞，請編輯 Rime 使用者目錄中的自訂詞庫。
 
 ---
 
@@ -933,7 +952,7 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 ### 輕聲候選來源
 
 1. **字典內建**：29,000+ 筆輕聲詞條，從 7 個語料庫自動擷取，涵蓋常見的輕聲搭配
-2. **即時產生**：根據 111 條輕聲規則（教育部資料），動態為候選詞加上輕聲變體
+2. **即時產生**：根據 111 條輕聲規則（教育部資料），動態為候選詞加上輕聲變體。只有**聲調也相符**、而且原詞是純漢字且一字對一音節時才產生，不會因為音節一樣就亂配（例如 `tsu3i3` 不會出現「注--矣」）
 
 ---
 
@@ -1130,7 +1149,7 @@ o͘  ⁿ
 | 臺北市 | `tai-pak-tshi` | `tai-pak-chhi` | 前三名 |
 | 烏跤病 | `oo-kha-penn` | `oo-kha-penn` | 第一名 |
 
-學科術語另外有按科目介紹ê文章，列出台語 kah 華語講法無仝ê詞：[數學](articles/stti-math/)、[物理](articles/stti-physics/)、[化學](articles/stti-chemistry/)、[生物](articles/stti-biology/)、[地球科學](articles/stti-earth-science/)、[地理](articles/stti-geography/)、[歷史](articles/stti-history/)、[音樂](articles/stti-music/)、[視覺 kah 表演藝術](articles/stti-arts/)、[體育](articles/stti-pe/)、[健康教育](articles/stti-health/)，koh 有[資料按怎處理、排序按怎驗](articles/stti-terms/)。教育部原表有ê台語講法，候選 lóng 會列出來；拍法 kah 其他詞仝款，TL／POJ lóng 會使，聲調免拍。
+學科術語另外有按科目介紹ê文章，列出台語 kah 華語講法無仝ê詞：[數學](/articles/stti-math/ ':ignore :target=_self')、[物理](/articles/stti-physics/ ':ignore :target=_self')、[化學](/articles/stti-chemistry/ ':ignore :target=_self')、[生物](/articles/stti-biology/ ':ignore :target=_self')、[地球科學](/articles/stti-earth-science/ ':ignore :target=_self')、[地理](/articles/stti-geography/ ':ignore :target=_self')、[歷史](/articles/stti-history/ ':ignore :target=_self')、[音樂](/articles/stti-music/ ':ignore :target=_self')、[視覺 kah 表演藝術](/articles/stti-arts/ ':ignore :target=_self')、[體育](/articles/stti-pe/ ':ignore :target=_self')、[健康教育](/articles/stti-health/ ':ignore :target=_self')，koh 有[資料按怎處理、排序按怎驗](/articles/stti-terms/ ':ignore :target=_self')。教育部原表有ê台語講法，候選 lóng 會列出來；拍法 kah 其他詞仝款，TL／POJ lóng 會使，聲調免拍。
 
 地名以「第一優勢腔」做主要讀音；第二優勢腔會以較低排序列出。華語對照表（`hoabun_map`）已收錄這些詞（員林→`uân-lîm`），注音反查（`~`）用同一份對照表。來源佮授權對照見 [LICENSE](https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE)。
 
@@ -1152,7 +1171,7 @@ o͘  ⁿ
 
 ## 十七、台語日期
 
-打 `vvjit` 輸出今天日期，三種格式可選：
+打 `vvjit` 輸出今天日期，三種格式可選（用 `Space` 或候選前的字母 `q w d f`… 選；`vvh` 按鍵說明也是）：
 
 ```
 vvjit → 2026年3月15 拜六
@@ -1180,12 +1199,12 @@ vvjit → 2026年3月15 拜六
 | 4 | `ho` | 好 [hó] | 聲調省略 |
 | 5 | `,` | ， | 標點 |
 | 6 | `gua` | 我 [guá] | |
-| 7 | `beh` | beh [beh] | 自動輸出羅馬字（LKK 規範） |
+| 7 | `beh` | beh ★ [beh] | 單獨打 `beh`，羅馬字候選（LKK 規範）排第一；要漢字「欲」就按它前面的選字鍵 |
 | 8 | `khi` | 去 [khì] | |
 | 9 | `kong hng` | 公園 [kong-hn̂g] | 多字詞 |
 | 10 | `san poo` | 散步 [sàn-pōo] | |
 
-注意第 7 步：`beh` 自動輸出羅馬字而非漢字。這是因為 LKK 規範將 `beh` 分類為「應使用羅馬字」的功能詞。你不需要記住這些規則——輸入法自動處理。
+注意第 7 步：單獨打 `beh`，第一個候選是羅馬字 `beh ★`，因為 LKK 規範將 `beh` 分類為「推薦用羅馬字」的功能詞，候選標 ★ 提醒你。目標句寫的是 beh，所以直接 `Space` 送出；若要寫「欲」，按「欲 ◆」前面的選字鍵。整句連打（`gua beh khi`）則一律出漢字「我欲去」。
 
 ### 教學二：用注音反查找台語字
 
@@ -1214,7 +1233,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 
 想練習打台文？推薦到 [台語文拍字練習](https://kiantiong.com/taigi_typing/) 網站，有各種台語文章可以練習打字。搭配寫台文輸入法一起使用，邊打邊熟悉台語拼音和漢羅混寫！
 
-<video src="demo/demo-part3.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：完成練習" style="max-width:100%;height:auto;border-radius:8px"></video>
+<video src="/demo/demo-part3.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：完成練習" style="max-width:100%;height:auto;border-radius:8px"></video>
 
 ### 教學四：POJ 使用者無痛轉移
 
@@ -1243,8 +1262,8 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | **拼音系統** | TL + POJ 雙系統，可混打 | TL + POJ | TL（自動轉換） |
 | **聲調** | **完全可省略** | 需輸入 | 需輸入 |
 | **漢羅混寫** | **自動（LKK 規範）** | 有 | 無（純漢字或純羅馬字） |
-| **字典規模** | 210,865 條目 | 未公開 | ~24K 條目 |
-| **語料庫詞頻** | **6 語料庫加權** | 無 | 基本頻率 |
+| **字典規模** | 217,458 條目 | 未公開 | ~24K 條目 |
+| **語料庫詞頻** | **7 語料庫加權** | 無 | 基本頻率 |
 | **注音反查** | **華→台自動轉換** | 無 | 無 |
 | **萬用查字** | **?（二段式）** | 無 | 無 |
 | **同音選字** | **' 鍵** | 無 | 無 |
@@ -1265,7 +1284,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 
 **3. 華→台反查轉換**
 
-教育部和信望愛都沒有「用華語查台語」的功能。寫台文的注音反查不只是「看到華語字旁邊標台語讀音」——選了華語字後會**自動把台語拼音送回主輸入**，讓你直接從台語候選中選字。內建 77K 筆華→台對照表。
+教育部和信望愛都沒有「用華語查台語」的功能。寫台文的注音反查不只是「看到華語字旁邊標台語讀音」——選了華語字後會**自動把台語拼音送回主輸入**，讓你直接從台語候選中選字。內建約 6.7 萬筆華→台對照表。
 
 **4. 語料庫智慧排序**
 
@@ -1293,10 +1312,10 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | **漢羅輸出** | 依 LKK 用字規範自動決定哪些詞用羅馬字 | 照辭典寫法（含部分漢羅詞）；可選「羅馬字也當候選」（漢羅濫），由使用者自己挑；可輸出「漢字 (羅馬字)」括號注音 |
 | **華語反查** | **有**（注音打華語 → 轉台語候選） | 無 |
 | **下一詞預測** | 有（選好一个詞後列出後一个詞，需 librime-predict 外掛；組句時另外用搭配表看前後文） | 有（手機版） |
-| **自訂詞與學習** | Rime 使用者詞庫，只學選過的詞；`;` 造詞 | 自訂詞庫（可匯入 CSV）、學習選詞，可匯出備份檔 |
+| **自訂詞與學習** | Rime 使用者詞庫，只學選過的詞；`;` 查字 | 自訂詞庫（可匯入 CSV）、學習選詞，可匯出備份檔 |
 | **Emoji** | 詞語附加候選＋分類瀏覽 | 手機版表情面板 |
 | **自己改功能** | 可改 YAML 設定、寫 Lua 模組 | 需改原始碼重新編譯 |
-| **字典** | 210,865 條目 | 約 17 萬筆（12 個來源） |
+| **字典** | 217,458 條目 | 約 17 萬筆（12 個來源） |
 | **授權** | 程式 MIT；字典含非商用來源 | 程式 Apache-2.0；字典含非商用來源 |
 
 ### 誰適合用哪個
@@ -1329,7 +1348,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | `,` `.` | 全形標點直出 | 組字中或空白時：`,`→「，」、`.`→「。」；全羅模式輸出半形。不翻頁（翻頁用 `[` `]`） |
 | `` ` `` | 符號選單 | 台羅調號、台文標點 |
 | `?` | 萬用查字 | 二段式：先選音節再選字 |
-| `;` | 造詞模式 | 查字典選字（;拼音） |
+| `;` | 查字模式 | 依讀音查單字（;拼音） |
 | `'` | 同音選字 | 輸入後按 ' 查同音字 |
 | `[` | 翻頁（上一頁） | 所有候選選單一律翻頁 |
 | `]` | 翻頁（下一頁） | 所有候選選單一律翻頁 |
@@ -1346,7 +1365,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | `Shift+字母` | 打大寫字母（不會切換到英文） |
 | `\` | 強制輸出羅馬字（帶調符，任何模式皆可）；手動漢羅：標記反白詞為羅馬字 |
 | `Enter` | 照目前 TL/POJ 拼音送出（漢羅、全羅皆可），保留 `-` / `--` |
-| `Ctrl+Enter` | 送出轉換後的文字 |
+| `Ctrl+Enter` | 送出原始輸入（不組字） |
 | `Backspace` | 還原上一步 |
 | `Ctrl+Backspace` | 刪除前一個音節 |
 | `Escape` | 取消輸入 |
@@ -1385,7 +1404,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | `<` `>` | 《 》 | < > |
 | `"` | 交替：“ 開、” 關 | " |
 
-\* 全羅模式下 `;` 是選字鍵（第 10 個候選）；`?` 在音節中是萬用查字。
+\* `;` 開頭（`;tsiah`）是查字模式（查單字），`?` 在音節中是萬用查字。選字鍵是 `q w d f z x v y`，不是 `;`。
 
 **符號選單（`` ` ``）**：按 `` ` `` 開啟 50 類分類目錄，輸入兩位數字直達分類，例如：
 
@@ -1393,7 +1412,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 - `` `02 `` 括號、`` `03 `` 引號、`` `05 `` 數學、`` `40 `` 箭頭、`` `46 `` 星星
 - `` `25 `` 性別（♂ ♀ 等）
 
-分類內用 `Space` 或候選前的字母（`q w d f`…）選字，`Esc` 取消。原來的台羅調號（á à a̍）與台文標點清單仍在目錄後面，翻頁即可。
+分類內用 `Space` 或候選前的字母（`q w d f`…）選字，`Esc` 取消。目錄那幾行（`[01]一般`、`e1 笑臉與情感`…）選了會進入該子選單，不會把目錄文字送出。原來的台羅調號（á à a̍）與台文標點清單仍在目錄後面，翻頁即可。
 
 #### Emoji 分類瀏覽（`` `e ``）
 按 `` `e `` 開啟九大分類目錄，再按 `` `e1 ``～`` `e9 `` 直達該群。Unicode 15.1 全收 3,773 個 fully-qualified emoji（含膚色與 ZWJ 家庭等組合，僅略過不能單獨使用的 Component），分頁瀏覽；分類目錄顯示每群數量，候選註解是英文名稱。
@@ -1403,7 +1422,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 1. 想從台語詞找旗幟：輸入 `tai uan`，選「台灣」或「臺灣」，候選中可選 🇹🇼。emoji 是附加候選，不會取代漢字。
 2. 想從分類找：按 `` `e ``，再按 `` `e9 `` 進「旗幟」；用 `]`／`PgDn` 翻頁找 🇹🇼，用 `Space` 或候選前的字母選取上屏。
 3. 其他例子：`` `e1 `` 笑臉類可挑 😀；`` `e2 `` 人與身體類包含 👍🏻 等膚色變體，分頁即可逐頁瀏覽。
-4. 按 `Esc` 取消選單。若只想打詞彙、不想要附加 emoji，可在 `F4` 方案選單切換 🈚／🈶；設定會記憶。
+4. 按 `Esc` 取消選單。若只想打詞彙、不想要附加 emoji，可在 `F4` 方案選單切換 🈚／🈶；這個開關只對目前這個 session 有效，每次重新開始都回到「開」（和預測開關一樣，不記憶）。
 
 直接輸入詞彙時，先選原本的漢字候選，再選同字詞後附加的 emoji 候選，例如輸入 `tsit8` 選「一」，再選 `1️⃣`。打「台灣／臺灣」則可選 🇹🇼。選單瀏覽與詞彙附加是兩條獨立路徑；emoji 不會改寫原詞。
 
@@ -1523,7 +1542,7 @@ ls ~/Library/Rime/lua/phah_taibun_*.lua
 dir %AppData%\Rime\lua\phah_taibun_*.lua
 ```
 
-應該要有 22 個 `phah_taibun_*.lua` 檔案。
+應該要有 23 個 `phah_taibun_*.lua` 檔案。
 
 ### 注音反查 `~` 沒有反應
 
@@ -1553,7 +1572,7 @@ sudo apt install librime-data-bopomofo
 
 正式安裝包沒有綁定 rime-ice（`melt_eng` 英文字典仍未啟用；只把 rime-ice 檔案複製到使用者目錄不會自動啟用）。
 
-**Emoji 已內建**（[rime-emoji](https://github.com/rime/rime-emoji)，LGPL-3.0，資料在 `opencc/`）：輸入詞彙時，候選會在原詞後面附加對應的 emoji——例如打 `tsit8` 選「一」，後面會出現 `1️⃣`。`F4` 方案選單裡有 🈚／🈶 開關（預設開），選過會記憶。emoji 候選只是附加，不會改寫原本的中文候選；不想要時按 F4 切成 🈚 即可。
+**Emoji 已內建**（[rime-emoji](https://github.com/rime/rime-emoji)，LGPL-3.0，資料在 `opencc/`）：輸入詞彙時，候選會在原詞後面附加對應的 emoji——例如打 `tsit8` 選「一」，後面會出現 `1️⃣`。`F4` 方案選單裡有 🈚／🈶 開關（預設開），每次重新開始都重設為開，不記憶。emoji 候選只是附加，不會改寫原本的中文候選；不想要時按 F4 切成 🈚 即可。
 
 - 輸入英文：按 `Ctrl+Space` 切到 ABC 模式。
 - 常用 emoji 或固定英文片語：加入 Rime `custom_phrase`。

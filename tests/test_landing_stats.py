@@ -7,6 +7,7 @@ rendered values, so the landing page can never show made-up or stale
 figures; detailed research text lives in docs/research.md instead.
 """
 
+# ruff: noqa: RUF001 - 文件原文用全形標點, 比對字串照原文
 from __future__ import annotations
 
 import re
@@ -39,6 +40,57 @@ def test_landing_entry_count_matches_dictionary():
     total = len(_dict_entries())
     html = INDEX.read_text(encoding="utf-8")
     assert f"{total:,}" in html, f"landing must show the real entry count {total:,}"
+
+
+ENTRY_DOCS = (ROOT / "README.md", ROOT / "docs" / "user-guide.md", ROOT / "docs" / "llms.txt", RESEARCH)
+
+
+def test_entry_docs_quote_the_real_entry_count_and_no_other():
+    """README / user guide / llms.txt / research copy the entry count by hand: pin every copy."""
+    total = len(_dict_entries())
+    for path in ENTRY_DOCS:
+        text = path.read_text(encoding="utf-8")
+        quoted = {int(n.replace(",", "")) for n in re.findall(r"\b(\d{3},\d{3}) ?(?:詞條|條目|條)", text)}
+        assert quoted, f"{path.name} must state the dictionary entry count"
+        assert quoted == {total}, f"{path.name} quotes {sorted(quoted)}, dictionary has {total}"
+
+
+def test_entry_docs_lua_module_count_matches_lua_dir():
+    modules = len(list((ROOT / "lua").glob("phah_taibun_*.lua")))
+    pattern = re.compile(
+        r"lua-(\d+)%20modules"
+        r"|(\d+) ?[个個] ?(?:Lua 模組|`phah_taibun_\*\.lua`)"
+        r"|Lua 模組[(（](\d+) ?[个個]"
+    )
+    for name in ("README.md", "docs/user-guide.md", "AGENTS.md", "docs/index.html"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        counts = {int(next(g for g in m.groups() if g)) for m in pattern.finditer(text)}
+        assert counts <= {modules}, f"{name} quotes Lua module counts {sorted(counts)}, lua/ has {modules}"
+
+
+def test_landing_version_is_release_safe():
+    """softwareVersion 佮 pyproject 仝版; 首頁袂使留「猶原裝 0.20.0」這款切版就變錯的句。"""
+    version = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)
+    html = INDEX.read_text(encoding="utf-8")
+    assert f'"softwareVersion": "{version}"' in html
+    for stale in ("猶原裝 0.20.0", "v0.21.0-beta"):
+        assert stale not in html, stale
+
+
+def test_llms_txt_version_matches_pyproject():
+    version = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)
+    llms = (ROOT / "docs" / "llms.txt").read_text(encoding="utf-8")
+    assert f"版本：{version}" in llms
+
+
+def test_llms_txt_matches_current_input_flow():
+    """No Tab-era instructions and the Android APK is named first."""
+    llms = (ROOT / "docs" / "llms.txt").read_text(encoding="utf-8")
+    assert "無官方 APK" not in llms
+    assert "中途 Tab" not in llms
+    assert "Tab＋`\\`" not in llms
+    android_line = next(line for line in llms.splitlines() if line.startswith("- Android"))
+    assert "rime-trime-taigi" in android_line
 
 
 def test_landing_wordlength_chart_matches_dictionary():

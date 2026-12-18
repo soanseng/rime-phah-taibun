@@ -10,9 +10,9 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/soanseng/rime-phah-taibun?style=flat-square&label=release)](https://github.com/soanseng/rime-phah-taibun/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Dict Entries](https://img.shields.io/badge/dict-211K%20entries-green?style=flat-square)](#)
+[![Dict Entries](https://img.shields.io/badge/dict-217K%20entries-green?style=flat-square)](#)
 [![Lua Modules](https://img.shields.io/badge/lua-23%20modules-orange?style=flat-square)](#)
-[![Corpora](https://img.shields.io/badge/corpora-6%20sources-purple?style=flat-square)](#)
+[![Corpora](https://img.shields.io/badge/corpora-7%20sources-purple?style=flat-square)](#)
 [![Website](https://img.shields.io/badge/web-taigi.anatomind.com-blue?style=flat-square)](https://taigi.anatomind.com/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-lightgrey?style=flat-square)](#安裝)
 
@@ -51,7 +51,7 @@
 | Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（電腦無小狼毫的話會順紲裝小狼毫 0.17.4，跳一擺系統管理員權限確認）；抑是先裝小狼毫，閣行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
 | macOS（best-effort，維護者無實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 鼠鬚管 Squirrel |
 | Linux | `git clone https://github.com/soanseng/rime-phah-taibun.git && cd rime-phah-taibun && ./install.sh` | fcitx5-rime 抑 ibus-rime |
-| Android | 對 Releases 下載一鍵包——`PhahTaiBun-Trime.zip`（寫台文＋注音）抑 `PhahTaiBun-Trime-liur.zip`（閣加嘸蝦米）——解壓縮到 Rime 使用者資料夾，重新部署，見[Android 部署](docs/android.md) | 同文 Trime，抑小企鵝 fcitx5-android＋RIME 外掛 |
+| Android | 最省事：裝客製 APK「寫台文 Trime」（[rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)，寫台文＋注音＋嘸蝦米已預裝，免重新部署）；抑是留佇官方同文 Trime／fcitx5-android，對 Releases 下載一鍵包 `PhahTaiBun-Trime.zip`（寫台文＋注音）抑 `PhahTaiBun-Trime-liur.zip`（閣加嘸蝦米），解壓縮到 Rime 使用者資料夾，重新部署，見[Android 部署](docs/android.md) | APK 免；一鍵包愛同文 Trime，抑小企鵝 fcitx5-android＋RIME 外掛 |
 
 裝好了後，先共系統輸入法切去小狼毫／鼠鬚管，閣按 `F4`（抑 `` Ctrl+` ``）確認方案清單有「寫台文(台)」。`F4` 愛 Rime 前端當咧用的時才有反應。macOS 無提供 `.pkg`（無法度驗證 Gatekeeper／notarize），請用頂懸的指令，抑共 `schema/`、`lua/`、`rime.lua` 囥入 `~/Library/Rime/` 重新部署。
 
@@ -62,9 +62,9 @@ Windows PowerShell 指令是互動式的：問你欲裝寫台文、嘸蝦米（`
 - **Windows**：重新下載 `PhahTaiBunSetup.exe` 覆蓋安裝，抑重行 PowerShell 指令。
 - **macOS**：重行 `curl … install_macos.sh | bash`。
 - **Linux**：`cd rime-phah-taibun && git pull --ff-only && ./install.sh`
-- **Android**：用上新的 `PhahTaiBun-Trime.zip` 覆蓋，重新部署，見[Android 部署](docs/android.md)。
+- **Android**：客製 APK 去 [rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 裝新版；官方 Trime／fcitx5-android 用上新的 `PhahTaiBun-Trime.zip` 覆蓋，重新部署，見[Android 部署](docs/android.md)。
 
-更新會保留自訂詞庫、其他 Rime 方案佮設定，干焦換正式的寫台文方案、字典、規則佮 Lua 模組，上尾自動重新部署。輸出模式（TL/POJ、漢羅/全羅）會記咧，重開機嘛免重揀。
+更新會保留自訂詞庫、其他 Rime 方案佮設定，干焦換正式的寫台文方案、字典、規則佮 Lua 模組，上尾自動重新部署。佇 `F4` 方案選單揀的輸出模式（TL/POJ、漢羅/全羅、自動/手動漢羅）會記咧，重開機嘛免重揀；Emoji 開關、預測開關、組字中 `Ctrl+Shift+P`／`L`／`M` 的臨時切換，袂記，每擺重開就轉去預設。
 
 ## 三分鐘上手
 
@@ -107,21 +107,23 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 歷史、越南文對照佮鍵位理由見[完整使用說明](docs/user-guide.md#進階：寫台文telex-調鍵輸入)。
 
+桌面版（Windows、macOS、Linux 安裝器）閣有第三个方案 **「寫台文・連打」**：佮「寫台文(台)」共用字典、詞頻佮按鍵，差別是揀字干焦確認入組字、袂隨時送出，規句連拍好才按 `Space` 抑 `Enter` 一擺送出，適合長文連打閣逐詞修；Android 無出貨。
+
 ## 特色
 
-- **漢羅混寫**：照 LKK 李江却用字規範，自動輸出漢字＋羅馬字；嘛有「手動漢羅」，家己用 `↑↓` 反白、`\` 標佗一个詞寫羅馬字
+- **漢羅混寫**：照 LKK 李江却用字規範，候選標 ◆ 推薦漢字、★ 推薦羅馬字；規句連拍出漢字，LKK 功能詞（`beh`、`kah`）單獨拍的時羅馬字排頭一个；嘛有「手動漢羅」，家己用 `↑↓` 反白、`\` 標佗一个詞寫羅馬字
 - **POJ／TL 攏會通**：`tsiah`（TL）、`chiah`（POJ）攏揣會著「食」
 - **聲調會當省**：拍 `gua beh khi` 就揣會著「我欲去」
 - **整句拍、一擺送**：規句羅馬字拍了按空白鍵送出，半中途嘛會當直接按候選頭前的字母揀字
 - **候選標讀音**：邊拍邊學；◆ 推薦漢字、★ 推薦羅馬字（LKK 規範、教育部 700 字）
 - **四種輸出**：漢羅 TL、漢羅 POJ、全羅 TL、全羅 POJ，`F4` 切換
-- **注音反查（華→台）**：毋知台語按怎講？用注音拍華語，揀字了自動轉台語候選（內建 7.7 萬筆華台對照）
-- **萬用查字 `?`、同音揀字 `'`、造詞 `;`**：拼音無把握嘛揣會著字
+- **注音反查（華→台）**：毋知台語按怎講？用注音拍華語，揀字了自動轉台語候選（內建 6.7 萬筆華台對照）
+- **萬用查字 `?`、同音揀字 `'`、查字 `;`**：拼音無把握嘛揣會著字
 - **輕聲**：自動生輕聲候選（「轉--來」「食--飽」），2.9 萬外筆輕聲詞＋111 條規則；嘛會當直接拍 `--`
 - **字典外的詞**：候選上尾永遠有一个「羅馬字原文」，人名地名直接用
 - **長詞優先、逐音節組字、個人化學習**：干焦學你揀過的詞，袂共輸入歷史自動變新詞
-- **標點、符號、Emoji**：漢羅模式全形標點；`` ` `` 開 50 類符號，`` `e `` 揣 Emoji，拍「台灣」揀會著 🇹🇼；台語詞嘛有 Emoji（囡仔 👶、落雨 🌧️、恭喜發財 🧧，1855 个人工審核）
-- **210,865 詞條**：ChhoeTaigi 4 本辭典、教育部辭典詞目、TL/POJ 全羅候選、7 个語料庫詞頻加權，閣有教育部輸入法詞庫增補、學科術語、臺灣地名
+- **標點、符號、Emoji**：漢羅模式全形標點；`` ` `` 開 50 類符號，`` `e `` 揣 Emoji，拍「台灣」揀會著 🇹🇼；台語詞嘛有 Emoji（囡仔 👶、落雨 🌧️、恭喜發財 🧧，1,895 个人工審核）
+- **217,458 詞條**：ChhoeTaigi 4 本辭典、教育部辭典詞目、TL/POJ 全羅候選、7 个語料庫詞頻加權，閣有教育部輸入法詞庫增補、學科術語、臺灣地名
 
 ### 輸出模式
 
@@ -138,12 +140,11 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 
 | 鍵 | 功能 | 說明 |
 |----|------|------|
-| `Ctrl+Space` | 台文/英文切換 | 英文候選未內建；按 `Ctrl+Space` 切去英文模式 |
+| `Ctrl+Space`／`Shift`（單按） | 台文/英文切換 | 英文候選未內建；`Shift+字母` 是大寫，袂切換 |
 | `q w d f z x v y` | 揀字 | 候選頭前的字母，隨時有效、免 Tab（台羅／白話字拼袂出這 8 字母）；Telex 方案用數字 `1`–`8` |
 | 聲調後的數字 | 直接揀字 | 聲調拍好才拍數字（`tsiah8` 後拍 `2`）＝揀第 2 个候選；無聲調的數字猶是聲調 |
 | `Tab` | 跳音節 | 組字中跳下一个音節 |
-| `Shift`（單按） | 台文/英文切換 | `Shift+字母` 是大寫，袂切換 |
-| `Ctrl+Shift+P`／`L`／`M` | 組字中切 TL/POJ、漢羅/全羅、自動/手動漢羅 | 候選馬上換 |
+| `Ctrl+Shift+P`／`L`／`M` | 組字中切 TL/POJ、漢羅/全羅、自動/手動漢羅 | 候選馬上換；干焦這擺有效，重開袂記（愛記就用 `F4`） |
 | `Enter` | 送出照拍的羅馬字（帶調號） | `Space` 才是送候選 |
 | `Shift+字母` | 大寫 | 毋免切英文模式 |
 | `F4` | 方案選單 | 漢羅TL/漢羅POJ/全羅TL/全羅POJ、自動/手動漢羅 |
@@ -151,12 +152,12 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 | `,` `.` | 全形標點 | 漢羅：「，」「。」；全羅輸出半形 |
 | `` ` `` | 符號選單 | 50 類，`` `25 `` 直達；`` `e `` Emoji 分類 |
 | `?` | 萬用查字 | 先揀音節閣揀字 |
-| `;` | 造詞模式 | `;拼音` 查字典 |
+| `;` | 查字模式 | `;拼音` 依讀音查單字 |
 | `'` | 同音揀字 | 拍了按 `'` |
 | `vvh` / `vvjit` | 說明／台語日期 | |
 | `[` `]` | 翻頁 | 所有候選選單 |
 | `\` | 換輸出 | 漢羅↔全羅 |
-| `Enter` | 直接送出拍的音 | 全羅模式 |
+| `Ctrl+Enter` | 送出原始輸入 | 毋組字 |
 | `Ctrl+Backspace` | 刪一个音節 | |
 
 ## 建議字型
@@ -166,7 +167,7 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 ## 疑難排解
 
 - **揣無「寫台文」方案**：確認系統輸入法切去 Rime、已經重新部署，按 `F4` 看清單；Linux 檢查 `default.custom.yaml` 有 `phah_taibun`。
-- **候選無讀音註解**：確認 Rime 使用者資料夾的 `lua/` 有 21 个 `phah_taibun_*.lua`。
+- **候選無讀音註解**：確認 Rime 使用者資料夾的 `lua/` 有 23 个 `phah_taibun_*.lua`。
 - **注音反查 `~` 無反應**：愛有 `bopomofo_tw` 方案（Arch：`rime-bopomofo`＋`rime-terra-pinyin`；Debian/Ubuntu：`librime-data-*`）。
 - **Lua 錯誤**：看 Rime 日誌（Linux：`/tmp/rime.*.INFO`），確認 `rime.lua` 有囥佇使用者資料夾根目錄。
 - **重新安裝**：重行安裝指令，袂蓋掉你的自訂詞庫。
@@ -180,7 +181,7 @@ ziahv     == tsiah8   → 食 [tsia̍h]
 | 拼音 | TL＋POJ 混拍 | TL＋POJ | TL（自動轉 POJ） |
 | 聲調 | 會當攏免拍 | 愛拍 | 愛拍 |
 | 漢羅輸出 | 自動（LKK 規範）＋手動 | 有 | 無 |
-| 字典 | 210,865 條 | 無公開 | 約 2.4 萬條 |
+| 字典 | 217,458 條 | 無公開 | 約 2.4 萬條 |
 | 華→台反查 | 有 | 無 | 無 |
 | 網頁工具 | 試拍、練習、聽寫、轉換、寫作檢查、詞彙、文法、檢定練習 | 無 | 無 |
 
@@ -237,7 +238,7 @@ tests/         pytest 測試（tests/js/ 是網頁練習的 node 測試）
 詞典資料逐來源標示授權，詳細見 [LICENSE](LICENSE) 佮 [AGENTS.md](AGENTS.md)。
 
 - [李江却台語文教基金會](https://www.tgb.org.tw/) — LKK 用字表，漢羅輸出的核心根據
-- [ChhoeTaigi 找台語](https://chhoe.taigi.info/) — 6 本辭典的開放資料
+- [ChhoeTaigi 找台語](https://chhoe.taigi.info/) — 4 本辭典的開放資料
 - [教育部臺灣台語常用詞辭典](https://sutian.moe.edu.tw/) — 主字典、注音反查讀音、例句
 - [楊允言教授](http://ip194097.ntcu.edu.tw/Ungian/) — 台語文學語料佮詞頻
 - [Taiwanese-Corpus](https://github.com/Taiwanese-Corpus) — iCorpus、康軒課本、900 例句、NMTL 文學
@@ -288,7 +289,7 @@ tests/         pytest 測試（tests/js/ 是網頁練習的 node 測試）
 | Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（沒有小狼毫會自動一起安裝 0.17.4，跳出一次系統管理員權限確認）；或先裝小狼毫，再執行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
 | macOS（best-effort，維護者未實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 鼠鬚管 Squirrel |
 | Linux | `git clone https://github.com/soanseng/rime-phah-taibun.git && cd rime-phah-taibun && ./install.sh` | fcitx5-rime 或 ibus-rime |
-| Android | 從 Releases 下載一鍵包——`PhahTaiBun-Trime.zip`（寫台文＋注音）或 `PhahTaiBun-Trime-liur.zip`（再加嘸蝦米）——解壓到 Rime 使用者資料夾後重新部署，見[Android 部署](docs/android.md) | 同文 Trime，或小企鵝 fcitx5-android＋RIME 外掛 |
+| Android | 最省事：安裝客製 APK「寫台文 Trime」（[rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)，寫台文＋注音＋嘸蝦米已預裝，不必重新部署）；或留在官方同文 Trime／fcitx5-android，從 Releases 下載一鍵包 `PhahTaiBun-Trime.zip`（寫台文＋注音）或 `PhahTaiBun-Trime-liur.zip`（再加嘸蝦米），解壓到 Rime 使用者資料夾後重新部署，見[Android 部署](docs/android.md) | APK 不用；一鍵包需要同文 Trime，或小企鵝 fcitx5-android＋RIME 外掛 |
 
 安裝後先把系統輸入法切到小狼毫／鼠鬚管，再按 `F4`（或 `` Ctrl+` ``）確認方案清單中有「寫台文(台)」。macOS 不提供 `.pkg`（無法驗證 Gatekeeper／notarize），請用上方指令，或把 `schema/`、`lua/`、`rime.lua` 複製到 `~/Library/Rime/` 後重新部署。
 
@@ -299,9 +300,9 @@ Windows PowerShell 指令為互動式：詢問要裝寫台文、嘸蝦米（`rim
 - **Windows**：重新下載 `PhahTaiBunSetup.exe` 覆蓋安裝，或重新執行 PowerShell 指令。
 - **macOS**：重新執行 `curl … install_macos.sh | bash`。
 - **Linux**：`cd rime-phah-taibun && git pull --ff-only && ./install.sh`
-- **Android**：用最新 `PhahTaiBun-Trime.zip` 覆蓋後重新部署，見[Android 部署](docs/android.md)。
+- **Android**：客製 APK 到 [rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 安裝新版；官方 Trime／fcitx5-android 用最新 `PhahTaiBun-Trime.zip` 覆蓋後重新部署，見[Android 部署](docs/android.md)。
 
-更新會保留自訂詞庫、其他 Rime 方案與設定，只更新正式的寫台文方案、字典、規則與 Lua 模組，最後自動重新部署。輸出模式（TL/POJ、漢羅/全羅）會被記住。
+更新會保留自訂詞庫、其他 Rime 方案與設定，只更新正式的寫台文方案、字典、規則與 Lua 模組，最後自動重新部署。從 `F4` 方案選單選的輸出模式（TL/POJ、漢羅/全羅、自動/手動漢羅）會被記住；Emoji 開關、預測開關、組字中 `Ctrl+Shift+P`／`L`／`M` 的臨時切換不會記，每次重新開始都回到預設。
 
 ### 三分鐘上手
 
@@ -314,15 +315,15 @@ chiah png              →  食飯
 tai uan                →  臺灣 / 台灣
 ```
 
-候選區會顯示讀音，例如 `食飯 [tsia̍h-pn̄g]`。想更精準時再補聲調數字：`ho2`、`tai5 uan5`。另有可選的 **「寫台文(Telex)」** 方案（`F4` 切換），用字母鍵標調：`taidfgiv` → 台語、`ziahv` → 食。
+候選區會顯示讀音，例如 `食飯 [tsia̍h-pn̄g]`。想更精準時再補聲調數字：`ho2`、`tai5 uan5`。另有可選的 **「寫台文(Telex)」** 方案（`F4` 切換），用字母鍵標調：`taidfgiv` → 台語、`ziahv` → 食。桌面版（Windows、macOS、Linux 安裝器）還有第三個方案 **「寫台文・連打」**：與「寫台文(台)」共用字典、詞頻和按鍵，差別是選字只確認進組字、不會馬上送出，整句連打完按 `Space` 或 `Enter` 才一次送出，適合長文連打再逐詞修；Android 不出貨。
 
 | 按鍵 | 用途 |
 |------|------|
 | `Space` | 確認候選 |
 | `q w d f z x v y` | 選第 1-8 個候選（隨時有效；Telex 方案用數字 `1`–`8`） |
 | `Tab` | 打字中跳下一音節 |
-| `F4` / `` Ctrl+` `` | 開 Rime 方案選單，切換漢羅/全羅、TL/POJ、自動/手動漢羅 |
-| `Ctrl+Space` | 台文／英文模式（英文候選未內建；按 `Ctrl+Space` 切至英文模式） |
+| `F4` / `` Ctrl+` `` | 開 Rime 方案選單，切換漢羅/全羅、TL/POJ、自動/手動漢羅（從選單切的會被記住；組字中 `Ctrl+Shift+P`／`L`／`M` 的臨時切換不會） |
+| `Ctrl+Space`／單按 `Shift` | 台文／英文模式（英文候選未內建；`Shift+字母` 仍是大寫） |
 | `~` | 注音反查華語，再轉台語候選 |
 | `?` | 萬用查字，例如 `?iah` |
 | `[` / `]` | 候選翻頁 |
@@ -332,17 +333,17 @@ tai uan                →  臺灣 / 台灣
 
 ### 特色
 
-- **漢羅混寫**：依 LKK 李江却用字規範自動輸出漢字＋羅馬字；另有「手動漢羅」，用 `↑↓` 反白、`\` 自行標記哪個詞寫羅馬字
+- **漢羅混寫**：依 LKK 李江却用字規範，候選標 ◆ 推薦漢字、★ 推薦羅馬字；整句連打輸出漢字，LKK 功能詞（`beh`、`kah`）單獨打時羅馬字排第一；另有「手動漢羅」，用 `↑↓` 反白、`\` 自行標記哪個詞寫羅馬字
 - **POJ／TL 雙系統**：`tsiah`（TL）、`chiah`（POJ）都能找到「食」
 - **聲調可省略**：打 `gua beh khi` 就能找到「我欲去」
-- **整句輸入**：整句羅馬字打完按空白鍵送出，中途可用 `Tab` 選字
+- **整句輸入**：整句羅馬字打完按空白鍵送出，中途可直接按候選前的字母（`q w d f z x v y`）選字
 - **候選標示讀音**：邊打邊學；◆ 推薦漢字、★ 推薦羅馬字（LKK 規範、教育部 700 字）
-- **注音反查（華→台）**：用注音打華語，選字後自動轉成台語候選（內建 7.7 萬筆華台對照）
-- **萬用查字 `?`、同音選字 `'`、造詞 `;`**
+- **注音反查（華→台）**：用注音打華語，選字後自動轉成台語候選（內建 6.7 萬筆華台對照）
+- **萬用查字 `?`、同音選字 `'`、查字 `;`**
 - **輕聲**：自動產生輕聲候選，2.9 萬筆以上輕聲詞＋111 條規則
 - **字典外的詞**：候選最後永遠有「羅馬字原文」候選
 - **標點、符號、Emoji**：漢羅模式全形標點；`` ` `` 開 50 類符號，`` `e `` 瀏覽 Emoji
-- **210,865 詞條**：ChhoeTaigi 4 本辭典、教育部辭典、7 個語料庫詞頻加權，以及教育部輸入法詞庫增補、學科術語、臺灣地名
+- **217,458 詞條**：ChhoeTaigi 4 本辭典、教育部辭典、7 個語料庫詞頻加權，以及教育部輸入法詞庫增補、學科術語、臺灣地名
 
 ### 與其他台語輸入法比較
 
@@ -353,7 +354,7 @@ tai uan                →  臺灣 / 台灣
 | **拼音系統** | TL＋POJ 混打 | TL＋POJ | TL（自動轉換 POJ） |
 | **聲調** | 完全可省略 | 需輸入 | 需輸入 |
 | **漢羅混寫輸出** | 自動（LKK 規範）＋手動 | 有 | 無 |
-| **字典規模** | 210,865 條目 | 未公開 | 約 2.4 萬條目 |
+| **字典規模** | 217,458 條目 | 未公開 | 約 2.4 萬條目 |
 | **注音反查** | 華→台自動轉換 | 無 | 無 |
 | **Emoji** | 內建 [rime-emoji](https://github.com/rime/rime-emoji)（LGPL-3.0）：詞語附加候選＋分類瀏覽（含 🇹🇼） | 無 | 有 |
 | **英文候選** | 未內建；按 `Ctrl+Space` 切至英文模式 | 無 | 無 |

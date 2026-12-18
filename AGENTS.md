@@ -14,15 +14,15 @@
 4. 多種輸出模式切換（漢羅、全羅 × TL/POJ；Telex 調鍵平行方案）
 5. 華語反查台語讀音（注音反查）
 
-**平台**：Linux（fcitx5-rime / ibus-rime 原生）、Windows（小狼毫 Weasel + 安裝包）、macOS（鼠鬚管 Squirrel + curl 腳本）、Android（Trime / fcitx5-android；雙包並行：`PhahTaiBun-Trime.zip`＝寫台文＋注音＋反查依賴，`PhahTaiBun-Trime-liur.zip`＝再加嘸蝦米，附 `LIUR-PROVENANCE.txt` 標示來源）。
+**平台**：Linux（fcitx5-rime / ibus-rime 原生）、Windows（小狼毫 Weasel + 安裝包）、macOS（鼠鬚管 Squirrel + curl 腳本）、Android（最省事＝姊妹 repo `soanseng/rime-trime-taigi` 發佈的客製 APK「寫台文 Trime」，寫台文＋注音＋嘸蝦米預裝；或官方 Trime / fcitx5-android 用一鍵包，雙包並行：`PhahTaiBun-Trime.zip`＝寫台文＋注音＋反查依賴，`PhahTaiBun-Trime-liur.zip`＝再加嘸蝦米，附 `LIUR-PROVENANCE.txt` 標示來源）。
 
 ## 技術棧
 
 | 層 | 語言 | 用途 |
 |---|------|------|
 | Rime schema | YAML | 輸入法方案定義、speller algebra、字典格式 |
-| Runtime 腳本 | Lua | 候選過濾、輸出模式切換、漢羅轉換、反查、造詞、符號、輕聲、推薦 |
-| 資料前處理 | Python 3.10+（uv 管理） | ChhoeTaigi CSV / KipSutian ODS / 6 語料庫 → Rime dict 轉換、詞頻統計、LKK 用字表解析 |
+| Runtime 腳本 | Lua | 候選過濾、輸出模式切換、漢羅轉換、反查、依讀音查字、符號、輕聲、推薦 |
+| 資料前處理 | Python 3.10+（uv 管理） | ChhoeTaigi CSV / KipSutian ODS / 7 語料庫 → Rime dict 轉換、詞頻統計、LKK 用字表解析 |
 | 發佈 | Shell / PowerShell / Inno Setup | Linux install.sh、macOS install_macos.sh、Windows install_windows.ps1 + .iss |
 
 ## 目錄結構
@@ -31,17 +31,19 @@
 rime-phah-taibun/
 ├── AGENTS.md                     # 本檔（唯一事實來源）
 ├── PLAN.md                       # 技術規劃（§9 = 改進計畫）
-├── roadmap.md                    # 分階段開發路線圖
+├── roadmap.md                    # 1.0 檢查表＋1.0 後清單
 ├── README.md                     # 使用者文件（雙語）
 ├── CONTRIBUTING.md / SECURITY.md
-├── main.py                       # 佔位（尚未使用）
 ├── pyproject.toml / uv.lock      # Python 專案設定（uv + ruff + pytest）
 ├── rime.lua                      # Lua 模組註冊（舊版 librime-lua 相容）
 │
 ├── schema/                       # Rime 方案檔（部署到 ~/.config/ibus/rime/ 等）
 │   ├── phah_taibun.schema.yaml       # 主方案（漢羅、全羅、TL/POJ 切換）
 │   ├── phah_taibun_telex.schema.yaml # Telex 調鍵方案（共用主字典）
-│   ├── phah_taibun.dict.yaml         # 主字典（~220K 詞條）
+│   ├── phah_taibun_fluency.schema.yaml # 寫台文・連打：繼承主方案（__include），只把 express_editor 換回 fluency_editor（選字只確認進組字，Space／Enter 整句上屏；以 `phah_taibun_commit/return_roman: false` 讓 Return 送出組好的句子，主方案預設送照打的羅馬字）；桌面三平台安裝器出貨並註冊，Android 一鍵包不含；version 與其他方案同步
+│   ├── phah_taibun.wordlist          # 全羅整句詞界用詞表（build_wordlist.py 產生）
+│   ├── homograph_hints.txt           # 同字異音提示資料（build_homograph_hints.py 產生）
+│   ├── phah_taibun.dict.yaml         # 主字典（217,458 詞條）
 │   ├── phah_taibun.gram              # 組句搭配表（librime-octagram；build_grammar.py 產生，二進位，免手改）
 │   ├── phah_taibun_predict.db        # 預測下一个詞（librime-predict；build_predict.py 產生，二進位，免手改）
 │   ├── hanlo_rules.yaml              # LKK 漢羅分類表
@@ -50,7 +52,7 @@ rime-phah-taibun/
 │   ├── moe700.yaml                   # 教育部 700 推薦用字
 │   └── default.custom.yaml           # 預設配置（含 switcher/save_options）
 │
-├── lua/                          # 23 個 Lua 模組（一功能一檔）
+├── lua/                          # 23 個 Lua 模組（一功能一檔；rime.lua 逐一註冊）
 │   ├── phah_taibun_filter.lua        # 核心：拼音註解 + 輸出模式 + 漢羅轉換
 │   ├── phah_taibun_input.lua         # 輸入前處理 processor
 │   ├── phah_taibun_commit.lua        # 送出 processor
@@ -61,15 +63,16 @@ rime-phah-taibun/
 │   ├── phah_taibun_origin.lua        # 原形輸出
 │   ├── phah_taibun_roman_mode.lua    # 羅馬字候選只留目前拼音系統寫法（TL 模式濾 POJ 詞條、反之亦然）
 │   ├── phah_taibun_emoji_slot.lua    # Emoji 候選排在前 N 個非 emoji 候選之後
-│   ├── phah_taibun_synonym.lua       # 同音選字 '
-│   ├── phah_taibun_phrase.lua        # 造詞模式 ;
+│   ├── phah_taibun_synonym.lua       # 同音選字 '（已從兩個方案的 filters 鏈拿掉；檔案保留，rime.lua 仍註冊）
+│   ├── phah_taibun_phrase.lua        # 查字模式 ;（依讀音查單字，不是造詞；檔名沿用舊稱）
 │   ├── phah_taibun_wildcard.lua      # 萬用查字 ?
-│   ├── phah_taibun_lookup.lua        # 查讀音 Ctrl+'
+│   ├── phah_taibun_learn.lua         # 個人化學習：記選過的（漢字,讀音）成對次數，有界加成＋時間衰減（phah_taibun_learning.tsv）
+│   ├── phah_taibun_lookup.lua        # 候選加 [TL: POJ:] 雙拼音註解（被動 filter，無快捷鍵）
 │   ├── phah_taibun_reverse_format.lua# 反查格式
 │   ├── phah_taibun_symbols.lua       # 符號選單 `
 │   ├── phah_taibun_emoji_menu.lua    # Emoji 分類瀏覽（`e；Unicode 官方清單）
-│   ├── phah_taibun_help.lua          # 按鍵說明 ,,
-│   ├── phah_taibun_date.lua          # 台語日期 ,,
+│   ├── phah_taibun_help.lua          # 按鍵說明 vvh
+│   ├── phah_taibun_date.lua          # 台語日期 vvjit
 │   ├── phah_taibun_toneless.lua     # 無調整詞優先（0.8.0）
 │   ├── phah_taibun_homograph.lua     # 同字異音提示：同頁仝字多音補「文白·例詞」（homograph_hints.txt）
 │   └── phah_taibun_telex.lua         # Telex 解析
@@ -108,6 +111,13 @@ rime-phah-taibun/
 │   ├── parse_moe700.py            # 教育部 700 字 → moe700.yaml
 │   ├── tl_poj_convert.py          # TL↔POJ 轉換器
 │   ├── validate_dict.py           # 字典品質檢查
+│   ├── build_wordlist.py          # 全羅整句詞界用詞表 schema/phah_taibun.wordlist（「詞 code|code」，Lua 一擺讀入；只收 CJK 基本區，所以含 Ext-B 字的詞袂入）
+│   ├── extract_identity_freq.py   # 詞身份（漢字,讀音）詞頻（iCorpus 平行語料）
+│   ├── repair_bare_syllables.py   # 輕聲詞條內無調裸音節修補（裸音節會遮掉單音節查詢的 abbrev 邊）
+│   ├── parse_stti.py / parse_placenames.py # 教育部學科術語（STTI）／臺灣地名 → 主字典源 TSV
+│   ├── build_emoji_categories.py  # Unicode emoji-test.txt → 產生 lua/phah_taibun_emoji_menu.lua
+│   ├── audit_syllable_mismatch.py # 診斷：字典漢字數佮音節數不符的詞條（人工審查用，毋是 gate）
+│   ├── build_agent_card.py        # agent 一頁說明圖 packaging/agent/card.html → docs/agent-card.png
 │   ├── download_resources.sh      # 18+ 外部資源下載
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
 │   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、≥2 擺、max_homophones 3、rear_penalty -8；使用者 2026-12-16 決定）
@@ -147,8 +157,10 @@ rime-phah-taibun/
 │                                   #   使用說明 docs/agent.md；一頁說明圖 packaging/agent/card.html → docs/agent-card.png（scripts/build_agent_card.py）
 │                                   #   quiz＝台語能力小考（教典例句 study/data/listen.json 照 seed 抽；scoreQuiz 改分）；模型考試結果文章 docs/articles/（Docsify 側欄「文章」）
 │                                   #   改 check-core／dict.js 的 export 愛顧 agent 相容（tests/js/agent-taigi.test.mjs）
-├── install.sh / install_windows.ps1
-└── tests/                         # pytest（25 個測試檔＋conftest/rime_smoke.cpp）
+├── .github/workflows/             # ci.yml（push main／PR：跑佮 release.yml verify 仝組檢查，含 tag／版本一致 gate）、release.yml（tag 發版）、emoji-check.yml、taigitv-words.yml
+├── install.sh                     # Linux／macOS 入口：偵測系統後 exec scripts/install_linux.sh／install_macos.sh（單一實作在 scripts/）
+├── install_windows.ps1            # Windows PowerShell 互動安裝（PhahTaiBunSetup.exe 由 packaging/windows/phah-taibun.iss 建）
+└── tests/                         # pytest（約 67 個測試檔＋conftest/rime_smoke.cpp）
     ├── test_real_rime.py          # ★ 真 librime 整合測試（無 librime 則 skip）
     ├── test_real_rime_naer.py     # ★ 真 librime 國教院打字基準棘輪（tests/fixtures/naer_typing_baseline.json；無 data/naer 則 skip）
     ├── test_android_package.py    # ★ Trime 一鍵包內容＋真引擎部署 smoke（無 liur checkout／無系統 rime-data 則 skip）
@@ -167,6 +179,7 @@ rime-phah-taibun/
     ├── test_guide_animations.py   # 使用手冊動畫：SVG 佮產生器仝步、手冊有引用、減少動態時有靜態畫面
     ├── test_site_pages.py         # 全站導覽一致、工具頁 SEO 掛佇主站、舊 /thak/ 轉址
     ├── test_articles.py           # 文章專區：網頁佮 Markdown 仝步、站內連結佮圖攏揣會著
+    ├── test_landing_stats.py      # 首頁統計＋README／使用說明／llms.txt／research 手抄數字（詞條數、Lua 模組數、版本）佮實際檔案仝步
     ├── test_lua_filter*.py        # Lua 模組測試
     ├── test_frequency.py / test_validate.py / test_dict_conversion.py …
     └── rime_smoke.cpp             # C++ smoke
@@ -191,7 +204,7 @@ rime-phah-taibun/
 | KeSi POJ↔TL | i3thuan5/KeSi | MIT |
 | rime-emoji（opencc 詞庫） | rime/rime-emoji | LGPL-3.0 |
 | emoji-test.txt（分類選單） | Unicode.org emoji-test 15.1 | Unicode License |
-| 教育部輸入法詞庫增補 | luke871016/Taigi-Input-method-dictionary-supplement | 待確認 |
+| 教育部輸入法詞庫增補 | luke871016/Taigi-Input-method-dictionary-supplement | CC BY 4.0 |
 | 教育部學科術語臺灣台語對譯（STTI） | stti.moe.edu.tw（ttg_20241219.ods，僅取台語欄） | 教育部網站資料開放宣告（https://stti.moe.edu.tw/website-information-opening-announcement/?lang=sutgi）：無償、非專屬、可再授權，重製／改作／公開傳輸皆可，須註明出處、不得惡意變更原資訊（頁尾另有 All rights reserved，以開放宣告為準） |
 | 公視台語台「台語新詞辭庫」 | https://www.taigitv.org.tw/taigi-words（專家學者定期討論的新興詞彙，約 2,100 詞；只取漢羅、TL 讀音、對應華語、標籤；快照 scripts/taigitv_words.tsv 進 repo，併入主字典，亦供 emoji 詞表「台語台新詞」備註驗證） | CC BY 4.0（網站明載）；須標示出處「公視台語台台語新詞辭庫」 |
 | 教育部以本土語言標注臺灣地名 | language.moe.gov.tw 地名計畫成果（*_list.zip，僅取台語欄） | CC BY 3.0 TW |
@@ -252,9 +265,9 @@ Red → Green → Refactor：
 # === 環境 ===
 uv sync                                # 安裝所有依賴
 
-uv run pytest                          # 日常全套（addopts 自動跳過 real_rime 真引擎 89 條, 約 1 分鐘）
-uv run pytest -m real_rime             # 干焦真 librime 整合測試 89 條（g++ 編譯+部署 220K 字典, 15+ 分鐘）
-uv run pytest -o addopts=''            # 全部 849 條（日常 759 + real_rime 89 + e2e 1; release 前跑）
+uv run pytest                          # 日常全套（addopts 自動跳過 real_rime 真引擎與 e2e，約 1 分鐘）
+uv run pytest -m real_rime             # 干焦真 librime 整合測試（g++ 編譯+部署 217K 字典, 15+ 分鐘）
+uv run pytest -o addopts=''            # 全部（日常＋real_rime＋e2e; release 前跑）
 uv run pytest tests/test_xxx.py -x     # 單檔，遇錯即停
 uv run pytest --cov=scripts --cov-report=term-missing
 uv run ruff check scripts/ tests/      # lint
@@ -319,7 +332,9 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 - librime 的 `script_translator` 對「查無整詞、≥2 音節」一律自動組句（與 `enable_sentence` 旗標無關；1.6.0–1.13.1 原始碼驗證，見 tests/test_schema_config.py）；逐音節選字行為由 `tests/test_real_rime.py` 以真引擎釘住。
 - 組句搭配表（`grammar:` + `translator/max_homophones: 7`）需要 librime-octagram 外掛：Linux 套件 `librime-plugin-octagram`、Trime 內建；無外掛照常會使，干焦組句無看前後文。真引擎測試（rime_smoke）載入外掛，揣無外掛就 skip。`max_homophones` 預設 1 會予搭配表無同音詞通比，袂使拿掉。
 - 預測下一个詞（`phah_taibun_predict.db`＋`predictor`／`predict_translator`／`prediction` 開關）需要 librime-predict 外掛：Trime、官方 Windows／macOS 發行版含（Windows、macOS 猶未實機驗證）；Debian 無套件，`install_linux.sh` 會問愛毋愛家己編（每步明確檢查失敗就袂 `sudo install`；darts.h 愛用 librime 附的 darts-clone 版，Debian `darts` 套件是原版 Darts，編出來 .db 查詢全落空）；無外掛照常會使，干焦無預測。`prediction` 是 `reset: 1`，毋佇 `save_options`（兩个並用 reset 會蓋掉存的選擇）：每擺啟用方案預設開，關閉干焦該 session 有效。Return 干焦收預測選單，毋送出頭一个預測。預測選單毋可予長詞優先 filter 重排。國教院出處聲明愛隨 .db 一起出貨（授權使用者 2026-12-18 確認）。本機真引擎測試：`RIME_PREDICT_PLUGIN`／`RIME_PREDICT_TOOL` 指家己編的外掛佮 build_predict，無設就 skip。介紹文章佇 `docs/articles/predict*.md`。
-- 輸出模式（TL/POJ、漢羅/全羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`）。
+- 輸出模式（TL/POJ、漢羅/全羅、自動/手動漢羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`，只有 F4 選單會寫入）。`emoji_conversion` 與 `prediction` 是 `reset: 1`、不在 `save_options`：每次啟用方案都回到開，關掉只對該 session 有效（兩個並用會讓 reset 蓋掉存的選擇）。組字中 `Ctrl+Shift+P`／`L`／`M` 只 `set_option`、不寫 `user.yaml`，不跨 session。文件、README、`vvh` 說明一律照這個寫。
+- schema 清理（2026-12）：`phah_taibun_synonym` 濾鏡與 `melt_eng:` 區塊已從兩個方案移除（`melt_eng` 本來就無 translator／字典）；`lua/phah_taibun_synonym.lua` 檔案保留。
+- 自動漢羅（2026-12 維護者決定）：維持現狀——整句輸出漢字，LKK 羅馬字推薦（★）只在單獨一個 LKK lo 詞時排第一；不做詞級 LKK 替換。文件照實描述，不寫「自動把句中功能詞換成羅馬字」。
 
 ## 改進計畫
 

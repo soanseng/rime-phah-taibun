@@ -457,6 +457,8 @@ switches:
 
 ### 5-4. 查台語讀音模式 `Ctrl+'`（移植自 rime-liur 查碼模式）
 
+> **實作現況（1.0 前）**：從來無 `Ctrl+'` 綁鍵。`phah_taibun_lookup.lua` 是被動 filter，替候選加 `[TL: POJ:]` 雙拼音註解；按鍵說明是 `vvh`、台語日期是 `vvjit`（不是 `,,h`／`,,jit`）。下面是原始設計稿，保留做歷史記錄。
+
 **原始功能**：rime-liur 按 `Ctrl+'` 進入查碼模式，選字後顯示蝦米拆碼。
 **台語版改寫**：選字後顯示台語讀音（TL + POJ）+ 華語對照。
 
@@ -746,7 +748,7 @@ build 後對成品字典執行固定查詢集（如 `chi2`、`tsiah8`、`tai5`�
 
 - **方音符號（TPS）輸入模式**：不開發。POJ/TL 混打已覆蓋羅馬字輸入；方音符號字元亦已自符號選單移除（不收納）。
 - **自研輸入法引擎／離開 Rime**：不評估。現有差異化（混打模糊、漢羅、反查）皆以 Rime 架構實現，引擎層重寫無對應收益。
-- **原生鍵盤 App／商店上架**：不開發。行動端維持 Trime / fcitx5-android 手動部署路線。
+- **自家原生鍵盤 App／商店上架**：不開發。行動端靠 Rime 前端：最省事是姊妹 repo [`soanseng/rime-trime-taigi`](https://github.com/soanseng/rime-trime-taigi) 發佈的客製 APK「寫台文 Trime」（同文 Trime 的 fork，寫台文＋注音＋嘸蝦米預裝，只發 GitHub Releases，不上 F-Droid／Google Play）；想留在官方 Trime／fcitx5-android 就用本 repo 的一鍵包 `PhahTaiBun-Trime.zip`／`PhahTaiBun-Trime-liur.zip` 手動部署。主 repo 本身不出 APK。
 
 ### 9-5. 優先序
 

@@ -14,4 +14,4 @@
 - [Windows 安裝包](packaged-installers.md)
 - [Android 部署](android.md)
 - [研究與資料來源](research.md)
-- [文章專區](/articles/ ":ignore :target=_self")
+- [文章專區](https://taigi.anatomind.com/articles/ ":ignore :target=_self")
