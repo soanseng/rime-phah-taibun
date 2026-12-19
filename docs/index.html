@@ -931,7 +931,7 @@
             </p>
           </div>
           <div class="install-tabs" data-tabs>
-            <div class="tab-list" role="tablist" aria-label="選擇作業系統">
+            <div class="tab-list" role="tablist" aria-label="選擇平台">
               <button
                 type="button"
                 role="tab"
@@ -967,7 +967,16 @@
                 aria-selected="false"
                 data-tab="android"
               >
-                Android
+                Android</button
+              ><button
+                type="button"
+                role="tab"
+                id="tab-browser"
+                aria-controls="panel-browser"
+                aria-selected="false"
+                data-tab="browser"
+              >
+                瀏覽器
               </button>
             </div>
             <div class="tab-panel is-active" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows">
@@ -1058,6 +1067,33 @@ cd rime-phah-taibun
                 <code>-liur</code> 版）解壓到
                 <code>Android/data/com.osfans.trime/files/rime</code>，重新部署後選「寫台文(台)」。
                 <a href="manual/android/">完整步驟、路徑與按鍵對照</a>。
+              </p>
+            </div>
+            <div class="tab-panel" id="panel-browser" role="tabpanel" aria-labelledby="tab-browser" hidden>
+              <h3>瀏覽器：Chrome／Edge 擴充功能，免裝 Rime</h3>
+              <p>
+                佇任何網頁的輸入框直接拍台文，字典佮引擎攏佇你家己的電腦頂，無連網、無收資料。用的是網頁試拍彼套精簡字典（約 4.5 萬詞）。
+              </p>
+              <ol>
+                <li>
+                  下載
+                  <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest/download/phah-taibun-chrome.zip"
+                    ><code>phah-taibun-chrome.zip</code></a
+                  >，解壓縮到一个會留咧的資料夾（刣掉資料夾，擴充功能就無去）。
+                </li>
+                <li>
+                  開 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>），開「開發人員模式」，按「載入未封裝項目」，揀拄才解壓的資料夾。
+                </li>
+                <li>
+                  點工具列的寫台文圖示開啟，抑是按 <code>Ctrl+Shift+Space</code> 開關，拍
+                  <code>gua beh khi tshit tho</code> →「我beh去tshit-thô」。
+                </li>
+              </ol>
+              <p>
+                <strong>Firefox</strong>：下載
+                <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest/download/phah-taibun-firefox.zip"
+                  ><code>phah-taibun-firefox.zip</code></a
+                >，開 <code>about:debugging#/runtime/this-firefox</code> →「載入暫時附加元件」，揀 zip。這是暫時安裝，Firefox 關掉就愛閣載入一擺；上架 Firefox 附加元件商店了後就會使正式安裝。
               </p>
             </div>
           </div>

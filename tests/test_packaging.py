@@ -409,6 +409,22 @@ def test_release_requires_tag_to_match_repo_version_and_publishes_only_after_ver
         assert jobs[job]["permissions"] == {"contents": "write"}, job
 
 
+def test_release_attaches_browser_extension_zips_under_stable_names_with_checksums():
+    """The website links releases/latest/download/phah-taibun-{chrome,firefox}.zip: the names
+    must not carry the version, and SHA256SUMS must cover them like every other asset."""
+    workflow = yaml.safe_load(read(".github/workflows/release.yml"))
+    jobs = workflow["jobs"]
+    assert "package-extension" in jobs["release"]["needs"]
+    create = next(step for step in jobs["release"]["steps"] if step.get("id") == "create")
+    sums = next(step["run"] for step in jobs["release"]["steps"] if "SHA256SUMS" in step.get("run", ""))
+    for name in ("phah-taibun-chrome.zip", "phah-taibun-firefox.zip"):
+        assert f"/{name}\n" in create["with"]["files"], name
+        assert name in sums.split("> SHA256SUMS")[0].splitlines()[-1], name
+    site = read("docs/index.html")
+    for name in ("phah-taibun-chrome.zip", "phah-taibun-firefox.zip"):
+        assert f"rime-phah-taibun/releases/latest/download/{name}" in site, name
+
+
 def test_tag_version_check_logic_accepts_prerelease_suffix_and_rejects_other_versions():
     """Run the workflow's own shell snippet against tags."""
     workflow = yaml.safe_load(read(".github/workflows/release.yml"))
