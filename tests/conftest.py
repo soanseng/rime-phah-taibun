@@ -2,7 +2,7 @@
 
 import pytest
 
-# 真引擎測試會使平行跑 (pytest-xdist: -n auto --dist loadgroup): 用仝一个部署 fixture 的測試
+# 真引擎測試會使平行跑 (pytest-xdist: -n 4 --dist loadgroup): 用仝一个部署 fixture 的測試
 # 排做仝一組, 逐組佇一个 worker 部署、重放一擺。重的排頭前: 一个測試用著幾若个就照頭一个分組。
 _REAL_RIME_FIXTURES = (
     "real_rime_articles",

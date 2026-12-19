@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     if not tests:
         print(f"對 {args.base} 以來的 {len(files)} 个改動攏無影響真引擎測試, 免跑。")
         return 0
-    command = ["uv", "run", "pytest", "-m", "real_rime", "-o", "addopts=", "-n", "auto", "--dist", "loadgroup"]
+    command = ["uv", "run", "pytest", "-m", "real_rime", "-o", "addopts=", "-n", "4", "--dist", "loadgroup"]
     command += [*tests, *args.pytest_args]
     print("揀著：" + "、".join(tests))
     print("指令：" + shlex.join(command))

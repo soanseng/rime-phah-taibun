@@ -323,13 +323,17 @@ def _smoke_binary(runtime: RimeRuntime, compiler: str, env: dict[str, str]) -> P
 
 
 def _corpus_shards(corpus: Path, work: Path) -> list[Path]:
-    """全部 allpages 的語料切做幾片 (RIME_TEST_JOBS, 預設 CPU 數); 有任何一列會上屏就毋切。
+    """全部 allpages 的語料切做幾片 (RIME_TEST_JOBS, 預設 CPU 數除 xdist worker 數); 有任何一列會上屏就毋切。
+
+    xdist 的 worker 已經平行, 逐个 worker 閣切 CPU 數片會開傷濟引擎 (2026-12-19: -n auto 加分片
+    8 分鐘外予系統 SIGTERM 刣掉)。
 
     會上屏的列 (sentence 語料的全羅半段) 會寫學習資料, 後一列看會著, 切開結果就無仝。
     """
     lines = corpus.read_text(encoding="utf-8").splitlines()
     rows = [line for line in lines if line and not line.startswith("#")]
-    jobs = int(os.environ.get("RIME_TEST_JOBS", os.cpu_count() or 1))
+    workers = int(os.environ.get("PYTEST_XDIST_WORKER_COUNT", "1"))
+    jobs = int(os.environ.get("RIME_TEST_JOBS", max(1, (os.cpu_count() or 1) // workers)))
     if jobs <= 1 or len(rows) < 2 * jobs or not all(row.split("\t")[3:4] == ["allpages"] for row in rows):
         return [corpus]
     shards = []

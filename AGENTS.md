@@ -270,7 +270,7 @@ Red → Green → Refactor：
 uv sync                                # 安裝所有依賴
 
 uv run pytest                          # 日常全套（addopts 自動跳過 real_rime 真引擎與 e2e，約 1 分鐘）
-uv run pytest -m real_rime -n auto --dist loadgroup  # 干焦真 librime 整合測試（平行；無 -n 約 6 分鐘；部署結果佮 smoke 執行檔快取佇 ~/.cache/phah-taibun/real-rime，干焦改 Lua 毋免重編字典；文章語料照 CPU 數分片平行，RIME_TEST_JOBS 調）
+uv run pytest -m real_rime -n 4 --dist loadgroup  # 干焦真 librime 整合測試（平行；-n auto 加文章分片會開傷濟引擎、予系統刣掉；無 -n 約 6 分鐘；國教院棘輪約 20 分鐘，單獨跑較穩；部署結果佮 smoke 執行檔快取佇 ~/.cache/phah-taibun/real-rime，干焦改 Lua 毋免重編字典；文章語料照 CPU 數除 worker 數分片，RIME_TEST_JOBS 調）
 uv run python scripts/real_rime_select.py   # 照對 main 以來改過的檔案揀真引擎測試檔來跑（--dry-run 干焦印；-- 後壁交予 pytest）
 bash scripts/check_lua55.sh            # Lua 5.5 語法檢查（Arch 的 librime-lua；CI 嘛跑）
 uv run pytest -o addopts=''            # 全部（日常＋real_rime＋e2e; release 前跑）
