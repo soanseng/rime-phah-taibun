@@ -2327,10 +2327,26 @@ def _nfc_lines(out: str) -> list[str]:
 
 
 def test_auto_hanlo_writes_lkk_roman_words_of_a_composed_sentence():
-    """LKK 漢羅第一: 組句 我欲去𨑨迌 送出 我beh去tshit-thô (POJ: chhit-thô)."""
+    """LKK 漢羅第一: 組句 我欲去𨑨迌 第一候選 我beh去tshit-thô (POJ: chhit-thô),
+    原本的漢字句隨後做第二候選, 欲全漢字免切手動漢羅."""
     cands = [("sentence", "我欲去𨑨迌", "gua2 beh4 khi3 tshit4 tho5")]
-    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["我beh去tshit-thô"]
-    assert _nfc_lines(run_lua(_lkk_filter_script({"poj_mode": True}, cands))) == ["我beh去chhit-thô"]
+    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["我beh去tshit-thô", "我欲去𨑨迌"]
+    assert _nfc_lines(run_lua(_lkk_filter_script({"poj_mode": True}, cands))) == ["我beh去chhit-thô", "我欲去𨑨迌"]
+
+
+def test_only_the_first_candidate_gets_its_hanzi_twin():
+    """漢字版干焦補佇第一候選後壁: 後壁的 LKK 改寫候選逐个攏補, 一頁會予重複的意思佔去."""
+    cands = [
+        ("sentence", "我欲去𨑨迌", "gua2 beh4 khi3 tshit4 tho5"),
+        ("phrase", "我欲去", "gua2 beh4 khi3"),
+        ("phrase", "我", "gua2"),
+    ]
+    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["我beh去tshit-thô", "我欲去𨑨迌", "我beh去", "我"]
+
+
+def test_first_candidate_without_lkk_words_gets_no_twin():
+    cands = [("sentence", "我毋知", "gua2 m7 tsai1"), ("phrase", "我", "gua2")]
+    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["我毋知", "我"]
 
 
 def test_manual_hanlo_keeps_the_composed_hanzi():

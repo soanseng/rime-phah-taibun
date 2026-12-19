@@ -823,6 +823,9 @@ int main(int argc, char* argv[]) {
   print_commit(api, session, "lkk_commit_space");
   api->simulate_key_sequence(session, "gua-beh-khi,");
   print_commit(api, session, "lkk_commit_comma");
+  // The second candidate is the composed hanzi (w = 2nd select key).
+  api->simulate_key_sequence(session, "gua-beh-khiw");
+  print_commit(api, session, "lkk_commit_hanzi_twin");
 
   // Han-lo copy shown on the landing page (docs/index.html) must be
   // typeable with the IME itself; tests/test_landing_hanlo.py pins the
