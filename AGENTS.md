@@ -43,7 +43,7 @@ rime-phah-taibun/
 │   ├── phah_taibun_fluency.schema.yaml # 寫台文・連打：繼承主方案（__include），只把 express_editor 換回 fluency_editor（選字只確認進組字，Space／Enter 整句上屏；以 `phah_taibun_commit/return_roman: false` 讓 Return 送出組好的句子，主方案預設送照打的羅馬字）；桌面三平台安裝器出貨並註冊，Android 一鍵包不含；version 與其他方案同步
 │   ├── phah_taibun.wordlist          # 全羅整句詞界用詞表（build_wordlist.py 產生）
 │   ├── homograph_hints.txt           # 同字異音提示資料（build_homograph_hints.py 產生）
-│   ├── phah_taibun.dict.yaml         # 主字典（219,830 詞條）
+│   ├── phah_taibun.dict.yaml         # 主字典（217,458 詞條）
 │   ├── phah_taibun.gram              # 組句搭配表（librime-octagram；build_grammar.py 產生，二進位，免手改）
 │   ├── phah_taibun_predict.db        # 預測下一个詞（librime-predict；build_predict.py 產生，二進位，免手改）
 │   ├── hanlo_rules.yaml              # LKK 漢羅分類表

@@ -699,30 +699,6 @@ def _recommended_spelling(hanlo: str, rime_key: str, char_maps: dict[tuple[str, 
     return result if result != hanlo else None
 
 
-# One syllable unit of a hanlo spelling: a hanzi, or a run of roman letters (mixed 漢羅 rows).
-_SYLLABLE_UNIT_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]|[A-Za-z\u00c0-\u024f\u0300-\u036f\u1e00-\u1eff]+")
-
-
-def _particle_e_spelling(hanlo: str, rime_key: str) -> str | None:
-    """「的」讀 e5 → 「ê」 (漢羅照 LKK: 助詞 ê 寫羅馬字, 「的」是華語寫法); None if none.
-
-    Units (a hanzi, or a roman run in mixed rows like `tshuā路的`) must align
-    one-to-one with the syllables of the code, so a 「的」 read tik4 (目的) is
-    left alone and a row that cannot be aligned is never guessed at.
-    """
-    if "的" not in hanlo:
-        return None
-    syllables = rime_key.split()
-    units = list(_SYLLABLE_UNIT_RE.finditer(hanlo))
-    if len(units) != len(syllables):
-        return None
-    out = hanlo
-    for unit, syllable in reversed(list(zip(units, syllables, strict=True))):
-        if unit.group() == "的" and syllable == "e5":
-            out = out[: unit.start()] + "ê" + out[unit.end() :]
-    return out if out != hanlo else None
-
-
 def apply_orthography(
     entries: list[dict],
     char_maps: dict[tuple[str, str], str],
@@ -809,29 +785,6 @@ def apply_orthography(
         by_id[(recommended, key)] = sibling
         additions.append(sibling)
         added += 1
-        if applied is not None:
-            applied.append((hanlo, key, recommended))
-    entries.extend(additions)
-    # 助詞 ê: 「的」(e5) 一律加「ê」寫法排頭前, 舊寫法留做後選。語料猶是寫「的」,
-    # 所以免問 corpus guard (干焦 deny 擋會著)。
-    additions = []
-    for entry in entries:
-        hanlo, key = entry["hanlo"], entry["rime_key"]
-        recommended = _particle_e_spelling(hanlo, key)
-        if recommended is None or recommended in deny.get((hanlo, key), ()):
-            continue
-        existing = by_id.get((recommended, key))
-        if existing is not None:
-            if existing["weight"] <= entry["weight"]:
-                existing["weight"] = entry["weight"] + 1
-                reranked += 1
-        else:
-            sibling = entry.copy()
-            sibling["hanlo"] = recommended
-            sibling["weight"] = entry["weight"] + 1
-            by_id[(recommended, key)] = sibling
-            additions.append(sibling)
-            added += 1
         if applied is not None:
             applied.append((hanlo, key, recommended))
     entries.extend(additions)
