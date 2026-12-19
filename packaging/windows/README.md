@@ -9,7 +9,7 @@
 
    ```powershell
    # 版本要跟 pyproject.toml 一致（release.yml 會用 tag 去對）；沒設就用 .iss 內的預設值
-   $env:PHAH_TAIBUN_VERSION = "1.0.2"
+   $env:PHAH_TAIBUN_VERSION = "1.0.3"
    iscc packaging/windows/phah-taibun.iss
    ```
 

@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.0.2",
+            "softwareVersion": "1.0.3",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -823,6 +823,24 @@
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
               <time datetime="2026-12-19">2026-12-19</time>
+              <h3>1.0.3：修 Arch Linux 全羅、POJ、LKK 攏失效；安裝腳本替你編外掛</h3>
+              <ul>
+                <li>
+                  修正：Arch Linux 這款用 Lua 5.5 的系統，1.0.2 的全羅、POJ、LKK 漢羅攏無效
+                  （狀態列有切，拍出來猶是漢字）。請重新安裝 1.0.3。
+                </li>
+                <li>
+                  Linux 安裝：無打包組句搭配表、預測外掛的發行版（Debian／Ubuntu、openSUSE），腳本會問你欲家己編無；
+                  Windows、macOS 會檢查小狼毫、鼠鬚管的版本，傷舊就問欲升級無。
+                </li>
+                <li>
+                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.2">v1.0.2</a>：
+                  內附寫台文 1.0.3。
+                </li>
+              </ul>
+            </article>
+            <article>
+              <time datetime="2026-12-19">2026-12-19</time>
               <h3>1.0.2：LKK 漢羅第一，整句嘛照 LKK 寫</h3>
               <ul>
                 <li>
@@ -856,36 +874,6 @@
                 <li>
                   手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.0">v1.0.0</a>：
                   內附寫台文 1.0.1，加預測下一个詞；會當直接蓋過舊版升級。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-17">2026-12-17</time>
-              <h3>0.21.0 beta：揀字免 Tab、Telex 學越南文拍法、全羅聲調拍齊直接送</h3>
-              <ul>
-                <li>
-                  揀字免閣按 <code>Tab</code>：寫台文（台）用 <code>q w d f z x v y</code>
-                  隨時揀第 1–8 个候選，數字猶原是聲調（拍 <code>tsiah8</code> 了後閣按數字嘛會當揀）；
-                  Telex 用 <code>1</code>–<code>8</code> 揀，數字調改用字母拍（<code>chhia1</code> → <code>chhiax</code>）。
-                  一頁候選 10 个改做 8 个，符號、Emoji 選單嘛用字母揀。
-                </li>
-                <li>
-                  Telex 學越南文：調鍵連按兩擺取消聲調（<code>taidd</code> → tai），
-                  按別个調鍵直接換（<code>taidv</code> → tai2）；拍 <code>hello</code> 這款毋是台語的，
-                  按空白就送出原本拍的字母，退格、移游標了後嘛仝款。
-                </li>
-                <li>全羅模式逐个音節攏有拍聲調，按空白直接送出，連字符照字典。</li>
-                <li>
-                  手機 Trime（v0.1.12-beta.3）：面板提掉「選字」鍵；26 鍵上滑數字佇台是聲調、佇 Telex 是揀字；
-                  版號規則改過，beta 會當直接蓋過舊版升級。
-                </li>
-                <li>
-                  注意：<code>F大調</code>、<code>維生素D</code> 這款拼音內底有選字字母的外文詞，請切英文模式拍。
-                  下載佇
-                  <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
-                    >GitHub Releases 最新版</a
-                  >；設計過程看
-                  <a href="articles/select-keys/">選字鍵按怎揀</a>。
                 </li>
               </ul>
             </article>

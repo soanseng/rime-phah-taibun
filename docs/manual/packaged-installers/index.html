@@ -176,7 +176,7 @@
 <h2 id="給維護者">給維護者</h2>
 <h3 id="windows">Windows</h3>
 <p>Windows 安裝器使用 Inno Setup：</p>
-<pre><code class="language-powershell">$env:PHAH_TAIBUN_VERSION = &quot;1.0.2&quot;
+<pre><code class="language-powershell">$env:PHAH_TAIBUN_VERSION = &quot;1.0.3&quot;
 iscc packaging/windows/phah-taibun.iss
 </code></pre>
 <p>產物：<code>packaging/windows/Output/PhahTaiBunSetup.exe</code>。本機建置前，先把 <code>weasel-0.17.4.0-installer.exe</code>（核對 SHA-256 <code>cf509534…5c29</code>）與 <code>weasel-LICENSE.txt</code> 放進 <code>packaging/windows/vendor/</code>（git 忽略）；CI（<code>release.yml</code> 的 <code>package-windows</code>）會自動下載並驗證。升級小狼毫時，<code>release.yml</code> 的 <code>WEASEL_VERSION</code>／<code>WEASEL_SHA256</code> 與 <code>.iss</code> 的 <code>WeaselVersion</code>／<code>WeaselInstaller</code> 要一起改，<code>tests/test_packaging.py</code> 會檢查兩邊一致。</p>
