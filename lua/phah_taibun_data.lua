@@ -861,8 +861,10 @@ local function load_lkk_hanji()
     end
     if rule.type == "lo" and rule.hanji then
       local target = rule.scope == "char" and _lkk_chars or _lkk_words
-      for key, spellings in rule.hanji:gmatch("([^;=]+)=([^;]+)") do
-        key = key:gsub("%-", " ")
+      -- Lua 5.5 for-loop variables are read-only: assigning `key` fails to
+      -- compile and the whole module (every Lua feature) silently drops out.
+      for code, spellings in rule.hanji:gmatch("([^;=]+)=([^;]+)") do
+        local key = code:gsub("%-", " ")
         for han in spellings:gmatch("[^/]+") do
           target[han .. "\t" .. key] = true
           _lkk_any[han:match("^[%z\1-\127\194-\244][\128-\191]*")] = true

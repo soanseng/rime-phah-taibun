@@ -17,6 +17,7 @@ dev = [
     "pytest-cov>=6.0",
     "pypdf>=6.21.0",
     "markdown-it-py>=4.4.0",
+    "pytest-xdist>=3.9.0",
 ]
 
 [tool.ruff]
@@ -43,7 +44,7 @@ known-first-party = ["scripts"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "real_rime: 真 librime 整合測試（g++ 編譯＋部署 220K 字典，89 條 15+ 分鐘）；日常迴圈預設跳過，全套驗證用 -m real_rime",
+    "real_rime: 真 librime 整合測試（g++ 編譯＋部署 220K 字典，冷快取約 6 分鐘）；日常迴圈預設跳過，全套驗證用 -m real_rime，干焦跑改著的用 scripts/real_rime_select.py",
     "e2e: 瀏覽器擴充功能真 Chromium e2e（playwright）；日常迴圈預設跳過，驗證用 uv run --with playwright pytest -m e2e",
 ]
 addopts = "-m 'not real_rime and not e2e'"

@@ -3,13 +3,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +20,8 @@ import pytest
 
 from scripts.extract_900leku_freq import unicode_tl_to_numeric
 
-# 真 librime 整合測試 (本檔 84 條 + test_real_rime_articles.py): g++ 編譯+部署 220K 字典, 15+ 分鐘。
+# 真 librime 整合測試 (本檔 + test_real_rime_articles.py 等): g++ 編譯+部署 220K 字典, 冷快取約 6 分鐘
+# (部署結果快取佇 _CACHE_DIR; 干焦跑改著的: scripts/real_rime_select.py)。
 # pyproject addopts 預設 -m 'not real_rime' 跳過; 本檔明走: uv run pytest -m real_rime;
 # 全部測試(日常+本檔): uv run pytest -o addopts=''
 pytestmark = pytest.mark.real_rime
@@ -181,12 +185,82 @@ def _build_and_run(
             shutil.copy2(runtime.shared_data_dir / name, user_data / name)
 
     build_dir = user_data / "build"
-    build_dir.mkdir()
     env = os.environ.copy()
     env["RIME_OCTAGRAM_PLUGIN"] = str(runtime.octagram_plugin)
     env["LD_LIBRARY_PATH"] = os.pathsep.join(
         filter(None, (str(runtime.library_dir), str(runtime.lua_plugin.parent), env.get("LD_LIBRARY_PATH")))
     )
+    deploy_key = _deploy_key(runtime, user_data)
+    cached_build = _CACHE_DIR / f"build-{deploy_key}"
+    if cached_build.is_dir():
+        shutil.copytree(cached_build, build_dir)
+    else:
+        build_dir.mkdir()
+        _deploy(runtime, user_data, build_dir, env)
+        _cache_store(build_dir, cached_build)
+
+    executable = _smoke_binary(runtime, compiler, env)
+    corpus = Path(smoke_args[0]) if smoke_args else None
+    shards = _corpus_shards(corpus, work) if corpus is not None else []
+    if len(shards) <= 1:
+        return _run_smoke(executable, runtime, user_data, smoke_args, env)
+    # 逐列獨立 (allpages 列無上屏、無學習) 的語料才分片平行重放: 逐片家己一份使用者目錄
+    with ThreadPoolExecutor(max_workers=len(shards)) as pool:
+        futures = []
+        for index, shard in enumerate(shards):
+            shard_user = work / f"user-shard{index}"
+            shutil.copytree(user_data, shard_user)
+            futures.append(pool.submit(_run_smoke, executable, runtime, shard_user, (str(shard),), env))
+        states: dict[str, dict[str, object]] = {}
+        for future in futures:
+            states.update(future.result())
+    return states
+
+
+# 部署結果 (build/) 佮 smoke 執行檔照輸入內容快取, 跨 fixture、跨回合共用:
+# 干焦改 Lua 毋免重編字典 (Lua 佇執行時才載入, 毋是部署的輸入)。
+# RIME_TEST_CACHE 換所在; 清掉目錄就重來。
+_CACHE_DIR = Path(os.environ.get("RIME_TEST_CACHE", Path.home() / ".cache" / "phah-taibun" / "real-rime"))
+
+
+def _runtime_identity(runtime: RimeRuntime) -> bytes:
+    parts = []
+    for path in (runtime.deployer, runtime.library_dir / "librime.so", runtime.include_dir / "rime_api.h"):
+        stat = path.stat()
+        parts.append(f"{path.resolve()}:{stat.st_size}:{stat.st_mtime_ns}")
+    return "\n".join(parts).encode()
+
+
+def _deploy_key(runtime: RimeRuntime, user_data: Path) -> str:
+    """部署的輸入: 使用者目錄內 Lua 以外的檔案 (方案、字典、搭配表、反查依賴…) 佮 librime 本身。"""
+    digest = hashlib.sha256(_runtime_identity(runtime))
+    for path in sorted(user_data.rglob("*")):
+        rel = path.relative_to(user_data)
+        if rel.parts[0] in ("lua", "rime.lua", "build") or not path.is_file():
+            continue
+        digest.update(str(rel).encode() + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()[:24]
+
+
+def _cache_store(source: Path, target: Path) -> None:
+    """先寫暫存再 rename: 中斷抑是平行回合袂留半份快取。"""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(dir=target.parent, prefix=".tmp-"))
+    try:
+        if source.is_dir():
+            shutil.copytree(source, staging / "x")
+        else:
+            shutil.copy2(source, staging / "x")
+        os.replace(staging / "x", target)
+    except OSError:
+        if not target.exists():
+            raise
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+
+
+def _deploy(runtime: RimeRuntime, user_data: Path, build_dir: Path, env: dict[str, str]) -> None:
     if _reverse_closure_available(runtime):
         subprocess.run(
             [
@@ -216,24 +290,59 @@ def _build_and_run(
             env=env,
         )
 
-    executable = work / "rime_smoke"
-    subprocess.run(
-        [
-            compiler,
-            "-std=c++17",
-            f"-I{runtime.include_dir}",
-            str(ROOT / "tests/rime_smoke.cpp"),
-            f"-L{runtime.library_dir}",
-            f"-Wl,-rpath,{runtime.library_dir}",
-            "-lrime",
-            "-ldl",
-            "-o",
-            str(executable),
-        ],
-        check=True,
-        cwd=ROOT,
-        env=env,
-    )
+
+def _smoke_binary(runtime: RimeRuntime, compiler: str, env: dict[str, str]) -> Path:
+    source = ROOT / "tests/rime_smoke.cpp"
+    digest = hashlib.sha256(_runtime_identity(runtime) + source.read_bytes()).hexdigest()[:24]
+    executable = _CACHE_DIR / f"rime_smoke-{digest}"
+    if executable.exists():
+        return executable
+    staging = Path(tempfile.mkdtemp(prefix="rime-smoke-"))
+    try:
+        subprocess.run(
+            [
+                compiler,
+                "-std=c++17",
+                f"-I{runtime.include_dir}",
+                str(source),
+                f"-L{runtime.library_dir}",
+                f"-Wl,-rpath,{runtime.library_dir}",
+                "-lrime",
+                "-ldl",
+                "-o",
+                str(staging / "rime_smoke"),
+            ],
+            check=True,
+            cwd=ROOT,
+            env=env,
+        )
+        _cache_store(staging / "rime_smoke", executable)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+    return executable
+
+
+def _corpus_shards(corpus: Path, work: Path) -> list[Path]:
+    """全部 allpages 的語料切做幾片 (RIME_TEST_JOBS, 預設 CPU 數); 有任何一列會上屏就毋切。
+
+    會上屏的列 (sentence 語料的全羅半段) 會寫學習資料, 後一列看會著, 切開結果就無仝。
+    """
+    lines = corpus.read_text(encoding="utf-8").splitlines()
+    rows = [line for line in lines if line and not line.startswith("#")]
+    jobs = int(os.environ.get("RIME_TEST_JOBS", os.cpu_count() or 1))
+    if jobs <= 1 or len(rows) < 2 * jobs or not all(row.split("\t")[3:4] == ["allpages"] for row in rows):
+        return [corpus]
+    shards = []
+    for index in range(jobs):
+        shard = work / f"{corpus.stem}.shard{index}.tsv"
+        shard.write_text("\n".join(rows[index::jobs]) + "\n", encoding="utf-8")
+        shards.append(shard)
+    return shards
+
+
+def _run_smoke(
+    executable: Path, runtime: RimeRuntime, user_data: Path, smoke_args: tuple[str, ...], env: dict[str, str]
+) -> dict[str, dict[str, object]]:
     result = subprocess.run(
         [str(executable), str(runtime.lua_plugin), str(runtime.shared_data_dir), str(user_data), *smoke_args],
         check=True,

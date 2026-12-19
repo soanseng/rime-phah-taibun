@@ -1073,90 +1073,18 @@ def test_readme_documents_boshiamy_install_option():
     assert "嘸蝦米" in readme
 
 
-def _run_octagram_check(
-    tmp_path, *, interactive: bool, answer: str = "", plugin: bool = False, manager: str = "apt-get"
-):
-    """Run installer_ensure_octagram; stub package manager and sudo record their arguments.
-
-    PATH holds only the stubs plus bash, so the host's real apt-get/dnf never answer.
-    """
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    log = tmp_path / "calls.log"
-    for name in (manager, "sudo"):
-        stub = bin_dir / name
-        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\nexit 0\n')
-        stub.chmod(0o755)
-    (bin_dir / "bash").symlink_to(shutil.which("bash"))
-    plugin_path = tmp_path / "librime-octagram.so"
-    if plugin:
-        plugin_path.write_text("")
-    script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
-    start = script.index("installer_ensure_octagram() {")
-    body = script[start : script.index("\n}\n", start) + 3]
-    harness = (
-        'YELLOW=""; GREEN=""; NC=""\n'
-        f"OCTAGRAM_PLUGIN_GLOBS={plugin_path}\n"
-        f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
-        "OCTAGRAM_JUST_INSTALLED=false\n"
-        f"{body}installer_ensure_octagram\necho JUST=$OCTAGRAM_JUST_INSTALLED\n"
-    )
-    env = {**os.environ, "PATH": str(bin_dir)}
-    out = subprocess.run(
-        [str(bin_dir / "bash"), "-c", harness], input=answer, capture_output=True, text=True, env=env, check=True
-    )
-    calls = log.read_text().splitlines() if log.exists() else []
-    return out.stdout, calls
-
-
-def test_linux_installer_offers_sudo_install_of_missing_octagram_plugin(tmp_path):
-    """揣無 octagram: 互動模式問一聲, Enter 就用 sudo 裝 (使用者干焦輸入密碼)。"""
-    out, calls = _run_octagram_check(tmp_path, interactive=True, answer="\n")
-    assert calls == ["sudo apt-get install -y librime-plugin-octagram"], calls
-    assert "JUST=true" in out
-
-
-def test_linux_installer_uses_each_distro_package_for_octagram(tmp_path):
-    """Fedora 套件名無仝; Arch 的 librime 內建; openSUSE 無套件就毋好亂執行 sudo。"""
-    expected = {
-        "dnf": ["sudo dnf install -y librime-octagram"],
-        "pacman": ["sudo pacman -S --needed librime"],
-        "zypper": [],
-    }
-    for manager, calls_expected in expected.items():
-        (tmp_path / manager).mkdir()
-        out, calls = _run_octagram_check(tmp_path / manager, interactive=True, answer="\n", manager=manager)
-        assert calls == calls_expected, (manager, calls, out)
-    assert "openSUSE" in out
-
-
-def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path):
-    """管線/CI 干焦印指令; 回答 n 就略過; 外掛已經有就恬恬。"""
-    cases = {"pipe": {"interactive": False}, "no": {"interactive": True, "answer": "n\n"}}
-    cases["has"] = {"interactive": True, "plugin": True}
-    results = {}
-    for name, kwargs in cases.items():
-        (tmp_path / name).mkdir()
-        results[name] = _run_octagram_check(tmp_path / name, **kwargs)
-    out, calls = results["pipe"]
-    assert calls == [] and "sudo apt-get install -y librime-plugin-octagram" in out
-    out, calls = results["no"]
-    assert calls == [] and "JUST=false" in out
-    out, calls = results["has"]
-    assert calls == [] and "揣無" not in out
-
-
-def _run_predict_check(
+def _run_plugin_check(
     tmp_path,
+    plugin: str,
     *,
     interactive: bool,
     answer: str = "",
-    plugin: bool = False,
+    has_plugin: bool = False,
     manager: str = "apt-get",
     failing: tuple[str, ...] = (),
-    darts_body: str = "// darts-clone\n",
+    header_body: str = "// librime header\n",
 ):
-    """Run installer_ensure_predict with stubbed tools; every stub logs its arguments.
+    """Run installer_ensure_<plugin> from install_linux.sh with stubbed tools; every stub logs its arguments.
 
     PATH holds only stubs and the few real tools the build function needs, so the host's
     package manager, compiler and network never answer.
@@ -1170,7 +1098,7 @@ def _run_predict_check(
         "dpkg-architecture": "echo x86_64-linux-gnu",
         "nm": 'echo "0000 T PluginManager"',
         "git": 'for last; do :; done; mkdir -p "$last"',
-        "curl": f'while [ $# -gt 0 ]; do [ "$1" = -o ] && printf "%s" "{darts_body}" > "$2"; shift; done',
+        "curl": f'while [ $# -gt 0 ]; do [ "$1" = -o ] && printf "%s" "{header_body}" > "$2"; shift; done',
         "g++": "",
     }
     for name, extra in stubs.items():
@@ -1178,44 +1106,112 @@ def _run_predict_check(
         fail = "exit 1\n" if name in failing else ""
         stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n{fail}{extra}\nexit 0\n')
         stub.chmod(0o755)
-    for tool in ("bash", "mktemp", "rm", "mkdir", "grep"):
+    for tool in ("bash", "mktemp", "rm", "mkdir", "grep", "dirname"):
         (bin_dir / tool).symlink_to(shutil.which(tool))
-    plugin_path = tmp_path / "librime-predict.so"
-    if plugin:
+    plugin_path = tmp_path / f"librime-{plugin}.so"
+    if has_plugin:
         plugin_path.write_text("")
     script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
-    start = script.index("installer_build_predict_plugin() {")
-    body = script[start : script.index("\nPREDICT_JUST_INSTALLED=false", start)]
-    deps = script[script.index("PREDICT_DARTS_URL=") : start]
+    block = script[script.index("# >>> plugin-installers") : script.index("# <<< plugin-installers")]
     harness = (
         "set -e\n"  # 佮出貨ê安裝腳本仝款
         'YELLOW=""; GREEN=""; NC=""\n'
-        f"PREDICT_PLUGIN_GLOBS={plugin_path}\n"
+        f"OCTAGRAM_PLUGIN_GLOBS={tmp_path / 'librime-octagram.so'}\n"
+        f"PREDICT_PLUGIN_GLOBS={tmp_path / 'librime-predict.so'}\n"
         f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
-        "PREDICT_JUST_INSTALLED=false\n"
-        f"{deps}{body}\ninstaller_ensure_predict\necho JUST=$PREDICT_JUST_INSTALLED\n"
+        f"{block}\ninstaller_ensure_{plugin}\necho JUST=${plugin.upper()}_JUST_INSTALLED\n"
     )
     env = {**os.environ, "PATH": str(bin_dir)}
     out = subprocess.run(
-        [str(bin_dir / "bash"), "-c", harness], input=answer, capture_output=True, text=True, env=env, check=True
+        [str(bin_dir / "bash"), "-c", harness],
+        input=answer,
+        capture_output=True,
+        text=True,
+        env=env,
+        check=True,
     )
     calls = log.read_text().splitlines() if log.exists() else []
     return out.stdout, calls
 
 
-def test_linux_installer_builds_predict_plugin_with_librimes_own_darts_on_debian(tmp_path):
+def test_linux_installer_offers_sudo_install_of_missing_octagram_plugin(tmp_path):
+    """揣無 octagram: 互動模式問一聲, Enter 就用 sudo 裝 (使用者干焦輸入密碼)。"""
+    out, calls = _run_plugin_check(tmp_path, "octagram", interactive=True, answer="\n")
+    assert calls == ["sudo apt-get install -y librime-plugin-octagram"], calls
+    assert "JUST=true" in out
+
+
+def test_linux_installer_uses_each_distro_package_for_octagram(tmp_path):
+    """Fedora 套件名無仝; Arch 的 librime 內建; 會曉編的 (openSUSE) 家己編; 其他毋好亂執行 sudo。"""
+    expected = {
+        "dnf": ["sudo dnf install -y librime-octagram"],
+        "pacman": ["sudo pacman -S --needed librime"],
+        "xbps-install": [],
+    }
+    for manager, calls_expected in expected.items():
+        (tmp_path / manager).mkdir()
+        out, calls = _run_plugin_check(
+            tmp_path / manager,
+            "octagram",
+            interactive=True,
+            answer="\n",
+            manager=manager,
+        )
+        assert calls == calls_expected, (manager, calls, out)
+    assert "Void" in out and "lotem/librime-octagram" in out
+
+
+def test_linux_installer_builds_octagram_on_opensuse(tmp_path):
+    """openSUSE 無 octagram 套件 (2026-12): 裝 devel 套件、對系統 librime 編, 裝入 /usr/lib64/rime-plugins。"""
+    out, calls = _run_plugin_check(tmp_path, "octagram", interactive=True, answer="\n", manager="zypper")
+    assert calls[0].startswith("sudo zypper --non-interactive install gcc-c++ git curl librime-devel"), calls
+    assert "librime-private-devel" in calls[0]  # rime/gear/grammar.h 等私有標頭
+    assert any(c.startswith("git clone") and "lotem/librime-octagram" in c for c in calls), calls
+    assert calls[-1].startswith("sudo install -D -m 0644 ") and calls[-1].endswith(
+        "/librime-octagram/librime-octagram.so /usr/lib64/rime-plugins/librime-octagram.so"
+    ), calls
+    assert "JUST=true" in out
+
+
+def test_linux_installer_never_runs_sudo_without_a_terminal_or_consent(tmp_path):
+    """管線/CI 干焦印指令; 回答 n 就略過; 外掛已經有就恬恬。"""
+    cases = {
+        "pipe": {"interactive": False},
+        "no": {"interactive": True, "answer": "n\n"},
+    }
+    cases["has"] = {"interactive": True, "has_plugin": True}
+    results = {}
+    for name, kwargs in cases.items():
+        (tmp_path / name).mkdir()
+        results[name] = _run_plugin_check(tmp_path / name, "octagram", **kwargs)
+    out, calls = results["pipe"]
+    assert calls == [] and "sudo apt-get install -y librime-plugin-octagram" in out
+    out, calls = results["no"]
+    assert calls == [] and "JUST=false" in out
+    out, calls = results["has"]
+    assert calls == [] and "揣無" not in out
+
+
+def test_linux_installer_builds_predict_plugin_with_librimes_own_darts_on_debian(
+    tmp_path,
+):
     """Debian/Ubuntu 無打包 librime-predict: 裝編譯工具、對系統 librime-dev 編。
     darts.h 愛用 librime 的 (darts-clone), 排佇 /usr/include 頭前: Debian 的 darts 套件
     是原版 Darts (8 bytes/unit), 編出來的外掛讀袂著 predict.db (載入成功, 查詢攏落空)。"""
-    out, calls = _run_predict_check(tmp_path, interactive=True, answer="\n")
+    out, calls = _run_plugin_check(tmp_path, "predict", interactive=True, answer="\n")
     apt_call = next(c for c in calls if c.startswith("sudo apt-get"))
     assert apt_call.startswith("sudo apt-get install -y build-essential git curl librime-dev"), calls
     assert " darts " not in f"{apt_call} "  # the apt `darts` package is the wrong (8-byte) implementation
     assert any(c.startswith("git clone") and "rime/librime-predict" in c for c in calls), calls
-    assert any(c.startswith("curl") and "rime/librime/" in c and c.endswith("include/darts.h") for c in calls), calls
+    darts_call = next(c for c in calls if c.startswith("curl") and c.endswith("/include/darts.h"))
+    assert "rime/librime/" in darts_call, darts_call
     compile_call = next(c for c in calls if c.startswith("g++"))
-    darts_dir = re.search(r"-I (\S+/darts) ", compile_call).group(1)
-    assert compile_call.index(f"-I {darts_dir} ") < compile_call.index("-I /usr/include"), compile_call
+    include_dir = re.search(r"-I (\S+/include) ", compile_call).group(1)
+    assert darts_call.split(" -o ")[1].startswith(include_dir), (
+        darts_call,
+        compile_call,
+    )
+    assert compile_call.index(f"-I {include_dir} ") < compile_call.index("-I /usr/include"), compile_call
     assert "-lrime" in compile_call and "librime-predict.so" in compile_call
     assert calls[-1].startswith("sudo install -D -m 0644 ") and calls[-1].endswith(
         "/librime-predict/librime-predict.so /usr/lib/x86_64-linux-gnu/rime-plugins/librime-predict.so"
@@ -1228,48 +1224,118 @@ def test_linux_installer_never_installs_a_plugin_whose_build_step_failed(tmp_pat
     特別是 darts.h 下載失敗: 若猶原編, 會用著 Debian 的 darts 套件, 編出讀袂著 predict.db 的外掛。"""
     for tool in ("git", "curl", "g++"):
         (tmp_path / tool).mkdir()
-        out, calls = _run_predict_check(tmp_path / tool, interactive=True, answer="\n", failing=(tool,))
+        out, calls = _run_plugin_check(tmp_path / tool, "predict", interactive=True, answer="\n", failing=(tool,))
         assert not any(c.startswith("sudo install") for c in calls), (tool, calls)
         assert "JUST=false" in out and "安裝無成功" in out, (tool, out)
         if tool == "curl":
             assert not any(c.startswith("g++") for c in calls), calls
         if tool == "git":
             assert not any(c.startswith(("curl", "g++")) for c in calls), calls
-    # darts.h 下載「成功」但是空檔嘛袂使編
+    # 標頭下載「成功」但是空檔嘛袂使編
     (tmp_path / "empty").mkdir()
-    out, calls = _run_predict_check(tmp_path / "empty", interactive=True, answer="\n", darts_body="")
+    out, calls = _run_plugin_check(tmp_path / "empty", "predict", interactive=True, answer="\n", header_body="")
     assert not any(c.startswith(("g++", "sudo install")) for c in calls), calls
     assert "JUST=false" in out
 
 
 def test_linux_installer_uses_each_distro_package_for_predict(tmp_path):
-    """Fedora、Alpine 有獨立套件; Arch 的 librime 內建; openSUSE 無套件就毋好亂執行 sudo。"""
+    """Fedora、Alpine 有獨立套件; Arch 的 librime 內建; openSUSE 家己編; 其他毋好亂執行 sudo。"""
     expected = {
         "dnf": ["sudo dnf install -y librime-predict"],
         "apk": ["sudo apk add librime-plugin-predict"],
         "pacman": ["sudo pacman -S --needed librime"],
-        "zypper": [],
+        "xbps-install": [],
     }
     for manager, calls_expected in expected.items():
         (tmp_path / manager).mkdir()
-        out, calls = _run_predict_check(tmp_path / manager, interactive=True, answer="\n", manager=manager)
+        out, calls = _run_plugin_check(
+            tmp_path / manager,
+            "predict",
+            interactive=True,
+            answer="\n",
+            manager=manager,
+        )
         assert calls == calls_expected, (manager, calls, out)
     assert "rime/librime-predict" in out
+    (tmp_path / "zypper").mkdir()
+    out, calls = _run_plugin_check(tmp_path / "zypper", "predict", interactive=True, answer="\n", manager="zypper")
+    assert calls[-1].endswith("/usr/lib64/rime-plugins/librime-predict.so"), calls
+    assert "JUST=true" in out
 
 
 def test_linux_installer_never_builds_predict_without_a_terminal_or_consent(tmp_path):
-    cases = {"pipe": {"interactive": False}, "no": {"interactive": True, "answer": "n\n"}}
-    cases["has"] = {"interactive": True, "plugin": True}
+    cases = {
+        "pipe": {"interactive": False},
+        "no": {"interactive": True, "answer": "n\n"},
+    }
+    cases["has"] = {"interactive": True, "has_plugin": True}
     results = {}
     for name, kwargs in cases.items():
         (tmp_path / name).mkdir()
-        results[name] = _run_predict_check(tmp_path / name, **kwargs)
+        results[name] = _run_plugin_check(tmp_path / name, "predict", **kwargs)
     out, calls = results["pipe"]
     assert calls == [] and "sudo apt-get install -y" in out
     out, calls = results["no"]
     assert calls == [] and "JUST=false" in out
     out, calls = results["has"]
     assert calls == [] and "揣無" not in out
+
+
+def _run_squirrel_check(tmp_path, *, version: str, interactive: bool, answer: str = "", brew_has_cask: bool = True):
+    """Run installer_check_squirrel_version from install_macos.sh with PlistBuddy and brew stubbed."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "calls.log"
+    plist = bin_dir / "PlistBuddy"
+    plist.write_text(f"#!/bin/sh\necho {version}\n")
+    plist.chmod(0o755)
+    list_status = 0 if brew_has_cask else 1
+    brew = bin_dir / "brew"
+    brew.write_text(f'#!/bin/sh\n[ "$1" = list ] && exit {list_status}\necho "brew $*" >> "{log}"\nexit 0\n')
+    brew.chmod(0o755)
+    for tool in ("bash", "awk"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    script = Path("scripts/install_macos.sh").read_text(encoding="utf-8")
+    start = script.index('SQUIRREL_MIN_VERSION="')
+    block = script[start : script.index("\ninstaller_check_squirrel_version\n", start)]
+    harness = (
+        "set -e\n"
+        'YELLOW=""; GREEN=""; NC=""\n'
+        f'SQUIRREL_APP="{tmp_path}"; PLISTBUDDY="{plist}"\n'
+        f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
+        f"{block}\ninstaller_check_squirrel_version\n"
+    )
+    env = {**os.environ, "PATH": str(bin_dir)}
+    out = subprocess.run(
+        [str(bin_dir / "bash"), "-c", harness], input=answer, capture_output=True, text=True, env=env, check=True
+    )
+    calls = log.read_text().splitlines() if log.exists() else []
+    return out.stdout, calls
+
+
+def test_macos_installer_offers_squirrel_upgrade_when_it_lacks_the_plugins(tmp_path):
+    """鼠鬚管 0.18 以前的 librime 無 predict (librime 1.10 起才編入): 問欲用 Homebrew 升級無。
+    Homebrew 的 cask 號做 squirrel-app (squirrel 這个名已經無去)。"""
+    cases = {
+        "old": {"version": "0.16.2", "interactive": True, "answer": "\n"},
+        "old_not_brewed": {"version": "0.16.2", "interactive": True, "answer": "\n", "brew_has_cask": False},
+        "old_pipe": {"version": "0.16.2", "interactive": False},
+        "old_no": {"version": "0.16.2", "interactive": True, "answer": "n\n"},
+        "new": {"version": "1.1.2", "interactive": True, "answer": "\n"},
+        "edge": {"version": "0.18", "interactive": True, "answer": "\n"},
+    }
+    results = {}
+    for name, kwargs in cases.items():
+        (tmp_path / name).mkdir()
+        results[name] = _run_squirrel_check(tmp_path / name, **kwargs)
+    assert results["old"][1] == ["brew upgrade --cask squirrel-app"]
+    assert results["old_not_brewed"][1] == ["brew install --cask squirrel-app"]
+    out, calls = results["old_pipe"]
+    assert calls == [] and "brew upgrade --cask squirrel-app" in out
+    assert results["old_no"][1] == []
+    for name in ("new", "edge"):
+        out, calls = results[name]
+        assert calls == [] and "傷舊" not in out, (name, out)
 
 
 def test_release_workflow_installs_what_the_emoji_engine_gate_needs():

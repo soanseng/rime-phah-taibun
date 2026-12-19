@@ -738,138 +738,119 @@ for file in "${SCHEMA_FILES[@]}"; do
     fi
 done
 
-# phah_taibun.gram（組句搭配表）需要 librime-octagram 外掛；無外掛照常會使，干焦組句無看前後文。
-# 揣無就問欲安裝無（輸入 sudo 密碼）；非互動（管線、CI）干焦印指令。
-OCTAGRAM_PLUGIN_GLOBS="${OCTAGRAM_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-octagram.so /usr/lib/*/rime-plugins/librime-octagram.so /usr/lib64/rime-plugins/librime-octagram.so /usr/local/lib/rime-plugins/librime-octagram.so}"
-installer_ensure_octagram() {
-    local plugin
-    for plugin in $OCTAGRAM_PLUGIN_GLOBS; do
-        [ -f "$plugin" ] && return 0
-    done
-    # 各發行版的套件（2026-12 查證）：Debian/Ubuntu/Mint 分出 librime-plugin-octagram；
-    # Fedora 分出 librime-octagram；Arch/Manjaro 的 librime 本身就內建；
-    # openSUSE、Void 等猶無打包 octagram。
-    local -a cmd=()
-    if command -v apt-get >/dev/null 2>&1; then
-        cmd=(sudo apt-get install -y librime-plugin-octagram)
-    elif command -v dnf >/dev/null 2>&1; then
-        cmd=(sudo dnf install -y librime-octagram)
-    elif command -v pacman >/dev/null 2>&1; then
-        # 揣無代表 librime 傷舊，更新 librime 就有
-        cmd=(sudo pacman -S --needed librime)
-    fi
-    echo -e "  ${YELLOW}[提示]${NC} 揣無 librime-octagram 外掛：組句袂看前後文（輸入法照常會使）"
-    if [ "${#cmd[@]}" -eq 0 ]; then
-        echo "         這个發行版猶無 octagram 套件（openSUSE、Void…）；欲用愛家己編譯 lotem/librime-octagram"
-        return 0
-    fi
-    if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
-        echo "         安裝指令：${cmd[*]}"
-        return 0
-    fi
-    printf '         欲安裝無？會執行「%s」，需要輸入 sudo 密碼 (Y/n)：' "${cmd[*]}"
-    local answer=""
-    read -r answer || true
-    case "$answer" in
-        [nN]*)
-            echo "         略過；後擺欲裝：${cmd[*]}"
-            return 0
-            ;;
-    esac
-    if "${cmd[@]}"; then
-        OCTAGRAM_JUST_INSTALLED=true
-        echo -e "  ${GREEN}[ok]${NC} librime-octagram 已安裝"
-    else
-        echo -e "  ${YELLOW}[提示]${NC} 安裝無成功；輸入法照常會使，後擺欲裝：${cmd[*]}"
-    fi
-}
-OCTAGRAM_JUST_INSTALLED=false
-installer_ensure_octagram
-
-# phah_taibun_predict.db（預測下一个詞）需要 librime-predict 外掛；無外掛照常會使，干焦無預測。
-# 各發行版（2026-12 查證）：Fedora 分出 librime-predict；Alpine 分出 librime-plugin-predict；
-# Arch/Manjaro 的 librime 本身就內建；Debian/Ubuntu 無打包，愛對系統的 librime-dev 家己編。
-# 編譯愛用 librime 家己的 darts.h（darts-clone，4 bytes/unit）：Debian 的 darts 套件是原版 Darts
-# （8 bytes/unit），用伊編的外掛讀袂著 predict.db（載入成功，查詢攏落空，也無錯誤訊息）。
-PREDICT_PLUGIN_GLOBS="${PREDICT_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-predict.so /usr/lib/*/rime-plugins/librime-predict.so /usr/lib64/rime-plugins/librime-predict.so /usr/local/lib/rime-plugins/librime-predict.so}"
-PREDICT_DARTS_URL="${PREDICT_DARTS_URL:-https://raw.githubusercontent.com/rime/librime/1.13.1/include/darts.h}"
+# ---- librime 外掛：組句搭配表（octagram）、預測下一个詞（predict） ----
+# 無外掛照常會使，干焦組句無看前後文／無預測。揣無就問欲安裝無（輸入 sudo 密碼）；
+# 非互動（管線、CI）干焦印指令。各發行版（2026-12 查證）：
+#   octagram：Debian/Ubuntu librime-plugin-octagram、Fedora librime-octagram、Arch/Manjaro librime 內建
+#   predict： Fedora librime-predict、Alpine librime-plugin-predict、Arch/Manjaro librime 內建
+# 無打包的（Debian/Ubuntu 的 predict、openSUSE 兩个攏無）就對系統 librime 的開發標頭家己編。
+# >>> plugin-installers（tests/test_packaging.py 擷取這段）
+# 標頭愛用 librime 家己附的（darts.h、utf8.h、X11/keysym.h）：Debian 的 darts 套件是原版 Darts
+# （8 bytes/unit），用伊編的 predict 外掛讀袂著 predict.db（載入成功，查詢攏落空，也無錯誤訊息）。
+RIME_HEADERS_URL="${RIME_HEADERS_URL:-https://raw.githubusercontent.com/rime/librime/1.13.1/include}"
+RIME_BUNDLED_HEADERS=(darts.h utf8.h utf8/checked.h utf8/core.h utf8/cpp17.h utf8/unchecked.h X11/keysym.h X11/keysymdef.h)
 PREDICT_SOURCE_URL="${PREDICT_SOURCE_URL:-https://github.com/rime/librime-predict.git}"
-PREDICT_BUILD_DEPS=(build-essential git curl librime-dev libx11-dev libgoogle-glog-dev libgflags-dev
+OCTAGRAM_SOURCE_URL="${OCTAGRAM_SOURCE_URL:-https://github.com/lotem/librime-octagram.git}"
+PLUGIN_BUILD_DEPS_APT=(build-essential git curl librime-dev libx11-dev libgoogle-glog-dev libgflags-dev
     libboost-dev libboost-locale-dev libboost-regex-dev libyaml-cpp-dev libleveldb-dev libmarisa-dev libopencc-dev)
+PLUGIN_BUILD_DEPS_ZYPPER=(gcc-c++ git curl librime-devel librime-private-devel marisa-devel glog-devel
+    boost-devel yaml-cpp-devel leveldb-devel opencc-devel)
 
-installer_build_predict_plugin() {
-    local triplet work
-    triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null || true)"
-    if [ -z "$triplet" ]; then
-        echo -e "  ${YELLOW}[提示]${NC} 無法判斷系統架構（dpkg-architecture），略過編譯 librime-predict"
+# 這个系統會當家己編外掛無：會 → PLUGIN_DEPS_CMD 是裝編譯相依的指令
+installer_plugin_build_supported() {
+    if command -v apt-get >/dev/null 2>&1; then
+        PLUGIN_DEPS_CMD=(sudo apt-get install -y "${PLUGIN_BUILD_DEPS_APT[@]}")
+    elif command -v zypper >/dev/null 2>&1; then
+        PLUGIN_DEPS_CMD=(sudo zypper --non-interactive install "${PLUGIN_BUILD_DEPS_ZYPPER[@]}")
+    else
         return 1
     fi
-    sudo apt-get install -y "${PREDICT_BUILD_DEPS[@]}" || return 1
+}
+
+# installer_build_rime_plugin <外掛名> <git 網址>：編 <外掛名>.so 裝入 <libdir>/rime-plugins。
+# 這个函式是用 `installer_build_rime_plugin … && ok=true` 呼叫--ê，bash 佇這種情形內底 set -e 無效
+# （子殼內底家己 set -e 嘛仝款），所以逐步攏愛明確檢查：揣無 darts.h 若猶原編，
+# 會用著 Debian 的 darts 套件，編出「載入成功、查詢攏落空」的外掛，閣被 sudo 裝入系統。
+installer_build_rime_plugin() {
+    local name="$1" url="$2" libdir work header
+    if command -v apt-get >/dev/null 2>&1; then
+        local triplet
+        triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null || true)"
+        if [ -z "$triplet" ]; then
+            echo -e "  ${YELLOW}[提示]${NC} 無法判斷系統架構（dpkg-architecture），略過編譯 $name"
+            return 1
+        fi
+        libdir="/usr/lib/$triplet"
+    else
+        libdir="/usr/lib64"
+    fi
+    "${PLUGIN_DEPS_CMD[@]}" || return 1
     # 系統 librime 愛有外掛機制（librime ≥ 1.8）
-    if ! nm -D "/usr/lib/$triplet/librime.so.1" 2>/dev/null | grep -q PluginManager; then
-        echo -e "  ${YELLOW}[提示]${NC} 系統的 librime 傷舊，無支援外掛，略過編譯 librime-predict"
+    if ! nm -D "$libdir/librime.so.1" 2>/dev/null | grep -q PluginManager; then
+        echo -e "  ${YELLOW}[提示]${NC} 系統的 librime 傷舊，無支援外掛，略過編譯 $name"
         return 1
     fi
     work="$(mktemp -d)" || return 1
-    # 這个函式是用 `installer_build_predict_plugin && ...` 呼叫--ê，bash 佇這種情形內底 set -e 無效
-    # （子殼內底家己 set -e 嘛仝款），所以逐步攏愛明確檢查：揣無 darts.h 若猶原編，
-    # 會用著 Debian 的 darts 套件，編出「載入成功、查詢攏落空」的外掛，閣被 sudo 裝入系統。
-    if ! git clone --depth 1 "$PREDICT_SOURCE_URL" "$work/librime-predict"; then
-        echo -e "  ${YELLOW}[提示]${NC} 下載 librime-predict 原始碼無成功"
+    if ! git clone --depth 1 "$url" "$work/$name"; then
+        echo -e "  ${YELLOW}[提示]${NC} 下載 $name 原始碼無成功"
         rm -rf "$work"
         return 1
     fi
-    if ! mkdir "$work/darts" || ! curl -fsSL -o "$work/darts/darts.h" "$PREDICT_DARTS_URL" || [ ! -s "$work/darts/darts.h" ]; then
-        echo -e "  ${YELLOW}[提示]${NC} 下載 darts.h 無成功（$PREDICT_DARTS_URL）"
-        rm -rf "$work"
-        return 1
-    fi
+    for header in "${RIME_BUNDLED_HEADERS[@]}"; do
+        if ! mkdir -p "$(dirname "$work/include/$header")" ||
+            ! curl -fsSL -o "$work/include/$header" "$RIME_HEADERS_URL/$header" ||
+            [ ! -s "$work/include/$header" ]; then
+            echo -e "  ${YELLOW}[提示]${NC} 下載 librime 標頭 $header 無成功（$RIME_HEADERS_URL）"
+            rm -rf "$work"
+            return 1
+        fi
+    done
+    # -Wl,--as-needed：librime ≥ 1.16 改用 spdlog，glog 用無著就袂綁
     if ! (
-        cd "$work/librime-predict" &&
-            g++ -shared -fPIC -std=c++17 -O2 -I "$work/darts" -I /usr/include -I src \
-                src/predict_module.cc src/predict_db.cc src/predictor.cc \
-                src/predict_translator.cc src/predict_engine.cc \
-                -L "/usr/lib/$triplet" -lrime -lmarisa -lglog -o librime-predict.so
+        cd "$work/$name" &&
+            g++ -shared -fPIC -std=c++17 -O2 -I "$work/include" -I /usr/include -I src src/*.cc \
+                -L "$libdir" -Wl,--as-needed -lrime -lmarisa -lglog -o "$name.so"
     ); then
-        echo -e "  ${YELLOW}[提示]${NC} 編譯 librime-predict 無成功"
+        echo -e "  ${YELLOW}[提示]${NC} 編譯 $name 無成功"
         rm -rf "$work"
         return 1
     fi
-    if ! sudo install -D -m 0644 "$work/librime-predict/librime-predict.so" "/usr/lib/$triplet/rime-plugins/librime-predict.so"; then
+    if ! sudo install -D -m 0644 "$work/$name/$name.so" "$libdir/rime-plugins/$name.so"; then
         rm -rf "$work"
         return 1
     fi
     rm -rf "$work"
 }
 
-installer_ensure_predict() {
-    local plugin
-    for plugin in $PREDICT_PLUGIN_GLOBS; do
+# installer_ensure_plugin <外掛名> <用途> <git 網址> <glob> <套件指令…>：
+# 揣著外掛就恬恬；有套件就裝套件，無套件、會當編就編，攏袂使就印做法。
+# 成功 → PLUGIN_JUST_INSTALLED=true
+installer_ensure_plugin() {
+    local name="$1" purpose="$2" url="$3" globs="$4"
+    shift 4
+    local -a cmd=("$@")
+    local plugin build=false
+    PLUGIN_JUST_INSTALLED=false
+    for plugin in $globs; do
         [ -f "$plugin" ] && return 0
     done
-    local -a cmd=()
-    local build=false
-    if command -v apt-get >/dev/null 2>&1; then
+    if [ "${#cmd[@]}" -eq 0 ] && installer_plugin_build_supported; then
         build=true
-        cmd=(sudo apt-get install -y "${PREDICT_BUILD_DEPS[@]}")
-    elif command -v dnf >/dev/null 2>&1; then
-        cmd=(sudo dnf install -y librime-predict)
-    elif command -v apk >/dev/null 2>&1; then
-        cmd=(sudo apk add librime-plugin-predict)
-    elif command -v pacman >/dev/null 2>&1; then
-        cmd=(sudo pacman -S --needed librime)
+        cmd=("${PLUGIN_DEPS_CMD[@]}")
     fi
-    echo -e "  ${YELLOW}[提示]${NC} 揣無 librime-predict 外掛：無「預測下一个詞」（輸入法照常會使）"
+    echo -e "  ${YELLOW}[提示]${NC} 揣無 $name 外掛：$purpose（輸入法照常會使）"
     if [ "${#cmd[@]}" -eq 0 ]; then
-        echo "         這个發行版猶無 predict 套件；欲用愛家己編譯 rime/librime-predict"
+        echo "         這个發行版猶無套件，安裝程式嘛袂曉替你編（Void、Gentoo、NixOS…）；"
+        echo "         欲用愛照 $url 的說明，對系統的 librime 家己編譯，.so 囥入 librime 的 rime-plugins 目錄"
         return 0
     fi
     if [ "$build" = true ]; then
-        echo "         Debian/Ubuntu 無打包這个外掛，愛安裝編譯工具了後家己編（約一兩分鐘），"
-        echo "         會執行：${cmd[*]}，閣編譯 rime/librime-predict 裝入系統"
+        echo "         這个發行版無打包 $name，愛安裝編譯工具了後家己編（約一兩分鐘），"
+        echo "         會執行：${cmd[*]}，閣編譯 $url 裝入系統"
     fi
     if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
         echo "         安裝指令：${cmd[*]}"
+        [ "$build" = true ] && echo "         （了後重跑安裝程式，伊會替你編 $name）"
         return 0
     fi
     printf '         欲安裝無？需要輸入 sudo 密碼 (Y/n)：'
@@ -883,17 +864,51 @@ installer_ensure_predict() {
     esac
     local ok=false
     if [ "$build" = true ]; then
-        installer_build_predict_plugin && ok=true
+        installer_build_rime_plugin "$name" "$url" && ok=true
     elif "${cmd[@]}"; then
         ok=true
     fi
     if [ "$ok" = true ]; then
-        PREDICT_JUST_INSTALLED=true
-        echo -e "  ${GREEN}[ok]${NC} librime-predict 已安裝"
+        PLUGIN_JUST_INSTALLED=true
+        echo -e "  ${GREEN}[ok]${NC} $name 已安裝"
     else
-        echo -e "  ${YELLOW}[提示]${NC} 安裝無成功；輸入法照常會使（無預測），後擺欲裝：${cmd[*]}"
+        echo -e "  ${YELLOW}[提示]${NC} 安裝無成功；輸入法照常會使，後擺欲裝：${cmd[*]}"
     fi
 }
+
+OCTAGRAM_PLUGIN_GLOBS="${OCTAGRAM_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-octagram.so /usr/lib/*/rime-plugins/librime-octagram.so /usr/lib64/rime-plugins/librime-octagram.so /usr/local/lib/rime-plugins/librime-octagram.so}"
+installer_ensure_octagram() {
+    local -a cmd=()
+    if command -v apt-get >/dev/null 2>&1; then
+        cmd=(sudo apt-get install -y librime-plugin-octagram)
+    elif command -v dnf >/dev/null 2>&1; then
+        cmd=(sudo dnf install -y librime-octagram)
+    elif command -v pacman >/dev/null 2>&1; then
+        # 揣無代表 librime 傷舊，更新 librime 就有
+        cmd=(sudo pacman -S --needed librime)
+    fi
+    installer_ensure_plugin librime-octagram "組句袂看前後文" "$OCTAGRAM_SOURCE_URL" "$OCTAGRAM_PLUGIN_GLOBS" "${cmd[@]}"
+    OCTAGRAM_JUST_INSTALLED=$PLUGIN_JUST_INSTALLED
+}
+
+PREDICT_PLUGIN_GLOBS="${PREDICT_PLUGIN_GLOBS:-/usr/lib/rime-plugins/librime-predict.so /usr/lib/*/rime-plugins/librime-predict.so /usr/lib64/rime-plugins/librime-predict.so /usr/local/lib/rime-plugins/librime-predict.so}"
+installer_ensure_predict() {
+    local -a cmd=()
+    if command -v apt-get >/dev/null 2>&1; then
+        :  # Debian/Ubuntu 無打包：家己編
+    elif command -v dnf >/dev/null 2>&1; then
+        cmd=(sudo dnf install -y librime-predict)
+    elif command -v apk >/dev/null 2>&1; then
+        cmd=(sudo apk add librime-plugin-predict)
+    elif command -v pacman >/dev/null 2>&1; then
+        cmd=(sudo pacman -S --needed librime)
+    fi
+    installer_ensure_plugin librime-predict "無「預測下一个詞」" "$PREDICT_SOURCE_URL" "$PREDICT_PLUGIN_GLOBS" "${cmd[@]}"
+    PREDICT_JUST_INSTALLED=$PLUGIN_JUST_INSTALLED
+}
+# <<< plugin-installers
+OCTAGRAM_JUST_INSTALLED=false
+installer_ensure_octagram
 PREDICT_JUST_INSTALLED=false
 installer_ensure_predict
 
@@ -1100,7 +1115,8 @@ installer_check_lua_plugin() {
     echo -e "         安裝方式（若你的 librime 已內建 Lua 可忽略）："
     echo -e "           Debian/Ubuntu: sudo apt install librime-plugin-lua"
     echo -e "           Fedora:        sudo dnf install librime-lua"
-    echo -e "           Arch:          sudo pacman -S librime-lua"
+    echo -e "           openSUSE:      sudo zypper install librime-lua"
+    echo -e "           Arch:          sudo pacman -S librime（librime 本身就內建 Lua）"
 }
 installer_check_lua_plugin
 

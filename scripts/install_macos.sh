@@ -168,7 +168,7 @@ if [ ! -d "$SQUIRREL_APP" ]; then
     echo "請先安裝鼠鬚管："
     echo
     echo "  Homebrew："
-    echo "    brew install --cask squirrel"
+    echo "    brew install --cask squirrel-app"
     echo
     echo "  手動下載："
     echo "    https://rime.im/download/"
@@ -201,6 +201,63 @@ fi
 # ============================================================
 INSTALLER_IS_INTERACTIVE=false
 [ -t 0 ] && INSTALLER_IS_INTERACTIVE=true
+
+# 鼠鬚管 0.18 起內建 librime ≥ 1.11，附 Lua、組句搭配表（octagram）、預測下一个詞（predict）三个外掛
+# （librime 1.10 起的官方 release 才編入 predict）。較舊的鼠鬚管漢羅輸出、組句、預測可能攏無。
+# 鼠鬚管無法度另外裝外掛，干焦會當升級：有 Homebrew 就問欲升級無，無就印做法。
+SQUIRREL_MIN_VERSION="0.18"
+PLISTBUDDY="${PLISTBUDDY:-/usr/libexec/PlistBuddy}"
+installer_version_at_least() {
+    awk -v have="$1" -v need="$2" 'BEGIN {
+        n = split(have, h, "."); m = split(need, w, ".")
+        for (i = 1; i <= (n > m ? n : m); i++) {
+            if (h[i] + 0 > w[i] + 0) exit 0
+            if (h[i] + 0 < w[i] + 0) exit 1
+        }
+        exit 0
+    }'
+}
+installer_check_squirrel_version() {
+    local version
+    version="$("$PLISTBUDDY" -c 'Print :CFBundleShortVersionString' "$SQUIRREL_APP/Contents/Info.plist" 2>/dev/null || true)"
+    [ -n "$version" ] || return 0
+    if installer_version_at_least "$version" "$SQUIRREL_MIN_VERSION"; then
+        echo -e "鼠鬚管版本：${GREEN}${version}${NC}（含 Lua、組句搭配表、預測外掛）"
+        return 0
+    fi
+    echo -e "${YELLOW}[提示]${NC} 鼠鬚管 ${version} 傷舊（愛 ${SQUIRREL_MIN_VERSION} 以上）：漢羅輸出、組句搭配表、預測下一个詞可能攏袂動"
+    local -a cmd=()
+    if command -v brew >/dev/null 2>&1; then
+        if brew list --cask squirrel-app >/dev/null 2>&1; then
+            cmd=(brew upgrade --cask squirrel-app)
+        else
+            cmd=(brew install --cask squirrel-app)
+        fi
+    fi
+    if [ "${#cmd[@]}" -eq 0 ]; then
+        echo "         請對 https://rime.im/download/ 下載新版鼠鬚管安裝，了後重跑這个安裝程式"
+        return 0
+    fi
+    if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
+        echo "         升級指令：${cmd[*]}"
+        return 0
+    fi
+    printf '         欲用 Homebrew 升級無？會執行「%s」(Y/n)：' "${cmd[*]}"
+    local answer=""
+    read -r answer || true
+    case "$answer" in
+        [nN]*)
+            echo "         略過；後擺欲升級：${cmd[*]}"
+            return 0
+            ;;
+    esac
+    if "${cmd[@]}"; then
+        echo -e "  ${GREEN}[ok]${NC} 鼠鬚管已升級；裝好了後請登出再登入，予新版鼠鬚管生效"
+    else
+        echo -e "  ${YELLOW}[提示]${NC} 升級無成功；請對 https://rime.im/download/ 下載新版鼠鬚管"
+    fi
+}
+installer_check_squirrel_version
 
 INSTALL_PHAH=true
 INSTALL_LIUR=false

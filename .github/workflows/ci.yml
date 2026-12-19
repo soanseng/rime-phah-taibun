@@ -35,6 +35,7 @@ jobs:
           uv sync --locked
           uv run ruff check scripts tests
           for file in rime.lua lua/*.lua; do luac5.4 -p "$file"; done
+          bash scripts/check_lua55.sh
           bash -n install.sh scripts/*.sh packaging/macos/*.sh packaging/macos/scripts/*
           uv run python scripts/validate_dict.py schema/phah_taibun.dict.yaml
           uv run pytest
