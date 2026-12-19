@@ -2273,3 +2273,73 @@ def test_reverse_format_leaves_wildcard_counts_alone():
         """
     )
     assert run_lua(script).strip() == "6 個字"
+
+
+def _lkk_filter_script(options: dict[str, bool], cands: list[tuple[str, str]]) -> str:
+    """Real data module + filter against a temp rules/wordlist dir."""
+    from tests.test_lua_romanization import LKK_RULES, LKK_WORDLIST
+
+    items = ",\n".join(f'Candidate("{t}", 0, 9, "{text}", " [{roman}]")' for t, text, roman in cands)
+    opts = ", ".join(f"{k} = {str(v).lower()}" for k, v in options.items())
+    return (
+        textwrap.dedent(
+            r"""
+            package.path = "lua/?.lua;" .. package.path
+            local dir = os.tmpname()
+            os.remove(dir)
+            os.execute("mkdir -p " .. dir)
+            local f = assert(io.open(dir .. "/phah_taibun.wordlist", "w"))
+            f:write([==[WORDLIST]==])
+            f:close()
+            local rf = assert(io.open(dir .. "/hanlo_rules.yaml", "w"))
+            rf:write([==[RULES]==])
+            rf:close()
+            rime_api = { get_user_data_dir = function() return dir end,
+                         get_shared_data_dir = function() return nil end }
+            function Candidate(type, start, end_pos, text, comment)
+              return { type = type, start = start, _end = end_pos, text = text, comment = comment, quality = 0 }
+            end
+            local yielded = {}
+            function yield(cand) table.insert(yielded, cand) end
+            local filter = require("phah_taibun_filter")
+            local items = { ITEMS }
+            local input = { iter = function()
+              local i = 0
+              return function() i = i + 1; return items[i] end
+            end }
+            local options = { OPTS }
+            local env = { engine = { context = { get_option = function(_, name) return options[name] or false end } } }
+            filter.func(input, env)
+            for _, cand in ipairs(yielded) do print(cand.text) end
+            """
+        )
+        .replace("WORDLIST", LKK_WORDLIST)
+        .replace("RULES", LKK_RULES)
+        .replace("ITEMS", items)
+        .replace("OPTS", opts)
+    )
+
+
+def _nfc_lines(out: str) -> list[str]:
+    import unicodedata
+
+    return [unicodedata.normalize("NFC", line) for line in out.strip().splitlines()]
+
+
+def test_auto_hanlo_writes_lkk_roman_words_of_a_composed_sentence():
+    """LKK 漢羅第一: 組句 我欲去𨑨迌 送出 我beh去tshit-thô (POJ: chhit-thô)."""
+    cands = [("sentence", "我欲去𨑨迌", "gua2 beh4 khi3 tshit4 tho5")]
+    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["我beh去tshit-thô"]
+    assert _nfc_lines(run_lua(_lkk_filter_script({"poj_mode": True}, cands))) == ["我beh去chhit-thô"]
+
+
+def test_manual_hanlo_keeps_the_composed_hanzi():
+    """手動漢羅: 整句出漢字, 羅馬字由使用者家己標."""
+    cands = [("sentence", "我欲去𨑨迌", "gua2 beh4 khi3 tshit4 tho5")]
+    assert _nfc_lines(run_lua(_lkk_filter_script({"hanlo_manual": True}, cands))) == ["我欲去𨑨迌"]
+
+
+def test_lkk_word_candidate_puts_roman_first_and_keeps_hanzi():
+    """單獨的 LKK 詞 毋過: 羅馬字 m̄-koh 排頭前, 漢字 毋過 猶會使揀; 毋知 照舊."""
+    cands = [("phrase", "毋過", "m7 koh4"), ("phrase", "毋知", "m7 tsai1")]
+    assert _nfc_lines(run_lua(_lkk_filter_script({}, cands))) == ["m̄-koh", "毋過", "毋知"]

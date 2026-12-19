@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
-  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我beh去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 
 ---
@@ -36,7 +36,7 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 | 想打 | 輸入 | 會看到 |
 |------|------|--------|
-| 我欲去𨑨迌 | `gua beh khi tshit tho` | 我欲去𨑨迌 |
+| 我beh去tshit-thô | `gua beh khi tshit tho` | 我beh去tshit-thô |
 | 食飯 | `tsiah png` | 食飯 |
 | 食飯 | `chiah png` | 食飯 |
 | 台灣 / 臺灣 | `tai uan` | 臺灣、台灣 |
@@ -47,7 +47,8 @@ Windows 到 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 逐音節選字時，字母看候選前面標的那個（候選排序會隨字典更新）；選了就直接上屏，不必再按 `Space`。有裝 librime-predict 外掛時，選字後會跳出「預測下一个詞」選單：繼續打字它就消失，也可按 `Esc` 收起來（`Space` 會送出第一個預測，不要在這裡按）。
 
-> 自動漢羅（預設）：整句連打（`gua beh khi`）出的是漢字「我欲去」；只有單獨打一個 LKK 規範的功能詞（如 `beh`、`kah`）時，羅馬字候選 `beh ★` 才排第一，漢字「欲」「佮」在後面。要整句自己決定哪個詞寫羅馬字，改用「手動漢羅」。
+> 自動漢羅（預設）以 LKK 用字為優先：LKK 寫羅馬字的詞，整句連打也輸出羅馬字（`gua beh khi` →「我beh去」）；單獨打 `beh` 時羅馬字候選 `beh ★` 排第一，漢字「欲」在後面。想要整句出漢字、自己決定哪個詞寫羅馬字，改用「手動漢羅」。
+
 
 ### 寫台文(Telex)：字母列補調（可選）
 
@@ -94,7 +95,7 @@ Telex 方案的數字 `1`–`8` 是選字鍵，不是聲調（`chhia1` 請打 `c
 
 鍵盤輸入使用 ASCII：POJ 的點右音 `o͘` 請打 `oo`，上標鼻音 `ⁿ` 請打 `nn`；正式輸出仍會顯示 `o͘`、`ⁿ`。
 
-可以混打，例如 `goa beh khi` 一樣能找到「我欲去」。
+可以混打，例如 `goa beh khi` 一樣能找到「我beh去」。
 
 連字符可以直接打：`tsng-kio5` 會保留音節連字符，`kio3--i` 會保留輕聲標記 `--`。
 

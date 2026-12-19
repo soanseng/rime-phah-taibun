@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <dlfcn.h>
 #include <cstdlib>
 
@@ -160,6 +161,10 @@ int run_corpus(RimeApi* api, RimeSessionId session, const char* path) {
     std::cerr << "cannot read corpus rows from " << path << '\n';
     return 2;
   }
+  // The corpora score which words the engine composes, against hanzi text:
+  // replay in 手動漢羅 so 自動漢羅's LKK romanization (我欲去 → 我beh去,
+  // covered by its own sessions) does not hide the composed words.
+  api->set_option(session, "hanlo_manual", true);
   for (const CorpusRow& row : rows) {
     api->simulate_key_sequence(session, row.keys.c_str());
     print_state(api, session, row.label.c_str());
@@ -194,6 +199,7 @@ int run_corpus(RimeApi* api, RimeSessionId session, const char* path) {
     api->set_option(session, "full_romanization", false);
     api->clear_composition(session);
   }
+  api->set_option(session, "hanlo_manual", false);
   return 0;
 }
 
@@ -801,6 +807,22 @@ int main(int argc, char* argv[]) {
     print_state(api, session, (std::string("main_seg_") + keys).c_str());
     api->clear_composition(session);
   }
+
+  // 自動漢羅 LKK 第一: 組句的 LKK 詞照 LKK 寫 (欲 → beh, 𨑨迌 → tshit-thô, 的 → ê),
+  // 教典詞內底的 LKK 字 (毋免) 毋拆。
+  for (const char* keys : {"gua-beh-khi-tshit-tho", "sin-e-tsheh", "gua-m-bian-khi"}) {
+    api->simulate_key_sequence(session, keys);
+    std::string label = std::string("lkk_") + keys;
+    std::replace(label.begin(), label.end(), '-', '_');
+    print_state(api, session, label.c_str());
+    api->clear_composition(session);
+  }
+  // Space commits the LKK form; `,` commits it before the full-width comma.
+  drain_commit(api, session);
+  api->simulate_key_sequence(session, "gua-beh-khi ");
+  print_commit(api, session, "lkk_commit_space");
+  api->simulate_key_sequence(session, "gua-beh-khi,");
+  print_commit(api, session, "lkk_commit_comma");
 
   // Han-lo copy shown on the landing page (docs/index.html) must be
   // typeable with the IME itself; tests/test_landing_hanlo.py pins the

@@ -247,8 +247,14 @@ end
 
 function M.func(input, env)
   local mode = get_output_mode(env)
+  -- 自動漢羅: LKK 羅馬字詞照 LKK 寫 (手動漢羅由使用者家己標)
+  local context = env.engine.context
+  local lkk_on = mode <= 1 and data_mod and data_mod.lkk_romanize
+    and not (context and context:get_option("hanlo_manual"))
 
-  local function emit(cand)
+  -- keep_whole: the candidate is itself one LKK word whose roman form was
+  -- already offered ahead of it; it stays hanzi so it can still be picked.
+  local function emit(cand, keep_whole)
     local text = cand.text or ""
     local comment = cand.comment or ""
 
@@ -330,10 +336,16 @@ function M.func(input, env)
       -- 漢羅模式：apply hanlo_rules to determine Han vs Lo output
       local new_text = text
       local has_lo = false
+      local lkk_lo = false
       if raw_roman ~= "" then
         new_text, has_lo = apply_hanlo_rules(text, raw_roman)
         if not has_lo then
-          new_text = respell_mixed(new_text, raw_roman, mode == 1)
+          local lkk_text = lkk_on and not keep_whole and data_mod.lkk_romanize(text, raw_roman)
+          if lkk_text then
+            new_text, lkk_lo = lkk_text, true
+          else
+            new_text = respell_mixed(new_text, raw_roman, mode == 1)
+          end
         end
       end
 
@@ -344,7 +356,7 @@ function M.func(input, env)
       end
 
       -- If mode 1 (POJ) and text contains romanization, convert to POJ
-      if mode == 1 and has_lo then
+      if mode == 1 and (has_lo or lkk_lo) then
         new_text = tl_to_poj(new_text)
       end
 
@@ -354,7 +366,7 @@ function M.func(input, env)
         local formatted = fmt and fmt(display_roman) or display_roman
         if mode == 1 and data_mod and data_mod.poj_fix_diacritics then
           formatted = data_mod.poj_fix_diacritics(formatted)
-          if has_lo then
+          if has_lo or lkk_lo then
             new_text = data_mod.poj_fix_diacritics(new_text)
           end
         end
@@ -403,7 +415,16 @@ function M.func(input, env)
         emit(lo_cand)
       end
     end
-    emit(cand)
+    -- A whole LKK word (毋過 → m̄-koh, 咧 teh4 → teh): roman form first, once.
+    local whole = lkk_on and raw_roman ~= "" and data_mod.lkk_whole_word(text, raw_roman)
+    if whole and not lo_emitted[whole] then
+      lo_emitted[whole] = true
+      local lo_cand = Candidate(cand.type, cand.start, cand._end, whole, cand.comment)
+      lo_cand.quality = cand.quality
+      lo_cand.preedit = cand.preedit
+      emit(lo_cand, true)
+    end
+    emit(cand, whole and true or false)
   end
 end
 
