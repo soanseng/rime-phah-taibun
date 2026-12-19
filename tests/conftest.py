@@ -2,6 +2,30 @@
 
 import pytest
 
+# 真引擎測試會使平行跑 (pytest-xdist: -n auto --dist loadgroup): 用仝一个部署 fixture 的測試
+# 排做仝一組, 逐組佇一个 worker 部署、重放一擺。重的排頭前: 一个測試用著幾若个就照頭一个分組。
+_REAL_RIME_FIXTURES = (
+    "real_rime_articles",
+    "real_rime_written",
+    "real_rime_corpus",
+    "real_rime_grammar",
+    "naer_results",
+    "real_rime_taigi_compounds",
+    "predict_states",
+    "real_rime_states",
+)
+
+
+def pytest_collection_modifyitems(config, items):
+    if not config.pluginmanager.hasplugin("xdist"):
+        return
+    for item in items:
+        if item.get_closest_marker("real_rime") is None:
+            continue
+        names = getattr(item, "fixturenames", ())
+        group = next((name for name in _REAL_RIME_FIXTURES if name in names), item.nodeid)
+        item.add_marker(pytest.mark.xdist_group(group))
+
 
 @pytest.fixture
 def taihoa_csv_content():

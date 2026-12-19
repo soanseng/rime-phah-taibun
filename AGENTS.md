@@ -119,6 +119,8 @@ rime-phah-taibun/
 │   ├── parse_stti.py / parse_placenames.py # 教育部學科術語（STTI）／臺灣地名 → 主字典源 TSV
 │   ├── build_emoji_categories.py  # Unicode emoji-test.txt → 產生 lua/phah_taibun_emoji_menu.lua
 │   ├── audit_syllable_mismatch.py # 診斷：字典漢字數佮音節數不符的詞條（人工審查用，毋是 gate）
+│   ├── real_rime_select.py        # 照改過的檔案揀真引擎測試檔（tests/test_real_rime_select.py 釘揀法）
+│   ├── check_lua55.sh             # Lua 5.5 語法檢查（對 lua.org 原始碼編 luac，釘 sha256；CI 跑）
 │   ├── build_agent_card.py        # agent 一頁說明圖 packaging/agent/card.html → docs/agent-card.png
 │   ├── download_resources.sh      # 18+ 外部資源下載
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
@@ -268,7 +270,9 @@ Red → Green → Refactor：
 uv sync                                # 安裝所有依賴
 
 uv run pytest                          # 日常全套（addopts 自動跳過 real_rime 真引擎與 e2e，約 1 分鐘）
-uv run pytest -m real_rime             # 干焦真 librime 整合測試（g++ 編譯+部署 217K 字典, 15+ 分鐘）
+uv run pytest -m real_rime -n auto --dist loadgroup  # 干焦真 librime 整合測試（平行；無 -n 約 6 分鐘；部署結果佮 smoke 執行檔快取佇 ~/.cache/phah-taibun/real-rime，干焦改 Lua 毋免重編字典；文章語料照 CPU 數分片平行，RIME_TEST_JOBS 調）
+uv run python scripts/real_rime_select.py   # 照對 main 以來改過的檔案揀真引擎測試檔來跑（--dry-run 干焦印；-- 後壁交予 pytest）
+bash scripts/check_lua55.sh            # Lua 5.5 語法檢查（Arch 的 librime-lua；CI 嘛跑）
 uv run pytest -o addopts=''            # 全部（日常＋real_rime＋e2e; release 前跑）
 uv run pytest tests/test_xxx.py -x     # 單檔，遇錯即停
 uv run pytest --cov=scripts --cov-report=term-missing
@@ -328,6 +332,7 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 ## 注意事項
 
 - Lua 檔案路徑相對於 Rime 使用者資料夾；Lua 環境是沙箱，只能用 Rime API。
+- **Lua 5.5 相容（2026-12-19 教訓）**：Arch 的 librime-lua 用 Lua 5.5，for 迴圈變數是唯讀，對伊賦值（`for k in … do k = … end`）編譯就失敗，`phah_taibun_data` 載入失敗 → 全羅、POJ、LKK 漢羅攏靜靜失效（1.0.2）。改寫做 `local`；`scripts/check_lua55.sh` 佇 CI 擋。
 - 字典 `.dict.yaml` 修改後需重新部署。
 - `hanlo_rules.yaml` 等規則檔由 Lua 初始化時載入記憶體。
 - 台語一字多音（文白讀）：白讀優先，文讀次要候選。
