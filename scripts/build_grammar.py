@@ -162,12 +162,6 @@ class BoundaryCounts:
             encoding="utf-8",
         )
 
-    def tap(self, runs: Iterable[list[str]]) -> Iterator[list[str]]:
-        """Pass runs through, counting each on the way (one corpus pass)."""
-        for run in runs:
-            self.add(run)
-            yield run
-
 
 def grammar_keys(runs: Iterable[list[str]]) -> Counter:
     """Collocation keys at every word boundary, plus `word$` at run ends.
@@ -433,11 +427,24 @@ PAIR_SOURCES = {
 }
 
 
-def corpus_runs(root: Path, data: Path, respell: Respeller, stats: dict[str, tuple[int, int]]) -> Iterator[list[str]]:
-    """Every source's runs; stats[source] = (aligned pairs or runs, total)."""
+def corpus_runs(
+    root: Path,
+    data: Path,
+    respell: Respeller,
+    stats: dict[str, tuple[int, int]],
+    boundaries: BoundaryCounts | None = None,
+) -> Iterator[list[str]]:
+    """Every source's runs; stats[source] = (aligned pairs or runs, total).
+
+    `boundaries` counts word boundaries of the human-segmented corpora only: the
+    articles' roman.json is dictionary auto-conversion, so counting it would
+    reinforce the dictionary's own segmentation.
+    """
     used = 0
     for run in icorpus_runs(data, respell):
         used += 1
+        if boundaries:
+            boundaries.add(run)
         yield run
     stats["icorpus"] = (used, used)
     for name, reader in PAIR_SOURCES.items():
@@ -448,7 +455,10 @@ def corpus_runs(root: Path, data: Path, respell: Respeller, stats: dict[str, tup
             if runs is None:
                 continue
             used += 1
-            yield from runs
+            for run in runs:
+                if boundaries:
+                    boundaries.add(run)
+                yield run
         stats[name] = (used, total)
     used = 0
     for run in article_runs(root, respell):
@@ -477,11 +487,10 @@ def main(argv: list[str] | None = None) -> None:
 
     respell = Respeller.from_files(args.dict, args.orthography)
     stats: dict[str, tuple[int, int]] = {}
-    runs = corpus_runs(root, args.data_dir, respell, stats)
     boundaries = None
     if args.boundaries_out:
         boundaries = BoundaryCounts({text for text, _ in respell.dict_pairs if len(text) >= 2})
-        runs = boundaries.tap(runs)
+    runs = corpus_runs(root, args.data_dir, respell, stats, boundaries)
     keys = grammar_keys(runs)
     if boundaries:
         boundaries.write(args.boundaries_out)

@@ -763,8 +763,9 @@ def main(argv: list[str] | None = None) -> None:
     # pass counts, per dictionary text, how often the corpora write it as one
     # hyphenated word vs across a word boundary (word_boundaries.tsv).
     word_boundaries = data / "word_boundaries.tsv"
+    boundaries_fresh = False
     if dict_rebuilt and dict_yaml.exists():
-        steps_ok &= run_step(
+        boundaries_fresh = run_step(
             "Build octagram grammar (phah_taibun.gram) + word-boundary counts",
             [
                 python,
@@ -781,6 +782,7 @@ def main(argv: list[str] | None = None) -> None:
                 str(word_boundaries),
             ],
         )
+        steps_ok &= boundaries_fresh
     # Step 11a4: Wordlist for whole-sentence romanization boundaries: words get
     # a hyphen inside, corpus phrases (我欲, 真好) are marked and never joined.
     # Texts the curated sources write as one hyphenated word always count as
@@ -807,7 +809,8 @@ def main(argv: list[str] | None = None) -> None:
             "--output",
             str(out / "phah_taibun.wordlist"),
         ]
-        if word_boundaries.exists():
+        # stale counts from an earlier run would mark the wrong phrases
+        if boundaries_fresh and word_boundaries.exists():
             wordlist_cmd.extend(["--boundaries", str(word_boundaries)])
         if joined_words.exists():
             wordlist_cmd.extend(["--joined-words", str(joined_words)])
