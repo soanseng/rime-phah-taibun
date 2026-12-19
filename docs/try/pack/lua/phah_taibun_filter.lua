@@ -402,6 +402,7 @@ function M.func(input, env)
   -- the first hanzi carrying that reading; the hanzi themselves stay
   -- selectable. The uniquifier drops the dictionary's own copy of the form.
   local lo_emitted = {}
+  local first = true
   for cand in input:iter() do
     local text = cand.text or ""
     local raw_roman = (cand.comment or ""):match("^%s*%[([^%]]+)%]%s*$") or ""
@@ -424,7 +425,15 @@ function M.func(input, env)
       lo_cand.preedit = cand.preedit
       emit(lo_cand, true)
     end
+    -- 第一候選若照 LKK 改寫 (我欲去 → 我beh去), 原本的漢字寫法隨後做第二候選:
+    -- 欲全漢字免切手動漢羅。干焦第一个: 逐个攏補, 一頁會予重複的意思佔去。
+    local hanji_twin = first and not whole and lkk_on and raw_roman ~= ""
+      and data_mod.lkk_romanize(text, raw_roman)
+    first = false
     emit(cand, whole and true or false)
+    if hanji_twin then
+      emit(cand, true)
+    end
   end
 end
 

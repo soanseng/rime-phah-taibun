@@ -1358,12 +1358,24 @@ def test_auto_hanlo_writes_lkk_words_in_roman(real_rime_states):
     assert first["lkk_sin_e_tsheh"] == "新ê冊", first
     # 毋免 is a 教典 word: its 毋 stays hanzi
     assert first["lkk_gua_m_bian_khi"] == "我毋免去", first
+    # 第二候選是原本的漢字句, 欲全漢字免切手動漢羅; 無改寫的就無補
+    second = {
+        label: [unicodedata.normalize("NFC", c["text"]) for c in real_rime_states[label]["candidates"][:3]]
+        for label in ("lkk_gua_beh_khi_tshit_tho", "lkk_sin_e_tsheh", "lkk_gua_m_bian_khi")
+    }
+    assert second["lkk_gua_beh_khi_tshit_tho"][1] == "我欲去𨑨迌", second
+    assert second["lkk_sin_e_tsheh"][1] == "新的冊", second
+    assert second["lkk_gua_m_bian_khi"].count("我毋免去") == 1, second
     commits = {
         label: unicodedata.normalize("NFC", real_rime_states[label]["commit"])
-        for label in ("lkk_commit_space", "lkk_commit_comma")
+        for label in ("lkk_commit_space", "lkk_commit_comma", "lkk_commit_hanzi_twin")
     }
     # 漢羅 mode adds a full-width comma after committing the sentence
-    assert commits == {"lkk_commit_space": "我beh去", "lkk_commit_comma": "我beh去，"}, commits  # noqa: RUF001
+    assert commits == {
+        "lkk_commit_space": "我beh去",
+        "lkk_commit_comma": "我beh去，",  # noqa: RUF001
+        "lkk_commit_hanzi_twin": "我欲去",
+    }, commits
 
 
 def test_bare_syllable_poisoning_repaired(real_rime_states):
