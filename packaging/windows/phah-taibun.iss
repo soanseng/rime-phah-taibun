@@ -2,7 +2,7 @@
 #define MyAppPublisher "寫台文開發團隊"
 #define MyAppVersion GetEnv("PHAH_TAIBUN_VERSION")
 #if MyAppVersion == ""
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #endif
 ; Bundled unmodified Weasel (GPL-3.0). CI downloads and SHA-256-verifies it
 ; into packaging/windows/vendor (release.yml WEASEL_VERSION must match).

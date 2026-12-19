@@ -10,7 +10,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-RELEASE_VERSION="1.0.1"
+RELEASE_VERSION="1.0.2"
 GITHUB_REPO="soanseng/rime-phah-taibun"
 _TEMP_SOURCE_DIR=""
 

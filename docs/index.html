@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.0.1",
+            "softwareVersion": "1.0.2",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -822,6 +822,20 @@
           </div>
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
+              <time datetime="2026-12-19">2026-12-19</time>
+              <h3>1.0.2：LKK 漢羅第一，整句嘛照 LKK 寫</h3>
+              <ul>
+                <li>
+                  自動漢羅連拍規句嘛照 LKK 用字寫羅馬字：<code>gua beh khi tshit tho</code> →「我beh去tshit-thô」，
+                  <code>sin e tsheh</code> →「新ê冊」。教典詞（毋免、會曉）毋拆；想欲全漢字就切手動漢羅。
+                </li>
+                <li>
+                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.1">v1.0.1</a>：
+                  內附寫台文 1.0.2。
+                </li>
+              </ul>
+            </article>
+            <article>
               <time datetime="2026-12-18">2026-12-18</time>
               <h3>1.0.0：正式版。揀字較準、全羅袂吞字、安裝較穩</h3>
               <ul>
@@ -872,28 +886,6 @@
                     >GitHub Releases 最新版</a
                   >；設計過程看
                   <a href="articles/select-keys/">選字鍵按怎揀</a>。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-15">2026-12-15</time>
-              <h3>0.20.0：教典推薦用字、輕聲助詞、轉換工具修正、Windows 安裝顯示版本</h3>
-              <ul>
-                <li>
-                  詞庫換用教育部推薦用字（合房→<code>敆房</code> 等），舊寫法猶原留做後選；
-                  逐筆審核的決定記佇 <code>orthography_overrides.tsv</code>。
-                </li>
-                <li>
-                  輕聲助詞 矣、啊：<code>ah</code> 拍會出來（啊 <code>ah4</code> 權重提懸），
-                  來矣、去矣 這款完成貌詞條嘛補齊。
-                </li>
-                <li>
-                  網頁轉換工具：羅→漢分詞改用上短路徑，詞典載入中點方向鈕袂閣落空，
-                  補教典多字詞讀音（Bóo-mí-lâng → 某乜人），<code>--honnh</code> 轉 乎。
-                </li>
-                <li>
-                  Windows、Linux 安裝時會印出「安裝版本」；Windows 查無最新版本會警告，
-                  毋才閣悄悄裝舊版。
                 </li>
               </ul>
             </article>
