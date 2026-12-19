@@ -231,6 +231,18 @@ class TestCorpusOrdering:
         assert cmd[cmd.index("--orthography") + 1] == str(data / "orthography_pairs.tsv")
         assert cmd[cmd.index("--output") + 1] == str(out / "phah_taibun.gram")
 
+    def test_wordlist_marks_phrases_from_the_grammar_pass_boundary_counts(self, run_build, tmp_path):
+        """詞界統計佮搭配表仝一擺語料掃描出來; 字詞表愛等伊, 才分會出詞佮片語 (我欲)。"""
+        data = make_data_dir(tmp_path)
+        (data / "word_boundaries.tsv").write_text("我欲\t1\t252\n", encoding="utf-8")
+        runner = run_build(data, tmp_path / "schema")
+        grammar = runner.commands[runner.index_of("build_grammar.py")]
+        assert grammar[grammar.index("--boundaries-out") + 1] == str(data / "word_boundaries.tsv")
+        wordlist_i = runner.index_of("build_wordlist.py")
+        assert wordlist_i > runner.index_of("build_grammar.py")
+        wordlist = runner.commands[wordlist_i]
+        assert wordlist[wordlist.index("--boundaries") + 1] == str(data / "word_boundaries.tsv")
+
     def test_reviewed_naer_words_are_appended_to_dictionary(self, run_build, tmp_path):
         """審核表 apply 的新詞 (雙語) 入主字典; 審核表無就無這步。"""
         data = make_data_dir(tmp_path)

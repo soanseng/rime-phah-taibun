@@ -3,6 +3,7 @@
 import hashlib
 
 from scripts.build_grammar import (
+    BoundaryCounts,
     Respeller,
     aligned_runs,
     encode_key,
@@ -79,6 +80,19 @@ def test_aligned_runs_break_at_punctuation_and_romanized_words():
 def test_aligned_runs_break_at_words_the_dictionary_cannot_produce():
     respell = _respeller()
     assert aligned_runs("一個張人", "tsit8 e5 tiong1 lang5", respell) == [["一", "个"], ["人"]]
+
+
+def test_boundary_counts_tell_one_word_from_two_words_written_apart():
+    """暗時 (am-sî) 連寫是一个詞; 个 人 分開寫是兩个詞。字典無整詞的連字號詞
+    (個人 e5-lang5 → 个+人) 內底的音節毋是詞界, 嘛愛算連寫。"""
+    respell = _respeller()
+    counts = BoundaryCounts({"暗時", "个人", "一个"})
+    for han, roman in (("暗時", "am3-si5"), ("個 人", "e5 lang5"), ("個人", "e5-lang5"), ("一個 人", "tsit8-e5 lang5")):
+        for run in aligned_runs(han, roman, respell) or []:
+            counts.add(run)
+    assert (counts.joined["暗時"], counts.split["暗時"]) == (1, 0)
+    assert (counts.joined["个人"], counts.split["个人"]) == (1, 1)  # one hyphenated, one written apart
+    assert (counts.joined["一个"], counts.split["一个"]) == (1, 0)
 
 
 def test_aligned_runs_drop_unaligned_and_strip_numbering():

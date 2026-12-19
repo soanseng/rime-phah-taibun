@@ -41,7 +41,7 @@ rime-phah-taibun/
 │   ├── phah_taibun.schema.yaml       # 主方案（漢羅、全羅、TL/POJ 切換）
 │   ├── phah_taibun_telex.schema.yaml # Telex 調鍵方案（共用主字典）
 │   ├── phah_taibun_fluency.schema.yaml # 寫台文・連打：繼承主方案（__include），只把 express_editor 換回 fluency_editor（選字只確認進組字，Space／Enter 整句上屏；以 `phah_taibun_commit/return_roman: false` 讓 Return 送出組好的句子，主方案預設送照打的羅馬字）；桌面三平台安裝器出貨並註冊，Android 一鍵包不含；version 與其他方案同步
-│   ├── phah_taibun.wordlist          # 全羅整句詞界用詞表（build_wordlist.py 產生）
+│   ├── phah_taibun.wordlist          # 全羅整句詞界用詞表（build_wordlist.py 產生；語料分開寫的片語讀音前加 ~，Lua 切詞時略過）
 │   ├── homograph_hints.txt           # 同字異音提示資料（build_homograph_hints.py 產生）
 │   ├── phah_taibun.dict.yaml         # 主字典（217,458 詞條）
 │   ├── phah_taibun.gram              # 組句搭配表（librime-octagram；build_grammar.py 產生，二進位，免手改）
@@ -113,7 +113,8 @@ rime-phah-taibun/
 │   ├── parse_moe700.py            # 教育部 700 字 → moe700.yaml
 │   ├── tl_poj_convert.py          # TL↔POJ 轉換器
 │   ├── validate_dict.py           # 字典品質檢查
-│   ├── build_wordlist.py          # 全羅整句詞界用詞表 schema/phah_taibun.wordlist（「詞 code|code」，Lua 一擺讀入；只收 CJK 基本區，所以含 Ext-B 字的詞袂入）
+│   ├── curated_words.py           # 教典／STTI／地名／台語台新詞／增補詞庫「家己寫連字號連做伙」的詞 → data/joined_words.tsv（build_wordlist 的詞證據，壓過語料；build_all Step 11a4）
+│   ├── build_wordlist.py          # 全羅整句詞界用詞表 schema/phah_taibun.wordlist（「詞 code|code」，Lua 一擺讀入；只收 CJK 基本區，所以含 Ext-B 字的詞袂入）；`--boundaries`（build_grammar.py `--boundaries-out` 的 data/word_boundaries.tsv：詞條佇九種語料「連字號連寫／跨詞界分開寫」次數，分開寫 ≥2 擺且 >3×連寫就是片語，標 ~）＋`--joined-words`（scripts/curated_words.py 產生的 data/joined_words.tsv：教典詞目、學科術語、地名、台語台新詞、增補詞庫自己寫連字號連做伙的，一律是詞；iTaigi 等眾人字典逐个都連，毋算）；全羅輸出詞內連字號、詞間空白，使用者打的 `-` 一律保留
 │   ├── extract_identity_freq.py   # 詞身份（漢字,讀音）詞頻（iCorpus 平行語料）
 │   ├── repair_bare_syllables.py   # 輕聲詞條內無調裸音節修補（裸音節會遮掉單音節查詢的 abbrev 邊）
 │   ├── parse_stti.py / parse_placenames.py # 教育部學科術語（STTI）／臺灣地名 → 主字典源 TSV

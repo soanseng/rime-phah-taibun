@@ -109,6 +109,60 @@ def portable_keys(counts: dict[str, float]) -> dict[str, float]:
 # ------------------------------------------------------------------ counting
 
 
+class Glued(str):
+    """A piece that belongs to the same corpus word as the piece before it.
+
+    A hyphenated corpus word the dictionary lacks as a whole is split into its
+    syllable characters (Respeller.pieces); the marker keeps those characters
+    from looking like separate words. It is a plain str everywhere else.
+    """
+
+    __slots__ = ()
+
+
+class BoundaryCounts:
+    """Per multi-syllable dictionary text: times the corpus writes it as ONE
+    word (hyphen-joined) vs across a word boundary (space-separated words).
+
+    A corpus word boundary is a place a human annotator wrote a space, so 我欲
+    (我 beh) counts `split` and 電影 (tian-iann) counts `joined`. Only texts in
+    `words` are tracked, and only concatenations of up to MAX_SPAN corpus words.
+    """
+
+    MAX_SPAN = 4
+    MAX_CHARS = 8
+
+    def __init__(self, words: set[str]):
+        self.words = words
+        self.joined: Counter = Counter()
+        self.split: Counter = Counter()
+
+    def add(self, run: list[str]) -> None:
+        groups: list[str] = []
+        for piece in run:
+            if groups and isinstance(piece, Glued):
+                groups[-1] += piece
+            else:
+                groups.append(str(piece))
+        for i, word in enumerate(groups):
+            if len(word) >= 2 and word in self.words:
+                self.joined[word] += 1
+            text = word
+            for nxt in groups[i + 1 : i + self.MAX_SPAN]:
+                text += nxt
+                if len(text) > self.MAX_CHARS:
+                    break
+                if text in self.words:
+                    self.split[text] += 1
+
+    def write(self, path: Path) -> None:
+        names = sorted(set(self.joined) | set(self.split))
+        path.write_text(
+            "".join(f"{w}\t{self.joined[w]}\t{self.split[w]}\n" for w in names),
+            encoding="utf-8",
+        )
+
+
 def grammar_keys(runs: Iterable[list[str]]) -> Counter:
     """Collocation keys at every word boundary, plus `word$` at run ends.
 
@@ -178,7 +232,9 @@ class Respeller:
         if len(syllables) < 2 or len(syllables) != len(han):
             return None
         chars = [self._text(ch, syl) for ch, syl in zip(han, syllables, strict=True)]
-        return None if None in chars else chars
+        if None in chars:
+            return None
+        return [chars[0], *map(Glued, chars[1:])]
 
     def _text(self, han: str, key: str) -> str | None:
         # Recommended spelling first: the dictionary keeps old spellings as
@@ -371,11 +427,24 @@ PAIR_SOURCES = {
 }
 
 
-def corpus_runs(root: Path, data: Path, respell: Respeller, stats: dict[str, tuple[int, int]]) -> Iterator[list[str]]:
-    """Every source's runs; stats[source] = (aligned pairs or runs, total)."""
+def corpus_runs(
+    root: Path,
+    data: Path,
+    respell: Respeller,
+    stats: dict[str, tuple[int, int]],
+    boundaries: BoundaryCounts | None = None,
+) -> Iterator[list[str]]:
+    """Every source's runs; stats[source] = (aligned pairs or runs, total).
+
+    `boundaries` counts word boundaries of the human-segmented corpora only: the
+    articles' roman.json is dictionary auto-conversion, so counting it would
+    reinforce the dictionary's own segmentation.
+    """
     used = 0
     for run in icorpus_runs(data, respell):
         used += 1
+        if boundaries:
+            boundaries.add(run)
         yield run
     stats["icorpus"] = (used, used)
     for name, reader in PAIR_SOURCES.items():
@@ -386,7 +455,10 @@ def corpus_runs(root: Path, data: Path, respell: Respeller, stats: dict[str, tup
             if runs is None:
                 continue
             used += 1
-            yield from runs
+            for run in runs:
+                if boundaries:
+                    boundaries.add(run)
+                yield run
         stats[name] = (used, total)
     used = 0
     for run in article_runs(root, respell):
@@ -406,11 +478,22 @@ def main(argv: list[str] | None = None) -> None:
     # beats non_collocation_penalty -12. 國教院開發集 600 句 TL 第一候選漢字:
     # min 1 = 36.5% (13 MiB), min 2 = 34.0% (3.7 MiB), min 3 ≈ 2 points lower again.
     parser.add_argument("--min-count", type=int, default=1, help="drop keys seen fewer times (smaller file)")
+    parser.add_argument(
+        "--boundaries-out",
+        type=Path,
+        help="also write word<TAB>joined<TAB>split counts (build_wordlist reads them to tell words from phrases)",
+    )
     args = parser.parse_args(argv)
 
     respell = Respeller.from_files(args.dict, args.orthography)
     stats: dict[str, tuple[int, int]] = {}
-    keys = grammar_keys(corpus_runs(root, args.data_dir, respell, stats))
+    boundaries = None
+    if args.boundaries_out:
+        boundaries = BoundaryCounts({text for text, _ in respell.dict_pairs if len(text) >= 2})
+    runs = corpus_runs(root, args.data_dir, respell, stats, boundaries)
+    keys = grammar_keys(runs)
+    if boundaries:
+        boundaries.write(args.boundaries_out)
     kept = portable_keys({key: count for key, count in keys.items() if count >= args.min_count})
     for name, (used, total) in stats.items():
         print(f"  {name}: {used}/{total}", file=sys.stderr)

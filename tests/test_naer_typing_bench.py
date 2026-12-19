@@ -54,8 +54,8 @@ def test_coverage_counts_held_out_sentences_the_bench_cannot_score():
 def test_toneless_keys_in_tl_and_in_poj_as_poj_users_type():
     """POJ 用者: ch／chh、oa／oe、eng／ek; ⁿ 拍 nn、o͘ 拍 oo。"""
     row = BenchRow("X", "", ("tsiann3", "tshue7", "ing1", "sik4", "oo1", "hue1"), (False,) * 6)
-    assert keys_tl(row) == "tsiann-tshue-ing-sik-oo-hue"
-    assert keys_poj(row) == "chiann-chhoe-eng-sek-oo-hoe"
+    assert keys_tl(row) == "tsiann'tshue'ing'sik'oo'hue"
+    assert keys_poj(row) == "chiann'chhoe'eng'sek'oo'hoe"
 
 
 def test_reading_from_commit_checks_tones_except_light_tone():
@@ -78,7 +78,7 @@ def test_benchmark_schema_patch_turns_learning_off():
 def test_score_reads_first_candidate_of_each_spelling():
     rows, _ = bench_rows(ROWS)
     lines = corpus_tsv_lines(rows)
-    assert "H4#tl\t一个人\ttsit-e-lang" in lines and len(lines) == 4
+    assert "H4#tl\t一个人\ttsit'e'lang" in lines and len(lines) == 4
     states = {
         "H4#tl": {"candidates": [{"text": "一个人", "comment": ""}], "commit": "Tsi̍t ê lâng"},
         "H4#poj": {"candidates": [{"text": "一个人", "comment": ""}], "commit": "Tsi̍t ē lâng"},

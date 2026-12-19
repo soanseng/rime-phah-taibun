@@ -376,7 +376,8 @@ local function dictionary_has_parent(cand)
   if not raw then return false end
   local parent_code = raw:gsub("%-%-", " "):gsub("%s+", " ")
   for code in codes:gmatch("[^|]+") do
-    if code:gsub("%s+", " ") == parent_code then return true end
+    -- "~" marks a corpus-phrase reading (phah_taibun_data); it is still a reading
+    if code:gsub("^~", ""):gsub("%s+", " ") == parent_code then return true end
   end
   return false
 end

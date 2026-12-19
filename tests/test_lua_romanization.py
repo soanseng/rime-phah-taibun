@@ -314,6 +314,24 @@ def test_sentence_romanization_toneless_tl_gets_tones_and_word_hyphens():
     assert out == "OK"
 
 
+def test_segment_roman_light_tone_marker_joins_the_word_before_it():
+    """輕聲 -- 黏前一詞, 毋是詞界: 食飯--人 是 tsia̍h-pn̄g--lâng, 句中有輕聲嘛毋會規句變連字號。"""
+    out = run_lua(
+        _sentence_script(
+            SENTENCE_WORDLIST,
+            r"""
+            eq("light tail", data.segment_roman("一个食飯--人", "tsit8 e5 tsiah8 png7--lang5", false),
+               "tsi\u{030D}t e\u{0302} tsia\u{030D}h-pn\u{0304}g--la\u{0302}ng")
+            eq("one syllable each side", data.segment_roman("人--个", "lang5--e5", false),
+               "la\u{0302}ng--e\u{0302}")
+            assert(data.segment_roman("食飯人", "tsiah8 png7--lang5", false) == nil, "marker only in the reading")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
 def test_sentence_romanization_poj_typing_maps_to_dictionary_reading():
     """POJ 用者拍 chit e lang chiah png: 認做 TL 讀音, 送出 POJ 字形。"""
     out = run_lua(
@@ -380,16 +398,96 @@ def test_sentence_romanization_exact_spelling_beats_fuzzy_heavier_reading():
     assert out == "OK"
 
 
-def test_sentence_romanization_hyphenated_preedit():
-    """preedit 會保留拍的分隔 (tsit-e-lang tsiah-png、tsit'e): `-` `'` 佮空白仝款切音節。"""
+def test_sentence_romanization_typed_hyphen_joins_syllables():
+    """使用者家己拍的 `-` 就是連字號 (家己定詞界); `'` 佮空白干焦切音節, 詞界照字典。"""
     out = run_lua(
         _sentence_script(
             SENTENCE_WORDLIST,
             r"""
             eq("hyphens", data.format_sentence_romanization("一个人食飯", "tsit-e-lang-tsiah-png", false),
-               "tsi\u{030D}t e\u{0302} la\u{0302}ng tsia\u{030D}h-pn\u{0304}g")
+               "tsi\u{030D}t-e\u{0302}-la\u{0302}ng-tsia\u{030D}h-pn\u{0304}g")
             eq("mixed", data.format_sentence_romanization("一个人食飯", "tsit'e lang-tsiah png", false),
+               "tsi\u{030D}t e\u{0302} la\u{0302}ng-tsia\u{030D}h-pn\u{0304}g")
+            eq("apostrophes", data.format_sentence_romanization("一个人食飯", "tsit'e'lang'tsiah'png", false),
                "tsi\u{030D}t e\u{0302} la\u{0302}ng tsia\u{030D}h-pn\u{0304}g")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+# 語料片語 (build_phrases, 讀音前加 ~) 會使揀讀音, 毋過毋是詞: 詞內才有連字號
+PHRASE_WORDLIST = (
+    "我\tgua2\n"
+    "欲\tbeh4\n"
+    "去\tkhi3\n"
+    "看\tkhuann3\n"
+    "電影\ttian7 iann2\n"
+    "我欲\t~gua2 beh4\n"
+    "去看\t~khi3 khuann3\n"
+    "看電影\t~khuann3 tian7 iann2\n"
+    "台灣\ttai5 uan5\n"
+    "愛\tai3\n"
+)
+
+
+def test_sentence_romanization_corpus_phrase_is_not_one_word():
+    """我欲去看電影: 我欲、去看 是語料片語, 送出 guá beh khì khuànn tiān-iánn, 毋是 guá-beh khì-khuànn。"""
+    out = run_lua(
+        _sentence_script(
+            PHRASE_WORDLIST,
+            r"""
+            eq("phrases split",
+               data.format_sentence_romanization("我欲去看電影", "gua beh khi khuann tian iann", false),
+               "gua\u{0301} beh khi\u{0300} khua\u{0300}nn tia\u{0304}n-ia\u{0301}nn")
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_candidate_romanization_spaces_words_not_syllables():
+    """候選家己有讀音 (字典詞條、組句註解) 嘛愛照詞分: 我愛台灣 → guá ài tâi-uân。"""
+    out = run_lua(
+        _sentence_script(
+            PHRASE_WORDLIST,
+            r"""
+            local function cand(text, comment) return { text = text, comment = comment } end
+            eq("numbered", data.extract_roman(cand("我愛台灣", " [gua2 ai3 tai5 uan5]")),
+               "gua\u{0301} a\u{0300}i ta\u{0302}i-ua\u{0302}n")
+            -- 全羅 filter 已經改寫做調符連字號的註解
+            eq("formatted", data.extract_roman(cand("我欲去看電影",
+               " [gua\u{0301}-beh-khi\u{0300}-khua\u{0300}nn-tia\u{0304}n-ia\u{0301}nn]")),
+               "gua\u{0301} beh khi\u{0300} khua\u{0300}nn tia\u{0304}n-ia\u{0301}nn")
+            -- 全羅候選文字夾羅馬字 (LKK 的 beh、tshit-thô): 羅馬字段家己一个詞
+            eq("mixed", data.extract_roman(cand("我beh去", " [gua2-beh4-khi3]")),
+               "gua\u{0301} beh khi\u{0300}")
+            eq("mixed run", data.extract_roman(cand("我tshit-thô", " [gua2 tshit4 tho5]")),
+               "gua\u{0301} tshit-tho\u{0302}")
+            eq("one word", data.extract_roman(cand("電影", " [tian7 iann2]")), "tia\u{0304}n-ia\u{0301}nn")
+            eq("light tone untouched", data.extract_roman(cand("轉--來", " [tng2--lai5]")),
+               data.format_romanization("tng2--lai5"))
+            print("OK")
+            """,
+        )
+    )
+    assert out == "OK"
+
+
+def test_typed_hyphens_join_committed_words():
+    """拍 gua-beh 的人欲愛 guá-beh: 拍的 `-` 位置共詞間空白改做連字號; 音節數對袂齊就毋動。"""
+    out = run_lua(
+        _sentence_script(
+            PHRASE_WORDLIST,
+            r"""
+            eq("join", data.apply_typed_hyphens("gua\u{0301} beh khi\u{0300}", "gua-beh khi"),
+               "gua\u{0301}-beh khi\u{0300}")
+            eq("light tone kept", data.apply_typed_hyphens("tn\u{0300}g--la\u{0302}i", "tng--lai"),
+               "tn\u{0300}g--la\u{0302}i")
+            eq("count mismatch", data.apply_typed_hyphens("gua\u{0301} beh", "gua-beh-khi"), "gua\u{0301} beh")
+            eq("no hyphen typed", data.apply_typed_hyphens("gua\u{0301} beh", "gua beh"), "gua\u{0301} beh")
             print("OK")
             """,
         )

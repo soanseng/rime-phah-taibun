@@ -1039,6 +1039,42 @@ local function typed_match_level(token, syl)
   return 0
 end
 
+-- A "-" the user typed between syllables stays a hyphen in the output (the
+-- user decides that boundary); "'" and spaces only separate syllables, so
+-- word boundaries elsewhere stay with the dictionary. `roman` is the output
+-- (words joined by spaces, hyphens inside); `typed` the keys as typed. Only
+-- applied when both hold the same number of syllables.
+function M.apply_typed_hyphens(roman, typed)
+  if not roman or not typed or not typed:find("-", 1, true) then return roman end
+  local function split(str, syl_pattern)
+    local syls, seps, pos = {}, {}, 1
+    while true do
+      local s, e = str:find(syl_pattern, pos)
+      if not s then break end
+      if #syls > 0 then seps[#seps + 1] = str:sub(pos, s - 1) end
+      syls[#syls + 1] = str:sub(s, e)
+      pos = e + 1
+    end
+    return syls, seps
+  end
+  local rsyls, rseps = split(roman, "[^%s%-]+")
+  local tsyls, tseps = split(typed, "[^%s'%-]+")
+  if #rsyls < 2 or #rsyls ~= #tsyls then return roman end
+  local out = { rsyls[1] }
+  for i = 2, #rsyls do
+    local rsep, tsep = rseps[i - 1], tseps[i - 1]
+    local sep = rsep
+    if tsep:find("--", 1, true) then
+      sep = "--"
+    elseif tsep:find("-", 1, true) then
+      sep = rsep:find("--", 1, true) and "--" or "-"
+    end
+    out[#out + 1] = sep
+    out[#out + 1] = rsyls[i]
+  end
+  return table.concat(out)
+end
+
 -- Whole-sentence romanization segmented into dictionary words via the
 -- generated wordlist (rev/memory multi-syllable lookups are not
 -- functional on current librime-lua). Greedy longest Hanzi span whose
@@ -1046,7 +1082,9 @@ end
 -- exactly as typed beats one reached only through a fuzzy fold (li → lī,
 -- not a heavier jī); among equals the heaviest (listed first) wins, so
 -- toneless keys get the dictionary's leading tone. A character with no
--- matching reading keeps the typed key.
+-- matching reading keeps the typed key. Wordlist readings marked "~" are
+-- corpus phrases (我欲, 真好), not words: they never match, so only real
+-- words get a hyphen inside and every other boundary is a space.
 function M.format_sentence_romanization(text, preedit_raw, poj)
   if not text or text == "" or not preedit_raw or preedit_raw == "" then
     return nil
@@ -1086,7 +1124,7 @@ function M.format_sentence_romanization(text, preedit_raw, poj)
             table.insert(csyl, syl)
           end
           local n = #csyl
-          if n == k and i + n - 1 <= #tokens then
+          if reading:byte(1) ~= 126 and n == k and i + n - 1 <= #tokens then
             local level = 2
             for x = 1, n do
               level = math.min(level, typed_match_level(tokens[i + x - 1], csyl[x]))
@@ -1133,7 +1171,7 @@ function M.format_sentence_romanization(text, preedit_raw, poj)
     end
     table.insert(formatted, f)
   end
-  return table.concat(formatted, " ")
+  return M.apply_typed_hyphens(table.concat(formatted, " "), preedit_raw)
 end
 
 -- Extract romanization from candidate's comment
@@ -1153,7 +1191,7 @@ function M.extract_roman(cand, context)
   local poj_part = content:match("POJ:(.+)")
   if tl_part and poj_part then
     local raw = poj and poj_part or tl_part
-    return M.format_romanization(raw)
+    return M.segment_roman(cand.text, raw, poj) or M.format_romanization(raw)
   end
 
   -- Simple format: [gua2 ai li]
@@ -1161,8 +1199,9 @@ function M.extract_roman(cand, context)
   -- romanization; pass those through untouched.
   local raw = content
   if raw:match("[\128-\255]") then
-    return raw
+    return M.segment_roman(cand.text, raw, poj) or raw
   end
+  local numbered = raw
   if poj then
     raw = M.tl_to_poj(raw)
   end
@@ -1170,7 +1209,7 @@ function M.extract_roman(cand, context)
   if poj then
     result = M.poj_fix_diacritics(result)
   end
-  return result
+  return M.segment_roman(cand.text, numbered, poj) or result
 end
 
 -- ============================================================
@@ -1300,6 +1339,126 @@ function numbered_from_display(text)
   return table.concat(out, "-")
 end
 
+-- A candidate's own reading (comment) written the way the 全羅 commit
+-- outputs it: one space between words, "-" only inside a dictionary word.
+-- `raw` is its reading (numbered, or already diacritics; hyphens/spaces
+-- between syllables); `text` the candidate, which may mix Han with LKK roman
+-- words (我beh去, 𨑨迌 as tshit-thô): a Han run is segmented by the wordlist,
+-- a roman run is one word of its own. nil when nothing can be said (light
+-- tone "--", no wordlist, text that does not line up with the reading, or a
+-- re-segmentation that changed the syllables): the caller keeps the plain
+-- reading.
+local segment_plain
+
+-- Light-tone "--" joins a syllable to the word before it, so it is never a
+-- word boundary of its own: segment each side of every "--" and glue the
+-- pieces back with "--". A single syllable between two markers is spelled
+-- as is.
+function M.segment_roman(text, raw, poj)
+  if not text or text == "" or not raw or raw == "" then return nil end
+  local has_t, has_r = text:find("--", 1, true), raw:find("--", 1, true)
+  if not has_t and not has_r then return segment_plain(text, raw, poj) end
+  if not (has_t and has_r) or not M.has_wordlist() then return nil end
+  local function split(str)
+    local parts, start = {}, 1
+    while true do
+      local i = str:find("--", start, true)
+      if not i then parts[#parts + 1] = str:sub(start); return parts end
+      parts[#parts + 1] = str:sub(start, i - 1)
+      start = i + 2
+    end
+  end
+  local tp, rp = split(text), split(raw)
+  if #tp ~= #rp then return nil end
+  local out = {}
+  for i = 1, #tp do
+    if tp[i] == "" or rp[i] == "" then return nil end
+    local piece = segment_plain(tp[i], rp[i], poj)
+    if not piece then
+      local t = rp[i]:match("^[A-Za-z]+[1-9]$") and rp[i]:lower() or display_syllable_to_numbered(rp[i])
+      if not t or rp[i]:find("[%s%-]") then return nil end
+      local sp = poj and M.tl_to_poj(t) or t
+      piece = M.format_romanization(sp)
+      if poj then piece = M.poj_fix_diacritics(piece) end
+    end
+    out[#out + 1] = piece
+  end
+  return table.concat(out, "--")
+end
+
+segment_plain = function(text, raw, poj)
+  if not text or text == "" or not raw or raw == "" then return nil end
+  if not M.has_wordlist() then return nil end
+  local toks = {}
+  for t in raw:gmatch("[^%s%-]+") do
+    local numbered = t:match("^[A-Za-z]+[1-9]$") and t:lower() or display_syllable_to_numbered(t)
+    if not numbered then return nil end
+    toks[#toks + 1] = numbered
+  end
+  if #toks < 2 then return nil end
+
+  local function spell(slice)
+    local s = table.concat(slice, " ")
+    if poj then s = M.tl_to_poj(s) end
+    local f = M.format_romanization(s)
+    if poj then f = M.poj_fix_diacritics(f) end
+    return f
+  end
+
+  local out, pos = {}, 1
+  local han, latin = {}, {}
+  local function flush_han()
+    local n = #han
+    if n == 0 then return true end
+    if pos + n - 1 > #toks then return false end
+    local slice = table.move(toks, pos, pos + n - 1, 1, {})
+    local piece
+    if n == 1 then
+      piece = spell(slice)
+    else
+      piece = M.format_sentence_romanization(table.concat(han), table.concat(slice, " "), poj)
+      if not piece then return false end
+      local x = 0
+      for syl in piece:gmatch("[^%s%-]+") do
+        x = x + 1
+        if display_syllable_to_numbered(syl) ~= slice[x] then return false end
+      end
+      if x ~= n then return false end
+    end
+    out[#out + 1] = piece
+    pos = pos + n
+    han = {}
+    return true
+  end
+  local function flush_latin()
+    if #latin == 0 then return true end
+    local parts = 0
+    for _ in table.concat(latin):gmatch("[^%-]+") do parts = parts + 1 end
+    if pos + parts - 1 > #toks then return false end
+    out[#out + 1] = spell(table.move(toks, pos, pos + parts - 1, 1, {}))
+    pos = pos + parts
+    latin = {}
+    return true
+  end
+
+  local chars = {}
+  for ch in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do chars[#chars + 1] = ch end
+  for idx, ch in ipairs(chars) do
+    local cp = utf8.codepoint(ch)
+    if is_latin_cp(cp) or (ch == "-" and #latin > 0 and chars[idx + 1] and is_latin_cp(utf8.codepoint(chars[idx + 1]))) then
+      if not flush_han() then return nil end
+      latin[#latin + 1] = ch
+    elseif cp >= 0x3400 then
+      if not flush_latin() then return nil end
+      han[#han + 1] = ch
+    else
+      return nil
+    end
+  end
+  if not (flush_han() and flush_latin()) or pos - 1 ~= #toks then return nil end
+  return table.concat(out, " ")
+end
+
 -- Raw numbered code from a candidate comment, for speller feed-back
 -- (push_input) and learning. Unlike extract_roman this never returns
 -- diacritics: [tang7] -> "tang7"; [TL:tang7 POJ:...] -> "tang7";
@@ -1332,6 +1491,8 @@ function M.commit_with_roman(engine, context, cand, state)
       roman = M.format_sentence_romanization(
         cand.text, preedit, context:get_option("poj_mode"))
     end
+  elseif context then
+    roman = M.apply_typed_hyphens(roman, context:get_script_text())
   end
   if not roman then return nil end
   if state.capitalize_next then

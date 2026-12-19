@@ -792,7 +792,7 @@ ziahv pngw     # 寫台文(Telex)：再加 ts 簡寫
 <li>短句也一樣：整句連打，候選給出整句組合，也可逐音節改選。</li>
 </ul>
 <h3 id="連打：整句一次上屏">連打：整句一次上屏</h3>
-<p>0.8.0 起，不必每打一兩個詞就送出。整句照唸打完——音節之間用 <code>-</code> 串（<code>-</code>、<code>'</code> 對引擎是等價的分隔）——再按一次鍵就好：</p>
+<p>0.8.0 起，不必每打一兩個詞就送出。整句照唸打完——音節直接連打，要明確分音節就用 <code>'</code>（空白會送出，不能用；<code>-</code> 也能分音節，但全羅輸出會照你打的保留成連字號，見下）——再按一次鍵就好：</p>
 <pre><code>輸入: si7-an2-tsuann2-lang5-the3-tsiu2-liau2-au7
 Space → 是按怎人退酒了後（整句直接上屏）
 Enter → 送出你輸入的羅馬字（帶調符，漢羅、全羅皆同）
@@ -801,7 +801,7 @@ Ctrl+Enter → 送出原始輸入（不組字）
 <ul>
 <li><strong>中途換字</strong>：打到一半直接按候選前的選字鍵挑詞（寫台文：<code>q w d f z x v y</code>；Telex：數字；候選覆蓋到游標前的輸入）；選過的詞會鎖定，繼續打後面的音節，最後 <code>Space</code>（兩下：確認＋上屏）送出整句，鎖定的詞不會被重組蓋掉。</li>
 <li><strong>方向鍵</strong>：<code>←</code>/<code>→</code> 逐字移動游標、<code>Shift+←</code>/<code>Shift+→</code> 跳音節，移到哪候選就顯示到哪。</li>
-<li><strong>全羅整句</strong>：全羅模式確認整句時，輸出會依詞典分詞加詞界空白——詞內連字號、詞間空白，例如 <code>Sī-án-tsuánn lâng thè-tsiú liáu-āu</code>。</li>
+<li><strong>全羅整句</strong>：全羅模式確認整句時，輸出會分詞——詞內連字號、詞間空白，例如 <code>Sī-án-tsuánn lâng thè-tsiú liáu-āu</code>。只有真正的詞才連字號（<code>thinn-khì</code> 天氣、<code>tiān-iánn</code> 電影）；語料裡本來分開寫的組合不連（<code>guá beh khì</code>、<code>tsin hó</code>）。詞界依國教院等九種語料的人工分詞、教育部台語辭典的連字號詞目判斷。你自己打的 <code>-</code> 一律保留成連字號，想自己決定哪幾個音節連在一起，就在那裡打 <code>-</code>。</li>
 <li><strong>為什麼變準了</strong>：字典權重加入 iCorpus 平行語料的（漢字,讀音）詞身份詞頻，同音異詞（人/膿、代誌/事志）改按真實語料用法排序；聲調省略改用弱拼式邊，連打時帶調路徑優先。</li>
 </ul>
 <h3 id="寫台文・連打（桌面整句連打，可選）">寫台文・連打（桌面整句連打，可選）</h3>
