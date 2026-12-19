@@ -120,14 +120,16 @@ local function sentence_roman(state, context, cand, to_end)
   for _, p in ipairs(state.picks or {}) do prefix = prefix .. p.text end
   if script:sub(1, #prefix) ~= prefix then return nil end
   local want = data_mod.utf8_len(cand.text)
-  local tokens = {}
-  for t in script:sub(#prefix + 1):gmatch("[^%s'%-]+") do
-    tokens[#tokens + 1] = t
-    if not to_end and #tokens == want then break end
+  -- the typed separators stay: a "-" the user typed becomes a hyphen
+  local rest = script:sub(#prefix + 1)
+  local count, stop = 0, #rest
+  for _, e in rest:gmatch("()[^%s'%-]+()") do
+    count = count + 1
+    if not to_end and count == want then stop = e - 1 break end
   end
-  if #tokens < 2 then return nil end
+  if count < 2 then return nil end
   return data_mod.format_sentence_romanization(
-    cand.text, table.concat(tokens, " "), context:get_option("poj_mode"))
+    cand.text, rest:sub(1, stop), context:get_option("poj_mode"))
 end
 
 -- Directory lines of the ` menus are not text to commit: they open their menu.

@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.0.3",
+            "softwareVersion": "1.0.4",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -823,6 +823,23 @@
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
               <time datetime="2026-12-19">2026-12-19</time>
+              <h3>1.0.4：全羅整句只佇詞內連字號</h3>
+              <ul>
+                <li>
+                  修正：全羅整句逐字中央攏有 <code>-</code>。現在詞內才連字號、詞間用空白：
+                  <code>guá beh khì khuànn tiān-iánn</code>。詞界看國教院等語料的人工分詞，佮教典、學科術語、地名、台語台新詞家己寫的連字號詞。
+                </li>
+                <li>
+                  你家己拍的 <code>-</code> 一律保留；輕聲 <code>--</code> 黏著前一个詞。分音節請用 <code>'</code>（空白會送出）。
+                </li>
+                <li>
+                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.3">v1.0.3</a>：
+                  內附寫台文 1.0.4。
+                </li>
+              </ul>
+            </article>
+            <article>
+              <time datetime="2026-12-19">2026-12-19</time>
               <h3>1.0.3：修 Arch Linux 全羅、POJ、LKK 攏失效；第二候選規句漢字</h3>
               <ul>
                 <li>
@@ -853,30 +870,6 @@
                 <li>
                   手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.1">v1.0.1</a>：
                   內附寫台文 1.0.2。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-18">2026-12-18</time>
-              <h3>1.0.0：正式版。揀字較準、全羅袂吞字、安裝較穩</h3>
-              <ul>
-                <li>
-                  推薦標記（◆ ★）照規个詞判斷，羅馬字佮無關的詞袂閣搶頭前；揀過的詞會記起來，
-                  <code>Tab</code> 會當一个音節一个音節徙。
-                </li>
-                <li>
-                  全羅模式揀著干焦一部份的候選，後壁拍的拼音袂閣無去；Telex 補
-                  <code>iann</code>、<code>uann</code>（看、山、驚）。<code>?</code> 萬用、<code>;</code> 查字嘛會當用選字鍵揀。
-                </li>
-                <li>
-                  安裝：Linux／macOS 安裝了寫台文袂閣對方案清單消失；一行安裝指令會自動改用最新版本家己的安裝腳本。
-                </li>
-                <li>
-                  1.0.1：一行安裝內外兩層固定用仝一个版本，拄好發新版的時陣嘛袂裝著無配套的檔案。
-                </li>
-                <li>
-                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.0">v1.0.0</a>：
-                  內附寫台文 1.0.1，加預測下一个詞；會當直接蓋過舊版升級。
                 </li>
               </ul>
             </article>
