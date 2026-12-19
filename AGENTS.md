@@ -86,6 +86,7 @@ rime-phah-taibun/
 │   ├── build_all.py               # ★ 一鍵管線：語料詞頻 → 字典 → 規則 → 驗證
 │   ├── convert_chhoetaigi.py      # ChhoeTaigi CSV → dict.yaml；--normalize-dict＝build_all Step 8b 教典推薦用字正規化（舊寫法留做後選）
 │   ├── orthography_overrides.tsv  # ★ 用字審核決定檔（舊寫法/讀音/新寫法/apply|deny/依據）：合房→敆房 等；改了重跑 build_all
+│   ├── lkk_roman_words.tsv        # ★ LKK 羅馬字詞審核表（羅馬字/讀音/仝詞漢字寫法/scope word|char/依據）→ hanlo_rules.yaml；自動漢羅照 LKK 寫羅馬字；同音異詞毋列
 │   ├── convert_kautian_ods.py     # 教育部 KipSutian ODS → kautian.csv
 │   ├── build_frequency.py         # 分層詞頻統計與合併
 │   ├── extract_ungian_freq.py     # 楊允言詞頻
@@ -335,7 +336,7 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 - 預測下一个詞（`phah_taibun_predict.db`＋`predictor`／`predict_translator`／`prediction` 開關）需要 librime-predict 外掛：Trime、官方 Windows／macOS 發行版含（Windows、macOS 猶未實機驗證）；Debian 無套件，`install_linux.sh` 會問愛毋愛家己編（每步明確檢查失敗就袂 `sudo install`；darts.h 愛用 librime 附的 darts-clone 版，Debian `darts` 套件是原版 Darts，編出來 .db 查詢全落空）；無外掛照常會使，干焦無預測。`prediction` 是 `reset: 1`，毋佇 `save_options`（兩个並用 reset 會蓋掉存的選擇）：每擺啟用方案預設開，關閉干焦該 session 有效。Return 干焦收預測選單，毋送出頭一个預測。預測選單毋可予長詞優先 filter 重排。國教院出處聲明愛隨 .db 一起出貨（授權使用者 2026-12-18 確認）。本機真引擎測試：`RIME_PREDICT_PLUGIN`／`RIME_PREDICT_TOOL` 指家己編的外掛佮 build_predict，無設就 skip。介紹文章佇 `docs/articles/predict*.md`。
 - 輸出模式（TL/POJ、漢羅/全羅、自動/手動漢羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`，只有 F4 選單會寫入）。`emoji_conversion` 與 `prediction` 是 `reset: 1`、不在 `save_options`：每次啟用方案都回到開，關掉只對該 session 有效（兩個並用會讓 reset 蓋掉存的選擇）。組字中 `Ctrl+Shift+P`／`L`／`M` 只 `set_option`、不寫 `user.yaml`，不跨 session。文件、README、`vvh` 說明一律照這個寫。
 - schema 清理（2026-12）：`phah_taibun_synonym` 濾鏡與 `melt_eng:` 區塊已從兩個方案移除（`melt_eng` 本來就無 translator／字典）；`lua/phah_taibun_synonym.lua` 檔案保留。
-- 自動漢羅（2026-12 維護者決定）：維持現狀——整句輸出漢字，LKK 羅馬字推薦（★）只在單獨一個 LKK lo 詞時排第一；不做詞級 LKK 替換。文件照實描述，不寫「自動把句中功能詞換成羅馬字」。
+- 用字優先順序（2026-12-19 維護者決定，取代 2026-12 的「整句輸出漢字」）：**LKK 漢羅第一**（本輸入法有立場），教典寫法第二（LKK 無規定才照教典／多數用法）。自動漢羅整句連拍嘛照 LKK 寫羅馬字（`gua beh khi tshit tho` → 我beh去tshit-thô、新的 → 新ê）；手動漢羅照舊出漢字。實作佇 **Lua filter**（`phah_taibun_data.lkk_romanize`／`lkk_whole_word`），**毋改字典佮搭配表**：octagram 鍵干焦 ASCII＋U+4000–9FFF，字典若寫 ê／m̄ 搭配表就無法度記，組句會崩（2026-12-19 試過、真引擎 15 項退步）。資料：`scripts/lkk_roman_words.tsv`（LKK lo 詞佮伊**仝詞**的漢字寫法；同音異詞 賣／bē、血／hiat 袂使列）由 `parse_lkk_rules.py` 寫入 `hanlo_rules.yaml` 的 `hanji:`／`scope:`，教典詞內底有 LKK 字的（毋免、會曉）寫做 `keep:` 毋拆。真引擎語料棘輪（rime_smoke `run_corpus`）用手動漢羅重放，量的是組句漢字。
 
 ## 改進計畫
 

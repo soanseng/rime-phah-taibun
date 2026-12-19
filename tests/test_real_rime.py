@@ -269,10 +269,12 @@ def test_hyphen_separates_syllables_while_menu_is_open(real_rime_states):
     分隔符號就無去矣: to-an-ne 變 toanne, 切做 toann e (單个)。
     國教院免調連打基準 (test_real_rime_naer) 就是按呢大部份句子拍毋著。
     第一候選愛是 to-an-ne 三音節的詞; 就按呢 tō、都按呢 to 由搭配表揀 (2026-12 起)。
+    自動漢羅照 LKK 寫 按呢 → án-ne、都 → to (2026-12-19 LKK 漢羅第一)。
     """
     state = real_rime_states["hyphen_delimiter"]
     assert state["preedit"] == "to-an-ne", state["preedit"]
-    assert state["candidates"][0]["text"] in {"就按呢", "都按呢"}, state["candidates"][:3]
+    first = unicodedata.normalize("NFC", state["candidates"][0]["text"])
+    assert first in {"就án-ne", "to án-ne"}, state["candidates"][:3]
 
 
 def test_sentence_using_lighttone_word_stays_first(real_rime_states):
@@ -1225,7 +1227,7 @@ def test_toneless_run_segments_on_complete_syllables(real_rime_states):
     for label, preedit, top in (
         ("main_seg_siataibun", "sia tai bun", "寫台文"),
         ("main_seg_sia-tai-bun", "sia-tai-bun", "寫台文"),  # 拍的連字號留佇 preedit
-        ("main_seg_guabehsia", "gua beh sia", "我欲寫"),
+        ("main_seg_guabehsia", "gua beh sia", "我beh寫"),  # 自動漢羅: LKK 寫 beh
         ("main_seg_ianbun", "ian bun", None),
         ("main_seg_siasimi", ("sia si mi", "sia sim i"), None),
         ("telex_siataibun", "sia tai bun", "寫台文"),
@@ -1235,6 +1237,24 @@ def test_toneless_run_segments_on_complete_syllables(real_rime_states):
         assert state["preedit"] in allowed, (label, state["preedit"])
         if top:
             assert state["candidates"][0]["text"] == top, (label, [c["text"] for c in state["candidates"][:5]])
+
+
+def test_auto_hanlo_writes_lkk_words_in_roman(real_rime_states):
+    """LKK 漢羅第一 (2026-12-19): 組句猶是漢字 (搭配表照常), 送出前 LKK 詞改羅馬字。"""
+    first = {
+        label: unicodedata.normalize("NFC", real_rime_states[label]["candidates"][0]["text"])
+        for label in ("lkk_gua_beh_khi_tshit_tho", "lkk_sin_e_tsheh", "lkk_gua_m_bian_khi")
+    }
+    assert first["lkk_gua_beh_khi_tshit_tho"] == "我beh去tshit-thô", first
+    assert first["lkk_sin_e_tsheh"] == "新ê冊", first
+    # 毋免 is a 教典 word: its 毋 stays hanzi
+    assert first["lkk_gua_m_bian_khi"] == "我毋免去", first
+    commits = {
+        label: unicodedata.normalize("NFC", real_rime_states[label]["commit"])
+        for label in ("lkk_commit_space", "lkk_commit_comma")
+    }
+    # 漢羅 mode adds a full-width comma after committing the sentence
+    assert commits == {"lkk_commit_space": "我beh去", "lkk_commit_comma": "我beh去，"}, commits  # noqa: RUF001
 
 
 def test_bare_syllable_poisoning_repaired(real_rime_states):

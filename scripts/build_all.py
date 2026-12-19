@@ -550,10 +550,19 @@ def main(argv: list[str] | None = None) -> None:
     # Step 4: Parse LKK rules
     lkk_csv = data / "lkk_yongji.csv"
     if lkk_csv.exists():
-        steps_ok &= run_step(
-            "Parse LKK rules → hanlo_rules.yaml",
-            [python, "scripts/parse_lkk_rules.py", "--input", str(lkk_csv), "--output", str(out / "hanlo_rules.yaml")],
-        )
+        lkk_cmd = [
+            python,
+            "scripts/parse_lkk_rules.py",
+            "--input",
+            str(lkk_csv),
+            "--output",
+            str(out / "hanlo_rules.yaml"),
+        ]
+        # 教典 words holding an LKK roman word (毋免, 會曉) stay whole in 自動漢羅
+        kautian_words_csv = next(chhoetaigi_dir.rglob("ChhoeTaigi_KauiokpooTaigiSutian.csv"), None)
+        if kautian_words_csv:
+            lkk_cmd.extend(["--kautian-csv", str(kautian_words_csv)])
+        steps_ok &= run_step("Parse LKK rules → hanlo_rules.yaml", lkk_cmd)
     else:
         print(f"SKIP: LKK CSV not found at {lkk_csv}")
 

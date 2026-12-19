@@ -5,7 +5,14 @@ import io
 import pytest
 import yaml
 
-from scripts.parse_lkk_rules import classify_hanlo_type, parse_lkk_csv, write_hanlo_rules_yaml
+from scripts.parse_lkk_rules import (
+    attach_lkk_hanji,
+    attach_protected_compounds,
+    classify_hanlo_type,
+    load_lkk_roman_words,
+    parse_lkk_csv,
+    write_hanlo_rules_yaml,
+)
 
 
 class TestClassifyHanloType:
@@ -88,3 +95,59 @@ class TestWriteHanloRulesYaml:
         write_hanlo_rules_yaml(rules, outfile)
         data = yaml.safe_load(outfile.read_text())
         assert data["beh"]["kip"] == "beh4"
+
+
+class TestAttachLkkHanji:
+    """LKK roman words carry their same-word hanzi so the filter can romanize them."""
+
+    def _rows(self, tmp_path, text):
+        path = tmp_path / "lkk_roman.tsv"
+        path.write_text("# header\n" + text, encoding="utf-8")
+        return load_lkk_roman_words(path)
+
+    def test_hanzi_spellings_reach_the_lo_rule_and_the_filter_file(self, tmp_path):
+        rules = [
+            {"word": "beh", "type": "lo", "kip": "beh4", "hoabun": "要"},
+            {"word": "leh/teh", "type": "lo", "kip": "leh4", "hoabun": "在"},
+            {"word": "ê", "type": "lo", "kip": "e5", "hoabun": "的"},
+        ]
+        rows = self._rows(
+            tmp_path,
+            "beh\tbeh4\t欲/要\tword\tx\nleh\tleh4\t咧\tword\tx\nteh\tteh4\t咧\tword\tx\nê\te5\t的\tchar\tx\n",
+        )
+        attach_lkk_hanji(rules, rows)
+        outfile = tmp_path / "hanlo_rules.yaml"
+        write_hanlo_rules_yaml(rules, outfile)
+        data = yaml.safe_load(outfile.read_text())
+        assert data["beh"]["hanji"] == "beh4=欲/要"
+        # one LKK word with two readings keeps both, so 咧 read teh4 is romanized too
+        assert data["leh/teh"]["hanji"] == "leh4=咧;teh4=咧"
+        assert data["ê"]["hanji"] == "e5=的"
+        assert data["ê"]["scope"] == "char"
+        assert "scope" not in data["beh"]
+
+    def test_moe_compounds_holding_an_lkk_word_are_kept_whole(self, tmp_path):
+        # 毋免 is a 教典 word: its 毋 is not the LKK word m̄ standing alone, so the
+        # filter keeps it. 毋過 is itself an LKK word and is not protected.
+        rules = [
+            {"word": "m̄", "type": "lo", "kip": "m7", "hoabun": "不"},
+            {"word": "m̄-koh", "type": "lo", "kip": "m7-koh4", "hoabun": "不過"},
+        ]
+        rows = self._rows(tmp_path, "m̄\tm7\t毋\tword\tx\nm̄-koh\tm7 koh4\t毋過\tword\tx\n")
+        kautian = tmp_path / "kautian.csv"
+        kautian.write_text(
+            "KipInput,KipInputOthers,HanLoTaibunKip,KipDictHanjiTaibunOthers\n"
+            "m7-bian2,,毋免,\nm7-koh4,,毋過,\nbo5-m7-tioh8,,無毋著,\nm7-tsai1,,毋知,\n",
+            encoding="utf-8",
+        )
+        attach_lkk_hanji(rules, rows)
+        attach_protected_compounds(rules, rows, kautian)
+        assert rules[0]["keep"] == "毋免=m7-bian2/毋知=m7-tsai1/無毋著=bo5-m7-tioh8"
+        assert "keep" not in rules[1]
+
+    def test_row_without_lkk_lo_rule_fails_loudly(self, tmp_path):
+        # a typo in the reviewed table must not silently drop a word
+        rules = [{"word": "beh", "type": "lo", "kip": "beh4", "hoabun": "要"}]
+        rows = self._rows(tmp_path, "bé\tbe2\t馬\tword\tx\n")
+        with pytest.raises(ValueError, match="bé"):
+            attach_lkk_hanji(rules, rows)

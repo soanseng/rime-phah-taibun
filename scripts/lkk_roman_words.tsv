@@ -1,0 +1,235 @@
+# 寫台文 LKK roman words — LKK 漢羅 is first-class (maintainer, 2026-12-19).
+# Merged into schema/hanlo_rules.yaml by scripts/parse_lkk_rules.py (build_all);
+# the Lua filter rewrites these words to romanization in 自動漢羅 mode. The
+# dictionary and the octagram grammar keep the hanzi (grammar keys cannot hold
+# roman letters with diacritics), so composition quality is unchanged.
+# Columns: roman<TAB>rime_key<TAB>same-word hanzi spellings (/-separated)<TAB>scope<TAB>basis
+#   scope word: the hanzi must be a whole word of the sentence (毋 in 毋知 stays)
+#   scope char: the hanzi is rewritten inside any word too (新的 → 新ê)
+#   List only spellings of the SAME word (詞身份). Homophones (賣 for bē,
+#   血 for hiat) must never be listed.
+a̍h	ah8	曷/抑	word	LKK lo; 教典仝詞
+ám	am2	泔	word	LKK lo; 教典仝詞
+án-ne	an2 ne1	按呢	word	LKK lo; 人審仝詞
+ân	an5	絚	word	LKK lo; 教典仝詞
+at	at4	遏/折	word	LKK lo; 人審仝詞
+au	au1	漚	word	LKK lo; 人審仝詞
+áu	au2	拗	word	LKK lo; 教典仝詞
+àu	au3	漚	word	LKK lo; 教典仝詞
+bā	ba7	峇/密	word	LKK lo; 人審仝詞
+bái	bai2	䆀	word	LKK lo; 教典仝詞
+bat	bat4	捌	word	LKK lo; 教典仝詞
+bē	be7	袂/未	word	LKK lo; 人審仝詞
+bē-tàng	be7 tang3	袂當	word	LKK lo; 人審仝詞
+beh	beh4	欲/要	word	LKK lo; 人審仝詞
+bî	bi5	眯/瞇	word	LKK lo; 教典仝詞
+bih	bih4	覕/匿	word	LKK lo; 人審仝詞
+bóng	bong2	罔	word	LKK lo; 教典仝詞
+bông	bong5	雺/濛/茫	word	LKK lo; 教典仝詞
+ê	e5	的	char	LKK lo; 助詞 ê，含複合詞（新的→新ê）
+ē	e7	會	word	LKK lo; 教典仝詞
+ē-hâi	e7 hai5	下頦	word	LKK lo; 教典仝詞
+ē-tàng	e7 tang3	會當/會凍	word	LKK lo; 教典仝詞
+gāng	gang7	愣	word	LKK lo; 人審仝詞
+gâu	gau5	𠢕/賢	word	LKK lo; 教典仝詞
+giap	giap4	鋏/夾	word	LKK lo; 人審仝詞
+gia̍p	giap8	挾	word	LKK lo; 人審仝詞
+gīm	gim7	扲	word	LKK lo; 人審仝詞
+gōng	gong7	戇	word	LKK lo; 教典仝詞
+ha̍h	hah8	合	word	LKK lo; 人審仝詞
+ham-á	ham1 a2	蚶仔	word	LKK lo; 教典仝詞
+hàm	ham3	譀	word	LKK lo; 人審仝詞
+háu	hau2	吼/哮	word	LKK lo; 教典仝詞
+he	he1	彼	word	LKK lo; 人審仝詞
+hē	he7	下	word	LKK lo; 教典仝詞
+hia	hia1	遐	word	LKK lo; 人審仝詞
+hia-ê	hia1 e5	遐的/遐ê	word	LKK lo; 人審仝詞
+hiah	hiah4	遐	word	LKK lo; 教典仝詞
+hiah-nī	hiah4 ni7	遐爾	word	LKK lo; 教典仝詞
+hiam	hiam1	薟	word	LKK lo; 教典仝詞
+hiān-sì	hian7 si3	現世	word	LKK lo; 教典仝詞
+hiat	hiat4	㧒	word	LKK lo; 人審仝詞
+hiau-pai	hiau1 pai1	囂俳	word	LKK lo; 教典仝詞
+hip	hip4	翕/熻	word	LKK lo; 教典仝詞
+hit	hit4	彼	word	LKK lo; 教典仝詞
+hôo-sîn	hoo5 sin5	胡蠅	word	LKK lo; 教典仝詞
+hōo	hoo7	予/互	word	LKK lo; 教典仝詞
+hu	hu1	撫	word	LKK lo; 人審仝詞
+hú	hu2	拊/撫	word	LKK lo; 教典仝詞
+huah	huah4	喝	word	LKK lo; 教典仝詞
+ī	i7	奕	word	LKK lo; 教典仝詞
+iau	iau1	枵/飢	word	LKK lo; 教典仝詞
+iáu	iau2	猶	word	LKK lo; 教典仝詞
+in	in1	𪜶	word	LKK lo; 人審仝詞
+íng	ing2	往	word	LKK lo; 人審仝詞
+juê	jue5	挼	word	LKK lo; 人審仝詞
+ka-lún-sún	ka1 lun2 sun2	交懍恂/加忍損	word	LKK lo; 人審仝詞
+ká-ná	ka2 na2	敢若/假若/假那	word	LKK lo; 教典仝詞
+kā	ka7	共	word	LKK lo; 教典仝詞
+kah	kah4	甲/到	word	LKK lo; 教典仝詞
+ka̍k	kak8	捔	word	LKK lo; 人審仝詞
+kám	kam2	敢	word	LKK lo; 教典仝詞
+kan-na	kan1 na1	干焦	word	LKK lo; 人審仝詞
+kap	kap4	敆	word	LKK lo; 教典仝詞
+ke	ke1	加	word	LKK lo; 人審仝詞
+ke-pô	ke1 po5	家婆	word	LKK lo; 教典仝詞
+kê	ke5	膎	word	LKK lo; 人審仝詞
+kha-tshng	kha1 tshng1	尻川	word	LKK lo; 教典仝詞
+kha-tsiah	kha1 tsiah4	尻脊	word	LKK lo; 人審仝詞
+khà	kha3	敲	word	LKK lo; 教典仝詞
+khah	khah4	較/卡	word	LKK lo; 教典仝詞
+kha̍h	khah8	卡	word	LKK lo; 人審仝詞
+khàm	kham3	崁	word	LKK lo; 人審仝詞
+khau	khau1	剾	word	LKK lo; 教典仝詞
+khè	khe3	齧	word	LKK lo; 人審仝詞
+khi	khi1	敧	word	LKK lo; 人審仝詞
+khian	khian1	掔	word	LKK lo; 教典仝詞
+khiàng	khiang3	勥	word	LKK lo; 人審仝詞
+khiau	khiau1	曲	word	LKK lo; 人審仝詞
+khioh	khioh4	抾/卻/拾	word	LKK lo; 教典仝詞
+khi̍p	khip8	扱	word	LKK lo; 人審仝詞
+khiú	khiu2	搝/扭	word	LKK lo; 教典仝詞
+khiû	khiu5	虯/虬	word	LKK lo; 人審仝詞
+khok	khok4	觳	word	LKK lo; 人審仝詞
+kho̍k	khok8	硞	word	LKK lo; 教典仝詞
+khû	khu5	跍/竘	word	LKK lo; 教典仝詞
+kiáu	kiau2	筊	word	LKK lo; 教典仝詞
+koh	koh4	閣/擱	word	LKK lo; 教典仝詞
+kóo	koo2	鈷	word	LKK lo; 教典仝詞
+ku	ku1	跔/痀	word	LKK lo; 教典仝詞
+kuân	kuan5	懸/高	word	LKK lo; 教典仝詞
+kue̍h	kueh8	橛	word	LKK lo; 教典仝詞
+lâ-giâ	la5 gia5	蟧蜈	word	LKK lo; 人審仝詞
+lah-sap	lah4 sap4	垃圾	word	LKK lo; 教典仝詞
+lak	lak4	落	word	LKK lo; 教典仝詞
+lám-nuā	lam2 nua7	荏懶	word	LKK lo; 教典仝詞
+lán	lan2	咱	word	LKK lo; 教典仝詞
+lâng-sn̂g	lang5 sng5	籠床	word	LKK lo; 教典仝詞
+lap	lap4	塌	word	LKK lo; 教典仝詞
+láu	lau2	扭	word	LKK lo; 教典仝詞
+làu	lau3	落	word	LKK lo; 人審仝詞
+leh	leh4	咧	word	LKK lo; 教典仝詞
+liam-mi	liam5 mi1	連鞭	word	LKK lo; 教典仝詞
+lián	lian2	撚	word	LKK lo; 教典仝詞
+lim	lim1	啉/飲	word	LKK lo; 教典仝詞
+lín	lin2	恁	word	LKK lo; 教典仝詞
+līng	ling7	冗	word	LKK lo; 教典仝詞
+liōng	liong7	冗	word	LKK lo; 人審仝詞
+liōng-siōng	liong7 siong7	冗剩	word	LKK lo; 教典仝詞
+liú-la̍k	liu2 lak8	扭搦	word	LKK lo; 教典仝詞
+liú-lia̍h	liu2 liah8	扭掠	word	LKK lo; 教典仝詞
+liū	liu7	餾	word	LKK lo; 人審仝詞
+lok	lok4	橐	word	LKK lo; 教典仝詞
+lóng	long2	攏	word	LKK lo; 教典仝詞
+lóo	loo2	惱	word	LKK lo; 教典仝詞
+lu	lu1	攄	word	LKK lo; 人審仝詞
+lù	lu3	鑢	word	LKK lo; 人審仝詞
+lua̍h	luah8	捋	word	LKK lo; 教典仝詞
+lún	lun2	忍	word	LKK lo; 人審仝詞
+m̄	m7	毋/不	word	LKK lo; 教典仝詞
+m̄-koh	m7 koh4	毋過/毋閣	word	LKK lo; 教典仝詞
+m̄-nā	m7 na7	毋但/不但	word	LKK lo; 教典仝詞
+mā	ma7	嘛	word	LKK lo; 教典仝詞
+mài	mai3	莫/勿	word	LKK lo; 教典仝詞
+ńg	ng2	䘼	word	LKK lo; 人審仝詞
+ngeh	ngeh4	夾	word	LKK lo; 教典仝詞
+nge̍h	ngeh8	挾	word	LKK lo; 教典仝詞
+ngiau	ngiau1	擽	word	LKK lo; 人審仝詞
+ni	ni1	拈	word	LKK lo; 教典仝詞
+nuá	nua2	撋	word	LKK lo; 人審仝詞
+oh	oh4	僫	word	LKK lo; 教典仝詞
+peh	peh4	擘	word	LKK lo; 人審仝詞
+pha	pha1	葩	word	LKK lo; 教典仝詞
+phâng	phang5	捀	word	LKK lo; 教典仝詞
+phín-á	phin2 a2	𥰔仔/品仔	word	LKK lo; 教典仝詞
+phong-phài	phong1 phai3	豐沛	word	LKK lo; 人審仝詞
+phóng	phong2	捧	word	LKK lo; 教典仝詞
+phôo	phoo5	扶	word	LKK lo; 教典仝詞
+phú	phu2	殕	word	LKK lo; 教典仝詞
+phun	phun1	潘	word	LKK lo; 教典仝詞
+piak	piak4	煏	word	LKK lo; 教典仝詞
+pih	pih4	撆	word	LKK lo; 人審仝詞
+píng	ping2	反	word	LKK lo; 人審仝詞
+pù	pu3	富	word	LKK lo; 教典仝詞
+pué	pue2	掰	word	LKK lo; 教典仝詞
+pùn-sò	pun3 so3	糞埽	word	LKK lo; 教典仝詞
+pûn	pun5	歕/噴	word	LKK lo; 教典仝詞
+sa	sa1	捎	word	LKK lo; 教典仝詞
+sa̍h	sah8	煠	word	LKK lo; 人審仝詞
+sak	sak4	捒	word	LKK lo; 教典仝詞
+sap	sap4	霎	word	LKK lo; 人審仝詞
+se̍h	seh8	踅	word	LKK lo; 人審仝詞
+sì-kè	si3 ke3	四界	word	LKK lo; 人審仝詞
+sián	sian2	仙/銑	word	LKK lo; 人審仝詞
+siān	sian7	𤺪/倦	word	LKK lo; 人審仝詞
+siàu	siau3	數/賬	word	LKK lo; 人審仝詞
+sih-nah	sih4 nah4	爍爁	word	LKK lo; 教典仝詞
+sîn	sin5	承	word	LKK lo; 教典仝詞
+sio̍h	sioh8	液	word	LKK lo; 教典仝詞
+siū	siu7	岫	word	LKK lo; 人審仝詞
+sńg	sng2	耍/爽	word	LKK lo; 教典仝詞
+sông	song5	倯/傖	word	LKK lo; 教典仝詞
+suà	sua3	紲/續	word	LKK lo; 人審仝詞
+suah	suah4	煞	word	LKK lo; 教典仝詞
+suān	suan7	漩	word	LKK lo; 人審仝詞
+suh	suh4	欶/嗍	word	LKK lo; 教典仝詞
+suí	sui2	媠/美	word	LKK lo; 教典仝詞
+ta	ta1	焦/乾/凋/礁	word	LKK lo; 教典仝詞
+ta-ke	ta1 ke1	大家	word	LKK lo; 教典仝詞
+tâm	tam5	澹	word	LKK lo; 人審仝詞
+tàn	tan3	擲	word	LKK lo; 教典仝詞
+tân	tan5	霆	word	LKK lo; 人審仝詞
+té	te2	貯	word	LKK lo; 人審仝詞
+teh	teh4	咧	word	LKK lo (leh/teh); 教典仝詞
+thái-ko	thai2 ko1	癩哥	word	LKK lo; 教典仝詞
+thang	thang1	通	word	LKK lo; 教典仝詞
+thàng	thang3	疼	word	LKK lo; 人審仝詞
+that	that4	窒	word	LKK lo; 教典仝詞
+tháu	thau2	敨	word	LKK lo; 人審仝詞
+thí	thi2	褫/展	word	LKK lo; 教典仝詞
+thīn	thin7	伨/媵	word	LKK lo; 教典仝詞
+thóng	thong2	捅	word	LKK lo; 人審仝詞
+thuah	thuah4	挩	word	LKK lo; 人審仝詞
+thuh	thuh4	黜/托	word	LKK lo; 教典仝詞
+thūn	thun7	坉	word	LKK lo; 教典仝詞
+tī	ti7	佇	word	LKK lo; 教典仝詞
+tiâu	tiau5	牢	word	LKK lo; 教典仝詞
+tìm	tim3	抌	word	LKK lo; 教典仝詞
+tiô	tio5	趒	word	LKK lo; 教典仝詞
+tio̍h	tioh8	著	word	LKK lo; 教典仝詞
+tńg	tng2	轉/返	word	LKK lo; 人審仝詞
+tn̄g	tng7	搪	word	LKK lo; 人審仝詞
+to	to1	都	word	LKK lo; 教典仝詞
+to̍h	toh8	著	word	LKK lo; 教典仝詞
+tok-ku	tok4 ku1	啄龜	word	LKK lo; 教典仝詞
+tsa̍h	tsah8	閘/截	word	LKK lo; 教典仝詞
+tsàm	tsam3	蹔	word	LKK lo; 教典仝詞
+tsa̍t	tsat8	實	word	LKK lo; 人審仝詞
+tse	tse1	這	word	LKK lo; 教典仝詞
+tshiah	tshiah4	刺	word	LKK lo; 教典仝詞
+tshiám	tshiam2	攕	word	LKK lo; 教典仝詞
+tshiau	tshiau1	搜	word	LKK lo; 教典仝詞
+tshiâu	tshiau5	撨	word	LKK lo; 教典仝詞
+tshi̍h	tshih8	揤	word	LKK lo; 教典仝詞
+tshit-thô	tshit4 tho5	𨑨迌	word	LKK lo; 教典仝詞
+tshńg	tshng2	吮	word	LKK lo; 人審仝詞
+tshū	tshu7	跙	word	LKK lo; 教典仝詞
+tshuā	tshua7	𤆬	word	LKK lo; 教典仝詞
+tshuah	tshuah4	掣	word	LKK lo; 人審仝詞
+tshuân	tshuan5	攢/僎	word	LKK lo; 教典仝詞
+tsia	tsia1	遮/這	word	LKK lo; 教典仝詞
+tsia-ê	tsia1 e5	遮的	word	LKK lo; 教典仝詞
+tsiah	tsiah4	遮/即	word	LKK lo; 教典仝詞
+tsiah-nī	tsiah4 ni7	遮爾	word	LKK lo; 教典仝詞
+tsîng	tsing5	從	word	LKK lo; 人審仝詞
+tsit	tsit4	這/即	word	LKK lo; 教典仝詞
+tsit-má	tsit4 ma2	這馬	word	LKK lo; 教典仝詞
+tsū	tsu7	苴	word	LKK lo; 教典仝詞
+tsuā	tsua7	逝	word	LKK lo; 教典仝詞
+tsūn	tsun7	陣	word	LKK lo; 教典仝詞
+tū	tu7	駐	word	LKK lo; 教典仝詞
+tuè	tue3	綴	word	LKK lo; 人審仝詞
+tuh-ku	tuh4 ku1	盹龜/拄龜	word	LKK lo; 教典仝詞
+tu̍h	tuh8	揬	word	LKK lo; 教典仝詞
+uat	uat4	斡	word	LKK lo; 教典仝詞
+ui	ui1	揻	word	LKK lo; 人審仝詞

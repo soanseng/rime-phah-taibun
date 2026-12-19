@@ -133,7 +133,7 @@
 <p>第一次使用可以先看<a href="/manual/quickstart-card/">快速上手小卡</a>：安裝、第一句練習、常用快捷鍵和基本排錯都整理在一頁。</p>
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
-  <img loading="lazy" decoding="async" src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+  <img loading="lazy" decoding="async" src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我beh去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 <p><video src="/demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video></p>
 <hr />
@@ -324,10 +324,10 @@ git pull --ff-only
 <h3 id="台語拼音輸入">台語拼音輸入</h3>
 <p>用台語拼音打字，候選區會列出漢字和羅馬字的候選：</p>
 <pre><code>輸入: gua beh khi tshit tho
-候選: 我欲去𨑨迌  [guá-beh-khì-tshit-thô]
-送出: 我欲去𨑨迌
+候選: 我beh去tshit-thô  [guá-beh-khì-tshit-thô]
+送出: 我beh去tshit-thô
 </code></pre>
-<p>漢羅混寫自動處理：整句連打出的是漢字；LKK 規範的功能詞（如 <code>beh</code>、<code>kah</code>）單獨打時，羅馬字候選 <code>★</code> 排第一，連在整句裡則出漢字（這句全部寫成漢字）。</p>
+<p>漢羅混寫自動處理，以 LKK 用字為優先：LKK 規範寫羅馬字的詞（如 <code>beh</code>、<code>m̄</code>、<code>ê</code>、<code>tshit-thô</code>），整句連打時也輸出羅馬字，其餘輸出漢字。</p>
 <h3 id="poj-和-tl-都通">POJ 和 TL 都通</h3>
 <p>寫台文同時支援 POJ（白話字）和 TL（台羅）兩套拼音系統，不需要刻意區分：</p>
 <pre><code>TL 輸入:  tsiah png  → 食飯
@@ -400,8 +400,8 @@ POJ 輸入: goa ai li  → 我愛你（同樣結果）
 <p>鍵盤輸入使用 ASCII：POJ 的點右音 <code>o͘</code> 請打 <code>oo</code>，上標鼻音 <code>ⁿ</code> 請打 <code>nn</code>；候選註解和全羅 POJ 輸出會顯示正式字形。</p>
 <h3 id="聲調可省略">聲調可省略</h3>
 <p>輸入時聲調完全可以省略，輸入法會自動列出所有可能的聲調候選：</p>
-<pre><code>完整拼音: gua2 beh4 khi3  → 我欲去
-省略聲調: gua beh khi     → 我欲去（同樣結果）
+<pre><code>完整拼音: gua2 beh4 khi3  → 我beh去
+省略聲調: gua beh khi     → 我beh去（同樣結果）
 </code></pre>
 <p>加上聲調數字可以縮小候選範圍，更精準找到目標字：</p>
 <pre><code>to  → 列出所有聲調：多(to1)、倒(to2)、度(to7)...
@@ -910,11 +910,11 @@ Ctrl+Enter → 送出原始輸入（不組字）
 <tbody>
 <tr>
 <td>漢羅 TL（預設）</td>
-<td>我欲去𨑨迌</td>
+<td>我beh去tshit-thô</td>
 </tr>
 <tr>
 <td>漢羅 POJ</td>
-<td>我欲去𨑨迌</td>
+<td>我beh去chhit-thô</td>
 </tr>
 <tr>
 <td>全羅 TL</td>
@@ -935,10 +935,10 @@ Ctrl+Enter → 送出原始輸入（不組字）
 <p>漢羅混寫是寫台文的核心功能。依照 LKK（李江却台語文教基金會）的用字規範，輸入法把兩種寫法都列給你，並用 ◆／★ 標出規範推薦哪一種：</p>
 <ul>
 <li><strong>常用漢字</strong>（如：我、你、食、去、來）→ 輸出漢字，候選標 ◆（推薦用漢字）</li>
-<li><strong>功能詞/虛詞</strong>（如：kah、hōo）→ <strong>單獨打這個詞時</strong>，羅馬字候選 <code>kah ★</code> 排第一，漢字（佮、甲…）在後面</li>
-<li><strong>整句連打</strong> → 組出的句子一律輸出漢字（<code>gua beh khi</code> → 我欲去），不會把句中的功能詞自動換成羅馬字</li>
+<li><strong>LKK 寫羅馬字的詞</strong>（如：beh、m̄、hōo、ê、tshit-thô）→ <strong>單獨打這個詞時</strong>，羅馬字候選 <code>beh ★</code> 排第一，漢字（欲…）在後面</li>
+<li><strong>整句連打</strong> → 句子裡的 LKK 羅馬字詞也輸出羅馬字（<code>gua beh khi tshit tho</code> → 我beh去tshit-thô；<code>sin e tsheh</code> → 新ê冊）。教育部辭典的詞裡面的字不拆開（<code>gua m bian khi</code> → 我毋免去）；同音的別的詞不受影響（賣 不會變成 bē）</li>
 </ul>
-<p>要在句子裡把某個詞寫成羅馬字，單獨打那個詞選羅馬字候選，或改用下一節的「手動漢羅」自己標。</p>
+<p>想要整句都是漢字、自己決定哪個詞寫羅馬字，改用下一節的「手動漢羅」。</p>
 <h3 id="手動漢羅：自己決定哪個詞寫羅馬字">手動漢羅：自己決定哪個詞寫羅馬字</h3>
 <p>0.9.0 起可切到手動漢羅。自動漢羅由 LKK 規範決定；若你想自己控制（例如寫作時刻意保留某個詞的羅馬字），切到 <strong>手動漢羅</strong>（<code>F4</code> → 自動/手動漢羅）：</p>
 <ul>
@@ -1127,8 +1127,8 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <p><strong>效果：</strong></p>
 <pre><code>輸入: gua beh khi tshit tho
 候選排序:
-  1. 我欲去𨑨迌            ← 長詞組優先
-  2. 我欲
+  1. 我beh去tshit-thô      ← 長詞組優先
+  2. 我beh
   3. 我
   ...
 </code></pre>
@@ -1690,7 +1690,7 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 </code></pre>
 <h3 id="全形標點與-emoji">全形標點與 Emoji</h3>
 <p>漢羅／全漢模式下，直接按標點鍵即可輸入全形標點；全羅模式維持半形，適合羅馬字書寫。既有 <code>`</code> 符號清單仍可照常使用。</p>
-<p class="fig"><a href="/assets/img/guide/punct.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/punct.svg" alt="全形標點動畫：漢羅模式打 gua-beh-khi 按逗號送出我欲去，；Ctrl 加逗號臨時半形；全羅模式送出 Guá-beh-khì, 半形，Ctrl 加句點才是全形句號" /></a></p>
+<p class="fig"><a href="/assets/img/guide/punct.svg"><img loading="lazy" decoding="async" src="/assets/img/guide/punct.svg" alt="全形標點動畫：漢羅模式打 gua-beh-khi 按逗號送出我beh去，；Ctrl 加逗號臨時半形；全羅模式送出 Guá-beh-khì, 半形，Ctrl 加句點才是全形句號" /></a></p>
 <p>組字中按標點：整句先送出，再補上標點；沒有在組字時，標點直接輸出。<code>Ctrl+標點</code> 臨時翻轉寬度（漢羅預設全形、全羅預設半形）。</p>
 <p><strong>打台語詞，後面附加 Emoji：</strong> 台語詞也有對應的 Emoji，不只華語詞。例如 <code>gin-a</code> 的「囡仔」後面有 👶，<code>loh-hoo</code> 的「落雨」有 🌧️，<code>ji̍t-thâu</code> 的「日頭」有 ☀️，<code>tshù</code> 的「厝」有 🏠，<code>gue̍h-niû</code> 的「月娘」有 🌙。這些台語詞是人工審核過的（約 1900 組，涵蓋人、親屬、動物、食物、台灣小吃、天氣、家居、交通地方、職業、運動休閒、情緒與表情、身體健康、錢、節慶、學校與文具、時間（昨昏、下晡、暗時、春天……）與數字、顏色形狀、宗教民俗、玩具、蔬菜海產、運動（棒球、泳式、體操）、電腦用語、美妝、科學與學科術語（顯微鏡、電球、羅經、化石、跙流籠……）、方位、動作與性質（冷、媠、懶屍、成功、歹勢……）、問候與常用語（食飽未、免驚、做伙、恭喜發財、新年快樂、身體部位與家電用品（跤、尻川、洗衫機、眠床……）），持續增加），詞目來自教育部《臺灣台語常用詞辭典》，並逐一用國家教育研究院公開查詢的盧廣誠《華台對照詞典》查證（只拿來核對，沒有收錄或轉載該詞典的內容，其版權屬原作者）。想補詞：在 <code>scripts/taigi_emoji.tsv</code> 加一行再重跑 <code>scripts/build_taigi_emoji.py</code>。</p>
 <p><strong>直接打詞找台灣旗 🇹🇼（已由真 Rime 驗證）：</strong></p>
@@ -1872,7 +1872,7 @@ Step 3: 選字輸出（Space 送出反白的，或按候選前的字母鍵）
 </tr>
 </tbody>
 </table></div>
-<p>注意第 7 步：單獨打 <code>beh</code>，第一個候選是羅馬字 <code>beh ★</code>，因為 LKK 規範將 <code>beh</code> 分類為「推薦用羅馬字」的功能詞，候選標 ★ 提醒你。目標句寫的是 beh，所以直接 <code>Space</code> 送出；若要寫「欲」，按「欲 ◆」前面的選字鍵。整句連打（<code>gua beh khi</code>）則一律出漢字「我欲去」。</p>
+<p>注意第 7 步：單獨打 <code>beh</code>，第一個候選是羅馬字 <code>beh ★</code>，因為 LKK 規範將 <code>beh</code> 分類為「推薦用羅馬字」的功能詞，候選標 ★ 提醒你。目標句寫的是 beh，所以直接 <code>Space</code> 送出；若要寫「欲」，按「欲 ◆」前面的選字鍵。整句連打（<code>gua beh khi</code>）也一樣輸出「我beh去」。</p>
 <h3 id="教學二：用注音反查找台語字">教學二：用注音反查找台語字</h3>
 <p>情境：你想打「漂亮」的台語，但不知道台語怎麼說。</p>
 <pre><code>Step 1: 按 ~ 進入反查模式
@@ -1924,7 +1924,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 </tr>
 </tbody>
 </table></div>
-<p>兩套拼音混打也沒問題：<code>goa beh khi</code>（POJ 的 goa + TL 的 khi）一樣能找到「我欲去」。</p>
+<p>兩套拼音混打也沒問題：<code>goa beh khi</code>（POJ 的 goa + TL 的 khi）一樣能找到「我beh去」。</p>
 <hr />
 <h2 id="十九、與其他台語輸入法的比較">十九、與其他台語輸入法的比較</h2>
 <h3 id="比較表">比較表</h3>

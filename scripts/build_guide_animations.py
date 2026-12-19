@@ -343,19 +343,19 @@ SCENES: list[Scene] = [
                 2.2,
                 "漢羅模式：打完整句 gua-beh-khi",
                 pre="gua-beh-khi",
-                rows=std(("我欲去", "guá-beh-khì"), ("我欲", "guá-beh"), ("我", "guá")),
+                rows=std(("我beh去", "guá-beh-khì"), ("我beh", "guá-beh"), ("我", "guá")),
                 more=True,
             ),
             State(
                 2.2,
                 "直接按 ,：整句先送出，再補全形逗號 ，",
-                commit="我欲去，",
+                commit="我beh去，",
                 key=",",
             ),
             State(
                 2.4,
                 "Ctrl+, ：這一個逗號臨時改成半形",
-                commit="我欲去，,",
+                commit="我beh去，,",
                 key="Ctrl+,",
             ),
             State(

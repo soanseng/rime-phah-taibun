@@ -10,6 +10,7 @@ via a plain-Lua subprocess like test_lua_learn.py.
 import shutil
 import subprocess
 import textwrap
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -137,7 +138,11 @@ def test_tl_to_poj_converts_toned_ing_ik_and_capitals():
 
 
 def _sentence_script(wordlist: str, body: str) -> str:
-    """Load phah_taibun_data against a temp wordlist (rime_api user dir stub)."""
+    """Load phah_taibun_data against a temp wordlist (rime_api user dir stub).
+
+    `dir` (the temp user dir) stays visible to `body`: modules load data files
+    lazily, so the body may add more of them before calling in.
+    """
     return (
         textwrap.dedent(
             r"""
@@ -154,6 +159,103 @@ def _sentence_script(wordlist: str, body: str) -> str:
         + PREAMBLE
         + textwrap.dedent(body)
     )
+
+
+LKK_RULES = """\
+beh:
+  type: lo
+  kip: beh4
+  hanji: beh4=欲/要
+tshit-thô:
+  type: lo
+  kip: tshit4 tho5
+  hanji: tshit4-tho5=𨑨迌
+m̄-koh:
+  type: lo
+  kip: m7 koh4
+  hanji: m7-koh4=毋過
+m̄:
+  type: lo
+  kip: m7
+  hanji: m7=毋
+  keep: 毋知=m7-tsai1/毋免=m7-bian2
+ê:
+  type: lo
+  kip: e5
+  hanji: e5=的
+  scope: char
+bē:
+  type: lo
+  kip: be7
+  hanji: be7=袂/未
+"""
+
+LKK_WORDLIST = "我\tgua2\n我欲\tgua2 beh4\n去\tkhi3\n毋知\tm7 tsai1\n新\tsin1\n新的\tsin1 e5\n毋過\tm7 koh4\n"
+
+
+def _lkk_script(body: str) -> str:
+    return _sentence_script(
+        LKK_WORDLIST,
+        textwrap.dedent(
+            r"""
+            local rf = assert(io.open(dir .. "/hanlo_rules.yaml", "w"))
+            rf:write([==[RULES]==])
+            rf:close()
+            local function show(v) return v == nil and "nil" or v end
+            """
+        ).replace("RULES", LKK_RULES)
+        + textwrap.dedent(body),
+    )
+
+
+def test_lkk_first_sentence_writes_lkk_roman_words_in_roman():
+    """LKK 漢羅第一: 組句出來的 欲, 𨑨迌, 的 照 LKK 寫羅馬字, 仝音別詞 (賣) 毋動."""
+    out = run_lua(
+        _lkk_script(
+            r"""
+            print(show(data.lkk_romanize("我欲去𨑨迌", "gua2 beh4 khi3 tshit4 tho5")))
+            print(show(data.lkk_romanize("欲𨑨迌", "beh4 tshit4 tho5")))
+            print(show(data.lkk_romanize("新的", "sin1 e5")))
+            print(show(data.lkk_romanize("鬥跤手--的", "tau3 kha1 tshiu2--e5")))
+            print(show(data.lkk_romanize("我毋知", "gua2 m7 tsai1")))
+            print(show(data.lkk_romanize("我欲去", "gua2 beh4 khi3")))
+            print(show(data.lkk_romanize("毋知", "m7 tsai7")))
+            print(show(data.lkk_romanize("我賣", "gua2 be7")))
+            print(show(data.lkk_romanize("我袂去", "gua2 be7 khi3")))
+            """
+        )
+    )
+    # the formatter writes tone marks as combining characters
+    assert [unicodedata.normalize("NFC", line) for line in out.splitlines()] == [
+        "我beh去tshit-thô",
+        # two roman words side by side stay two words
+        "beh tshit-thô",
+        "新ê",
+        "鬥跤手--ê",
+        # 毋 inside the 教典 word 毋知 is not a word of its own
+        "nil",
+        # 我欲 is only a corpus bigram in the wordlist, not a word: 欲 stands alone
+        "我beh去",
+        # kept is the word 毋知 read m7 tsai1; another reading is another word
+        "m̄知",
+        "nil",
+        "我bē去",
+    ]
+
+
+def test_lkk_whole_word_candidate_offers_roman_form():
+    """單獨一个 LKK 詞的候選 (毋過) 愛先出羅馬字; 毋是 LKK 詞的 (毋知) 無."""
+    out = run_lua(
+        _lkk_script(
+            r"""
+            print(show(data.lkk_whole_word("毋過", "m7 koh4")))
+            print(show(data.lkk_whole_word("欲", "beh4")))
+            print(show(data.lkk_whole_word("毋知", "m7 tsai1")))
+            print(show(data.lkk_whole_word("新的", "sin1 e5")))
+            """
+        )
+    )
+    assert [unicodedata.normalize("NFC", line) for line in out.splitlines()] == ["m̄-koh", "beh", "nil", "nil"]
 
 
 SENTENCE_WORDLIST = (

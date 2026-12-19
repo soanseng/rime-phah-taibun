@@ -9,7 +9,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/img/quickstart-tall.svg">
-  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我欲去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
+  <img src="/assets/img/quickstart.svg" width="960" height="700" alt="一分鐘上手：選「寫台文」、免聲調直接打 gua beh khi、按空白鍵或點候選送出「我beh去」；電腦用 q w d f z x v y 選字、Enter 送羅馬字、單按 Shift 切英文；Android 點候選上屏、長按「台文」鍵切漢羅／全羅、退格鍵左滑刪音節（動畫）">
 </picture>
 
 <video src="/demo/demo-part1.mp4" controls muted playsinline preload="metadata" width="640" height="386" aria-label="寫台文打字示範：基本輸入" style="max-width:100%;height:auto;border-radius:8px"></video>
@@ -188,11 +188,11 @@ Font="Iansui 12"
 
 ```
 輸入: gua beh khi tshit tho
-候選: 我欲去𨑨迌  [guá-beh-khì-tshit-thô]
-送出: 我欲去𨑨迌
+候選: 我beh去tshit-thô  [guá-beh-khì-tshit-thô]
+送出: 我beh去tshit-thô
 ```
 
-漢羅混寫自動處理：整句連打出的是漢字；LKK 規範的功能詞（如 `beh`、`kah`）單獨打時，羅馬字候選 `★` 排第一，連在整句裡則出漢字（這句全部寫成漢字）。
+漢羅混寫自動處理，以 LKK 用字為優先：LKK 規範寫羅馬字的詞（如 `beh`、`m̄`、`ê`、`tshit-thô`），整句連打時也輸出羅馬字，其餘輸出漢字。
 
 ### POJ 和 TL 都通
 
@@ -226,8 +226,8 @@ POJ 輸入: goa ai li  → 我愛你（同樣結果）
 輸入時聲調完全可以省略，輸入法會自動列出所有可能的聲調候選：
 
 ```
-完整拼音: gua2 beh4 khi3  → 我欲去
-省略聲調: gua beh khi     → 我欲去（同樣結果）
+完整拼音: gua2 beh4 khi3  → 我beh去
+省略聲調: gua beh khi     → 我beh去（同樣結果）
 ```
 
 加上聲調數字可以縮小候選範圍，更精準找到目標字：
@@ -496,8 +496,8 @@ Windows、macOS、Linux 的安裝器會多裝第三個方案「**寫台文・連
 
 | 模式 | 輸出範例 |
 |------|---------|
-| 漢羅 TL（預設） | 我欲去𨑨迌 |
-| 漢羅 POJ | 我欲去𨑨迌 |
+| 漢羅 TL（預設） | 我beh去tshit-thô |
+| 漢羅 POJ | 我beh去chhit-thô |
 | 全羅 TL | Guá-beh-khì-tshit-thô |
 | 全羅 POJ | Góa-beh-khì-chhit-thô |
 | 手動漢羅 TL（標記 beh） | 我 beh 去（beh 為你標記的詞，其餘漢字） |
@@ -509,10 +509,10 @@ Windows、macOS、Linux 的安裝器會多裝第三個方案「**寫台文・連
 漢羅混寫是寫台文的核心功能。依照 LKK（李江却台語文教基金會）的用字規範，輸入法把兩種寫法都列給你，並用 ◆／★ 標出規範推薦哪一種：
 
 - **常用漢字**（如：我、你、食、去、來）→ 輸出漢字，候選標 ◆（推薦用漢字）
-- **功能詞/虛詞**（如：kah、hōo）→ **單獨打這個詞時**，羅馬字候選 `kah ★` 排第一，漢字（佮、甲…）在後面
-- **整句連打** → 組出的句子一律輸出漢字（`gua beh khi` → 我欲去），不會把句中的功能詞自動換成羅馬字
+- **LKK 寫羅馬字的詞**（如：beh、m̄、hōo、ê、tshit-thô）→ **單獨打這個詞時**，羅馬字候選 `beh ★` 排第一，漢字（欲…）在後面
+- **整句連打** → 句子裡的 LKK 羅馬字詞也輸出羅馬字（`gua beh khi tshit tho` → 我beh去tshit-thô；`sin e tsheh` → 新ê冊）。教育部辭典的詞裡面的字不拆開（`gua m bian khi` → 我毋免去）；同音的別的詞不受影響（賣 不會變成 bē）
 
-要在句子裡把某個詞寫成羅馬字，單獨打那個詞選羅馬字候選，或改用下一節的「手動漢羅」自己標。
+想要整句都是漢字、自己決定哪個詞寫羅馬字，改用下一節的「手動漢羅」。
 
 ### 手動漢羅：自己決定哪個詞寫羅馬字
 
@@ -705,8 +705,8 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 ```
 輸入: gua beh khi tshit tho
 候選排序:
-  1. 我欲去𨑨迌            ← 長詞組優先
-  2. 我欲
+  1. 我beh去tshit-thô      ← 長詞組優先
+  2. 我beh
   3. 我
   ...
 ```
@@ -1108,7 +1108,7 @@ o͘  ⁿ
 
 漢羅／全漢模式下，直接按標點鍵即可輸入全形標點；全羅模式維持半形，適合羅馬字書寫。既有 `` ` `` 符號清單仍可照常使用。
 
-![全形標點動畫：漢羅模式打 gua-beh-khi 按逗號送出我欲去，；Ctrl 加逗號臨時半形；全羅模式送出 Guá-beh-khì, 半形，Ctrl 加句點才是全形句號](assets/img/guide/punct.svg)
+![全形標點動畫：漢羅模式打 gua-beh-khi 按逗號送出我beh去，；Ctrl 加逗號臨時半形；全羅模式送出 Guá-beh-khì, 半形，Ctrl 加句點才是全形句號](assets/img/guide/punct.svg)
 
 組字中按標點：整句先送出，再補上標點；沒有在組字時，標點直接輸出。`Ctrl+標點` 臨時翻轉寬度（漢羅預設全形、全羅預設半形）。
 
@@ -1206,7 +1206,8 @@ vvjit → 2026年3月15 拜六
 | 9 | `kong hng` | 公園 [kong-hn̂g] | 多字詞 |
 | 10 | `san poo` | 散步 [sàn-pōo] | |
 
-注意第 7 步：單獨打 `beh`，第一個候選是羅馬字 `beh ★`，因為 LKK 規範將 `beh` 分類為「推薦用羅馬字」的功能詞，候選標 ★ 提醒你。目標句寫的是 beh，所以直接 `Space` 送出；若要寫「欲」，按「欲 ◆」前面的選字鍵。整句連打（`gua beh khi`）則一律出漢字「我欲去」。
+注意第 7 步：單獨打 `beh`，第一個候選是羅馬字 `beh ★`，因為 LKK 規範將 `beh` 分類為「推薦用羅馬字」的功能詞，候選標 ★ 提醒你。目標句寫的是 beh，所以直接 `Space` 送出；若要寫「欲」，按「欲 ◆」前面的選字鍵。整句連打（`gua beh khi`）也一樣輸出「我beh去」。
+
 
 ### 教學二：用注音反查找台語字
 
@@ -1248,7 +1249,7 @@ Step 4: 按 Space 或 ↓ 反白後送出
 | `chhut khi` | `tshut khi` | 出去 |
 | `chit8 tho5` | `tshit tho` | tshit-thô |
 
-兩套拼音混打也沒問題：`goa beh khi`（POJ 的 goa + TL 的 khi）一樣能找到「我欲去」。
+兩套拼音混打也沒問題：`goa beh khi`（POJ 的 goa + TL 的 khi）一樣能找到「我beh去」。
 
 ---
 

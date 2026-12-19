@@ -834,6 +834,189 @@ function M.wordlist_codes(word)
   return line:match("\t(.+)$")
 end
 
+-- ============================================================
+-- LKK 漢羅第一 (maintainer, 2026-12-19): a word LKK writes in romanization
+-- (beh, m̄-koh, ê) is written so even when the engine composed its hanzi.
+-- hanlo_rules.yaml lists, per lo rule, the hanzi spellings of the SAME word
+-- (`hanji: beh4=欲/要`); homophones are never listed, so 賣 (be7) stays.
+-- Scope `char` rewrites the hanzi inside any word too (新的 → 新ê).
+-- `keep: 毋免=m7-bian2/…` lists 教典 words (hanzi + reading) holding an LKK
+-- word: they stay whole.
+-- ============================================================
+local _lkk_words = nil  -- "漢字\tkey" → true (key: space-joined numeric TL)
+local _lkk_chars = nil  -- same, for scope: char
+local _lkk_any = nil    -- every hanzi char that starts a listed spelling
+local _lkk_keep = nil   -- "漢字\tkey" of 教典 words that keep their hanzi
+local _lkk_keep_max = 1 -- longest kept word, in chars
+
+local function load_lkk_hanji()
+  if _lkk_words then return end
+  _lkk_words, _lkk_chars, _lkk_any, _lkk_keep = {}, {}, {}, {}
+  for _, rule in pairs(M.get_hanlo_rules()) do
+    if rule.type == "lo" and rule.keep then
+      for word, key in rule.keep:gmatch("([^/=]+)=([^/]+)") do
+        _lkk_keep[word .. "\t" .. key:gsub("%-", " ")] = true
+        _lkk_keep_max = math.max(_lkk_keep_max, M.utf8_len(word))
+      end
+    end
+    if rule.type == "lo" and rule.hanji then
+      local target = rule.scope == "char" and _lkk_chars or _lkk_words
+      for key, spellings in rule.hanji:gmatch("([^;=]+)=([^;]+)") do
+        key = key:gsub("%-", " ")
+        for han in spellings:gmatch("[^/]+") do
+          target[han .. "\t" .. key] = true
+          _lkk_any[han:match("^[%z\1-\127\194-\244][\128-\191]*")] = true
+        end
+      end
+    end
+  end
+end
+
+local function is_han_cp(cp)
+  return (cp >= 0x3400 and cp <= 0x9FFF) or (cp >= 0xF900 and cp <= 0xFAFF)
+      or (cp >= 0x20000 and cp <= 0x3FFFF)
+end
+
+local function is_roman_cp(cp)
+  return (cp >= 0x41 and cp <= 0x5A) or (cp >= 0x61 and cp <= 0x7A)
+      or (cp >= 0xC0 and cp <= 0x24F) or (cp >= 0x300 and cp <= 0x36F)
+      or (cp >= 0x1E00 and cp <= 0x1EFF) or cp == 0x207F
+end
+
+-- Split a candidate into syllable units aligned with its reading: each
+-- hanzi and each roman run is one unit; "-" stays as a literal separator.
+-- Returns units ({text, han, sep_before}) and syllables, or nil when the
+-- text and the reading do not line up one to one.
+local function lkk_units(text, raw_roman)
+  local syls = {}
+  for syl in raw_roman:gmatch("[^%s%-]+") do table.insert(syls, syl) end
+  local units = {}
+  local sep = ""
+  for ch in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+    local cp = utf8.codepoint(ch)
+    local last = units[#units]
+    if ch == "-" then
+      sep = sep .. ch
+    elseif is_han_cp(cp) then
+      table.insert(units, { text = ch, han = true, sep = sep })
+      sep = ""
+    elseif is_roman_cp(cp) then
+      if last and not last.han and sep == "" then
+        last.text = last.text .. ch
+      else
+        table.insert(units, { text = ch, han = false, sep = sep })
+        sep = ""
+      end
+    else
+      return nil
+    end
+  end
+  if sep ~= "" or #units ~= #syls then return nil end
+  return units, syls
+end
+
+-- Roman form of a numeric TL reading, the same string a dictionary roman
+-- entry formats to (m7 koh4 → m̄-koh), so the menu's uniquifier merges them.
+local function lkk_roman(syls, i, n)
+  return M.format_romanization(table.concat(syls, " ", i, i + n - 1))
+end
+
+-- The whole candidate is one listed LKK word → its roman form, else nil.
+function M.lkk_whole_word(text, raw_roman)
+  if not text or text == "" or not raw_roman or raw_roman == "" then return nil end
+  load_lkk_hanji()
+  local units, syls = lkk_units(text, raw_roman)
+  if not units then return nil end
+  for _, u in ipairs(units) do
+    if not u.han or u.sep ~= "" then return nil end
+  end
+  if _lkk_words[text:gsub("%-", "") .. "\t" .. table.concat(syls, " ")] then
+    return lkk_roman(syls, 1, #syls)
+  end
+  return nil
+end
+
+-- Rewrite the LKK roman words of a composed candidate (TL, diacritics);
+-- nil when nothing changes. Spans are matched greedily, longest first,
+-- against listed LKK spellings (at the aligned reading) and kept 教典 words;
+-- a hanzi inside a kept word only changes when its scope is `char`. (The
+-- wordlist is no guide here: it also holds corpus bigrams like 我欲.) Two
+-- roman words side by side get a space; hanzi and roman join directly.
+function M.lkk_romanize(text, raw_roman)
+  if not text or text == "" or not raw_roman or raw_roman == "" then return nil end
+  load_lkk_hanji()
+  local hit = false
+  for ch in text:gmatch("[\240-\244][\128-\191]*") do
+    if _lkk_any[ch] then hit = true break end
+  end
+  if not hit then
+    for ch in text:gmatch("[\227-\233][\128-\191][\128-\191]") do
+      if _lkk_any[ch] then hit = true break end
+    end
+  end
+  if not hit then return nil end
+  local units, syls = lkk_units(text, raw_roman)
+  if not units then return nil end
+
+  local out = {}  -- per unit: replacement text (or false = keep)
+  local i = 1
+  while i <= #units do
+    if not units[i].han then
+      i = i + 1
+    else
+      -- extent of this hanzi run (stops at roman units and "-" separators)
+      local last = i
+      while last < #units and units[last + 1].han and units[last + 1].sep == "" do
+        last = last + 1
+      end
+      local j = i
+      while j <= last do
+        local taken = 1
+        for k = math.min(math.max(8, _lkk_keep_max), last - j + 1), 1, -1 do
+          local parts = {}
+          for x = j, j + k - 1 do table.insert(parts, units[x].text) end
+          local word = table.concat(parts)
+          local key = table.concat(syls, " ", j, j + k - 1)
+          if _lkk_words[word .. "\t" .. key] then
+            out[j] = lkk_roman(syls, j, k)
+            for x = j + 1, j + k - 1 do out[x] = "" end
+            taken = k
+            break
+          end
+          if k == 1 or _lkk_keep[word .. "\t" .. key] then
+            for x = j, j + k - 1 do
+              if _lkk_chars[units[x].text .. "\t" .. syls[x]] then
+                out[x] = M.format_romanization(syls[x])
+              end
+            end
+            taken = k
+            break
+          end
+        end
+        j = j + taken
+      end
+      i = last + 1
+    end
+  end
+  if not next(out) then return nil end
+
+  local pieces = {}
+  local prev_roman = false
+  for x, u in ipairs(units) do
+    local piece = out[x]
+    if piece == "" then
+      -- folded into the roman word that started before it
+    else
+      local roman = piece ~= nil or not u.han
+      local glue = u.sep
+      if glue == "" and roman and prev_roman then glue = " " end
+      table.insert(pieces, glue .. (piece or u.text))
+      prev_roman = roman
+    end
+  end
+  return table.concat(pieces)
+end
+
 -- The speller's fuzzy folds (j/l, nng/ng, dropped final h).
 local function fuzzy_shape(s)
   return (s:gsub("^j", "l"):gsub("nng", "ng"):gsub("h$", ""))

@@ -58,6 +58,8 @@ a̍h:
   type: lo
   kip: ah8
   hoabun: 何須、哪
+  hanji: ah8=曷/抑
+  keep: 曷使=ah8-sai2/曷著=ah8-tioh8
 ài:
   type: lo
   kip: ''
@@ -74,6 +76,8 @@ a̍h:
   type: lo
   kip: am2
   hoabun: 稀的、米湯
+  hanji: am2=泔
+  keep: 收泔=siu1-am2/泔糜仔=am2-be5-a2/泔糜仔=am2-mue5-a2/漿泔=tsiunn1-am2/潘泔=phun1-am2/遏泔=at4-am2/閼泔=at4-am2
 頷頸:
   type: han
   kip: am7 kun2
@@ -82,6 +86,8 @@ a̍h:
   type: lo
   kip: an2 ne1
   hoabun: 這樣、如此
+  hanji: an2-ne1=按呢
+  keep: 就按呢=tsiu7-an2-ne1/按呢生=an2-ne1-senn1
 按怎:
   type: han
   kip: an2 tsuaⁿ2
@@ -94,6 +100,7 @@ a̍h:
   type: lo
   kip: an5
   hoabun: 緊、不寬裕
+  hanji: an5=絚
 翁:
   type: han
   kip: ang1
@@ -118,10 +125,14 @@ at:
   type: lo
   kip: at4
   hoabun: 折斷
+  hanji: at4=遏/折
+  keep: 折手把=at4-tshiu2-pa3/折手霸=at4-tshiu2-pa3/遏手把=at4-tshiu2-pa3/遏手霸=at4-tshiu2-pa3/遏泔=at4-am2
 au:
   type: lo
   kip: au1
   hoabun: 浸泡、醃
+  hanji: au1=漚
+  keep: 漚肥=au1-pui5/漚鹹菜=au1-kiam5-tshai3
 甌:
   type: han
   kip: au1
@@ -130,10 +141,14 @@ au:
   type: lo
   kip: au2
   hoabun: 折、扭曲
+  hanji: au2=拗
+  keep: 倒拗=to3-au2/對拗=tui3-au2/拗彎=au2-uan1/拗熨=au2-ut4/拗紙=au2-tsua2/拗紨=au2-poo5/拗蠻=au2-ban5/拗裒=au2-poo5/拗鬱=au2-ut4/硬拗=nge7-au2/硬拗=ngi7-au2/鬱拗=ut4-au2
 àu:
   type: lo
   kip: au3
   hoabun: 爛、不好、卑劣
+  hanji: au3=漚
+  keep: 漚古=au3-koo2/漚客=au3-kheh4/漚屎=au3-sai2/漚屎步=au3-sai2-poo7/漚屎面=au3-sai2-bin7/漚戲拖棚=au3-hi3-thua1-penn5/漚戲拖棚=au3-hi3-thua1-pinn5/漚步=au3-poo7/漚色=au3-sik4/漚貨=au3-he3/漚貨=au3-hue3/漚鬱熱=au3-ut4-juah8/漚鬱熱=au3-ut4-luah8/舊漚舊臭=ku7-au3-ku7-tshau3/面漚面臭=bin7-au3-bin7-tshau3
 後--日:
   type: han
   kip: au7 jit0
@@ -150,6 +165,7 @@ bā:
   type: lo
   kip: ba7
   hoabun: 密合、契合
+  hanji: ba7=峇/密
 bā-hio̍h:
   type: lo
   kip: ''
@@ -158,6 +174,8 @@ bái:
   type: lo
   kip: bai2
   hoabun: 不好、醜
+  hanji: bai2=䆀
+  keep: 䆀味=bai2-bi7/䆀手=bai2-tshiu2/䆀才=bai2-tsai5/䆀指=bai2-tsainn2/䆀氣=bai2-khui3/䆀猴=bai2-kau5/䆀空=bai2-khang1/䆀豆仔=bai2-tau7-a2/衰䆀=sue1-bai2/袂䆀=be7-bai2/袂䆀=bue7-bai2/起毛䆀=khi2-moo1-bai2
 目:
   type: han
   kip: bak8
@@ -198,6 +216,8 @@ bat:
   type: lo
   kip: bat4
   hoabun: 認識、曾經
+  hanji: bat4=捌
+  keep: 不捌=m7-bat4/捌代誌=bat4-tai7-tsi3/捌字=bat4-ji7/捌字=bat4-li7/捌想=bat4-siunn7/捌貨=bat4-he3/捌貨=bat4-hue3/毋捌=m7-bat4/相捌=sio1-bat4/認捌=jin7-bat4/認捌=lin7-bat4
 密:
   type: han
   kip: bat8
@@ -210,18 +230,24 @@ bē:
   type: lo
   kip: be7
   hoabun: 不、不能、不會
+  hanji: be7=袂/未
+  keep: 上卌袂攝=tsiunn7-siap4-be7-liap4/受當袂起=siu7-tong1-be7-khi2/受袂起=siu7-be7-khi2/哪未=na2-be7/料想袂到=liau7-siong2-be7-kau3/未曾=be7-tsing5/未曾未=be7-tsing5-be7/猶未=iau2-be7/看袂上目=khuann3-be7-tsiunn7-bak8/看袂起=khuann3-be7-khi2/磕未著=khap8-be7-tioh8/磕袂著=khap8-be7-tioh8/算袂和=sng3-be7-ho5/花袂牢枝=hue1-be7-tiau5-ki1/花袂稠枝=hue1-be7-tiau5-ki1/行袂開跤=kiann5-be7-khui1-kha1/袂䆀=be7-bai2/袂伸捙=be7-tshun1-tshia1/袂使=be7-sai2/袂使得=be7-sai2-tit4/袂做得=be7-tso3-tit4/袂凍=be7-tang3/袂博假博=be7-phok4-ke2-phok4/袂吃袂睏=be7-tsiah8-be7-khun3/袂合=be7-hah8/袂和=be7-ho5/袂噍𣍐睏=be7-tsiah8-be7-khun3/袂堪得=be7-kham1-tit4/袂得=be7-tit4/袂得通=be7-tit4-thang1/袂得過=be7-tit4-kue3/袂拄好=be7-tu2-ho2/袂按算=be7-an3-sng3/袂收山=be7-siu1-suann1/袂曉=be7-hiau2/袂曉衰=be7-hiau2-sue1/袂歹=be7-phainn2/袂用得=be7-ing7-tit4/袂直=be7-tit8/袂磕得=be7-khap8-tit4/袂翻捙=be7-huan1-tshia1/袂見笑=be7-kian3-siau3/袂記得=be7-ki3-tit4/袂講得=be7-kong2-tit4/袂赴=be7-hu3/袂赴市=be7-hu3-tshi7/袂輸=be7-su1/袂輸講=be7-su1-kong2/袂食袂睏=be7-tsiah8-be7-khun3/走袂開跤=tsau2-be7-khui1-kha1/走袂開骹=tsau2-be7-khui1-kha1/走袂離=tsau2-be7-li7
 bē-tàng:
   type: lo
   kip: be7 tang3
   hoabun: 不行、不能、不可以
+  hanji: be7-tang3=袂當
 beh:
   type: lo
   kip: beh4
   hoabun: 要、如果、快要
+  hanji: beh4=欲/要
+  keep: 咧欲=teh4-beh4/嘛欲=ma7-beh4/嘛要=ma7-beh4/在要=teh4-beh4/強欲=kiong7-beh4/強要=kiong7-beh4/想欲=siunn7-beh4/抵欲=tu2-beh4/抵要=tu2-beh4/拄欲=tu2-beh4/拄要=tu2-beh4/欲呢=beh4-ni5/欲晝仔=beh4-tau3-a2/欲暗仔=beh4-am3-a2/欲死欲活=beh4-si2-beh4-uah8/欲知=beh4-tsai1/活欲=uah8-beh4/活要=uah8-beh4/要呢=beh4-ni5/要暗仔=beh4-am3-a2/要死要活=beh4-si2-beh4-uah8/要知=beh4-tsai1
 bî:
   type: lo
   kip: bi5
   hoabun: 小睡、瞄
+  hanji: bi5=眯/瞇
 微:
   type: han
   kip: bi5
@@ -234,6 +260,8 @@ bih:
   type: lo
   kip: bih4
   hoabun: 躲藏
+  hanji: bih4=覕/匿
+  keep: 匿喙=bih4-tshui3/匿嘴=bih4-tshui3/匿相找=bih4-sio1-tshe7/匿相找=bih4-sio1-tshue7/匿相揣=bih4-sio1-tshe7/匿相揣=bih4-sio1-tshue7/匿雨=bih4-hoo7/覕喙=bih4-tshui3/覕嘴=bih4-tshui3/覕相找=bih4-sio1-tshe7/覕相找=bih4-sio1-tshue7/覕相揣=bih4-sio1-tshe7/覕相揣=bih4-sio1-tshue7/覕雨=bih4-hoo7/覕鬚=bih4-tshiu1
 抿:
   type: han
   kip: bin2
@@ -270,10 +298,14 @@ bóng:
   type: lo
   kip: bong2
   hoabun: 姑且、將就
+  hanji: bong2=罔
+  keep: 罔度=bong2-too7/罔育=bong2-io1/罔行=bong2-kiann5/罔飼=bong2-tshi7
 bông:
   type: lo
   kip: bong5
   hoabun: 大霧
+  hanji: bong5=雺/濛/茫
+  keep: 山濛=suann1-bong5/山茫=suann1-bong5/山雺=suann1-bong5/濛霧=bong5-bu7/罩濛=ta3-bong5/罩茫=ta3-bong5/罩雺=ta3-bong5/茫茫渺渺=bong5-bong5-biau2-biau2/茫霧=bong5-bu7/雺霧=bong5-bu7
 某:
   type: han
   kip: boo2
@@ -306,6 +338,8 @@ bông:
   type: lo
   kip: e5
   hoabun: 的
+  hanji: e5=的
+  scope: char
 个:
   type: han
   kip: e5
@@ -322,10 +356,14 @@ bông:
   type: lo
   kip: e7
   hoabun: 可以、會
+  hanji: e7=會
+  keep: 呔會=thai3-e7/哪會=na2-e7/才會=tsiah4-e7/會使=e7-sai2/會使得=e7-sai2-tit4/會做得=e7-tso3-tit4/會做得=e7-tsue3-tit4/會堪得=e7-kham1-tit4/會得=e7-tit4/會得通=e7-tit4-thang1/會得過=e7-tit4-ke3/會得過=e7-tit4-kue3/會曉=e7-hiau2/會用得=e7-ing7-tit4/會記得=e7-ki3-tit4/看會起=khuann3-e7-khi2/算會和=sng3-e7-ho5
 ē-hâi:
   type: lo
   kip: e7 hai5
   hoabun: 下巴
+  hanji: e7-hai5=下頦
+  keep: 落下頦=lau3-e7-hai5
 ē-hiáu:
   type: lo
   kip: ''
@@ -338,6 +376,7 @@ ing暗/下hng暗:
   type: lo
   kip: e7 tang3
   hoabun: 可以、能夠
+  hanji: e7-tang3=會當/會凍
 ē-thang:
   type: lo
   kip: ''
@@ -366,10 +405,13 @@ gāng:
   type: lo
   kip: gang7
   hoabun: 失神、發呆
+  hanji: gang7=愣
 gâu:
   type: lo
   kip: gau5
   hoabun: 很會、能幹、擅長、常常
+  hanji: gau5=𠢕/賢
+  keep: 假賢=ke2-gau5/假𠢕=ke2-gau5/賢人=gau5-lang5/賢儂=gau5-lang5/賢早=gau5-tsa2/𠢕人=gau5-lang5/𠢕儂=gau5-lang5/𠢕吮食=gau5-tshng2-tsiah8/𠢕早=gau5-tsa2/𠢕開=gau5-khai1
 夯:
   type: han
   kip: gia5
@@ -382,10 +424,13 @@ giap:
   type: lo
   kip: giap4
   hoabun: 夾子
+  hanji: giap4=鋏/夾
+  keep: 頭毛鋏仔=thau5-mng5-giap4-a2
 gia̍p:
   type: lo
   kip: giap8
   hoabun: 夾住
+  hanji: giap8=挾
 gia̍t-siâu:
   type: lo
   kip: ''
@@ -394,6 +439,8 @@ gīm:
   type: lo
   kip: gim7
   hoabun: 緊握
+  hanji: gim7=扲
+  keep: 扲手=gim7-tshiu2
 囡仔:
   type: han
   kip: gin2 a2
@@ -406,6 +453,8 @@ gōng:
   type: lo
   kip: gong7
   hoabun: 傻
+  hanji: gong7=戇
+  keep: 佯戇=tenn3-gong7/佯戇=tinn3-gong7/佯顛佯戇=tenn3-tian1-tenn3-gong7/佯顛佯戇=tinn3-tian1-tinn3-gong7/侗戇=tong3-gong7/戇人=gong7-lang5/戇儂=gong7-lang5/戇呆=gong7-tai1/戇大呆=gong7-tua7-tai1/戇大獃=gong7-tua7-tai1/戇工=gong7-kang1/戇想=gong7-siunn7/戇戇=gong7-gong7/戇猴=gong7-kau5/戇獃=gong7-tai1/戇的=gong7-e5/戇目=gong7-bak8/戇直=gong7-tit8/戇神=gong7-sin5/戇膽=gong7-tann2/戇話=gong7-ue7/戇錢=gong7-tsinn5/戇頭戇面=gong7-thau5-gong7-bin7/盯戇=tenn3-gong7/盯戇=tinn3-gong7/起戇=khi2-gong7
 我:
   type: han
   kip: gua2
@@ -434,6 +483,7 @@ ha̍h:
   type: lo
   kip: hah8
   hoabun: 契合、適合
+  keep: 合口味=hah8-khau2-bi7/合用=hah8-ing7/合軀=hah8-su1/袂合=be7-hah8/袂合=bue7-hah8/𣍐合=be7-hah8/𣍐合=bue7-hah8
 hah-hì:
   type: lo
   kip: ''
@@ -454,10 +504,13 @@ ham-á:
   type: lo
   kip: ham1 a2
   hoabun: 文蛤
+  hanji: ham1-a2=蚶仔
 hàm:
   type: lo
   kip: ham3
   hoabun: 荒誕不實、放大
+  hanji: ham3=譀
+  keep: 譀古=ham3-koo2/譀呱呱=ham3-kua7-kua7/譀浡=ham3-phuh8/譀話=ham3-ue7/譀譀=ham3-ham3/譀鏡=ham3-kiann3
 陷眠:
   type: han
   kip: ham7 bin5
@@ -470,6 +523,8 @@ háu:
   type: lo
   kip: hau2
   hoabun: 哭、叫
+  hanji: hau2=吼/哮
+  keep: 嘛嘛吼=ma3-ma3-hau2
 後生:
   type: han
   kip: hau7 seⁿ1
@@ -478,14 +533,18 @@ he:
   type: lo
   kip: he1
   hoabun: 那個
+  hanji: he1=彼
 hē:
   type: lo
   kip: he7
   hoabun: 放
+  hanji: he7=下
+  keep: 下性命=he7-senn3-mia7/下性命=he7-sinn3-mia7/下手=he7-tshiu2/下本=he7-pun2/下落=he7-loh8/下願=he7-guan7/無下落=bo5-he7-loh8
 hia:
   type: lo
   kip: hia1
   hoabun: 那、那裡
+  hanji: hia1=遐
 hia ê:
   type: lo
   kip: ''
@@ -498,18 +557,25 @@ hia-ê:
   type: lo
   kip: hia1 e5
   hoabun: 那些(形容詞)
+  hanji: hia1-e5=遐的/遐ê
 hiah:
   type: lo
   kip: hiah4
   hoabun: 那麼
+  hanji: hiah4=遐
+  keep: 遐呢=hiah4-ni7/遐呢仔=hiah4-ni7-a2/遐爾仔=hiah4-ni7-a2
 hiah-nī:
   type: lo
   kip: hiah4 ni7
   hoabun: 那麼
+  hanji: hiah4-ni7=遐爾
+  keep: 遐爾仔=hiah4-ni7-a2
 hiam:
   type: lo
   kip: hiam1
   hoabun: 辣、嗆
+  hanji: hiam1=薟
+  keep: 臭尿薟=tshau3-jio7-hiam1/臭尿薟=tshau3-lio7-hiam1/臭薟薟=tshau3-hiam1-hiam1/薟椒仔=hiam1-tsio1-a2/薟薑仔=hiam1-kiunn1-a2
 掀:
   type: han
   kip: hian1
@@ -526,6 +592,7 @@ hiān-sì:
   type: lo
   kip: hian7 si3
   hoabun: 丟人現眼
+  hanji: hian7-si3=現世
 hiánn頭:
   type: han
   kip: hiánn-thâu
@@ -538,6 +605,8 @@ hiat:
   type: lo
   kip: hiat4
   hoabun: 丟擲
+  hanji: hiat4=㧒
+  keep: 掞㧒捔=tan3-hiat4-kak8/擲㧒捔=tan3-hiat4-kak8
 hiau-hīng:
   type: lo
   kip: ''
@@ -546,6 +615,7 @@ hiau-pai:
   type: lo
   kip: hiau1 pai1
   hoabun: 囂張
+  hanji: hiau1-pai1=囂俳
 欣羨:
   type: han
   kip: him1 sian7
@@ -566,6 +636,8 @@ hip:
   type: lo
   kip: hip4
   hoabun: 悶、悶熱
+  hanji: hip4=翕/熻
+  keep: 翕像=hip4-siong3/翕像機=hip4-siong3-ki1/翕像館=hip4-siong3-kuan2/翕死=hip4-si2/翕汗=hip4-kuann7/翕熱=hip4-juah8/翕熱=hip4-luah8/翕甌=hip4-au1/翕相=hip4-siong3/翕相機=hip4-siong3-ki1/翕相館=hip4-siong3-kuan2/翕豆菜=hip4-tau7-tshai3
 hip相:
   type: han
   kip: hip-siòng
@@ -574,6 +646,8 @@ hit:
   type: lo
   kip: hit4
   hoabun: 那
+  hanji: hit4=彼
+  keep: 彼一日=hit4-tsit8-jit8/彼一日=hit4-tsit8-lit8/彼个=hit4-e5/彼搭=hit4-tah4/彼擺=hit4-pai2/彼旁=hit4-ping5/彼時=hit4-si5/彼款=hit4-khuan2/彼爿=hit4-ping5/彼當陣=hit4-tang1-tsun7/彼瞬=hit4-tsun7/彼站=hit4-tsam7/彼號=hit4-lo7/彼跡=hit4-jiah4/彼跡=hit4-liah4/彼陣=hit4-tsun7/彼頭=hit4-thau5
 hit當時:
   type: han
   kip: hit-tong-sî
@@ -598,22 +672,31 @@ hôo-sîn:
   type: lo
   kip: hoo5 sin5
   hoabun: 蒼蠅
+  hanji: hoo5-sin5=胡蠅
+  keep: 胡蠅屎痣=hoo5-sin5-sai2-ki3/胡蠅扑仔=hoo5-sin5-phah4-a2/胡蠅打仔=hoo5-sin5-phah4-a2/胡蠅拍仔=hoo5-sin5-phah4-a2/胡蠅紙=hoo5-sin5-tsua2/胡蠅虎=hoo5-sin5-hoo2/胡蠅黐=hoo5-sin5-thi1
 hōo:
   type: lo
   kip: hoo7
   hoabun: 給、被
+  hanji: hoo7=予/互
+  keep: 予伊=hoo7-i1/互信=hoo7-sin3/互助=hoo7-tsoo7/互動=hoo7-tong7/互惠=hoo7-hui7/互相=hoo7-siong1/互補=hoo7-poo2
 hu:
   type: lo
   kip: hu1
   hoabun: 撫摸
+  hanji: hu1=撫
 hú:
   type: lo
   kip: hu2
   hoabun: 揉擦、(肉/魚)鬆
+  hanji: hu2=拊/撫
+  keep: 拊仔=hu2-a2/撫慰=hu2-ui3/肉拊=bah4-hu2/魚拊=hi5-hu2/魚拊=hu5-hu2
 huah:
   type: lo
   kip: huah4
   hoabun: 喊、叫
+  hanji: huah4=喝
+  keep: 喝咻=huah4-hiu1/喝拳=huah4-kun5/喝玲瑯=huah4-lin1-long1/喝玲瓏=huah4-lin1-long1/喝起喝倒=huah4-khi2-huah4-to2/喝魚仔=huah4-hi5-a2/喝魚仔=huah4-hu5-a2
 橫直:
   type: han
   kip: huaiⁿ5 tit8
@@ -670,6 +753,7 @@ hua̍t-lo̍h:
   type: lo
   kip: i7
   hoabun: 玩
+  hanji: i7=奕
 i̋:
   type: lo
   kip: ''
@@ -718,10 +802,14 @@ iau:
   type: lo
   kip: iau1
   hoabun: 餓
+  hanji: iau1=枵/飢
+  keep: 哭枵=khau3-iau1/枵燥=iau1-so3/枵豺=iau1-sai5/枵過飢=iau1-kue3-ki1/枵飢失頓=iau1-ki1-sit4-tng3/枵飽吵=iau1-pa2-tsha2/枵饞=iau1-sai5/枵鬼=iau1-kui2/止枵=tsi2-iau1/止飢=tsi2-iau1/治枵=ti7-iau1/腹肚枵=pak4-too2-iau1/腹肚飢=pak4-too2-iau1/飢飽吵=iau1-pa2-tsha2/飢饞=iau1-sai5/飢鬼=iau1-kui2
 iáu:
   type: lo
   kip: iau2
   hoabun: 還、尚
+  hanji: iau2=猶
+  keep: 猶不過=iau2-m7-koh4/猶擱=iau2-koh4/猶擱咧=iau2-koh4-teh4/猶是=iau2-si7/猶有=iau2-u7/猶未=iau2-be7/猶未=iau2-bue7/猶毋過=iau2-m7-koh4/猶甲=iau2-koh4/猶閣=iau2-koh4/猶閣咧=iau2-koh4-teh4
 iáu未:
   type: han
   kip: iáu-buē
@@ -734,10 +822,13 @@ in:
   type: lo
   kip: in1
   hoabun: 他們、他的
+  hanji: in1=𪜶
 íng:
   type: lo
   kip: ing2
   hoabun: 以前、常常
+  hanji: ing2=往
+  keep: 往往=ing2-ing2/往擺=ing2-pai2/往時=ing2-si5/往過=ing2-ke3/往過=ing2-kue3
 íng過:
   type: han
   kip: íng-kuè
@@ -854,6 +945,7 @@ juê:
   type: lo
   kip: jue5
   hoabun: 揉、搓
+  hanji: jue5=挼
 ka:
   type: lo
   kip: ka1
@@ -866,6 +958,7 @@ ka-lún-sún:
   type: lo
   kip: ka1 lun2 sun2
   hoabun: 打冷顫
+  hanji: ka1-lun2-sun2=交懍恂/加忍損
 家己:
   type: han
   kip: ka1 ti7
@@ -878,14 +971,17 @@ kánn-ná/ká-ná:
   type: lo
   kip: ka2 na2
   hoabun: 好像
+  hanji: ka2-na2=敢若/假若/假那
 kā:
   type: lo
   kip: ka7
   hoabun: 把、對、給、向
+  hanji: ka7=共
 kah:
   type: lo
   kip: kah4
   hoabun: 得
+  keep: 㨂甲=tang3-kah4/一甲子=tsit8-kah4-tsi2/六甲區=lak8-kah4-khu1/大甲=tai7-kah4/大甲區=tai7-kah4-khu1/大甲溪=tai7-kah4-khe1/大甲蓆=tai7-kah4-tshioh8/大甲𥱊=tai7-kah4-tshioh8/學甲區=hak8-kah4-khu1/家甲=ke1-kah4/指甲=tsing2-kah4/指甲扦=tsing2-kah4-tshuann1/指甲眉=tsing2-kah4-bai5/指甲花=tsing2-kah4-hue1/斑甲=pan1-kah4/獅甲=sai1-kah4/甲仙區=kah4-sian1-khu1/甲子=kah4-tsi2/甲板=kah4-pan2/甲笚笠=kah4-hah8-leh8/甲箬笠=kah4-hah8-leh8/甲籜笠=kah4-hah8-leh8/甲馬=kah4-be2/簸箕甲=pua3-ki1-kah4/裝甲=tsong1-kah4/鐵甲=thih4-kah4/鳳甲文化館=hong7-kah4-bun5-hua3-kuan2
 kah意:
   type: han
   kip: kah4 i3
@@ -898,6 +994,8 @@ ka̍k:
   type: lo
   kip: kak8
   hoabun: 丟掉、(罵人)沒用
+  hanji: kak8=捔
+  keep: 抾捔=khioh4-kak8/掞㧒捔=tan3-hiat4-kak8/擲㧒捔=tan3-hiat4-kak8
 甘:
   type: han
   kip: kam1
@@ -906,6 +1004,8 @@ kám:
   type: lo
   kip: kam2
   hoabun: 難道、是否
+  hanji: kam2=敢
+  keep: 不敢當=put4-kam2-tong1/勇敢=iong2-kam2/敢是=kam2-si7/敢有=kam2-u7/敢毋是=kam2-m7-si7/敢講=kam2-kong2/敢通=kam2-thang1/石敢當=tsioh8-kam2-tong1
 kám仔店:
   type: han
   kip: kam2 a2 tiam3
@@ -922,6 +1022,7 @@ kan-na:
   type: lo
   kip: kan1 na1
   hoabun: 僅只
+  hanji: kan1-na1=干焦
 工:
   type: han
   kip: kang1
@@ -938,6 +1039,8 @@ kap:
   type: lo
   kip: kap4
   hoabun: 接合、調配
+  hanji: kap4=敆
+  keep: 敆作=kap4-tsoh4/敆痕=kap4-hun5/敆縫=kap4-phang7/敆藥仔=kap4-ioh8-a2/敆逝=kap4-tsua7
 狡怪:
   type: han
   kip: kau2 kuai3
@@ -950,6 +1053,8 @@ ke:
   type: lo
   kip: ke1
   hoabun: 添加、較多、多餘
+  hanji: ke1=加
+  keep: 上加=siong7-ke1/加工=ke1-kang1/加減=ke1-kiam2/加話=ke1-ue7/加講話=ke1-kong2-ue7/極加=kik8-ke1/較加=khah4-ke1
 家後:
   type: han
   kip: ke1 au7
@@ -958,6 +1063,8 @@ ke-pô:
   type: lo
   kip: ke1 po5
   hoabun: 愛管閒事、雞婆
+  hanji: ke1-po5=家婆
+  keep: 管家婆=kuan2-ke1-po5
 家私:
   type: han
   kip: ke1 si1
@@ -970,6 +1077,8 @@ kê:
   type: lo
   kip: ke5
   hoabun: 鹽漬物
+  hanji: ke5=膎
+  keep: 五筋膎=goo7-kin1-ke5/珠螺膎=tsu1-le5-ke5/蝦膎=he5-ke5/豉膎=sinn7-ke5/鹹膎=kiam5-ke5
 羹:
   type: han
   kip: keⁿ1
@@ -986,10 +1095,14 @@ kha-tshng:
   type: lo
   kip: kha1 tshng1
   hoabun: 屁股
+  hanji: kha1-tshng1=尻川
+  keep: 尻川䫌=kha1-tshng1-phue2/尻川口=kha1-tshng1-khau2/尻川後=kha1-tshng1-au7/尻川斗=kha1-tshng1-tau2/尻川溝=kha1-tshng1-kau1/尻川骨=kha1-tshng1-kut4/扑尻川=phah4-kha1-tshng1/打尻川=phah4-kha1-tshng1/扭尻川=ngiu2-kha1-tshng1/拍尻川=phah4-kha1-tshng1/拭尻川=tshit4-kha1-tshng1/長尻川=tng5-kha1-tshng1
 kha-tsiah:
   type: lo
   kip: kha1 tsiah4
   hoabun: 後背
+  hanji: kha1-tsiah4=尻脊
+  keep: 尻脊後=kha1-tsiah4-au7/尻脊骿=kha1-tsiah4-phiann1
 跤頭趺:
   type: han
   kip: kha1thau5 u1
@@ -998,10 +1111,14 @@ khà:
   type: lo
   kip: kha3
   hoabun: (敲)打、敲(竹槓)
+  hanji: kha3=敲
+  keep: 敲油=kha3-iu5/敲門=kha3-mng5/敲電話=kha3-tian7-ue7
 khah:
   type: lo
   kip: khah4
   hoabun: 比較、更、再
+  hanji: khah4=較/卡
+  keep: 卡停仔=khah4-thing5-a2/卡片=khah4-phinn3/卡車=khah4-tshia1/擱較=koh4-khah4/更較=koh4-khah4/無較差=bo5-khah4-tsuah8/無較縒=bo5-khah4-tsuah8/甲較=koh4-khah4/綠卡=lik8-khah4/賀卡=ho7-khah4/較停仔=khah4-thing5-a2/較加=khah4-ke1/較大面=khah4-tua7-bin7/較快=khah4-khuai3/較早=khah4-tsa2/較講=khah4-kong2/較輸=khah4-su1/鑢卡=lu3-khah4/閣卡=koh4-khah4/閣較=koh4-khah4/關卡=kuan1-khah4/頭較大身=thau5-khah4-tua7-sin1
 khah-thîng(-á):
   type: lo
   kip: khah4 thing5 (a2)
@@ -1010,6 +1127,7 @@ kha̍h:
   type: lo
   kip: khah8
   hoabun: 卡住
+  hanji: khah8=卡
 khai:
   type: lo
   kip: ''
@@ -1026,6 +1144,8 @@ khàm:
   type: lo
   kip: kham3
   hoabun: 遮蓋、暗藏
+  hanji: kham3=崁
+  keep: 坑崁=khenn1-kham3/坑崁=khinn1-kham3/大嵙崁=tua7-kho1-kham3/大嵙崁=tua7-khoo1-kham3/山崁=suann1-kham3/崁仔跤=kham3-a2-kha1/崁腳=kham3-kha1/崁蓋=kham3-kua3/崁跤=kham3-kha1/崁頂=kham3-ting2/崁頂鄉=kham3-ting2-hiong1/崁頭崁面=kham3-thau5-kham3-bin7/崁骹=kham3-kha1/掩崁=am1-kham3/暗崁=am3-kham3/桌崁=toh4-kham3/赤崁=tshiah4-kham3/鼎崁=tiann2-kham3
 崁:
   type: han
   kip: kham3
@@ -1042,10 +1162,12 @@ khau:
   type: lo
   kip: khau1
   hoabun: 刨、刮、吹風、譏諷
+  keep: 倒剾=to3-khau1/剾仔=khau1-a2/剾刀=khau1-to1/剾刀花=khau1-to1-hue1/剾刀蔫=khau1-to1-lian1/剾削=khau1-siah4/剾洗=khau1-se2/剾洗=khau1-sue2/剾痧=khau1-sua1/剾皮=khau1-phe5/剾皮=khau1-phue5/剾風=khau1-hong1/鉛筆剾=ian5-pit4-khau1
 khè:
   type: lo
   kip: khe3
   hoabun: 啃、齧咬
+  hanji: khe3=齧
 khe̍h:
   type: lo
   kip: ''
@@ -1054,6 +1176,8 @@ khi:
   type: lo
   kip: khi1
   hoabun: 傾斜、歪斜
+  hanji: khi1=敧
+  keep: 坦敧=than2-khi1/坦敧身=than2-khi1-sin1/睏坦敧=khun3-than2-khi1/重敧旁=tang7-khi1-ping5/重敧爿=tang7-khi1-ping5
 齒thok(仔):
   type: han
   kip: khi2 thok4( a2)
@@ -1074,14 +1198,19 @@ khian:
   type: lo
   kip: khian1
   hoabun: 扔、投擲
+  hanji: khian1=掔
 khiàng:
   type: lo
   kip: khiang3
   hoabun: 精明能幹
+  hanji: khiang3=勥
+  keep: 勥腳=khiang3-kha1/勥跤=khiang3-kha1/勥骹=khiang3-kha1
 khiau:
   type: lo
   kip: khiau1
   hoabun: 彎曲
+  hanji: khiau1=曲
+  keep: 彎曲=uan1-khiau1/手後曲=tshiu2-au7-khiau1/手曲=tshiu2-khiau1/曲去=khiau1-khi3/曲痀=khiau1-ku1/曲跤=khiau1-kha1/腳後曲=kha1-au7-khiau1/芋粿曲=oo7-ke2-khiau1/芋粿曲=oo7-kue2-khiau1/跤後曲=kha1-au7-khiau1/跤曲=kha1-khiau1/骹後曲=kha1-au7-khiau1
 巧:
   type: han
   kip: khiau2
@@ -1106,10 +1235,13 @@ khioh:
   type: lo
   kip: khioh4
   hoabun: 撿、拾、積聚、懷(恨)
+  hanji: khioh4=抾/卻/拾
+  keep: 卻丁錢=khioh4-ting1-tsinn5/抾丁錢=khioh4-ting1-tsinn5/抾囝母=khioh4-kiann2-bu2/抾囡仔=khioh4-gin2-a2/抾字紙的=khioh4-ji7-tsua2-e5/抾字紙的=khioh4-li7-tsua2-e5/抾客=khioh4-kheh4/抾恨=khioh4-hin7/抾恨=khioh4-hun7/抾拾=khioh4-sip8/抾捔=khioh4-kak8/抾掬=khioh4-kak8/抾柴=khioh4-tsha5/抾水=khioh4-tsui2/抾确=khioh4-kak8/抾稅=khioh4-se3/抾稅=khioh4-sue3/抾紅點仔=khioh4-ang5-tiam2-a2/抾肉幼仔=khioh4-bah4-iu3-a2/抾菜=khioh4-tshai3/抾著=khioh4-tioh8/抾襇=khioh4-king2/抾錢=khioh4-tsinn5/抾骨=khioh4-kut4/拾丁錢=khioh4-ting1-tsinn5/拾囝仔=khioh4-gin2-a2/拾擱=khioh4-kak8/拾骨=khioh4-kut4/牽抾=khan1-khioh4
 khi̍p:
   type: lo
   kip: khip8
   hoabun: 抓緊、吸附
+  hanji: khip8=扱
 杙:
   type: han
   kip: khit8
@@ -1118,10 +1250,14 @@ khiú:
   type: lo
   kip: khiu2
   hoabun: 拉、揪、扯
+  hanji: khiu2=搝/扭
+  keep: 扭扭搙搙=khiu2-khiu2-lak8-lak8/搝大索=khiu2-tua7-soh4/搝後跤=khiu2-au7-kha1/搝搝搦搦=khiu2-khiu2-lak8-lak8/搝票=khiu2-phio3
 khiû:
   type: lo
   kip: khiu5
   hoabun: 蜷曲、吝嗇
+  hanji: khiu5=虯/虬
+  keep: 虬毛=khiu5-mng5/虬虬=khiu5-khiu5/虯儉=khiu5-khiam7/虯毛=khiu5-mng5/虯虯=khiu5-khiu5
 囥:
   type: han
   kip: khng3
@@ -1138,10 +1274,14 @@ khok:
   type: lo
   kip: khok4
   hoabun: 小容器、小盒子
+  hanji: khok4=觳
+  keep: 娘仔觳=niu5-a2-khok4/水觳仔=tsui2-khok4-a2/菜觳=tshai3-khok4/薰觳仔=hun1-khok4-a2/觳仔=khok4-a2/觳仔炱=khok4-a2-te1/觳仔餅=khok4-a2-piann2/齒觳仔=khi2-khok4-a2
 kho̍k:
   type: lo
   kip: khok8
   hoabun: 碰撞、碰撞聲
+  hanji: khok8=硞
+  keep: 硞仔=khok8-a2/硞著=khok8-tioh8/碌硞馬=lok8-khok8-be2
 悾:
   type: han
   kip: khong1
@@ -1158,6 +1298,7 @@ khû:
   type: lo
   kip: khu5
   hoabun: 蹲
+  hanji: khu5=跍/竘
 款:
   type: han
   kip: khuan2
@@ -1230,6 +1371,8 @@ kiáu:
   type: lo
   kip: kiau2
   hoabun: 賭博
+  hanji: kiau2=筊
+  keep: 博筊=puah8-kiau2/東筊=tong1-kiau2/筊仙=kiau2-sian1/筊先=kiau2-sian1/筊場=kiau2-tiunn5/筊岫=kiau2-siu7/筊巢=kiau2-siu7/筊本=kiau2-pun2/筊東=kiau2-tong1/筊跤=kiau2-kha1/筊間=kiau2-king1/筊鬼=kiau2-kui2/跋筊=puah8-kiau2
 激:
   type: han
   kip: kik4
@@ -1282,6 +1425,8 @@ koh:
   type: lo
   kip: koh4
   hoabun: 再、還、更加
+  hanji: koh4=閣/擱
+  keep: 內閣=lue7-koh4/又擱=iu7-koh4/又閣=iu7-koh4/抑毋擱=iau2-m7-koh4/擱再=koh4-tsai3/擱較=koh4-khah4/猶擱=iau2-koh4/猶擱咧=iau2-koh4-teh4/猶閣=iau2-koh4/猶閣咧=iau2-koh4-teh4/璞石閣=phoh4-sih8-koh4/璞石閣=phok4-sik8-koh4/閣再=koh4-tsai3/閣卡=koh4-khah4/閣員=koh4-uan5/閣樓=koh4-lau5/閣較=koh4-khah4
 koh-khah:
   type: lo
   kip: ''
@@ -1318,6 +1463,8 @@ kóo:
   type: lo
   kip: koo2
   hoabun: 壺
+  hanji: koo2=鈷
+  keep: 茶鈷=te5-koo2/藥鈷仔=ioh8-koo2-a2
 古意:
   type: han
   kip: koo2 i3
@@ -1334,6 +1481,8 @@ ku:
   type: lo
   kip: ku1
   hoabun: 蹲
+  hanji: ku1=跔/痀
+  keep: 拄痀=tuh4-ku1/曲痀=khiau1-ku1/隱痀=un2-ku1/隱痀橋=un2-ku1-kio5
 掛:
   type: han
   kip: kua3
@@ -1350,6 +1499,8 @@ kuân:
   type: lo
   kip: kuan5
   hoabun: 高
+  hanji: kuan5=懸/高
+  keep: 人懸漢大=lang5-kuan5-han3-tua7/懸下=kuan5-ke7/懸低=kuan5-ke7/懸價=kuan5-ke3/懸山=kuan5-suann1/懸度=kuan5-too7/懸頂=kuan5-ting2/手梳攑懸=tshiu2-se1-giah8-kuan5/抽懸=thiu1-kuan5/抽高=thiu1-kuan5/撐懸=thenn3-kuan5/撐高=thenn3-kuan5/擧懸=giah8-kuan5/攑懸=giah8-kuan5/漲懸價=tiunn3-kuan5-ke3/漲高價=tiunn3-kuan5-ke3/牚懸=thenn3-kuan5/牚高=thenn3-kuan5/舉懸=giah8-kuan5/身懸=sin1-kuan5/頂懸=ting2-kuan5/頂高=ting2-kuan5/高下=kuan5-ke7/高低=kuan5-ke7/高價=kuan5-ke3/高山=kuan5-suann1/高度=kuan5-too7/高頂=kuan5-ting2/懸低=peh4-kuan5-peh4-ke7/高下=peh4-kuan5-peh4-ke7
 kuân低:
   type: han
   kip: ''
@@ -1378,6 +1529,7 @@ kue̍h:
   type: lo
   kip: kueh8
   hoabun: 截(量詞)
+  hanji: kueh8=橛
 胿:
   type: han
   kip: kui1
@@ -1406,6 +1558,8 @@ lâ-giâ:
   type: lo
   kip: la5 gia5
   hoabun: 長腳大蜘蛛
+  hanji: la5-gia5=蟧蜈
+  keep: 蟧蜈車=la5-gia5-tshia1
 --lah:
   type: lo
   kip: ''
@@ -1414,6 +1568,8 @@ lah-sap:
   type: lo
   kip: lah4 sap4
   hoabun: 骯髒
+  hanji: lah4-sap4=垃圾
+  keep: 垃圾話=lah4-sap4-ue7/垃圾鬼=lah4-sap4-kui2
 內:
   type: han
   kip: lai7
@@ -1422,14 +1578,18 @@ lak:
   type: lo
   kip: lak4
   hoabun: 落、掉
+  keep: 哩哩落落=li1-li1-lak4-lak4/落殼=lak4-khak4/落漆=lak4-tshat4/落臉=lak4-lian2/落色=lak4-sik4/離離落落=li1-li1-lak4-lak4
 lám-nuā:
   type: lo
   kip: lam2 nua7
   hoabun: 散漫、邋遢、懶惰
+  hanji: lam2-nua7=荏懶
 lán:
   type: lo
   kip: lan2
   hoabun: 我們、我們的
+  hanji: lan2=咱
+  keep: 咱人=lan2-lang5
 人:
   type: han
   kip: lang5
@@ -1442,6 +1602,7 @@ lâng-sn̂g:
   type: lo
   kip: lang5 sng5
   hoabun: 蒸籠
+  hanji: lang5-sng5=籠床
 弄:
   type: han
   kip: lang7
@@ -1450,14 +1611,19 @@ lap:
   type: lo
   kip: lap4
   hoabun: 塌、凹
+  hanji: lap4=塌
+  keep: 塌底=lap4-te2/塌底=lap4-tue2/塌落=lap4-loh8/𣻸塌塌=siunn5-lap4-lap4
 láu:
   type: lo
   kip: lau2
   hoabun: 扭傷
+  hanji: lau2=扭
 làu:
   type: lo
   kip: lau3
   hoabun: 洩出、丟失、脫落
+  hanji: lau3=落
+  keep: 落䈄=lau3-ham1/落下頦=lau3-e7-hai5/落交=lau3-kau1/落人=lau3-lang5/落勾=lau3-kau1/落吐症=lau3-thoo3-tsing3/落屎=lau3-sai2/落屎星=lau3-sai2-tshenn1/落屎星=lau3-sai2-tshinn1/落屎馬=lau3-sai2-be2/落杓=lau3-siah8/落氣=lau3-khui3/落空車=lau3-khang1-tshia1/落空逝=lau3-khang1-tsua7/落翅仔=lau3-sit8-a2/落翼仔=lau3-sit8-a2/落胎=lau3-the1/落落=lau3-lau3/落褲=lau3-khoo3/落跑=lau3-phau5/落風=lau3-hong1
 làu勾:
   type: han
   kip: làu-kau
@@ -1470,6 +1636,8 @@ leh/teh:
   type: lo
   kip: leh4
   hoabun: 在、正在
+  hanji: leh4=咧;teh4=咧
+  keep: 咧欲=teh4-beh4/咧欲=teh4-bueh4/抑更咧=iau2-koh4-teh4/抑甲咧=iau2-koh4-teh4/拄咧=tu2-teh4/猶擱咧=iau2-koh4-teh4/猶閣咧=iau2-koh4-teh4/當咧=tng1-teh4
 --leh:
   type: lo
   kip: ''
@@ -1490,6 +1658,7 @@ liam-mi:
   type: lo
   kip: liam5 mi1
   hoabun: 馬上、立刻
+  hanji: liam5-mi1=連鞭
 輪:
   type: han
   kip: lian2
@@ -1498,6 +1667,8 @@ lián:
   type: lo
   kip: lian2
   hoabun: 撚、搓
+  hanji: lian2=撚
+  keep: 撚匼笑=lian2-khap4-tshio3/撚寶=lian2-po2/撚鑽=lian2-tsng3/撚骰仔=lian2-tau5-a2/變無撚=pian3-bo5-lian2
 輾:
   type: han
   kip: lian3
@@ -1526,10 +1697,14 @@ lim:
   type: lo
   kip: lim1
   hoabun: 喝
+  hanji: lim1=啉/飲
+  keep: 啉水=lim1-tsui2/啉湯=lim1-thng1/啉茶=lim1-te5/啉酒=lim1-tsiu2/啉酒醉=lim1-tsiu2-tsui3/飲水=lim1-tsui2/飲茶=lim1-te5/飲酒=lim1-tsiu2/飲酒醉=lim1-tsiu2-tsui3
 lín:
   type: lo
   kip: lin2
   hoabun: 你們、你的、你們的
+  hanji: lin2=恁
+  keep: 恁娘=lin2-nia5/恁爸=lin2-pe7
 奶:
   type: han
   kip: ling1
@@ -1538,14 +1713,19 @@ līng:
   type: lo
   kip: ling7
   hoabun: 鬆、寬
+  hanji: ling7=冗
+  keep: 放冗=pang3-ling7
 liōng:
   type: lo
   kip: liong7
   hoabun: 寬裕、留餘裕
+  hanji: liong7=冗
+  keep: 冗早=liong7-tsa2
 liōng-siōng:
   type: lo
   kip: liong7 siong7
   hoabun: 寬裕、有餘裕
+  hanji: liong7-siong7=冗剩
 冗早:
   type: han
   kip: liōng-tsá
@@ -1558,14 +1738,19 @@ liú-la̍k:
   type: lo
   kip: liu2 lak8
   hoabun: 處理、掌管
+  hanji: liu2-lak8=扭搦
+  keep: 歹扭搦=phainn2-liu2-lak8
 liú-lia̍h:
   type: lo
   kip: liu2 liah8
   hoabun: 敏捷
+  hanji: liu2-liah8=扭掠
 liū:
   type: lo
   kip: liu7
   hoabun: 再蒸、重提
+  hanji: liu7=餾
+  keep: 餾粿=liu7-ke2/餾粿=liu7-kue2/餾餜=liu7-ke2/餾餜=liu7-kue2
 looh:
   type: lo
   kip: ''
@@ -1578,6 +1763,8 @@ lok:
   type: lo
   kip: lok4
   hoabun: 裝、套、袋子
+  hanji: lok4=橐
+  keep: 手橐仔=tshiu2-lok4-a2/橐仔=lok4-a2/紙橐仔=tsua2-lok4-a2
 樂暢:
   type: han
   kip: lo̍k-thiòng
@@ -1590,6 +1777,8 @@ lóng:
   type: lo
   kip: long2
   hoabun: 都、皆、全部
+  hanji: long2=攏
+  keep: 攏是=long2-si7/攏總=long2-tsong2
 挵:
   type: han
   kip: long3
@@ -1602,6 +1791,8 @@ lóo:
   type: lo
   kip: loo2
   hoabun: 惱、令人生氣
+  hanji: loo2=惱
+  keep: 惱氣=loo2-khi3/氣身惱命=khi3-sin1-loo2-mia7
 lóo力:
   type: han
   kip: loo2 lat8
@@ -1622,14 +1813,20 @@ lu:
   type: lo
   kip: lu1
   hoabun: 推剪、推移
+  hanji: lu1=攄
+  keep: 倒退攄=to3-the3-lu1/布攄仔=poo3-lu1-a2/攄仔=lu1-a2/攄土機=lu1-thoo5-ki1/攄塗機=lu1-thoo5-ki1/攄頭毛=lu1-thau5-mng5
 lù:
   type: lo
   kip: lu3
   hoabun: 出力刷洗、嚴重磨擦
+  hanji: lu3=鑢
+  keep: 棕鑢仔=tsang1-lu3-a2/鑢仔=lu3-a2/鑢卡=lu3-khah4
 lua̍h:
   type: lo
   kip: luah8
   hoabun: 梳子、梳、撫
+  hanji: luah8=捋
+  keep: 捋仔=luah8-a2/捋頭毛=luah8-thau5-mng5
 蕊:
   type: han
   kip: lui2
@@ -1638,10 +1835,14 @@ lún:
   type: lo
   kip: lun2
   hoabun: 忍耐
+  hanji: lun2=忍
+  keep: 吞忍=thun1-lun2/忍尿=lun2-jio7/忍氣=lun2-khi3/氣暢忍=khi3-thiong3-lun2
 m̄:
   type: lo
   kip: m7
   hoabun: 不
+  hanji: m7=毋/不
+  keep: 不免=m7-bian2/不好=m7-ho2/不好勢=m7-ho2-se3/不情願=m7-tsing5-guan7/不成=m7-tsiann5/不成人=m7-tsiann5-lang5/不成儂=m7-tsiann5-lang5/不成囝=m7-tsiann5-kiann2/不成囡仔=m7-tsiann5-gin2-a2/不成子=m7-tsiann5-kiann2/不成樣=m7-tsiann5-iunn7/不成物=m7-tsiann5-mih8/不成物=m7-tsiann5-mngh8/不成猴=m7-tsiann5-kau5/不拄好=m7-tu2-ho2/不挃=m7-tih8/不捌=m7-bat4/不敢=m7-kann2/不是勢=m7-si7-se3/不是款=m7-si7-khuan2/不爾=m7-na7/不甘嫌=m7-kam1-hiam5/不甘願=m7-kam1-guan7/不知=m7-tsai1/不知人=m7-tsai1-lang5/不知儂=m7-tsai1-lang5/不知影=m7-tsai1-iann2/不知死=m7-tsai1-si2/不著=m7-tioh8/不過=m7-koh4/不願=m7-guan7/不驚=m7-kiann1/佯毋知=tenn3-m7-tsai1/佯毋知=tinn3-m7-tsai1/叫不敢=kio3-m7-kann2/叫毋敢=kio3-m7-kann2/哪不=na2-m7/哪毋=na2-m7/坐不著=tshe7-m7-tioh8/坐毋著=tshe7-m7-tioh8/好死不死=ho2-si2-m7-si2/好死毋死=ho2-si2-m7-si2/打不見=phah4-m7-kinn3/抑不過=iau2-m7-koh4/抑毋擱=iau2-m7-koh4/拍不見=phah4-m7-kinn3/拍毋見=phah4-m7-kinn3/敢毋是=kam2-m7-si7/會毋著=he7-m7-tioh8/會毋著=hue7-m7-tioh8/殿不知=tenn3-m7-tsai1/殿不知=tinn3-m7-tsai1/毋值=m7-tat8/毋免=m7-bian2/毋准=m7-tsun2/毋好=m7-ho2/毋好勢=m7-ho2-se3/毋就=m7-to7/毋情願=m7-tsing5-guan7/毋成=m7-tsiann5/毋成人=m7-tsiann5-lang5/毋成儂=m7-tsiann5-lang5/毋成囝=m7-tsiann5-kiann2/毋成囡仔=m7-tsiann5-gin2-a2/毋成子=m7-tsiann5-kiann2/毋成樣=m7-tsiann5-iunn7/毋成物=m7-tsiann5-mih8/毋成物=m7-tsiann5-mngh8/毋成猴=m7-tsiann5-kau5/毋才=m7-tsiah4/毋拄好=m7-tu2-ho2/毋挃=m7-tih8/毋捌=m7-bat4/毋敢=m7-kann2/毋是=m7-si7/毋是勢=m7-si7-se3/毋是款=m7-si7-khuan2/毋爾=m7-na7/毋甘=m7-kam1/毋甘嫌=m7-kam1-hiam5/毋甘願=m7-kam1-guan7/毋知=m7-tsai1/毋知人=m7-tsai1-lang5/毋知儂=m7-tsai1-lang5/毋知影=m7-tsai1-iann2/毋知死=m7-tsai1-si2/毋管=m7-kuan2/毋著=m7-tioh8/毋通=m7-thang1/毋願=m7-guan7/毋驚=m7-kiann1/無不對=bo5-m7-tioh8/無毋著=bo5-m7-tioh8/猶不過=iau2-m7-koh4/猶毋過=iau2-m7-koh4/盯不知=tenn3-m7-tsai1/盯不知=tinn3-m7-tsai1/盯毋知=tenn3-m7-tsai1/盯毋知=tinn3-m7-tsai1
 mh:
   type: lo
   kip: ''
@@ -1658,10 +1859,13 @@ m̄-koh:
   type: lo
   kip: m7 koh4
   hoabun: 不過、但是
+  hanji: m7-koh4=毋過/毋閣
+  keep: 猶毋過=iau2-m7-koh4
 m̄-nā:
   type: lo
   kip: m7 na7
   hoabun: 不但、不只
+  hanji: m7-na7=毋但/不但
 媽:
   type: han
   kip: ma2
@@ -1670,10 +1874,14 @@ mā:
   type: lo
   kip: ma7
   hoabun: 也
+  hanji: ma7=嘛
+  keep: 嘛是=ma7-si7/嘛欲=ma7-beh4/嘛欲=ma7-bueh4/嘛要=ma7-beh4/嘛要=ma7-bueh4
 mài:
   type: lo
   kip: mai3
   hoabun: 甭、別、不要
+  hanji: mai3=莫/勿
+  keep: 莫講=mai3-kong2
 暝:
   type: han
   kip: me5
@@ -1710,6 +1918,8 @@ neh:
   type: lo
   kip: ng2
   hoabun: 衣袖、袖子
+  hanji: ng2=䘼
+  keep: 手䘼=tshiu2-ng2/撆手䘼=pih4-tshiu2-ng2/短䘼=te2-ng2/襒手䘼=pih4-tshiu2-ng2/長䘼=tng5-ng2
 黃梔仔花:
   type: han
   kip: ng5 ki1 a2 hue1
@@ -1718,6 +1928,8 @@ ngeh:
   type: lo
   kip: ngeh4
   hoabun: 鑷子、鉗子、夾
+  hanji: ngeh4=夾
+  keep: 夾仔=ngeh4-a2/尖喙夾仔=tsiam1-tshui3-ngeh4-a2/尖嘴夾仔=tsiam1-tshui3-ngeh4-a2/火夾=he2-ngeh4/火夾=hue2-ngeh4/虎頭夾仔=hoo2-thau5-ngeh4-a2/鐵釘夾=thih4-ting1-ngeh4
 莢:
   type: han
   kip: ngeh4
@@ -1726,6 +1938,7 @@ nge̍h:
   type: lo
   kip: ngeh8
   hoabun: 夾
+  hanji: ngeh8=挾
 ngh:
   type: lo
   kip: ''
@@ -1734,10 +1947,14 @@ ngiau:
   type: lo
   kip: ngiau1
   hoabun: 搔(癢)、癢(的感覺)
+  hanji: ngiau1=擽
+  keep: 擽呧=ngiau1-ti1
 ni:
   type: lo
   kip: ni1
   hoabun: 拈、取、用手指輕輕地取物
+  hanji: ni1=拈
+  keep: 偷拈=thau1-ni1
 niáu鼠:
   type: han
   kip: niau2 tshi2
@@ -1770,6 +1987,8 @@ nuá:
   type: lo
   kip: nua2
   hoabun: (用力)推揉、搓洗
+  hanji: nua2=撋
+  keep: 盤撋=puann5-nua2/蹣撋=puann5-nua2
 瀾:
   type: han
   kip: nua7
@@ -1786,6 +2005,8 @@ oh:
   type: lo
   kip: oh4
   hoabun: 困難、不容易、慢
+  hanji: oh4=僫
+  keep: 僫做=oh4-tso3/僫做=oh4-tsue3/僫講=oh4-kong2
 烏:
   type: han
   kip: oo1
@@ -1826,10 +2047,14 @@ peh:
   type: lo
   kip: peh4
   hoabun: 剝開、睜開
+  hanji: peh4=擘
+  keep: 擘金=peh4-kim1/擘開=peh4-khui1
 pha:
   type: lo
   kip: pha1
   hoabun: 盞、串
+  hanji: pha1=葩
+  keep: 卵葩=lan7-pha1
 拍:
   type: han
   kip: phah4
@@ -1866,6 +2091,8 @@ phâng:
   type: lo
   kip: phang5
   hoabun: 端
+  hanji: phang5=捀
+  keep: 塗捀=thoo5-phang5/捀場=phang5-tiunn5/捀斗=phang5-tau2/捀水=phang5-tsui2/捀茶=phang5-te5/規碗捀=kui1-uann2-phang5
 phànn:
   type: lo
   kip: phaⁿ3
@@ -1890,6 +2117,7 @@ phín-á:
   type: lo
   kip: phin2 a2
   hoabun: 笛子
+  hanji: phin2-a2=𥰔仔/品仔
 鼻:
   type: han
   kip: phiⁿ7
@@ -1902,10 +2130,12 @@ phong-phài:
   type: lo
   kip: phong1 phai3
   hoabun: 菜餚豐盛
+  hanji: phong1-phai3=豐沛
 phóng:
   type: lo
   kip: phong2
   hoabun: 捧、雙手捧物的單位
+  hanji: phong2=捧
 膨:
   type: han
   kip: phong3
@@ -1926,10 +2156,14 @@ phôo:
   type: lo
   kip: phoo5
   hoabun: 托著、巴結
+  hanji: phoo5=扶
+  keep: 扶後跤=phoo5-au7-kha1/扶挺=phoo5-thann2/扶撑=phoo5-thann2/扶膦脬=phoo5-lan7-pha1/扶𡳞脬=phoo5-lan7-pha1
 phú:
   type: lo
   kip: phu2
   hoabun: 霉、灰色、灰暗不明的
+  hanji: phu2=殕
+  keep: 上殕=tshiunn7-phu2/打殕仔光=phah4-phu2-a2-kng1/拍殕仔光=phah4-phu2-a2-kng1/殕殕=phu2-phu2/殕色=phu2-sik4/臭殕=tshau3-phu2
 批:
   type: han
   kip: phue1
@@ -1942,6 +2176,8 @@ phun:
   type: lo
   kip: phun1
   hoabun: 餿水、淘米水
+  hanji: phun1=潘
+  keep: 潘桶=phun1-thang2/潘水=phun1-tsui2/潘泔=phun1-am2/米潘=bi2-phun1
 pi:
   type: lo
   kip: pi1
@@ -1954,6 +2190,8 @@ piak:
   type: lo
   kip: piak4
   hoabun: 炸、爆、裂開
+  hanji: piak4=煏
+  keep: 煏桌=piak4-toh4/煏油=piak4-iu5/煏空=piak4-khang1
 便所:
   type: han
   kip: pian7 soo2
@@ -1970,6 +2208,8 @@ pih:
   type: lo
   kip: pih4
   hoabun: (將袖子或褲管)挽起
+  hanji: pih4=撆
+  keep: 撆手䘼=pih4-tshiu2-ng2/撆紮=pih4-tsah4/撆褲跤=pih4-khoo3-kha1
 貧惰:
   type: han
   kip: pin5 tuaⁿ7
@@ -1978,6 +2218,8 @@ píng:
   type: lo
   kip: ping2
   hoabun: 反轉、翻覆、翻閱(字典)
+  hanji: ping2=反
+  keep: 倒反=to3-ping2/反來反去=ping2-lai5-ping2-khi3/反旁=ping2-ping5/反桌=ping2-toh4/反爿=ping2-ping5/反白睚=ping2-peh8-kainn5/反肚=ping2-too7/反肚痧=ping2-too7-sua1/反腹=ping2-pak4/反船=ping2-tsun5/反變=ping2-pinn3/反車=ping2-tshia1/反輪轉=ping2-lian3-tng2/反輾轉=ping2-lian3-tng2/捙跋反=tshia1-puah8-ping2/顛倒反=tian1-to3-ping2
 爿:
   type: han
   kip: ping5
@@ -2030,6 +2272,8 @@ pù:
   type: lo
   kip: pu3
   hoabun: 富
+  hanji: pu3=富
+  keep: 大富=tua7-pu3
 pû仔:
   type: han
   kip: ''
@@ -2066,6 +2310,8 @@ pué:
   type: lo
   kip: pue2
   hoabun: 撥、拂
+  hanji: pue2=掰
+  keep: 掰手面=pue2-tshiu2-bin7/掰開=pue2-khui1
 培墓:
   type: han
   kip: pue7 bong7
@@ -2078,10 +2324,14 @@ pùn-sò:
   type: lo
   kip: pun3 so3
   hoabun: 垃圾
+  hanji: pun3-so3=糞埽
+  keep: 糞埽市仔=pun3-so3-tshi7-a2/糞埽市場=pun3-so3-tshi7-tiunn5/糞埽桶=pun3-so3-thang2/糞埽籠=pun3-so3-lang2/糞埽車=pun3-so3-tshia1
 pûn:
   type: lo
   kip: pun5
   hoabun: 吹、吹牛
+  hanji: pun5=歕/噴
+  keep: 噴火=pun5-he2/噴火=pun5-hue2/噴雞胿=pun5-ke1-kui1/噴雞胿=pun5-kue1-kui1/噴風=pun5-hong1/歕嗶仔=pun5-pi1-a2/歕火=pun5-he2/歕火=pun5-hue2/歕觱仔=pun5-pi1-a2/歕雞胿=pun5-ke1-kui1/歕雞胿=pun5-kue1-kui1/歕雞胿仔=pun5-ke1-kui1-a2/歕雞胿仔=pun5-kue1-kui1-a2/歕風=pun5-hong1
 不sám時:
   type: han
   kip: put-sám-sî
@@ -2090,10 +2340,14 @@ sa:
   type: lo
   kip: sa1
   hoabun: (粗魯地)抓取、拿
+  hanji: sa1=捎
+  keep: 捎無摠=sa1-bo5-tsang2/捎錢=sa1-tsinn5
 sa̍h:
   type: lo
   kip: sah8
   hoabun: 白煮
+  hanji: sah8=煠
+  keep: 白煠=peh8-sah8
 師傅:
   type: han
   kip: sai-hū
@@ -2102,6 +2356,8 @@ sak:
   type: lo
   kip: sak4
   hoabun: 棄、推
+  hanji: sak4=捒
+  keep: 挕捒=hinn3-sak4/捒做堆=sak4-tso3-tui1/捒做堆=sak4-tsue3-tui1/捒走=sak4-tsau2/推捒=the1-sak4/放捒=pang3-sak4
 tshui-sak:
   type: lo
   kip: ''
@@ -2134,6 +2390,8 @@ sap:
   type: lo
   kip: sap4
   hoabun: 小(雨)
+  hanji: sap4=霎
+  keep: 雨霎仔=hoo7-sap4-a2/霎霎仔雨=sap4-sap4-a2-hoo7
 sau聲:
   type: han
   kip: sau1 siaⁿ1
@@ -2150,6 +2408,8 @@ se̍h:
   type: lo
   kip: seh8
   hoabun: 繞行、轉動
+  hanji: seh8=踅
+  keep: 踅玲瑯=seh8-lin1-long1/踅神=seh8-sin5/踅螺梯=seh8-le5-thui1/踅街=seh8-ke1/踅街=seh8-kue1/踅踅唸=seh8-seh8-liam7/踅輾轉=seh8-lian3-tng2/踅頭=seh8-thau5/轉彎踅角=tng2-uan1-seh8-kak4/轉踅=tng2-seh8
 生:
   type: han
   kip: seⁿ1
@@ -2166,6 +2426,8 @@ sì-kè:
   type: lo
   kip: si3 ke3
   hoabun: 到處、處處
+  hanji: si3-ke3=四界
+  keep: 一四界=tsit8-si3-ke3/四界趖=si3-ke3-so5/大四界=tua7-si3-ke3/滿四界=mua2-si3-ke3
 序大:
   type: han
   kip: si7 tua7
@@ -2182,10 +2444,13 @@ sián:
   type: lo
   kip: sian2
   hoabun: 一分錢
+  hanji: sian2=仙/銑
 siān:
   type: lo
   kip: sian7
   hoabun: 疲倦、厭倦
+  hanji: sian7=𤺪/倦
+  keep: 厭𤺪=ia3-sian7/饜𤺪=ia3-sian7/𤺪雨=sian7-hoo7
 蟮蟲仔:
   type: han
   kip: sian7 thang5 a2
@@ -2214,6 +2479,8 @@ siàu:
   type: lo
   kip: siau3
   hoabun: 數目、帳目
+  hanji: siau3=數/賬
+  keep: 倒數=to2-siau3/倒賬=to2-siau3/價數=ke3-siau3/價賬=ke3-siau3/免數想=bian2-siau3-siunn7/免賬想=bian2-siau3-siunn7/冇數=phann3-siau3/坐數=tshe7-siau3/坐賬=tshe7-siau3/報數=po3-siau3/報賬=po3-siau3/對數=tui3-siau3/對賬=tui3-siau3/扞數=huann7-siau3/扞賬=huann7-siau3/抵數=tu2-siau3/抵賬=tu2-siau3/拄數=tu2-siau3/拄賬=tu2-siau3/捍數=huann7-siau3/捍賬=huann7-siau3/收數=siu1-siau3/收賬=siu1-siau3/放數=pang3-siau3/放賬=pang3-siau3/數單=siau3-tuann1/數念=siau3-liam7/數想=siau3-siunn7/數房=siau3-pang5/數櫃=siau3-kui7/數目=siau3-bak8/數簿=siau3-phoo7/數額=siau3-giah8/查數=tsha5-siau3/欠數=khiam3-siau3/欠賬=khiam3-siau3/清數=tshing1-siau3/清賬=tshing1-siau3/狗肉數=kau2-bah4-siau3/盤數=puann5-siau3/盤賬=puann5-siau3/算數=sng3-siau3/算賬=sng3-siau3/管數=kuan2-siau3/管賬=kuan2-siau3/納數=lap8-siau3/結數=kiat4-siau3/結賬=kiat4-siau3/總數=tsong2-siau3/腳數=kioh4-siau3/腳賬=kha1-siau3/舊數=ku7-siau3/討數=tho2-siau3/討賬=tho2-siau3/記數=ki3-siau3/賒數=sia1-siau3/賒賬=sia1-siau3/賬單=siau3-tuann1/賬念=siau3-liam7/賬想=siau3-siunn7/賬房=siau3-pang5/賬櫃=siau3-kui7/賬目=siau3-bak8/賬簿=siau3-phoo7/跤數=kha1-siau3/過數=ke3-siau3/過數=kue3-siau3/過賬=ke3-siau3/過賬=kue3-siau3/還數=hing5-siau3/還賬=hing5-siau3/限數=an7-siau3/限賬=an7-siau3/骹數=kha1-siau3
 siàu念:
   type: han
   kip: siau3 liam7
@@ -2230,6 +2497,7 @@ sih-nah:
   type: lo
   kip: sih4 nah4
   hoabun: 閃電
+  hanji: sih4-nah4=爍爁
 熟sāi:
   type: han
   kip: sik8 sai7
@@ -2254,6 +2522,8 @@ sîn:
   type: lo
   kip: sin5
   hoabun: 接、接續
+  hanji: sin5=承
+  keep: 承水=sin5-tsui2
 sio借問:
   type: han
   kip: sio1 tsioh4 mng7
@@ -2274,6 +2544,8 @@ sio̍h:
   type: lo
   kip: sioh8
   hoabun: (手、腳)汗
+  hanji: sioh8=液
+  keep: 手液=tshiu2-sioh8/臭腳液=tshau3-kha1-sioh8/臭跤液=tshau3-kha1-sioh8/臭骹液=tshau3-kha1-sioh8/跤液=kha1-sioh8/骹液=kha1-sioh8
 上:
   type: han
   kip: siong7
@@ -2294,6 +2566,8 @@ siū:
   type: lo
   kip: siu7
   hoabun: 巢穴
+  hanji: siu7=岫
+  keep: 孵岫=pu7-siu7/後岫=au7-siu7/徙岫=sua2-siu7/狗岫=kau2-siu7/筊岫=kiau2-siu7/蜂岫=phang1-siu7/鳥仔岫=tsiau2-a2-siu7
 受氣:
   type: han
   kip: siu7 khi3
@@ -2306,6 +2580,8 @@ sńg:
   type: lo
   kip: sng2
   hoabun: 玩、遊戲
+  hanji: sng2=耍/爽
+  keep: 打爽=phah4-sng2/滾爽笑=kun2-sng2-tshio3/滾耍笑=kun2-sng2-tshio3
 sńg-tn̄g:
   type: lo
   kip: ''
@@ -2330,6 +2606,8 @@ sông:
   type: lo
   kip: song5
   hoabun: 俗氣、不文雅
+  hanji: song5=倯/傖
+  keep: 吃倯=tsiah8-song5/噍倯=tsiah8-song5/噍傖=tsiah8-song5/草地倯=tshau2-te7-song5/草地倯=tshau2-tue7-song5/食倯=tsiah8-song5
 所費:
   type: han
   kip: soo2 hui3
@@ -2354,10 +2632,14 @@ suà:
   type: lo
   kip: sua3
   hoabun: 連續、接連不斷
+  hanji: sua3=紲/續
+  keep: 相連紲=sio1-lian5-sua3/相連續=sio1-lian5-sua3/紲喙=sua3-tshui3/紲喙尾=sua3-tshui3-be2/紲喙尾=sua3-tshui3-bue2/紲手=sua3-tshiu2/紲拍=sua3-phah4/紲落來=sua3-loh8-lai5/紲落去=sua3-loh8-khi3/續喙=sua3-tshui3/續手=sua3-tshiu2/續扑=sua3-phah4/續拍=sua3-phah4/續落來=sua3-loh8-lai5/續落去=sua3-loh8-khi3/連紲=lian5-sua3/連續=lian5-sua3/順紲=sun7-sua3/順續=sun7-sua3
 suah:
   type: lo
   kip: suah4
   hoabun: 竟然
+  hanji: suah4=煞
+  keep: 凶煞=hiong1-suah4/收煞=siu1-suah4/準拄煞=tsun2-tu2-suah4/煞了代=suah4-liau2-tai7/煞去=suah4-khi3/煞尾=suah4-be2/煞尾=suah4-bue2/煞尾仔囝=suah4-be2-a2-kiann2/煞尾仔囝=suah4-bue2-a2-kiann2/煞戲=suah4-hi3/煞煞去=suah4-suah4-khi3/煞神=suah4-sin5/煞著=suah4-tioh8/煞鼓=suah4-koo2/鎮煞=tin3-suah4
 煞:
   type: han
   kip: suah
@@ -2370,6 +2652,8 @@ suān:
   type: lo
   kip: suan7
   hoabun: 撒尿、灑水
+  hanji: suan7=漩
+  keep: 漩尿=suan7-jio7/漩尿=suan7-lio7/漩桶=suan7-thang2
 璇石:
   type: han
   kip: suan7 tsioh8
@@ -2386,10 +2670,14 @@ suh:
   type: lo
   kip: suh4
   hoabun: 吸
+  hanji: suh4=欶/嗍
+  keep: 嗍奶=suh4-ling1/嗍奶=suh4-ni1/嗍水=suh4-tsui2/嗍管=suh4-kong2/欶奶=suh4-ling1/欶奶=suh4-ni1/欶水=suh4-tsui2/欶管=suh4-kong2
 suí:
   type: lo
   kip: sui2
   hoabun: 美麗、漂亮
+  hanji: sui2=媠/美
+  keep: 媠喟=sui2-khui3/媠噹噹=sui2-tang1-tang1/媠氣=sui2-khui3/媠璫璫=sui2-tang1-tang1/媠色=sui2-sik4/媠面=sui2-bin7/愛媠=ai3-sui2/愛美=ai3-sui2/美喟=sui2-khui3/美噹噹=sui2-tang1-tang1/美氣=sui2-khui3/美璫璫=sui2-tang1-tang1/美色=sui2-sik4/美面=sui2-bin7
 隨:
   type: han
   kip: sui5
@@ -2410,10 +2698,14 @@ ta:
   type: lo
   kip: ta1
   hoabun: 乾
+  hanji: ta1=焦/乾/凋/礁
+  keep: 乾家=ta1-ke1/乾料=ta1-liau7/乾洗=ta1-se2/乾洗=ta1-sue2/乾溪=ta1-khe1/乾燥=ta1-so3/乾鬆=ta1-sang1/凋洗=ta1-se2/凋洗=ta1-sue2/喙焦=tshui3-ta1/大礁溪=tua7-ta1-khe1/小礁溪=sio2-ta1-khe1/止喙乾=tsi2-tshui3-ta1/止喙焦=tsi2-tshui3-ta1/止嘴乾=tsi2-tshui3-ta1/止嘴焦=tsi2-tshui3-ta1/烏乾㾪=oo1-ta1-san2/烏乾瘦=oo1-ta1-san2/烏焦㾪=oo1-ta1-san2/烏焦瘦=oo1-ta1-san2/焦料=ta1-liau7/焦洗=ta1-se2/焦洗=ta1-sue2/焦涸涸=ta1-khok4-khok4/焦燥=ta1-so3/焦鬆=ta1-sang1/礁溪=ta1-khe1/礁溪鄉=ta1-khe1-hiong1/礁鬆=ta1-sang1/臭乾=tshau3-ta1/臭火凋=tshau3-he2-ta1/臭火凋=tshau3-hue2-ta1/臭火焦=tshau3-he2-ta1/臭火焦=tshau3-hue2-ta1/臭火礁=tshau3-he2-ta1/臭火礁=tshau3-hue2-ta1/臭焦=tshau3-ta1
 ta-ke:
   type: lo
   kip: ta1 ke1
   hoabun: 婆婆
+  hanji: ta1-ke1=大家
+  keep: 大家倌=ta1-ke1-kuann1/大家官=ta1-ke1-kuann1
 ta-kuann:
   type: lo
   kip: ta1 kuaⁿ1
@@ -2454,6 +2746,8 @@ tâm:
   type: lo
   kip: tam5
   hoabun: 濕
+  hanji: tam5=澹
+  keep: 沃澹=ak4-tam5/澹水地=tam5-tsui2-te7/澹水地=tam5-tsui2-tue7/澹漉漉=tam5-lok4-lok4/澹糊糊=tam5-koo5-koo5
 淡薄(仔):
   type: han
   kip: tam7 poh8 (a2)
@@ -2462,10 +2756,14 @@ tàn:
   type: lo
   kip: tan3
   hoabun: 扔、擲
+  hanji: tan3=擲
+  keep: 擲㧒捔=tan3-hiat4-kak8
 tân:
   type: lo
   kip: tan5
   hoabun: 鳴響
+  hanji: tan5=霆
+  keep: 霆水螺=tan5-tsui2-le5/霆雷公=tan5-lui5-kong1
 冬:
   type: han
   kip: tang1
@@ -2526,6 +2824,8 @@ té:
   type: lo
   kip: te2
   hoabun: 裝、盛
+  hanji: te2=貯
+  keep: 貯飯=te2-png7
 硩:
   type: han
   kip: teh4
@@ -2546,6 +2846,8 @@ thái-ko:
   type: lo
   kip: thai2 ko1
   hoabun: 癩瘡、骯髒
+  hanji: thai2-ko1=癩哥
+  keep: 癩哥爛癆=thai2-ko1-nua7-lo5/癩哥鬼=thai2-ko1-kui2
 刣:
   type: han
   kip: thai5
@@ -2562,18 +2864,25 @@ thang:
   type: lo
   kip: thang1
   hoabun: 通過、可以
+  hanji: thang1=通
+  keep: 哪通=na2-thang1/敢通=kam2-thang1/會得通=e7-tit4-thang1/毋通=m7-thang1/袂得通=be7-tit4-thang1/袂得通=bue7-tit4-thang1/通光=thang1-kng1/通好=thang1-ho2/通風=thang1-hong1
 thàng:
   type: lo
   kip: thang3
   hoabun: 憐惜
+  keep: 痛疼=thiann3-thang3
 that:
   type: lo
   kip: that4
   hoabun: 塞
+  hanji: that4=窒
+  keep: 屁窒仔=phui3-that4-a2/窒仔=that4-a2/窒倒街=that4-to2-ke1/窒倒街=that4-to2-kue1/窒喙孔=that4-tshui3-khang1/窒喙空=that4-tshui3-khang1/窒嘴孔=that4-tshui3-khang1/窒嘴空=that4-tshui3-khang1/窒車=that4-tshia1/草窒仔=tsho2-that4-a2/酒矸窒仔=tsiu2-kan1-that4-a2
 tháu:
   type: lo
   kip: thau2
   hoabun: 解開、抒發
+  hanji: thau2=敨
+  keep: 敨中喟=thau2-tiong1-khui3/敨中氣=thau2-tiong1-khui3/敨喟=thau2-khui3/敨放=thau2-pang3/敨氣=thau2-khui3/敨開=thau2-khui1/消敨=siau1-thau2
 透早:
   type: han
   kip: thau3 tsa2
@@ -2606,6 +2915,8 @@ thí:
   type: lo
   kip: thi2
   hoabun: 張開、展開
+  hanji: thi2=褫/展
+  keep: 褫開=thi2-khui1
 忝:
   type: han
   kip: thiam2
@@ -2630,6 +2941,8 @@ thīn:
   type: lo
   kip: thin7
   hoabun: 支持、使平均、婚配
+  hanji: thin7=伨/媵
+  keep: 伨頭=thin7-thau5/媵頭=thin7-thau5/相伨=sio1-thin7/相媵=sio1-thin7
 thìng候:
   type: han
   kip: thìng-hāu
@@ -2650,6 +2963,8 @@ thóng:
   type: lo
   kip: thong2
   hoabun: 冒出、出頭、啄
+  hanji: thong2=捅
+  keep: 捅頭=thong2-thau5
 土:
   type: han
   kip: thoo2
@@ -2666,6 +2981,8 @@ thuah:
   type: lo
   kip: thuah4
   hoabun: 來回拖拉、來回搓洗
+  hanji: thuah4=挩
+  keep: 債挩=tse3-thuah4/挩板=thuah4-pang1/挩枋=thuah4-pang1/挩窗=thuah4-thang1/挩鍊仔=thuah4-lian7-a2/挩門=thuah4-mng5
 屜:
   type: han
   kip: thuah4
@@ -2674,10 +2991,13 @@ thuh:
   type: lo
   kip: thuh4
   hoabun: 鏟(除)、揭露
+  keep: 托仔=thuh4-a2/黜仔=thuh4-a2/黜塗機=thuh4-thoo5-ki1/黜破=thuh4-phua3/黜臭=thuh4-tshau3
 thūn:
   type: lo
   kip: thun7
   hoabun: 填平、投入
+  hanji: thun7=坉
+  keep: 坉土=thun7-thoo5/坉塗=thun7-thoo5/坉平=thun7-penn5/坉平=thun7-pinn5/坉錢=thun7-tsinn5
 智識:
   type: han
   kip: ti3 sik4
@@ -2690,6 +3010,8 @@ tī:
   type: lo
   kip: ti7
   hoabun: 在(某地、某時)
+  hanji: ti7=佇
+  keep: 佇咧=ti7-leh4
 tī-leh:
   type: lo
   kip: ''
@@ -2726,6 +3048,8 @@ tiâu:
   type: lo
   kip: tiau5
   hoabun: 欄圈、牢、附著、錄取
+  hanji: tiau5=牢
+  keep: 拑牢牢=khinn5-tiau5-tiau5/牛牢=gu5-tiau5/牢腹=tiau5-pak4/牢鼎=tiau5-tiann2/花袂牢枝=hue1-be7-tiau5-ki1/花袂牢枝=hue1-bue7-tiau5-ki1/花𣍐牢枝=hue1-be7-tiau5-ki1/花𣍐牢枝=hue1-bue7-tiau5-ki1/豬牢=ti1-tiau5/豬牢=tu1-tiau5/雞牢=ke1-tiau5/雞牢=kue1-tiau5
 竹棑:
   type: han
   kip: tik-pâi
@@ -2734,6 +3058,7 @@ tìm:
   type: lo
   kip: tim3
   hoabun: 投、擲
+  hanji: tim3=抌
 鎮位:
   type: han
   kip: tin3 ui7
@@ -2762,10 +3087,14 @@ tiô:
   type: lo
   kip: tio5
   hoabun: 彈跳、跳動
+  hanji: tio5=趒
+  keep: 嚓嚓趒=tshiak8-tshiak8-tio5/掣一趒=tshuah4-tsit8-tio5/趒跤頓蹄=tio5-kha1-tng3-te5/雀雀趒=tshiak8-tshiak8-tio5/𪁎趒=tshio1-tio5
 tio̍h:
   type: lo
   kip: tioh8
   hoabun: 對、得到、輪到
+  hanji: tioh8=著
+  keep: 不著=m7-tioh8/哪著=na2-tioh8/哽著=kenn2-tioh8/嗾著=tsak8-tioh8/坐不著=tshe7-m7-tioh8/坐毋著=tshe7-m7-tioh8/定著=tiann7-tioh8/寒著=kuann5-tioh8/感著=kam2-tioh8/扱著=khioh4-tioh8/抵著=tu2-tioh8/抾著=khioh4-tioh8/拄著=tu2-tioh8/搪著=tng7-tioh8/撞著=tong7-tioh8/曷著=ah8-tioh8/會毋著=he7-m7-tioh8/會毋著=hue7-m7-tioh8/正著時=tsiann3-tioh8-si5/毋著=m7-tioh8/無定著=bo5-tiann7-tioh8/無毋著=bo5-m7-tioh8/無礙著=bo5-gai7-tioh8/煞著=suah4-tioh8/熱著=juah8-tioh8/熱著=luah8-tioh8/燒著=sio1-tioh8/犯著=huan7-tioh8/硞著=khok8-tioh8/磕未著=khap8-be7-tioh8/磕未著=khap8-bue7-tioh8/磕著=khap8-tioh8/磕袂著=khap8-be7-tioh8/磕袂著=khap8-bue7-tioh8/礙著=gai7-tioh8/聽著=thiann1-tioh8/著傷=tioh8-siong1/著咳嗾=tioh8-ka1-tsak8/著寒熱仔=tioh8-kuann5-jiat8-a2/著寒熱仔=tioh8-kuann5-liat8-a2/著急=tioh8-kip4/著愛=tioh8-ai3/著時=tioh8-si5/著水蛆=tioh8-tsui2-tshi1/著水蛆=tioh8-tsui2-tshu1/著災=tioh8-tse1/著猴=tioh8-kau5/著獎=tioh8-tsiang2/著獎=tioh8-tsiong2/著生驚=tioh8-tshenn1-kiann1/著生驚=tioh8-tshinn1-kiann1/著病=tioh8-penn7/著病=tioh8-pinn7/著痧=tioh8-sua1/著等=tioh8-ting2/著虫=tioh8-thang5/著蟲=tioh8-thang5/著觸=tioh8-tak4/著賊偷=tioh8-tshat8-thau1/著銃=tioh8-tshing3/著青驚=tioh8-tshenn1-kiann1/著青驚=tioh8-tshinn1-kiann1/著頭=tioh8-thau5/著驚=tioh8-kiann1/遇著=gu7-tioh8/那著=na2-tioh8/閃著=siam2-tioh8/靠著=kho3-tioh8/𨂿著=uainn2-tioh8
 tio̍h-ài:
   type: lo
   kip: ''
@@ -2790,6 +3119,8 @@ tńg:
   type: lo
   kip: tng2
   hoabun: 轉變、返、旋轉、周轉
+  hanji: tng2=轉/返
+  keep: 倒轉=to3-tng2/倒轉去=to3-tng2-khi3/倒返=to3-tng2/倒返去=to3-tng2-khi3/反倒轉=huan2-to3-tng2/反輪轉=ping2-lian3-tng2/反輾轉=ping2-lian3-tng2/四箍輾轉=si3-khoo1-lian3-tng2/扳輦轉=ping2-lian3-tng2/水返腳=tsui2-tng2-kha1/踅輾轉=seh8-lian3-tng2/輪轉=lian3-tng2/輾轉=lian3-tng2/轉來=tng2-lai5/轉去=tng2-khi3/轉喙=tng2-tshui3/轉嘴=tng2-tshui3/轉外家=tng2-gua7-ke1/轉大人=tng2-tua7-lang5/轉彎=tng2-uan1/轉彎踅角=tng2-uan1-seh8-kak4/轉後頭=tng2-au7-thau5/轉斡=tng2-uat4/轉聲=tng2-siann1/轉臍=tng2-tsai5/轉踅=tng2-seh8/轉輪=tng2-lun5/轉速=tng2-sok4/轉錢空=tng2-tsinn5-khang1/轉骨=tng2-kut4/返外家=tng2-gua7-ke1/返後頭=tng2-au7-thau5/隔轉工=keh4-tng2-kang1/隔轉年=keh4-tng2-ni5/隔轉日=keh4-tng2-jit8/隔轉日=keh4-tng2-lit8/頭轉客=thau5-tng2-kheh4/頭返客=thau5-tng2-kheh4
 頓:
   type: han
   kip: tng3
@@ -2802,10 +3133,13 @@ tn̄g:
   type: lo
   kip: tng7
   hoabun: 剛好遇到
+  hanji: tng7=搪
+  keep: 抵搪=tu2-tng7/拄搪=tu2-tng7/搪著=tng7-tioh8
 to:
   type: lo
   kip: to1
   hoabun: 都
+  hanji: to1=都
 佗位:
   type: han
   kip: to2 ui7
@@ -2826,6 +3160,8 @@ to̍h:
   type: lo
   kip: toh8
   hoabun: 著、點燃、點著、點亮
+  hanji: toh8=著
+  keep: 心狂火著=sim1-kong5-he2-toh8/心狂火著=sim1-kong5-hue2-toh8/著火=toh8-he2/著火=toh8-hue2
 剁:
   type: han
   kip: tok4
@@ -2838,6 +3174,7 @@ tok-ku:
   type: lo
   kip: tok4 ku1
   hoabun: 打瞌睡
+  hanji: tok4-ku1=啄龜
 當然:
   type: han
   kip: tong-jiân
@@ -2878,6 +3215,8 @@ tsa̍h:
   type: lo
   kip: tsah8
   hoabun: 阻擋、閘
+  hanji: tsah8=閘/截
+  keep: 截光=tsah8-kng1/截屏=tsah8-pin5/截日=tsah8-jit8/截日=tsah8-lit8/截路=tsah8-loo7/截車=tsah8-tshia1/截風=tsah8-hong1/水截=tsui2-tsah8/水閘=tsui2-tsah8/遮截=jia1-tsah8/遮截=lia1-tsah8/遮閘=jia1-tsah8/遮閘=lia1-tsah8/閘光=tsah8-kng1/閘屏=tsah8-pin5/閘日=tsah8-jit8/閘日=tsah8-lit8/閘路=tsah8-loo7/閘車=tsah8-tshia1/閘雨棚=tsah8-hoo7-penn5/閘雨棚=tsah8-hoo7-pinn5/閘風=tsah8-hong1
 知:
   type: han
   kip: tsai1
@@ -2894,6 +3233,8 @@ tsàm:
   type: lo
   kip: tsam3
   hoabun: 踹、跺、用力踏
+  hanji: tsam3=蹔
+  keep: 蹔腳步=tsam3-kha1-poo7/蹔跤步=tsam3-kha1-poo7/蹔骹步=tsam3-kha1-poo7
 站:
   type: han
   kip: tsam7
@@ -2922,6 +3263,8 @@ tsa̍t:
   type: lo
   kip: tsat8
   hoabun: 密實、滿、堵塞
+  hanji: tsat8=實
+  keep: 密實=bat8-tsat8/實䈄=tsat8-ham1/實櫼=tsat8-tsinn1/實腹=tsat8-pak4/實頭=tsat8-thau5/實鼻=tsat8-phinn7
 蹧躂:
   type: han
   kip: tsau-that
@@ -2946,6 +3289,7 @@ tse:
   type: lo
   kip: tse1
   hoabun: 這
+  hanji: tse1=這
 濟:
   type: han
   kip: tse7
@@ -3018,10 +3362,14 @@ tshiah:
   type: lo
   kip: tshiah4
   hoabun: 編織、繡、刺、縫製
+  hanji: tshiah4=刺
+  keep: 刺字=tshiah4-ji7/刺字=tshiah4-li7/刺查某=tshiah4-tsa1-boo2/刺疫=tshiah4-iah8/刺綉=tshiah4-siu3/刺繡=tshiah4-siu3/刺耙耙=tshiah4-pe5-pe5/刺膨紗=tshiah4-phong3-se1/刺花=tshiah4-hue1/刺酸=tshiah4-sng1/挑花刺繡=thio1-hue1-tshiah4-siu3/溢刺酸=ik4-tshiah4-sng1
 tshiám:
   type: lo
   kip: tshiam2
   hoabun: 叉、串
+  hanji: tshiam2=攕
+  keep: 攕仔=tshiam2-a2/李仔攕=li2-a2-tshiam2/米攕=bi2-tshiam2
 tshiàng聲:
   type: han
   kip: tshiang3 siaⁿ1
@@ -3034,6 +3382,8 @@ tshiau:
   type: lo
   kip: tshiau1
   hoabun: 翻動搜尋、攪拌
+  hanji: tshiau1=搜
+  keep: 搜身軀=tshiau1-sin1-khu1
 tshiàu談:
   type: han
   kip: tshiàu-tâm
@@ -3042,10 +3392,14 @@ tshiâu:
   type: lo
   kip: tshiau5
   hoabun: 調整、協商、推拿、挪移
+  hanji: tshiau5=撨
+  keep: 推撨=tshui1-tshiau5/撨徙=tshiau5-sua2/撨摵=tshiau5-tshik8/撨時鐘=tshiau5-si5-tsing1
 tshi̍h:
   type: lo
   kip: tshih8
   hoabun: 按、壓
+  hanji: tshih8=揤
+  keep: 揤電鈴=tshih8-tian7-ling5/歪膏揤斜=uai1-ko1-tshih8-tshuah8
 粟:
   type: han
   kip: tshik4
@@ -3106,6 +3460,8 @@ tshit-thô:
   type: lo
   kip: tshit4 tho5
   hoabun: 玩耍、遊玩、遊蕩
+  hanji: tshit4-tho5=𨑨迌
+  keep: 𨑨迌人=tshit4-tho5-lang5/𨑨迌儂=tshit4-tho5-lang5/𨑨迌印仔=tshit4-tho5-in3-a2/𨑨迌囡仔=tshit4-tho5-gin2-a2/𨑨迌查某=tshit4-tho5-tsa1-boo2/𨑨迌物=tshit4-tho5-mih8/𨑨迌物=tshit4-tho5-mngh8/𨑨迌物仔=tshit4-tho5-mih4-a2
 手電(仔):
   type: han
   kip: tshiu2 tian7( a2)
@@ -3114,6 +3470,8 @@ tshńg:
   type: lo
   kip: tshng2
   hoabun: (用舌頭)剔出、(用鳥喙)梳理
+  hanji: tshng2=吮
+  keep: 𠢕吮食=gau5-tshng2-tsiah8
 簇:
   type: han
   kip: tshok
@@ -3138,10 +3496,14 @@ tshū:
   type: lo
   kip: tshu7
   hoabun: 滑、溜
+  hanji: tshu7=跙
+  keep: 跙一倒=tshu7-tsit8-to2/跙倒=tshu7-to2/跙流籠=tshu7-liu5-long5
 tshuā:
   type: lo
   kip: tshua7
   hoabun: 帶領、引導、照顧
+  hanji: tshua7=𤆬
+  keep: 引𤆬=in2-tshua7/歹𤆬頭=phainn2-tshua7-thau5/相𤆬=sio1-tshua7/相𤆬走=sio1-tshua7-tsau2/育𤆬=io1-tshua7/𤆬新娘=tshua7-sin1-niu5/𤆬路=tshua7-loo7/𤆬路雞=tshua7-loo7-ke1/𤆬路雞=tshua7-loo7-kue1/𤆬領=tshua7-nia2/𤆬頭=tshua7-thau5
 娶:
   type: han
   kip: tshua7
@@ -3150,10 +3512,12 @@ tshuah:
   type: lo
   kip: tshuah4
   hoabun: 快速拔除、發抖
+  keep: 咇咇掣=phih8-phih8-tshuah4/慄慄掣=lak8-lak8-tshuah4/掣一趒=tshuah4-tsit8-tio5/掣流=tshuah4-lau5/搦搦掣=lak8-lak8-tshuah4/氣掣掣=khi3-tshuah4-tshuah4
 tshuân:
   type: lo
   kip: tshuan5
   hoabun: 準備
+  hanji: tshuan5=攢/僎
 tshuann:
   type: lo
   kip: tshuaⁿ1
@@ -3194,6 +3558,7 @@ tsia:
   type: lo
   kip: tsia1
   hoabun: 這、這裡
+  hanji: tsia1=遮/這
 tsia ê:
   type: lo
   kip: ''
@@ -3206,10 +3571,12 @@ tsia-ê:
   type: lo
   kip: tsia1 e5
   hoabun: 這些(形容詞)
+  hanji: tsia1-e5=遮的
 tsiah:
   type: lo
   kip: tsiah4
   hoabun: 這麼
+  keep: 即尼仔=tsiah4-ni7-a2/即爾=tsiah4-ni7/拄即=tu2-tsiah4/遮呢=tsiah4-ni7/遮尼仔=tsiah4-ni7-a2/遮爾仔=tsiah4-ni7-a2
 tsiah-koh:
   type: lo
   kip: ''
@@ -3218,6 +3585,8 @@ tsiah-nī:
   type: lo
   kip: tsiah4 ni7
   hoabun: 多麼、這麼
+  hanji: tsiah4-ni7=遮爾
+  keep: 遮爾仔=tsiah4-ni7-a2
 食:
   type: han
   kip: tsiah8
@@ -3294,6 +3663,8 @@ tsîng:
   type: lo
   kip: tsing5
   hoabun: 自…
+  hanji: tsing5=從
+  keep: 從到今=tsing5-kau3-tann1
 tsinn:
   type: lo
   kip: tsiⁿ1
@@ -3322,6 +3693,8 @@ tsit:
   type: lo
   kip: tsit4
   hoabun: 這
+  hanji: tsit4=這/即
+  keep: 即搭=tsit4-tah4/即暫=tsit4-tsam7/即過=tsit4-ke3/即過=tsit4-kue3/即陣=tsit4-tsun7/即馬=tsit4-ma2/即點仔=tsit4-tiam2-a2/這世人=tsit4-si3-lang5/這世儂=tsit4-si3-lang5/這嘛=tsit4-ma2/這搭=tsit4-tah4/這時=tsit4-si5/這碼=tsit4-ma2/這種=tsit4-tsiong2/這站=tsit4-tsam7/這聲=tsit4-siann1/這過=tsit4-ke3/這過=tsit4-kue3/這陣=tsit4-tsun7/這點仔=tsit4-tiam2-a2
 一下:
   type: han
   kip: tsi̍t-ē
@@ -3330,6 +3703,7 @@ tsit-má:
   type: lo
   kip: tsit4 ma2
   hoabun: 現在
+  hanji: tsit4-ma2=這馬
 一寡(仔):
   type: han
   kip: tsit8 kua2 (a2)
@@ -3370,10 +3744,14 @@ tsū:
   type: lo
   kip: tsu7
   hoabun: 墊子、墊
+  hanji: tsu7=苴
+  keep: 尿苴仔=jio7-tsu7-a2/尿苴仔=lio7-tsu7-a2/尿苴仔𩛩=jio7-tsu7-a2-kauh4/尿苴仔𩛩=lio7-tsu7-a2-kauh4/椅苴=i2-tsu7/鞋苴=e5-tsu7/鞋苴=ue5-tsu7
 tsuā:
   type: lo
   kip: tsua7
   hoabun: 趟、(路)程、行、列
+  hanji: tsua7=逝
+  keep: 單逝=tuann1-tsua7/敆逝=kap4-tsua7/落空逝=lau3-khang1-tsua7/跳逝=thiau3-tsua7
 tsuann:
   type: lo
   kip: tsuaⁿ1
@@ -3390,6 +3768,8 @@ tsūn:
   type: lo
   kip: tsun7
   hoabun: 陣、時候
+  hanji: tsun7=陣
+  keep: 即陣=tsit4-tsun7/向陣仔=hiang3-tsun7-a2/彼當陣=hit4-tang1-tsun7/彼陣=hit4-tsun7/時陣=si5-tsun7/有時有陣=u7-si5-u7-tsun7/有時陣=u7-si5-tsun7/臨時臨陣=lim5-si5-lim5-tsun7/迄陣=hit4-tsun7/這陣=tsit4-tsun7/陣疼=tsun7-thiann3/陣痛=tsun7-thiann3/陣雨=tsun7-hoo7
 拄:
   type: han
   kip: tu2
@@ -3406,6 +3786,8 @@ tū:
   type: lo
   kip: tu7
   hoabun: 卡住、淹沒
+  hanji: tu7=駐
+  keep: 駐死=tu7-si2/駐水=tu7-tsui2
 蹛:
   type: han
   kip: tua3
@@ -3418,14 +3800,19 @@ tuè:
   type: lo
   kip: tue3
   hoabun: 跟、隨
+  hanji: tue3=綴
+  keep: 攑香綴拜=giah8-hiunn1-tue3-pai3/綴人走=tue3-lang5-tsau2/綴儂走=tue3-lang5-tsau2/綴前綴後=tue3-tsing5-tue3-au7/綴會仔=tue3-hue7-a2/綴路=tue3-loo7/綴轎後的=tue3-kio7-au7-e5/纏綴=tinn5-tue3/跟綴=kin1-tue3/陪綴=pue5-tue3
 tuh-ku:
   type: lo
   kip: tuh4 ku1
   hoabun: 打瞌睡
+  hanji: tuh4-ku1=盹龜/拄龜
 tu̍h:
   type: lo
   kip: tuh8
   hoabun: 戳、刺
+  hanji: tuh8=揬
+  keep: 指指揬揬=ki2-ki2-tuh8-tuh8
 tuì:
   type: lo
   kip: ''
@@ -3458,6 +3845,8 @@ uat:
   type: lo
   kip: uat4
   hoabun: 轉彎
+  hanji: uat4=斡
+  keep: 彎來斡去=uan1-lai5-uat4-khi3/彎彎斡斡=uan1-uan1-uat4-uat4/斡角=uat4-kak4/轉斡=tng2-uat4
 越:
   type: han
   kip: uat8
@@ -3474,6 +3863,7 @@ ui:
   type: lo
   kip: ui1
   hoabun: 用尖物旋轉鑽孔
+  hanji: ui1=揻
 uì:
   type: lo
   kip: ''
