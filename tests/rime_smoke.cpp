@@ -1088,6 +1088,14 @@ int main(int argc, char* argv[]) {
   print_state(api, session, "tone1_chhia1");
   api->clear_composition(session);
 
+  // ts→ch whole-syllable POJ must not lose to a two-syllable split
+  // (chiong → chio ng 石卵, choa → cho a 棗仔) when typed alone.
+  for (const char* keys : {"tsiong", "chiong", "tsua", "choa"}) {
+    api->simulate_key_sequence(session, keys);
+    print_state(api, session, (std::string("digitless_") + keys).c_str());
+    api->clear_composition(session);
+  }
+
   // Checked tones (4/8 with -t/-p/-k/-h codas) and further POJ families:
   // digitless input must behave the same in TL and POJ spellings.
   // 節 tsat4/chat4, 石 tsioh8/chioh8, 豬 tsu1/chu1, 英 ing1/eng1,

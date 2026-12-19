@@ -1204,6 +1204,10 @@ POJ_TL_DIGITLESS_VISIBLE = [
     ("tone8_chioh", "chioh", "石"),
     ("landing_tsiah", "tsiah", "食"),
     ("landing_chiah", "chiah", "食"),
+    ("digitless_tsiong", "tsiong", "獎"),
+    ("digitless_chiong", "chiong", "獎"),
+    ("digitless_tsua", "tsua", "蛇"),
+    ("digitless_choa", "choa", "蛇"),
 ]
 
 POJ_TL_DIGITLESS_NO_FRAGMENT = [
