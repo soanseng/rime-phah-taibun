@@ -30,7 +30,7 @@ order: 3
 1. 去 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest) 下載 APK。大部分手機是 `arm64-v8a`，電腦模擬器用 `x86_64`。
 2. 點開 APK，系統ē問是m̄是允許「安裝未知應用程式」，允許了後安裝。
 3. 去系統設定 → 語言與輸入法，啟用「寫台文 Trime」，kā伊設做預設輸入法。
-4. 直接拍 `gua beh khi tshit tho`，ē出現「我欲去𨑨迌」。
+4. 直接拍 `gua beh khi tshit tho`，ē出現「我beh去tshit-thô」。
 
 Tsit 个 APK kah官方同文 Trime ē-tàng並存，兩个lóng裝無問題。
 

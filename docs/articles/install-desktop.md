@@ -63,6 +63,6 @@ Rime 揀好「寫台文(台)」了後，試拍：
 gua beh khi tshit tho
 ```
 
-候選區ē出現「我欲去𨑨迌」，附拼音註解，按空白鍵送出。聲調免拍，白話字kah台羅lóng ē-thang。
+候選區ē出現「我beh去tshit-thô」，附拼音註解，按空白鍵送出。聲調免拍，白話字kah台羅lóng ē-thang。
 
 若是無想beh裝，ē-tàng先去[網頁試拍](/try/)試看覓。完整ê操作看[使用說明](/manual/user-guide/)，iah是[一分鐘快速上手](/manual/quickstart-card/)。
