@@ -456,6 +456,34 @@ class TestOrthographyNormalization:
         )
         assert "失火" not in content
 
+    def test_particle_e_spelled_lkk_roman_ahead_of_hanzi(self, tmp_path):
+        # LKK hanlo: particle e5 is written with the roman "e-circumflex". The
+        # corpus attests only the hanzi spelling of the particle, yet the roman
+        # one must still rank first (the corpus guard must not block it).
+        content = self._normalize(
+            tmp_path,
+            [
+                "新的\tsin1 e5\t7439",
+                "鬥跤手--的\ttau3 kha1 tshiu2  e5\t39092",
+                "的\te5\t3424",
+                "ê\te5\t931",
+                "目的\tbok8 tik4\t9000",
+                "tshuā路的\ttshua7 loo7  e5\t14966",
+                "拾--人-的\tkhioh4  lang5 e5\t12000",
+            ],
+            identity_text="新的\tsin1-e5\t12\n",
+        )
+        weights = {
+            tuple(line.split("\t")[:2]): int(line.split("\t")[2]) for line in content.splitlines() if "\t" in line
+        }
+        assert weights[("新ê", "sin1 e5")] > weights[("新的", "sin1 e5")]
+        assert weights[("鬥跤手--ê", "tau3 kha1 tshiu2  e5")] > weights[("鬥跤手--的", "tau3 kha1 tshiu2  e5")]
+        assert weights[("ê", "e5")] > weights[("的", "e5")]
+        assert ("目ê", "bok8 tik4") not in weights
+        # mixed 漢羅 rows: the roman run is one syllable, the particle still becomes ê
+        assert weights[("tshuā路ê", "tshua7 loo7  e5")] > weights[("tshuā路的", "tshua7 loo7  e5")]
+        assert weights[("拾--人-ê", "khioh4  lang5 e5")] > weights[("拾--人-的", "khioh4  lang5 e5")]
+
     def test_override_deny_blocks_auto_rewrite(self, tmp_path):
         content = self._normalize(
             tmp_path,
