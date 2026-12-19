@@ -927,7 +927,7 @@ int main(int argc, char* argv[]) {
   // 全羅 mode: whole-sentence commit with dictionary word boundaries.
   api->set_option(session, "full_romanization", true);
   api->simulate_key_sequence(session,
-      "si7-an2-tsuann2-lang5-the3-tsiu2-liau2-au7");
+      "si7'an2'tsuann2'lang5'the3'tsiu2'liau2'au7");  // 毋是 -: 拍的 - 全羅會保留
   api->simulate_key_sequence(session, " ");  // confirm sentence candidate
   RIME_STRUCT(RimeCommit, full_roman_commit);
   if (api->get_commit(session, &full_roman_commit)) {
@@ -960,7 +960,7 @@ int main(int argc, char* argv[]) {
   } else {
     std::cout << "COMMIT\tliantua_full_roman_mid\t\n";
   }
-  api->simulate_key_sequence(session, "the3-tsiu2-liau2-au7");
+  api->simulate_key_sequence(session, "the3'tsiu2'liau2'au7");
   print_state(api, session, "liantua_full_roman_resumed");
   api->simulate_key_sequence(session, " ");
   RIME_STRUCT(RimeCommit, full_roman_resumed_commit);
@@ -1313,6 +1313,18 @@ int main(int argc, char* argv[]) {
   api->simulate_key_sequence(session, "tsiah-png");
   print_state(api, session, "ux_fullroman_toneless");
   api->clear_composition(session);
+  // 全羅整句: 詞內才連字號, 詞間空白; 使用者拍的 - 一律保留
+  for (const auto& [label, keys] : std::vector<std::pair<const char*, const char*>>{
+           {"wordsep_untyped", "guabehkhikhuanntianiann"},
+           {"wordsep_noun_adj", "kinajitthinnkhitsinho"},
+           {"wordsep_candidate_comment", "guaaitaiuan"},
+           {"wordsep_typed_hyphens", "gua-beh-khi-khuann-tian-iann"}}) {
+    drain_commit(api, session);
+    api->simulate_key_sequence(session, keys);
+    api->simulate_key_sequence(session, " ");
+    print_commit(api, session, label);
+    api->clear_composition(session);
+  }
   api->set_option(session, "full_romanization", false);
   drain_commit(api, session);
 

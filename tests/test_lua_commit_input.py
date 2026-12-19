@@ -214,7 +214,7 @@ def test_full_roman_backspace_without_reselect_drops_the_reverted_word(tmp_path)
         """,
         tmp_path,
     )
-    assert out.strip() == nfd("Guá-beh")
+    assert out.strip() == nfd("Guá beh")  # 我、欲 是兩个詞, 詞間空白
 
 
 def test_manual_mix_backspace_then_mark_again_keeps_every_word(tmp_path):

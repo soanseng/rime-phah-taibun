@@ -44,9 +44,11 @@ import yaml
 try:
     from scripts.build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
     from scripts.build_wordlist import generate_wordlist
+    from scripts.curated_words import read_joined_words
 except ModuleNotFoundError:
     from build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
     from build_wordlist import generate_wordlist
+    from curated_words import read_joined_words
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "docs" / "try"
@@ -317,7 +319,15 @@ def build(
         for text, reading, weight in select_web_entries(main_entries, public, attested, orthography=orthography):
             f.write(f"{text}\t{reading}\t{weight}\n")
     # 全羅整句分詞 (phah_taibun_data.wordlist_codes): 對網頁字典產生, 詞界與候選一致
-    generate_wordlist(data / "phah_taibun.dict.yaml", data / "phah_taibun.wordlist")
+    # 詞 vs 片語 (我欲、真好) 看語料的詞界統計: build_all 產生的 data/word_boundaries.tsv, 無就攏當詞
+    boundaries = grammar_data / "word_boundaries.tsv"
+    joined = grammar_data / "joined_words.tsv"
+    generate_wordlist(
+        data / "phah_taibun.dict.yaml",
+        data / "phah_taibun.wordlist",
+        boundaries if boundaries.exists() else None,
+        read_joined_words(joined) if joined.exists() else None,
+    )
     # 搭配表照網頁字典的詞統計: 網頁字典無的詞, 搭配嘛無路用
     respell = Respeller.from_files(data / "phah_taibun.dict.yaml", orthography_pairs)
     keys = grammar_keys(corpus_runs(REPO_ROOT, grammar_data, respell, {}))

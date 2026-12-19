@@ -1056,9 +1056,14 @@ def test_sentence_roundtrip_word_boundaries(tmp_path_factory):
     ]
     sample = random.Random(20260924).sample(pool, 100)
     labels = [f"roundtrip_{i:03d}" for i in range(len(sample))]
+    apostrophe = "'"
     tsv = tmp_path_factory.mktemp("roundtrip") / "roundtrip_corpus.tsv"
     tsv.write_text(
-        "".join(f"{label}\t{line}\t{'-'.join(line.split())}\n" for label, line in zip(labels, sample, strict=True)),
+        # apostrophes, not hyphens: a typed "-" stays a hyphen in the 全羅 commit
+        "".join(
+            f"{label}\t{line}\t{apostrophe.join(line.replace('-', ' ').split())}\n"
+            for label, line in zip(labels, sample, strict=True)
+        ),
         encoding="utf-8",
     )
     states = _build_and_run(_find_runtime(), tmp_path_factory, smoke_args=(str(tsv),))
@@ -1113,6 +1118,24 @@ def test_liantua_full_romanization_commit_has_word_boundaries(real_rime_states):
     assert commit.startswith("Sī-án-tsuánn lâng"), commit
     words = commit.split(" ")
     assert "thè-tsiú" in words and "liáu-āu" in words, commit
+
+
+def test_full_roman_sentence_hyphens_only_inside_words(real_rime_states):
+    """全羅整句: 詞內連字號, 詞間空白; 語料分開寫的 (我欲、去看、真好) 毋連, 毋是規串連字號。
+
+    詞界看國教院等九種語料的人工分詞 (word_boundaries) 佮教典連字號詞目, 毋是字典有無這个詞條。
+    使用者家己拍的 - 一律保留 (家己定詞界)。
+    """
+
+    def commit(label):
+        # 句首大寫看 session 內底頂一句有送出無, 毋是這个測試的代誌
+        return _nfc(real_rime_states[label]["commit"]).lower()
+
+    assert commit("wordsep_untyped") == "guá beh khì khuànn tiān-iánn"
+    assert commit("wordsep_noun_adj") == "kin-á-ji̍t thinn-khì tsin hó"
+    # 候選自己有讀音註解 (我愛台灣 [guá-ài-tâi-uân]) 嘛愛照詞分
+    assert commit("wordsep_candidate_comment") == "guá ài tâi-uân"
+    assert commit("wordsep_typed_hyphens") == "guá-beh-khì-khuànn-tiān-iánn"
 
 
 def test_full_roman_mid_selection_keeps_composition(real_rime_states):

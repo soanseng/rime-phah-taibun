@@ -25,7 +25,7 @@ Orchestrates the full preprocessing pipeline:
 8. Build bigram phrases from all corpora + append
 9. Enforce long-word-first weight invariant
 10. Re-validate dictionary (final artifact, with known-keys gate)
-11. Generate wordlist + homograph hints + word-key snapshot
+11. Generate homograph hints, octagram grammar + word-boundary counts, wordlist, word-key snapshot
 
 Usage:
     uv run python scripts/build_all.py
@@ -741,19 +741,6 @@ def main(argv: list[str] | None = None) -> None:
             ],
         )
 
-    # Step 11: Generate wordlist for whole-sentence romanization boundaries
-    if dict_rebuilt and dict_yaml.exists():
-        steps_ok &= run_step(
-            "Generate wordlist for sentence word boundaries",
-            [
-                python,
-                "scripts/build_wordlist.py",
-                "--dict",
-                str(dict_yaml),
-                "--output",
-                str(out / "phah_taibun.wordlist"),
-            ],
-        )
     # Step 11a: Homograph hints (同字異音: 文白 + 例詞) for the candidate window
     if dict_rebuilt and dict_yaml.exists():
         hints_cmd = [
@@ -772,10 +759,13 @@ def main(argv: list[str] | None = None) -> None:
             hints_cmd.extend(["--identity-freq", *map(str, hint_identity)])
         steps_ok &= run_step("Build homograph hints (homograph_hints.txt)", hints_cmd)
     # Step 11a2: Octagram collocations (組句看前後文) from aligned corpora,
-    # spelled the way the final dictionary spells each reading.
+    # spelled the way the final dictionary spells each reading. The same corpus
+    # pass counts, per dictionary text, how often the corpora write it as one
+    # hyphenated word vs across a word boundary (word_boundaries.tsv).
+    word_boundaries = data / "word_boundaries.tsv"
     if dict_rebuilt and dict_yaml.exists():
         steps_ok &= run_step(
-            "Build octagram grammar (phah_taibun.gram)",
+            "Build octagram grammar (phah_taibun.gram) + word-boundary counts",
             [
                 python,
                 "scripts/build_grammar.py",
@@ -787,8 +777,41 @@ def main(argv: list[str] | None = None) -> None:
                 str(data / "orthography_pairs.tsv"),
                 "--output",
                 str(out / "phah_taibun.gram"),
+                "--boundaries-out",
+                str(word_boundaries),
             ],
         )
+    # Step 11a4: Wordlist for whole-sentence romanization boundaries: words get
+    # a hyphen inside, corpus phrases (我欲, 真好) are marked and never joined.
+    # Texts the curated sources write as one hyphenated word always count as
+    # words, whatever the corpora do (curated_words.py).
+    joined_words = data / "joined_words.tsv"
+    if dict_rebuilt and dict_yaml.exists():
+        curated_cmd = [python, "scripts/curated_words.py", "--output", str(joined_words)]
+        if kipsutian_csv and kipsutian_csv.exists():
+            curated_cmd.extend(["--kipsutian-csv", str(kipsutian_csv)])
+        if stti_ods.exists():
+            curated_cmd.extend(["--stti-ods", str(stti_ods)])
+        if placename_odt_dir.exists():
+            curated_cmd.extend(["--placename-dir", str(placename_odt_dir)])
+        if taigitv_snapshot.exists():
+            curated_cmd.extend(["--taigitv-snapshot", str(taigitv_snapshot)])
+        if supplement_dir.exists():
+            curated_cmd.extend(["--supplement-dir", str(supplement_dir)])
+        steps_ok &= run_step("Collect words the curated sources write hyphenated", curated_cmd)
+        wordlist_cmd = [
+            python,
+            "scripts/build_wordlist.py",
+            "--dict",
+            str(dict_yaml),
+            "--output",
+            str(out / "phah_taibun.wordlist"),
+        ]
+        if word_boundaries.exists():
+            wordlist_cmd.extend(["--boundaries", str(word_boundaries)])
+        if joined_words.exists():
+            wordlist_cmd.extend(["--joined-words", str(joined_words)])
+        steps_ok &= run_step("Generate wordlist for sentence word boundaries", wordlist_cmd)
     # Step 11a3: next-word prediction db (librime-predict). The db is written by
     # librime-predict's own build_predict tool; without it the step is skipped
     # and the shipped phah_taibun_predict.db stays as it is; the summary says so,

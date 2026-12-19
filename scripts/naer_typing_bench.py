@@ -114,8 +114,11 @@ def bench_rows(rows, limit: int = DEFAULT_LIMIT, split: str = "dev") -> tuple[li
     return picked[start : start + limit], {"held_out": held_out, "eligible": len(picked)}
 
 
+# Syllables are typed apostrophe-separated: a typed "-" is kept as a hyphen in the
+# 全羅 output (the user's own word boundary), which would answer the segmentation
+# metric with the typing instead of the segmenter.
 def keys_tl(row: BenchRow) -> str:
-    return "-".join(re.sub(r"\d", "", s) for s in row.syllables)
+    return "'".join(re.sub(r"\d", "", s) for s in row.syllables)
 
 
 def keys_poj(row: BenchRow) -> str:
@@ -123,7 +126,7 @@ def keys_poj(row: BenchRow) -> str:
     for s in row.syllables:
         poj = tl_to_poj(s).replace("ⁿ", "nn").replace("o\u0358", "oo")
         out.append(re.sub(r"\d", "", poj))
-    return "-".join(out)
+    return "'".join(out)
 
 
 def text_reading(text: str) -> tuple[tuple[str, ...], tuple[bool, ...]] | None:
