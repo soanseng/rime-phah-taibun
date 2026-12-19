@@ -93,7 +93,8 @@ cd rime-phah-taibun
 | Debian、Ubuntu、Linux Mint | `sudo apt-get install -y librime-plugin-octagram` |
 | Fedora | `sudo dnf install -y librime-octagram` |
 | Arch、Manjaro | `sudo pacman -S --needed librime`（官方 librime 已內建，揣無代表版本傷舊） |
-| openSUSE、Void 等 | 猶無套件，干焦提示；欲用愛家己編譯 [librime-octagram](https://github.com/lotem/librime-octagram) |
+| openSUSE | 無打包；腳本先裝編譯工具（`zypper`），koh對系統 librime 家己編 |
+| Void、Gentoo、NixOS 等 | 猶無套件，kan-na提示；beh用ài家己編譯 [librime-octagram](https://github.com/lotem/librime-octagram) |
 
 無外掛輸入法照常會使，干焦組句無看前後文。fcitx5 使用者裝好了後愛重開 fcitx5（`fcitx5 -r -d`）抑是重新登入。
 
@@ -105,6 +106,10 @@ cd rime-phah-taibun
 | Alpine | `sudo apk add librime-plugin-predict` |
 | Arch、Manjaro | `sudo pacman -S --needed librime`（官方 librime 已內建） |
 | Debian、Ubuntu、Linux Mint | 無打包；腳本先裝編譯工具，koh用 librime ê `darts.h` 家己編（[步驟](/articles/predict-install/ ':ignore :target=_self')） |
+| openSUSE | 無打包；腳本先裝編譯工具（`zypper`），koh家己編 |
+| Void、Gentoo、NixOS 等 | 猶無套件，kan-na提示；beh用ài家己編譯 [librime-predict](https://github.com/rime/librime-predict) |
+
+Windows、macOS ê安裝腳本ē檢查小狼毫（0.16 以上）、鼠鬚管（0.18 以上）ê版本：khah舊ê版本無附tsit三个外掛，腳本ē問beh用 `winget`／Homebrew 升級無。
 
 ### 更新寫台文
 

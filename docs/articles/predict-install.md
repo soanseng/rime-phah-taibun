@@ -12,13 +12,15 @@ order: 8
 
 | 平台 | 外掛 | 你ài做siánn-mih |
 |---|---|---|
-| Windows（小狼毫） | 內含 | 免，裝寫台文就有 |
-| macOS（鼠鬚管） | 內含 | 免，裝寫台文就有 |
+| Windows（小狼毫 0.16 以上） | 內含 | 免，裝寫台文就有；khah舊ê版本安裝腳本ē問beh升級無 |
+| macOS（鼠鬚管 0.18 以上） | 內含 | 免，裝寫台文就有；khah舊ê版本安裝腳本ē問beh升級無 |
 | Android（Trime） | 內含 | 免，一鍵包已經附 `.db` |
 | Fedora | 獨立套件 `librime-predict` | 安裝腳本ē問，iah是家己裝 |
 | Alpine | 獨立套件 `librime-plugin-predict` | 仝上 |
 | Arch、Manjaro | `librime` 內建 | 更新 librime |
 | Debian、Ubuntu、Linux Mint | **無打包** | 家己編，安裝腳本ē問，詳見後壁 |
+| openSUSE | **無打包**（octagram mā無） | 家己編，安裝腳本ē問 |
+| Void、Gentoo、NixOS 等 | 安裝腳本無支援 | 照 librime-predict ê說明家己編 |
 | 網頁試拍 | 引擎有另外編入 | 免 |
 
 ## Linux：安裝腳本ē問你
@@ -30,7 +32,7 @@ order: 8
        欲安裝無？需要輸入 sudo 密碼 (Y/n)：
 ```
 
-- 揀 Y（直接 Enter）：Fedora、Alpine 用套件管理員裝；Debian／Ubuntu 先裝編譯工具，koh家己編。
+- 揀 Y（直接 Enter）：Fedora、Alpine 用套件管理員裝；Debian／Ubuntu、openSUSE 先裝編譯工具，koh家己編。
 - 揀 n：略過，後擺欲裝，腳本有印指令。
 - 用管線（`curl ... | bash`）執行，無法度問，kan-na印指令，bē家己執行 sudo。
 
@@ -76,8 +78,8 @@ sudo install -D -m 0644 librime-predict.so \
 
 ## Windows、macOS、Android
 
-- **Windows**：用[安裝包](/guide.html#/packaged-installers)裝，小狼毫官方 librime 有內含 predict。
-- **macOS**：鼠鬚管 CHANGELOG 寫明「本安裝包含 lua、octagram、predict 三个外掛」。
+- **Windows**：用[安裝包](/guide.html#/packaged-installers)裝，小狼毫官方 librime 有內含 predict。librime 1.10 起ê官方發行版tsiah編入 predict，小狼毫 0.16 起用 librime 1.11；PowerShell 安裝腳本若看tio̍h khah舊ê小狼毫，ē問beh用 `winget upgrade --id Rime.Weasel -e` 升級無。
+- **macOS**：鼠鬚管 CHANGELOG 寫明「本安裝包含 lua、octagram、predict 三个外掛」，鼠鬚管 0.18 起用 librime 1.11。安裝腳本若看tio̍h khah舊ê鼠鬚管，ē問beh用 `brew upgrade --cask squirrel-app` 升級無。
 - **Android**：Trime ê建置設定有 `librime-predict`，一鍵包已經附 `phah_taibun_predict.db`。
 
 Windows kah macOS 阮是照官方發行版ê內容判斷，猶無用逐个版本ê真機器試過。若你tī自己ê機器上試過（成功iah是失敗），歡迎tī專案ê Issues 講一聲。

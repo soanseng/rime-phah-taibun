@@ -461,6 +461,43 @@ if (-not $weaselExists) {
     Exit-Installer 1
 }
 
+# 小狼毫 0.16 起內建 librime ≥ 1.11，附 Lua、組句搭配表（octagram）、預測下一个詞（predict）三个外掛
+# （librime 1.10 起的官方 release 才編入 predict）。較舊的小狼毫漢羅輸出、組句、預測可能攏無。
+# 小狼毫無法度另外裝外掛，干焦會當升級：有 winget 就問欲升級無，無就印做法。
+$WEASEL_MIN_VERSION = [version]"0.16.0"
+function Get-WeaselVersion {
+    $dirs = @(Get-Item $WEASEL_DIR, $WEASEL_DIR_ALT -ErrorAction SilentlyContinue)
+    $versions = foreach ($dir in $dirs) {
+        if ($dir.Name -match '^weasel-(\d+(\.\d+){1,3})$') { [version]$Matches[1] }
+    }
+    $versions | Sort-Object -Descending | Select-Object -First 1
+}
+$weaselVersion = Get-WeaselVersion
+if ($weaselVersion -and $weaselVersion -lt $WEASEL_MIN_VERSION) {
+    Write-Host "[提示] 小狼毫 $weaselVersion 傷舊（愛 $WEASEL_MIN_VERSION 以上）：漢羅輸出、組句搭配表、預測下一个詞可能攏袂動" -ForegroundColor Yellow
+    $winget = Get-Command winget -ErrorAction SilentlyContinue
+    if (-not $winget) {
+        Write-Host "  請對 https://rime.im/download/ 下載新版小狼毫安裝，了後重跑這个安裝程式" -ForegroundColor Cyan
+    } elseif (-not $INTERACTIVE) {
+        Write-Host "  升級指令：winget upgrade --id Rime.Weasel -e" -ForegroundColor Cyan
+    } else {
+        $answer = Read-Host "  欲用 winget 升級無？會執行「winget upgrade --id Rime.Weasel -e」(Y/n)"
+        if ($answer -match '^[nN]') {
+            Write-Host "  略過；後擺欲升級：winget upgrade --id Rime.Weasel -e"
+        } else {
+            & $winget.Source upgrade --id Rime.Weasel -e
+            if ($LASTEXITCODE -eq 0) {
+                Write-Host "  [ok] 小狼毫已升級" -ForegroundColor Green
+            } else {
+                Write-Host "  [提示] 升級無成功；請對 https://rime.im/download/ 下載新版小狼毫" -ForegroundColor Yellow
+            }
+        }
+    }
+    Write-Host ""
+} elseif ($weaselVersion) {
+    Write-Host "小狼毫版本：$weaselVersion（含 Lua、組句搭配表、預測外掛）" -ForegroundColor Green
+}
+
 # ============================================================
 # Step 0.5: 選擇要安裝的輸入方案
 # ============================================================
