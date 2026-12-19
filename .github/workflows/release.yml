@@ -150,6 +150,42 @@ jobs:
             dist/taigi-check.zip.sha256
           if-no-files-found: error
 
+  # 瀏覽器擴充功能：網站連 releases/latest/download/phah-taibun-{chrome,firefox}.zip，
+  # 所以附件名無綴版號（商店用的 <ver> 版 zip 內容仝款）。
+  package-extension:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Build and check the browser extension zips
+        run: |
+          set -euo pipefail
+          uv run python scripts/build_extension.py
+          uv run pytest -q tests/test_browser_extension.py
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          cd dist/extension
+          cp "phah-taibun-chrome-${version}.zip" phah-taibun-chrome.zip
+          cp "phah-taibun-firefox-${version}.zip" phah-taibun-firefox.zip
+          sha256sum phah-taibun-chrome.zip > phah-taibun-chrome.zip.sha256
+          sha256sum phah-taibun-firefox.zip > phah-taibun-firefox.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phah-taibun-extension
+          path: |
+            dist/extension/phah-taibun-chrome.zip
+            dist/extension/phah-taibun-chrome.zip.sha256
+            dist/extension/phah-taibun-firefox.zip
+            dist/extension/phah-taibun-firefox.zip.sha256
+          if-no-files-found: error
+
   package-windows:
     needs: verify
     runs-on: windows-latest
@@ -190,7 +226,7 @@ jobs:
   # release 先建成草稿（/releases/latest 看不到，一行安裝不會抓到半成品），
   # 資產與 SHA256SUMS 都上傳完、下載驗證通過，才由 publish job 公開。
   release:
-    needs: [package-source, package-android, package-agent, package-windows]
+    needs: [package-source, package-android, package-agent, package-extension, package-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -212,8 +248,11 @@ jobs:
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip release-assets/flat/
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip release-assets/flat/
           cp release-assets/taigi-check/taigi-check.zip release-assets/flat/
+          cp release-assets/phah-taibun-extension/phah-taibun-chrome.zip release-assets/flat/
+          cp release-assets/phah-taibun-extension/phah-taibun-firefox.zip release-assets/flat/
           cd release-assets/flat
-          sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip > SHA256SUMS
+          sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
+            phah-taibun-chrome.zip phah-taibun-firefox.zip > SHA256SUMS
 
       - name: Create draft GitHub Release
         id: create
@@ -232,6 +271,10 @@ jobs:
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip.sha256
             release-assets/taigi-check/taigi-check.zip
             release-assets/taigi-check/taigi-check.zip.sha256
+            release-assets/phah-taibun-extension/phah-taibun-chrome.zip
+            release-assets/phah-taibun-extension/phah-taibun-chrome.zip.sha256
+            release-assets/phah-taibun-extension/phah-taibun-firefox.zip
+            release-assets/phah-taibun-extension/phah-taibun-firefox.zip.sha256
             release-assets/flat/SHA256SUMS
 
   verify-download:
@@ -251,7 +294,8 @@ jobs:
             while read -r id name; do
               gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" > "$name"
             done
-          for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip SHA256SUMS; do
+          for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
+            phah-taibun-chrome.zip phah-taibun-firefox.zip SHA256SUMS; do
             test -s "$f"
           done
           sha256sum -c SHA256SUMS
