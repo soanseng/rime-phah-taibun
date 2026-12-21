@@ -5,7 +5,8 @@
 local M = {}
 
 -- Global cache
-local _hanlo_rules = nil
+local _hanlo_types = nil   -- word -> "han"|"lo"; the parsed entries are not kept (heap)
+local ensure_hanlo        -- forward declaration, defined after the LKK locals
 local _moe700_single = nil   -- set of single-char MOE 700 words
 local _moe700_multi = nil    -- list of multi-char MOE 700 words
 local _moe700_multi_set = nil -- set of multi-char MOE 700 words
@@ -95,40 +96,11 @@ function M.word_identity(hanlo, reading)
   return norm(hanlo) .. "\t" .. norm(reading)
 end
 
--- Load and cache hanlo_rules
-function M.get_hanlo_rules()
-  if _hanlo_rules then
-    return _hanlo_rules
-  end
-
-  local path = find_rules_path()
-  if not path then
-    _hanlo_rules = {}
-    return _hanlo_rules
-  end
-
-  local f = io.open(path, "r")
-  if not f then
-    _hanlo_rules = {}
-    return _hanlo_rules
-  end
-
-  local content = f:read("*all")
-  f:close()
-
-  _hanlo_rules = parse_hanlo_yaml(content)
-  return _hanlo_rules
-end
-
 -- Lookup a word in hanlo_rules
 -- Returns "han", "lo", or nil (default to han)
 function M.get_hanlo_type(word)
-  local rules = M.get_hanlo_rules()
-  local entry = rules[word]
-  if entry then
-    return entry.type
-  end
-  return nil
+  ensure_hanlo()
+  return _hanlo_types[word]
 end
 
 -- ============================================================
@@ -253,14 +225,7 @@ end
 -- Normalized numeric `kip` of every lo rule ("e5", "gua2"); kips written
 -- with diacritics or notes cannot equal a numbered reading and are skipped.
 local function get_lkk_lo_kips()
-  if _lkk_lo_kips then return _lkk_lo_kips end
-  _lkk_lo_kips = {}
-  for _, entry in pairs(M.get_hanlo_rules()) do
-    local kip = entry.type == "lo" and entry.kip
-    if kip and kip:match("^[a-z0-9 %-]+$") and kip:find("%d") then
-      _lkk_lo_kips[normalize_kip(kip)] = true
-    end
-  end
+  ensure_hanlo()
   return _lkk_lo_kips
 end
 
@@ -271,9 +236,10 @@ end
 -- Returns: has_han, has_lo
 function M.check_lkk_recommend(text, reading)
   if not text or text == "" then return false, false end
-  local entry = M.get_hanlo_rules()[text]
-  if entry then
-    return entry.type == "han", entry.type == "lo"
+  ensure_hanlo()
+  local htype = _hanlo_types[text]
+  if htype then
+    return htype == "han", htype == "lo"
   end
   if reading and reading ~= "" and not has_cjk(text)
     and get_lkk_lo_kips()[normalize_kip(reading)] then
@@ -477,7 +443,10 @@ end
 -- ============================================================
 -- Mandarin→Taiwanese mapping (hoabun_map.txt)
 -- ============================================================
-local _hoabun_map = nil
+-- Kept as one string and searched with an anchored plain find: parsed into a
+-- table the 67k lines cost 9 MB of live Lua heap, and librime-lua walks the
+-- whole heap on every key (~1.4 ms per MB, measured).
+local _hoabun_data = nil
 
 local function find_hoabun_map_path()
   local dirs = {}
@@ -498,39 +467,23 @@ local function find_hoabun_map_path()
   return nil
 end
 
--- Load and cache hoabun_map (華→台 mapping)
-function M.get_hoabun_map()
-  if _hoabun_map then
-    return _hoabun_map
-  end
-
-  local path = find_hoabun_map_path()
-  if not path then
-    _hoabun_map = {}
-    return _hoabun_map
-  end
-
-  local f = io.open(path, "r")
-  if not f then
-    _hoabun_map = {}
-    return _hoabun_map
-  end
-
-  _hoabun_map = {}
-  for line in f:lines() do
-    local mandarin, kip = line:match("^(.+)\t(.+)$")
-    if mandarin and kip then
-      _hoabun_map[mandarin] = kip
-    end
-  end
-  f:close()
-  return _hoabun_map
-end
-
 -- Look up a Mandarin word → Taiwanese TL code
 function M.hoabun_to_tl(word)
-  local map = M.get_hoabun_map()
-  return map[word]
+  if _hoabun_data == nil then
+    _hoabun_data = false
+    local path = find_hoabun_map_path()
+    local f = path and io.open(path, "r")
+    if f then
+      _hoabun_data = "\n" .. f:read("*a") .. "\n"
+      f:close()
+    end
+  end
+  if not _hoabun_data or not word or word == "" then return nil end
+  local i, j = _hoabun_data:find("\n" .. word .. "\t", 1, true)
+  if not i then return nil end
+  local k = _hoabun_data:find("\n", j + 1, true)
+  local kip = _hoabun_data:sub(j + 1, k - 1)
+  return kip ~= "" and kip or nil
 end
 
 -- ============================================================
@@ -878,10 +831,25 @@ local _lkk_any = nil    -- every hanzi char that starts a listed spelling
 local _lkk_keep = nil   -- "漢字\tkey" of 教典 words that keep their hanzi
 local _lkk_keep_max = 1 -- longest kept word, in chars
 
-local function load_lkk_hanji()
-  if _lkk_words then return end
+-- One pass over hanlo_rules.yaml builds every derived lookup (type map, lo
+-- kips, LKK spellings) and drops the entries: 873 entry tables would stay
+-- ~0.35 MB of live Lua heap, walked on every key.
+function ensure_hanlo()
+  if _hanlo_types then return end
+  _hanlo_types, _lkk_lo_kips = {}, {}
   _lkk_words, _lkk_chars, _lkk_any, _lkk_keep = {}, {}, {}, {}
-  for _, rule in pairs(M.get_hanlo_rules()) do
+  local path = find_rules_path()
+  local f = path and io.open(path, "r")
+  if not f then return end
+  local content = f:read("*all")
+  f:close()
+  local rules = parse_hanlo_yaml(content)
+  for text, rule in pairs(rules) do
+    _hanlo_types[text] = rule.type
+    local kip = rule.type == "lo" and rule.kip
+    if kip and kip:match("^[a-z0-9 %-]+$") and kip:find("%d") then
+      _lkk_lo_kips[normalize_kip(kip)] = true
+    end
     if rule.type == "lo" and rule.keep then
       for word, key in rule.keep:gmatch("([^/=]+)=([^/]+)") do
         _lkk_keep[word .. "\t" .. key:gsub("%-", " ")] = true
@@ -955,7 +923,7 @@ end
 -- The whole candidate is one listed LKK word → its roman form, else nil.
 function M.lkk_whole_word(text, raw_roman)
   if not text or text == "" or not raw_roman or raw_roman == "" then return nil end
-  load_lkk_hanji()
+  ensure_hanlo()
   local units, syls = lkk_units(text, raw_roman)
   if not units then return nil end
   for _, u in ipairs(units) do
@@ -975,7 +943,7 @@ end
 -- roman words side by side get a space; hanzi and roman join directly.
 function M.lkk_romanize(text, raw_roman)
   if not text or text == "" or not raw_roman or raw_roman == "" then return nil end
-  load_lkk_hanji()
+  ensure_hanlo()
   local hit = false
   for ch in text:gmatch("[\240-\244][\128-\191]*") do
     if _lkk_any[ch] then hit = true break end

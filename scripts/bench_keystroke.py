@@ -92,6 +92,17 @@ def main() -> int:
             shutil.copy2(src, user / src.name)
     shutil.copytree(ROOT / "lua", user / "lua")
     shutil.copy2(ROOT / "rime.lua", user / "rime.lua")
+    # BENCH_BALLAST=string:N|table:N 往 Lua 堆放 N 位元組的閒置資料, 量堆大細對每鍵的影響
+    ballast = os.environ.get("BENCH_BALLAST", "")
+    if ballast:
+        kind, size = ballast.split(":")
+        code = (
+            f'_ballast = string.rep("x", {size})\n'
+            if kind == "string"
+            else f'_ballast = {{}}; for i = 1, {int(size) // 40} do _ballast[i] = "k" .. i end\n'
+        )
+        with (user / "rime.lua").open("a", encoding="utf-8") as fh:
+            fh.write("\n" + code)
     if (ROOT / "opencc").is_dir():
         shutil.copytree(ROOT / "opencc", user / "opencc")
     if harness._reverse_closure_available(runtime):
@@ -99,6 +110,9 @@ def main() -> int:
             shutil.copy2(runtime.shared_data_dir / name, user / name)
 
     base = (ROOT / "schema" / "phah_taibun.schema.yaml").read_text(encoding="utf-8")
+    # BENCH_FULL_ROMAN=1: 全羅模式 (full_romanization reset: 1) 量 wordlist 那條路
+    if os.environ.get("BENCH_FULL_ROMAN"):
+        base = base.replace("  - name: full_romanization\n", "  - name: full_romanization\n    reset: 1\n", 1)
     variants = dict(LUA_KINDS)
     drops: dict[str, str] = {}
     if args.per_filter:
