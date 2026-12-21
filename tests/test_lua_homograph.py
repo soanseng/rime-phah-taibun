@@ -82,3 +82,41 @@ def test_multi_char_words_and_unknown_readings_are_untouched(tmp_path):
     """詞已經講清楚意思; 字典外的讀音 (組句碎片) 無對應就莫亂貼。"""
     out = run_filter([("作用", " [tsok4 iong7]"), ("作", " [tso3]"), ("作", " ◆ [tsok4]")], tmp_path)
     assert out == ["作用| [tsok4 iong7]", "作| [tso3]", "作| ◆ [tsok4] 文·作用、製作｜另 tsoh·種作"]
+
+
+def test_hints_lookup_matches_whole_key_and_keeps_every_line_in_file_order(tmp_path: Path):
+    """資料檔留一个字串、查著才拆：作 毋可揣著 作用 的行；仝字無黏做伙的行嘛愛照檔案順序湊做伙。"""
+    (tmp_path / "homograph_hints.txt").write_text(
+        "作\ttsoh4\t白\t種作\n作用\ttsok4-iong7\t\t\n重\ttang7\t白\t重擔\n作\ttsok4\t文\t作用\n", encoding="utf-8"
+    )
+    script = textwrap.dedent(
+        r"""
+        rime_api = {
+          get_user_data_dir = function() return TMP end,
+          get_shared_data_dir = function() return TMP end,
+        }
+        local data = dofile("lua/phah_taibun_data.lua")
+        local hints = data.get_homograph_hints()
+        local function codes(han)
+          local list = hints[han]
+          if not list then return "nil" end
+          local out = {}
+          for _, e in ipairs(list) do out[#out + 1] = e.code .. "/" .. e.tag .. "/" .. e.ex end
+          return table.concat(out, ",")
+        end
+        print(codes("作"))
+        print(codes("作"))     -- 第二擺走記憶
+        print(codes("作用"))
+        print(codes("無"))
+        print(next(hints) ~= nil)
+        """
+    ).replace("TMP", f'"{tmp_path}"')
+    result = subprocess.run(["lua", "-"], input=script, capture_output=True, text=True, cwd=ROOT, check=False)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == [
+        "tsoh4/白/種作,tsok4/文/作用",
+        "tsoh4/白/種作,tsok4/文/作用",
+        "tsok4-iong7//",
+        "nil",
+        "true",
+    ]

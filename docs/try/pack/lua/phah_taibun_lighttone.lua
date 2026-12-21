@@ -279,6 +279,7 @@ end
 -- 去掉候選文字中的輕聲符號，得到母詞形（俾--人 → 俾人）。
 local function collapse_marker(text)
   if not text then return "" end
+  if not text:find("--", 1, true) then return text end
   return (text:gsub("%-%-", ""))
 end
 
@@ -299,19 +300,25 @@ local function generate_variants(cand)
   local variants = {}
   local comment = cand.comment or ""
 
-  -- 只從純漢字、一字一音節的母詞造變體；羅馬字或夾雜的母詞
-  -- 切字會得到 t--矣、好---裡 這類碎片。
-  local chars = utf8_chars(cand.text or "")
-  for _, char in ipairs(chars) do
-    if not is_han_char(char) then return variants end
-  end
-
   -- Extract raw romanization from comment: " [khi3 lai5]"
   local raw_roman = comment:match("%[(.-)%]")
 
   -- If no romanization, pass through
   if not raw_roman or raw_roman == "" then
     return variants
+  end
+
+  -- 單音節（無空白隔開的第二个音節）免繼續：後壁嘛是回空 list。先查這个，
+  -- 才免佇每个單字候選拆字。
+  if not raw_roman:find("%S%s+%S") then
+    return variants
+  end
+
+  -- 只從純漢字、一字一音節的母詞造變體；羅馬字或夾雜的母詞
+  -- 切字會得到 t--矣、好---裡 這類碎片。
+  local chars = utf8_chars(cand.text or "")
+  for _, char in ipairs(chars) do
+    if not is_han_char(char) then return variants end
   end
 
   -- Split into syllables

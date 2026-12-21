@@ -1,4 +1,4 @@
-# ruff: noqa: RUF001, RUF002
+# ruff: noqa: RUF001, RUF002, RUF003
 """phah_taibun_menus：六个特殊輸入 translator 合一个（每个 lua_translator 每鍵固定約 2.5 毫秒）。
 
 合併袂使改變行為：逐个子模組照原順序初始化佮呼叫；無出貨的模組（網頁版無 emoji_menu）略過。
@@ -36,14 +36,22 @@ local env = {}
 menus.init(env)
 menus.func("vvh", {}, env)
 print(table.concat(log, " "))
+log = {}
+menus.func("`", {}, env)
+menus.func("`", {}, env)
+print(table.concat(log, " "))
 """
 
 
 def test_menus_initialises_and_calls_each_present_module_in_order():
     result = subprocess.run(["lua", "-"], input=SCRIPT, capture_output=True, text=True, cwd=ROOT, check=False)
     assert result.returncode == 0, result.stderr
-    assert result.stdout.strip() == (
-        "help:init date:init symbols:init wildcard:init help:vvh:4 date:vvh:4 symbols:vvh:4 wildcard:vvh:4 phrase:vvh:4"
+    typed_text, typed_backtick = result.stdout.strip().splitlines()
+    # 符號選單資料大（常駐會拖慢每鍵），等頭擺按 ` 才載入、才 init；一般輸入毋載入伊。
+    assert typed_text == "help:init date:init wildcard:init help:vvh:3 date:vvh:3 wildcard:vvh:3 phrase:vvh:3"
+    assert typed_backtick == (
+        "help:`:3 date:`:3 symbols:init symbols:`:4 wildcard:`:4 phrase:`:4 "
+        "help:`:4 date:`:4 symbols:`:4 wildcard:`:4 phrase:`:4"
     )
 
 

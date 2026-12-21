@@ -3,7 +3,8 @@
 - 日期：2026-12-21　基準：`main` @ `e2f84af`（寫台文 1.0.4）
 - 範圍：**只談台語**（`phah_taibun` 方案）。華語注音不在本文範圍。
 - 來源：[0c-biggo/0c-ime](https://github.com/0c-biggo/0c-ime)（淺層 clone，讀 `core/native/README.md`、`data/README.md`、`models/README.md`、`platforms/neural/qsel/README.md`、`CHANGELOG.md`）、[D512 技術報告繁中版](https://0c.biggo.com/research/d512/reading/)、[選字技術](https://0c.biggo.com/technology/)、HF [`Funmula/0c-sequence-d512`](https://huggingface.co/Funmula/0c-sequence-d512)。
-- 標記：〔推論〕＝我的判斷，沒驗證。〔待量測〕＝要先量才能決策。沒標的是讀原始碼或實測得到的事實。
+- 延伸來源（§8，同日補）：[陽明交大 SARC 人工智慧語音研發中心](https://sites.google.com/nycu.edu.tw/sarc/home)（Corpora、Literatures、Demonstrations、TAT_S2ST_Benchmark 頁）、Hugging Face API（`models?search=`／`datasets?search=` 查 taigi、hokkien、taiwanese、nan-tw、formospeech）、各 dataset／model card。
+- 標記：〔推論〕＝我的判斷，沒驗證。〔待量測〕＝要先量才能決策。〔待確認〕＝授權或內容沒查到原文。沒標的是讀原始碼、網頁原文或實測得到的事實。
 
 ---
 
@@ -16,8 +17,9 @@
    - 量 N-best 涵蓋率：正確答案在 librime 前 8 名的比例。低於某個數字，重排救不了。
    - 把評測改成 0C 的「修正／錯誤覆寫」兩個數字，並加困難同音短詞分層。
    - 試開 `translator/contextual_suggestions`，讓 octagram 看上一句。這是零程式碼的前文模型。
-5. **自建引擎（Rust 等）現在不划算，結論和先前一致，但理由改成台語的：** 方案價值在多種輸出模式（漢羅、全羅 × TL/POJ）、漢羅規則、24 個 Lua 模組與資料，桌面使用者也跑 librime。只有重排被「候選涵蓋率」或「有成本的讀音格」擋住時才重新評估。
+5. **自建引擎（Rust 等）現在不划算，結論和先前一致，但理由改成台語的：** 方案價值在多種輸出模式（漢羅、全羅 × TL/POJ）、漢羅規則、25 個 Lua 模組與資料，桌面使用者也跑 librime。只有重排被「候選涵蓋率」或「有成本的讀音格」擋住時才重新評估。
 6. **授權限制：** 0C 程式碼是 AGPL-3.0，我們是 MIT，不能抄；只能參考設計。D512 權重是 MIT，但只會華語。**我們若自己訓練模型，只能用可再散佈的語料**，不然模型不能出貨（`scripts/build_grammar.py` 開頭就是這麼處理非商用來源：「NC sources … are not read: the .gram ships everywhere」）。
+7. **延伸來源（§8）：** 現成的台語 LLM（SARC-Taigi-LLM 12B／27B、Taigi-Llama-2 7B／13B）太大，不能放進輸入法。授權也擋住「蒸餾成小模型再出貨」這條路。它們的用途是**離線參考**：量「前文訊號對台語有沒有用」的一個實測點（不是上限，換模型或提示可能不同）。可出貨的新語料大宗：LLM 合成的 300 萬句全漢字（CC BY 4.0，有品質問題，要先抽樣量）。台語維基 POJ（CC BY-SA）〔待確認〕：CC BY-SA 對模型權重的效力沒有定論，格式也只有羅馬字。另外多一個評測集：TAT_S2ST（漢羅＋數字調台羅，CC BY-NC，只能評測）。
 
 ---
 
@@ -159,11 +161,11 @@ D512 的訓練配方（報告第 4 章）可以直接當台語模型的藍本：
 
 ### 4.2 可能的出路（都需要實驗）
 
-1. **借華語權重。** 台語漢字與華語漢字重疊很高，D512（MIT）已學過漢字上下文。但是：
+1. **借華語權重。** 台語漢字與華語漢字重疊很高，D512（MIT）已學過漢字上下文（現成的台語 LLM 見 §8.1、§8.4）。但是：
    - HF 上只有 ONNX，沒有 PyTorch checkpoint，也沒有訓練程式。要微調得先把 ONNX 權重轉回可訓練格式〔可行性未驗證〕。
    - 它的讀音表是 416 個注音基底；台語要換成 TL 音節基底與聲調 id，等於換掉輸入嵌入層。
    - 詞彙分布不同（台語詞序、助詞、漢羅混寫）。借權重的收益未知〔待量測〕。
-2. **擴充語料。** 台語羅馬字文本（教會公報、台文通訊、台語維基）可能有；授權逐一確認。語料能否再散佈決定模型能否出貨（§0 第 6 點）。
+2. **擴充語料。** 逐來源整理在 §8.2、§8.3。語料能否再散佈決定模型能否出貨（§0 第 6 點）。
 3. **只做小模型＋嚴格融合門檻。** D384（19.8M 參數）在 0C 的實驗是可用規模。台語先試更小的，成功標準看 §5 的錯誤覆寫。
 4. **合成資料。** 用現有詞典＋語法例句生成。品質風險高〔推論〕，優先度最低。
 
@@ -210,6 +212,8 @@ D512 的訓練配方（報告第 4 章）可以直接當台語模型的藍本：
 - 在離線腳本裡用 held-out 的 N-best 做「模型重排」模擬，不碰 librime。
 - 先試最便宜的神經訊號：用語料訓練一個很小的前文字元語言模型，當作 octagram 之外的另一個分數，用 `w`、`τ` 融合，看能不能讓困難同音短詞的淨增益為正。
 - 評估 §4.2 的借權重與擴充語料。
+- **先取一個離線參考點（§8.4 第 1 點）：** 用 SARC-Taigi-LLM-12b 或 Taigi-Llama-2-7B 對 N-best 打分，量「該模型、該提示格式下」融合後的淨增益。這只是一個實測參考點，不是上限；不能單憑它決定訓不訓練自己的模型。
+- 第二份評測集：TAT_S2ST dev／test（§8.1），檢查改進是否只對國教院一種文體有效。
 - 成功標準：dev 上淨增益區間下界 > 0，且錯誤覆寫 ≤ 修正數的 1/3〔比例是我的猜測〕。**沒達到就停在這裡**，把資源放回資料（§2.6、§2.7）。
 
 ### 第 3 階段：librime 外掛（條件式）
@@ -242,8 +246,148 @@ D512 的訓練配方（報告第 4 章）可以直接當台語模型的藍本：
 | 5 | D512 ONNX 權重能否轉成可微調格式、借權重是否有用 | 小實驗 |
 | 6 | `.gram` 與模型的總體積預算（目前 `.gram` 12.7 MB、predict db 0.8 MB） | 量 |
 | 7 | 網頁試拍（`docs/try/`）能否跑 ONNX Runtime Web〔推論，未查〕 | 另開評估 |
+| 8 | IMA 台語文學語料的「不得用於 AI 文字生成」：維護者判斷統計式候選排序（octagram、詞頻）不算，可用。17 個 repo 條款已逐一讀過（§8.2.1），全部相同。剩餘風險：(a) 條款要求標示作者，商用要通知並取得同意，**而本專案 MIT 出貨的 `.gram` 下游可商用**，這一點條款沒涵蓋，要問 IMA 或排除出貨檔；(b) **自訓的神經重排模型**會被視為 AI 模型，這個判斷不一定涵蓋它，訓練前要再確認 | 逐 repo 讀 README 條款；出貨時在授權表標示出處；神經模型訓練前寫信問 IMA |
+| 9 | `tw-hokkien-seed-text` 合成句的用字與 LKK／教典的符合率 | 抽 1,000 句跑 `taigi-check`（§8.4 第 3 點） |
+| 10 | HF `formospeech/tat_moe` 的句子和我們的 `data/naer` 是否同一批；TAT_S2ST 與 NAER held-out 是否重疊 | 比對文字雜湊 |
+| 11 | 台語維基去掉機器人條目後的實際音節數 | 下載 dump 後量 |
+| 12 | `aigrant/…POJ-Collection` 與現有 nmtl／iCorpus 的重疊，及底層文本授權 | 比對文字雜湊；查 card 與各文本出處 |
 
 ---
+
+## 8. 延伸訓練源：SARC 與 Hugging Face
+
+查詢日期：2026-12-21。下載數、筆數會變動。
+
+SARC 是陽明交大廖元甫教授的實驗室。廖教授也是國教院 TAT_MOE 語料的計畫主持人，我們的 `data/naer` 和打字基準就是用這份語料（`AGENTS.md` 授權表）。
+
+### 8.1 SARC 網站上的資源
+
+| 資源 | 內容 | 授權 | 對寫台文 |
+|---|---|---|---|
+| TAT-Vol1～2、TAT-MOE（[Corpora 頁](https://sites.google.com/nycu.edu.tw/sarc/tw-nlai/corpora)） | 朗讀語音，附漢字＋台羅。TAT 各 100 小時 × 6 支麥克風，TAT-MOE 200 小時 × 6 | 經[中華民國計算語言學學會](https://www.aclclp.org.tw/use_mat.php#tat)申請；TAT-MOE 經 [tggl.naer.edu.tw](https://tggl.naer.edu.tw) | 已在用（TAT_MOE 文字檔）。HF 上有 gated 版 `formospeech/tat_moe`（訓練 72,909、驗證 10,763、測試 12,567 段）、`formospeech/tat_asr`（41,185／5,234／5,432）。段數是錄音段，不是不同句子〔待確認去重後句數〕 |
+| [TAT_S2ST_Benchmark](https://sites.google.com/nycu.edu.tw/sarc/tat_s2st_benchmark) | Meta 和 SARC 做的台英語音翻譯評測集，取自 TAT-Vol1 的 dev 與 test。每筆有 `src_text_hanlo_tai`（漢羅）、`src_text_tailo`、`src_text_tailo_number_tone`、英文 | **CC BY-NC 4.0** | **只能評測，不能訓練出貨模型。** 欄位正好是我們打字基準需要的格式（漢羅＋數字調 TL），可以當第二份 held-out。它來自 TAT-Vol1，和 NAER（TAT_MOE）是不同錄音計畫〔重疊待確認，§7 #10〕 |
+| [SARC-Taigi-LLM-12b／27b](https://huggingface.co/Speech-AI-Research-Center/SARC-Taigi-LLM-27b)（Highlights、Demonstrations 頁） | Gemma-3-it 的 QLoRA adapter。第 1 階段繼續預訓練：教典＋IMA 台語文學語料（§8.2）。第 2 階段 SFT：台語版 Alpaca＋科技大擂台訓練題。另有 GGUF 版 | `gemma`（Gemma Terms of Use） | 科技大擂台 2020 決賽 1,000 題閱讀測驗：12b 0.803 → 0.896，27b 0.862 → 0.926。這證明「借大模型權重＋少量台語繼續預訓練」有效，但 12B 以上太大，不能進輸入法。用途見 §8.4 |
+| Demonstrations 頁的線上服務 | 台語斷詞（beta）、詞性標註（alpha，「not yet usable」）、華台客機器翻譯、台文剖析器（依教典分十大類詞性）。網址自 2026-01-01 改成 `*.ivoice.tw` | 頁面寫明「雛形系統、以現況提供、無保證、無後續支援」 | 不能當管線依賴。斷詞器可以手動拿來和我們的全羅詞界（`*_seg`）對照少量例子〔待量測〕 |
+| [Literatures 頁](https://sites.google.com/nycu.edu.tw/sarc/tw-nlai/literatures) | 第 2 篇：Lai et al., “Construction of Large Language Models for Taigi and Hakka Using Transfer Learning”, O-COCOSDA 2024；第 4 篇：Liao et al., “Taiwanese across Taiwan corpus and its applications”, O-COCOSDA 2022（就是我們引用的 TAT_MOE 論文） | — | 第 2 篇和 §4.2 第 1 點「借權重」是同一個方向，值得讀它的資料量與遷移設定〔論文未讀〕 |
+
+Demonstrations 頁也寫了台語 LLM 的早期版本：「用 IMA 語料跟教典例句，使用 LoRA 訓練……因為訓練語料太少，當然還有很多問題跟限制」。這和 §4.1 的結論一致：台語文字語料是瓶頸。
+
+### 8.2 Hugging Face 上的台語文字資源
+
+| 名稱 | 內容與規模 | 授權 | 能出貨？ | 用途 |
+|---|---|---|---|---|
+| [`IMA-Taiwan/ima-taiwanese-corpus-merged`](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged)＋16 個 `taigi-literature-*` | 台語漢字小說段落，每位作者一個 repo（例：胡長松 `ots` 5,260 段）。總集版「一次申請、持續更新」 | gated（人工審核）。`ots` 的條款：非商用 AI LLM 訓練與學術可用；商用要先通知並取得同意；**「may not be used for AI text generation」** | 維護者判斷可用（2026-12-21）：候選排序是演算法，不是 AI 文字生成。條件見 §7 #8 | SARC-Taigi-LLM 的主要語料。文學語體，和我們已有的 NMTL 相近。可用於 octagram 搭配表、詞頻等統計；神經重排模型是否仍算「AI」沒有被這個判斷涵蓋 |
+| ↳ 各 repo 條款 | 見 §8.2.1：17 個 repo 條款全部相同 | | | |
+| [`lianghsun/tw-hokkien-seed-text`](https://huggingface.co/datasets/lianghsun/tw-hokkien-seed-text) | **LLM 合成**的台語全漢字句約 300 萬條，每條 50–80 字（約 1.5–2.4 億字）。附領域、場景、腔口標籤 | CC BY 4.0，gated | 是（要標示出處） | 量最大的可出貨來源，比我們現有約 7.0M 音節多 20 倍以上。風險：合成文字，card 自己寫「用字選擇可能與特定地區慣用寫法有出入」，不適合代表真實台語。只能當預訓練暖身，不能進 octagram 或詞頻（§8.4 第 3 點） |
+| [`Bohanlu/Taigi-Llama-2-*`](https://huggingface.co/Bohanlu/Taigi-Llama-2-7B)（7B／13B，Base、Translator、Chat） | 繁中 Llama-2 加 78 MB 台語網路語料（POJ、漢羅、漢字）繼續預訓練。Translator 可做 漢字／漢羅／POJ／華語／英語互譯（[論文 arXiv:2403.12024](https://arxiv.org/abs/2403.12024)） | 模型 CC BY-NC-SA 4.0；資料 CC BY-NC 4.0 | 否 | 離線參考（§8.4 第 1 點）。另有評測集 `Bohanlu/iCorpus-100`（iCorpus 平行句 100 句）與 `TAIDE-14-tasks-Hokkien`（140 題，CC BY-NC） |
+| [`atenglens/taiwanese_english_translation`](https://huggingface.co/datasets/atenglens/taiwanese_english_translation) | 聖經逐節台英對照，台語是「National Taiwanese Bible Quan Luo」全羅本 | card 沒寫〔待確認〕 | 待確認 | 全羅文本，可練「讀音序列」模型（§8.4 第 4 點）。聖經語體偏古 |
+| `formospeech/yttd_taigi_trs`、`ntnu-speech-ai/yttd_taigi_trs` | 台語 YouTube 影片逐字稿（1 萬到 10 萬筆） | gated，card 沒寫授權〔待確認〕 | 待確認 | 少數**口語**文字來源，現有語料大多是書面語。內容格式待看 |
+| `sarahwei/Taiwanese-Minnan-Example-Sentences`、`-Sutiau` | 教育部辭典例句與詞條的再包裝 | CC BY-NC-SA 4.0 | 否 | 不需要。我們直接用教典原檔（`KipSutianDataMirror`） |
+| `TaigiSpeech/TaigiSpeech` | 長照、智慧家庭的語音指令意圖資料（1K–10K 筆） | CC BY 4.0 | 是 | 量小、領域窄，價值低 |
+| [`aigrant/Taiwanese-Chinese_characters-POJ-Collection`](https://huggingface.co/datasets/aigrant/Taiwanese-Chinese_characters-POJ-Collection) | `src/` 44 個 JSON，共約 100 MB（HF API 列檔）。檔名是民間文學集、小說等（`台南縣民間文學集.json`、`出外人生.json`…）。抽看 1 檔：每句有 `segmentation`（詞切分，`先生/拜揖`）與 `pos`（詞性標記） | card 標 MIT；底下文本的原作者授權沒寫〔待確認〕 | 待確認 | **有詞切分標註**，可當全羅詞界（`*_seg` 49.5%）的外部金標，或 `build_wordlist.py` 詞界證據的對照。先比對是否和我們已有的 nmtl／iCorpus 重複〔待量測〕 |
+
+#### 8.2.1 IMA 17 個 repo 的條款（2026-12-21 逐一讀 README 與 API）
+
+`IMA-Taiwan/taigi-literature-<代碼>`，全部 `gated: manual`、card `license: cc`，Licensing 段落逐字相同：「Creative Commons (CC) by name；welcome for use in non-commercial AI LLM training projects and academic projects；Commercial projects may use it upon notification and approval；All usage must be restricted, and it may not be used for AI text generation。」只有 `manlajo` 的措辭略不同（“academic research”），意思一樣。
+
+| 代碼 | 作者／內容 | 筆數（段） |
+|---|---|---|
+| `ots` | 胡長松，小說 | 5,260 |
+| `kkh` | 高嘉徽，小說 | 125 |
+| `ljk` | 林瑞崐，論文 | 579 |
+| `abt` | 洪明道，小說 | 389 |
+| `tks` | 陳金順，小說 | 2,591 |
+| `olbt` | 王羅蜜多，小說 | 617 |
+| `tsk` | 陳秀枝，詩 | 84 |
+| `sslts` | 小城綾子，小說 | 443 |
+| `manlajo` | Manlajo 的**翻譯**（魯賓遜漂流記、老人與海、俳句、笑話等） | 8,490 |
+| `asts` | 洪淑昭，劇本、小說（有譯者欄） | 2,494 |
+| `achiak` | 廖張皭，散文 | 609 |
+| `ngkh` | 吳嘉芬，論文 | 980 |
+| `ttshs` | 張青松，小說 | 240 |
+| `pikh` | 方耀乾，文學作品 | 3,585 |
+| `khg` | 康原，小說 | 377 |
+| `lgs` | 賴玉絲，小說 | 190 |
+| `llb` | 林央敏，小說 | 1,827 |
+| 合計 | | **28,880 段** |
+
+觀察：
+
+1. **條款一致，所以一次判斷涵蓋 17 個。** 但「by name」要求標示作者，授權表要列 17 位作者與譯者。
+2. **量不算小（2026-12-21 實測，修正先前「很小」的說法）：** 28,880 段含約 329 萬個漢字（另有約 10% 拉丁字母，漢羅混寫），比 NMTL 的 207 萬個漢字還多。與 NMTL 的重疊：用「去掉所有非漢字字元、取 12 字連續片段」的方法，IMA 約 298 萬個片段中只有 8 個出現在 NMTL。**這只是此正規化方法下的匹配率，不能證明沒有重複**：NMTL 是漢羅夾拉丁詞，IMA 若寫成全漢字，同一作品刪掉拉丁字後的漢字序列仍會不同；異體字、異寫、跨文字系統（羅馬字 vs 漢字）的重複都不會被抓到〔待量測：改用作者／書名比對，或把 NMTL 羅馬字轉漢字後再比〕。但它只有漢字（漢羅），**沒有逐詞切分的羅馬字**。`build_grammar.py` 靠「漢字＋逐詞切分羅馬字」對齊才能算詞界搭配（見該檔開頭 1–4 步），所以 IMA 不能直接餵搭配表；只能用字典自動轉讀音與切詞，而該檔對 `roman.json` 的註解已指出這會強化字典自己的切法。可行用途：漢字層級的字頻或字元 n-gram（給 §2.1 的省調神經／字元模型），或當 `*_han` 之外的漢羅評測文本。
+3. **商用條件和 MIT 出貨衝突。** 條款允許「非商用 AI LLM 訓練與學術」，商用要通知並核准。我們的 `.gram` 隨 MIT 套件出貨，下游任何人可商用。要不是問 IMA 取得書面同意（含再散佈），就是這批語料只做離線評測或不出貨的實驗，不進 `build_grammar.py` 的出貨輸入。這和現有做法一致（NC 來源「are not read」）。
+4. **`manlajo` 是翻譯作品**，原作者（海明威、笛福等）另有權利，條款只涵蓋譯者；出貨前更需要確認。
+
+語音模型（Whisper、wav2vec2、TTS 等，數十個）跳過：輸入法用不到。有一個例外值得記：語音辨識的轉寫結果日後可以變成口語文字來源，但要先解決錯字污染〔推論，優先度低〕。
+
+### 8.3 HF 以外、還沒用的文字來源
+
+| 來源 | 規模 | 授權 | 註記 |
+|---|---|---|---|
+| [台語維基百科](https://zh-min-nan.wikipedia.org)（POJ 全羅） | 434,804 條目，搜尋索引 27.2M 詞（siteinfo API，2026-12-21） | CC BY-SA 4.0 | 很多是機器人產生的短條目（地名、物種），去重後的量待量（§7 #11）。只有羅馬字、沒有漢字，所以不能直接訓練「讀音→漢字」。CC BY-SA 下模型權重算不算衍生著作沒有定論〔推論〕 |
+| Taiwanese-Corpus GitHub 組織還沒接的 repo | — | 大多沒標授權（GitHub API `license` 為空） | 名稱看起來有用的：`Pakhelke-1916_Taiwanese-Bible`（巴克禮聖經，POJ）、`Tai-Hua-Khah-Lan-Ku`（台華較難句對照）、`Ungian_2005_guliau-supin`、`internet_corpus`、`zh-min-nan-backups`。**內容都沒讀**，授權要逐一問 |
+| ACLCLP 的 TAT-Vol1～2 文字 | TAT 轉寫 | 學會授權，通常不能再散佈〔待確認條款〕 | 只能評測或訓練不出貨的研究模型 |
+
+### 8.4 對路線圖的影響
+
+1. **大模型當離線參考，不當產品。** 0C 的重排器是 32.6M 參數，SARC-Taigi-LLM 是 12B／27B，差 400 倍以上。在第 2 階段，可以讓它對 held-out 的 N-best 打 log P，再用 §5 的「修正／錯誤覆寫」算淨增益。**這個數字只代表「該模型、該提示格式、該融合方式」的實測結果，不是上限**：換別的模型（含 Taigi-Llama-2）、換提示（前文怎麼放、漢字或漢羅）、或用更多資料微調，結果都可能不同。用法：至少試兩個模型，數字只用來判斷「前文訊號對台語有沒有用」；模型過小或不足的結論要等自己訓練的小模型也試過才下。只用來量，結果不出貨，所以 NC 或 Gemma 條款不擋〔推論，研究用途仍要看各條款〕。
+2. **不能蒸餾後出貨。** Gemma Terms of Use 1.1(e) 的「Model Derivatives」明文包含「distillation methods that use … synthetic data Outputs by Gemma for training that model」。所以用 SARC-Taigi-LLM 的輸出訓練小模型，小模型也受 Gemma 條款約束，和 MIT 出貨衝突。Taigi-Llama-2 是 NC-SA，同樣不行。可出貨的小模型只能用 §8.2 標「是」的語料（台語維基仍〔待確認〕）加我們自己的可散佈語料訓練。
+3. **合成語料要先過用字檢查。** `tw-hokkien-seed-text` 是唯一能讓量級接近 0C 的來源，約 0C 預訓練量的 1/5～1/8。但它是 LLM 寫的，用字錯誤會變成模型的先驗，和我們「LKK 第一、教典第二」的用字立場衝突（`AGENTS.md` 用字優先順序）。先抽 1,000 句，跑 `agent/taigi-check` 的 `check --style hanji`，量誤用率；再決定只做預訓練暖身，還是整份不用。**不能進 octagram、詞頻、predict**，這些會直接改變候選排序。
+4. **全羅文本可以練讀音模型。** 台語維基與全羅聖經沒有漢字，但 §2.1（省調時補聲調）和 §2.3（讀音選擇）需要的正是「音節序列的上下文機率」。這可以做成一個只看 TL 音節的小模型（輸入無調音節，輸出聲調），完全不碰漢字。POJ 用 `scripts/tl_poj_convert.py` 轉成 TL〔推論：這條路對省調的幫助要量〕。
+5. **評測集多兩份。** TAT_S2ST（漢羅＋數字調 TL）和 iCorpus-100 都只能評測。用途是檢查改進是否只對 NAER 一種文體有效。要寫進基線檔，並和 NAER held-out 做重疊比對（§7 #10）。
+6. **對外聯絡。** SARC 同時是 NAER 語料、IMA 語料與 SARC-Taigi-LLM 的源頭。可以一次詢問：(a) IMA 語料用在神經重排模型（統計式排序已由維護者判斷可用）的授權；(b) Lai et al. 2024 的遷移設定與資料量；(c) 斷詞器有沒有離線版本。這三件都由維護者決定，不是技術問題。
+
+## 9. 每鍵延遲實測（2026-12-21）
+
+工具：`scripts/bench_keystroke.py`（`--per-filter` 逐個拿掉一個 filter）。同一字典與搭配表，系統 librime＋librime-lua＋octagram，8 核桌機，每按鍵量 `process_key`＋`get_context`，10 句（免調與有調）× 30 輪 = 10,050 個按鍵。
+
+| 方案 | 平均 (ms) | p95 (ms) |
+|---|---|---|
+| 純 librime（拿掉全部 Lua） | 0.46 | 1.00 |
+| ＋Lua processors | 0.51 | 1.11 |
+| ＋Lua translator（`phah_taibun_menus`） | 0.93 | 1.66 |
+| 全部（出貨設定） | **7.15** | **10.05** |
+
+逐個拿掉 filter 後的平均（拿掉越多降越多＝該 filter 越貴；不可相加，因為 filter 吃的候選數會互相影響）：
+
+| 拿掉 | 平均 (ms) | 降低 |
+|---|---|---|
+| `homograph` | 5.28 | 1.87 |
+| `filter`（核心漢羅轉換） | 5.52 | 1.63 |
+| `long_word` | 5.57 | 1.58 |
+| `lighttone` | 6.10 | 1.05 |
+| `recommend` | 6.40 | 0.75 |
+| `roman_mode`、`lookup` | 6.70、6.73 | 約 0.45 |
+| `emoji_slot`、`toneless`、`learn`、`reverse_format`、`origin` | 6.88–7.09 | ≤ 0.27 |
+
+結論：解碼（librime C++）佔不到 7%；**約 6.2 ms 在 filter**，其中前五個佔大半。不是 Lua translator（約 0.4 ms）。限制：只量桌機，沒量手機（Trime）；只量 10 句；每項只跑一次。
+
+### 9.1 結果：每鍵 7.0 → 3.8 ms（−46%），第一頁候選逐字不變
+
+同一台桌機、同一份 10 句 × 8 輪（2,680 個按鍵）交錯 A/B：優化前 6.97／7.02 ms，優化後 3.71／3.83 ms。用 `BENCH_DUMP` 比對 335 個按鍵的第一頁候選（文字加註解），前後逐字相同；`tests/test_real_rime.py` 130 個真引擎測試、`tests/test_real_rime_articles.py` 讀文章棘輪、其餘約 1,100 個單元測試都過。
+
+**真正的大頭：Lua 堆愈大，每鍵愈慢。** 實測：在 Lua 狀態裡多放 5 MB 的閒置表（沒有任何程式碼會讀它），每鍵多 7 ms，約每 MB +1.4 ms。librime-lua 內部會頻繁走過整個 Lua 堆（機制我沒查到原始碼，只由行為確認；`collectgarbage("stop")` 與調整 GC 參數都無效，所以不是一般的增量回收步）。這解釋了先前所有「單看 filter 程式碼找不到熱點」的矛盾：
+
+- 把 `homograph` 的資料載入（3,600 行，拆成表約 0.9 MB）拿掉、其他一切不變，每鍵少 1.7 ms，即使 filter 本身一行都沒跑到。
+- 逐個加入 filter 的端到端邊際成本（ms）：`lighttone` 0.19、`toneless` 0.45、`roman_mode` 0.07、`filter` 1.16、`lookup` 0、`recommend` 0.44、`learn` 0.18、`long_word` 0.85、`homograph` 1.83。其中 `filter`、`recommend`、`homograph` 的大部分是它們帶進來的資料表，不是程式碼。
+
+撤回：先前報的「`long_word` 緩衝造成上游多處理 4 倍候選是主因」只對了一半（拉得多確實有成本，但不是大頭）；「filter 內部各函式每鍵 45 μs」來自不可靠的計時，已撤回；以輸入為鍵的記憶（memoization）看似讓 filter 自己的時間降了約 27%，但整體沒有可量測的改善，而且會讓堆愈用愈大（每個快取上限 20,000 筆，足以抵銷好處），已全部移除。
+
+實際改動（皆保持輸出不變）：
+
+| 改動 | 效果 |
+|---|---|
+| `homograph_hints.txt` 只保留原文一個字串，查到才拆該字的行，結果記憶（上限 4,096 筆）（`phah_taibun_data.lua`） | 6.4 → 4.8 ms |
+| `phah_taibun_symbols`、`phah_taibun_emoji_menu`（資料約 1 MB）不再在 `rime.lua` 預載，改由 `phah_taibun_menus` 在第一次按 `` ` `` 才 `require` | 4.8 → 3.8 ms |
+| 九個 filter 合成一個 `phah_taibun_chain`（`lua/phah_taibun_chain.lua`，在 Lua 內用 coroutine 串起，各 stage 的 `init`／`func` 一行未改） | 單獨看無可量測差異（6.5 vs 6.5–6.9），但去掉 8 次 C++↔Lua 邊界與每個 filter 每鍵的固定開銷，並讓之後資料搬動的效果不被這些開銷蓋住；順序與惰性由 `tests/test_lua_chain.py` 釘住 |
+| `lighttone` 先檢查註解是否有第二個音節再拆字；`filter` 的 `utf8_len` 改用內建 `utf8.len`，少一次 `gsub` | 各約 0.1 ms，在雜訊邊緣 |
+
+仍未做、可再追的方向（照預期效益）：
+
+1. 其餘常駐資料：`hanlo_rules`（約 0.4 MB）、`phah_taibun_input` 載入的 `data` 模組內各表、`moe700`、LKK 表，改成單一字串＋按需拆解；每 100 KB 約 0.14 ms。
+2. 全羅模式才用到的 `phah_taibun.wordlist`（約 3 MB）、`hoabun_map`（約 8.8 MB）：只在需要時載入；載入後每鍵就多 4–16 ms（以上面 1.4 ms/MB 估），值得量一次全羅模式。這兩項我只量了堆大小，沒量全羅模式的每鍵延遲。
+3. 量 Trime（手機）上的堆大小與延遲；本次全部是桌機。
+4. 縮小 `long_word` 的 50 筆緩衝：會改第一頁候選（見先前 §9.1 舊版：LKK 羅馬字單音節候選的排位），需要維護者決定。
 
 ## 附錄 A：傾印 filter（僅供驗證）
 
@@ -284,3 +428,16 @@ return M
 | 評測與回歸案例 | `cmd/0c-eval`、`cmd/0c-context-eval`、`testdata/cases/README.md` |
 | 踩雷紀錄 | `CHANGELOG.md` 0.2.13–0.2.19 |
 | 授權 | `legal/README.md`（程式碼 AGPL-3.0-only；詞庫 CC BY-SA 等；權重 MIT） |
+
+## 附錄 C：§8 查詢指令
+
+```bash
+# HF 搜尋（換 search 關鍵字：taigi、hokkien、taiwanese、nan-tw）
+curl -sf "https://huggingface.co/api/datasets?search=taigi&limit=40&sort=downloads" | jq -r '.[] | "\(.id)\t\(.downloads)"'
+# 單一 dataset 的授權與 gated 狀態
+curl -sf "https://huggingface.co/api/datasets/IMA-Taiwan/taigi-literature-ots" | jq '{license: .cardData.license, gated}'
+# card 原文
+curl -sfL "https://huggingface.co/datasets/lianghsun/tw-hokkien-seed-text/resolve/main/README.md"
+# 台語維基規模
+curl -sf "https://zh-min-nan.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json" | jq .query.statistics
+```

@@ -1,11 +1,12 @@
 {
- "version": "aa804dd99fc79a6d",
+ "version": "6e9035b6c503e3ca",
  "dir": "pack",
  "files": [
   "default.yaml",
   "hanlo_rules.yaml",
   "homograph_hints.txt",
   "lighttone_rules.json",
+  "lua/phah_taibun_chain.lua",
   "lua/phah_taibun_commit.lua",
   "lua/phah_taibun_data.lua",
   "lua/phah_taibun_date.lua",

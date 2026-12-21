@@ -541,6 +541,12 @@ local _homograph_hints = nil
 -- Returns { ["作"] = { {code="tsoh4", tag="白", ex="種作、作田"}, {code="tsok4", ...} } },
 -- readings in file order (strongest first); empty table when the data file
 -- is missing (the homograph filter then passes through).
+--
+-- 資料檔 3,600 行，全部拆做表約佔 0.9 MB 活佇 Lua 堆：垃圾回收每回愛走過伊，
+-- 每鍵約 +1.7 毫秒，煞連無用著嘛愛付。所以只留原文一个字串，查著才拆該字的
+-- 幾行（__index），結果記起來（有上限）。
+local HINT_MEMO_LIMIT = 4096
+
 function M.get_homograph_hints()
   if _homograph_hints then
     return _homograph_hints
@@ -556,16 +562,39 @@ function M.get_homograph_hints()
   for _, dir in ipairs(dirs) do
     local f = io.open(dir .. "/homograph_hints.txt", "r")
     if f then
-      for line in f:lines() do
-        local han, code, tag, ex = line:match("^([^\t]+)\t([^\t]+)\t([^\t]*)\t([^\t]*)$")
-        if han then
-          local list = _homograph_hints[han] or {}
-          list[#list + 1] = { code = code, tag = tag, ex = ex }
-          _homograph_hints[han] = list
-        end
-      end
+      local raw = f:read("a")
       f:close()
-      break
+      local text = "\n" .. raw:gsub("\r", "")
+      local memo, memo_n = {}, 0
+      setmetatable(_homograph_hints, {
+        __index = function(_, han)
+          if type(han) ~= "string" or han == "" or han:find("[\t\n]") then return nil end
+          local hit = memo[han]
+          if hit ~= nil then return hit or nil end
+          local list
+          local needle = "\n" .. han .. "\t"
+          local pos = 1
+          while true do
+            local s_, e_ = text:find(needle, pos, true)
+            if not s_ then break end
+            local eol = text:find("\n", e_, true) or (#text + 1)
+            local line = text:sub(s_ + 1, eol - 1)
+            local h, code, tag, ex = line:match("^([^\t]+)\t([^\t]+)\t([^\t]*)\t([^\t]*)$")
+            if h == han then
+              list = list or {}
+              list[#list + 1] = { code = code, tag = tag, ex = ex }
+            end
+            pos = eol
+          end
+          if memo_n >= HINT_MEMO_LIMIT then memo, memo_n = {}, 0 end
+          memo[han] = list or false
+          memo_n = memo_n + 1
+          return list
+        end,
+      })
+      -- 非空表（next 毋是 nil），予 phah_taibun_homograph 知影有資料。
+      rawset(_homograph_hints, "\0lazy", true)
+      return _homograph_hints
     end
   end
   return _homograph_hints

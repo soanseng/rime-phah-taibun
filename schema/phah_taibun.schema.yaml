@@ -67,15 +67,7 @@ engine:
     - table_translator@custom_phrase
     - lua_translator@*phah_taibun_menus  # 按鍵說明、日期、符號、Emoji 目錄、萬用查字、造詞（合一个，見該檔）
   filters:
-    - lua_filter@*phah_taibun_lighttone
-    - lua_filter@*phah_taibun_toneless
-    - lua_filter@*phah_taibun_roman_mode
-    - lua_filter@*phah_taibun_filter
-    - lua_filter@*phah_taibun_lookup
-    - lua_filter@*phah_taibun_recommend
-    - lua_filter@*phah_taibun_learn
-    - lua_filter@*phah_taibun_long_word
-    - lua_filter@*phah_taibun_homograph
+    - lua_filter@*phah_taibun_chain  # lighttone→toneless→roman_mode→filter→lookup→recommend→learn→long_word→homograph 合一个（見 lua/phah_taibun_chain.lua）
     - reverse_lookup_filter@phah_taibun_reverse_lookup
     - lua_filter@*phah_taibun_reverse_format
     - simplifier@emoji_conversion

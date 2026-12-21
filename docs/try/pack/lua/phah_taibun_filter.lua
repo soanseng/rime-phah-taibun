@@ -71,6 +71,8 @@ end
 -- Count UTF-8 characters (not bytes)
 local function utf8_len(s)
   if not s or s == "" then return 0 end
+  local n = utf8.len(s)
+  if n then return n end
   local count = 0
   for _ in s:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
     count = count + 1
@@ -381,7 +383,8 @@ function M.func(input, env)
 
       -- Boost quality for longer matches (multi-character phrases)
       -- Exclude "--" light-tone markers from length count
-      local text_for_len = new_text:gsub("%-%-", "")
+      local text_for_len = new_text
+      if text_for_len:find("--", 1, true) then text_for_len = text_for_len:gsub("%-%-", "") end
       local text_len = utf8_len(text_for_len)
       local boost = lo_boost
       if text_len >= 4 then

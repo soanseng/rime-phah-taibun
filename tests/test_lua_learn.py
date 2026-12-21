@@ -412,13 +412,20 @@ def test_observe_skips_origin_and_readingless_candidates(tmp_path):
 
 @pytest.mark.parametrize("schema_file", ["phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml"])
 def test_schema_registers_learn_filter_between_recommend_and_long_word(schema_file):
-    """Both schemas learn from picks; the user guide promises it in every mode."""
+    """Both schemas learn from picks; the user guide promises it in every mode.
+
+    The nine candidate filters run as one lua_filter (phah_taibun_chain); the
+    order lives in its STAGES list.
+    """
     schema = yaml.safe_load((ROOT / "schema" / schema_file).read_text(encoding="utf-8"))
     filters = schema["engine"]["filters"]
-    learn = "lua_filter@*phah_taibun_learn"
-    assert learn in filters, "learn filter must be registered in the engine"
-    assert filters.index(learn) == filters.index("lua_filter@*phah_taibun_recommend") + 1
-    assert filters.index(learn) == filters.index("lua_filter@*phah_taibun_long_word") - 1
+    assert any(f.startswith("lua_filter@*phah_taibun_chain") for f in filters), "chain must be registered"
+    assert "lua_filter@*phah_taibun_learn" not in filters, "learn runs inside the chain, not as its own filter"
+    chain = (ROOT / "lua" / "phah_taibun_chain.lua").read_text(encoding="utf-8")
+    stages = re.findall(r'"phah_taibun_(\w+)"', chain.split("local STAGES = {", 1)[1].split("}", 1)[0])
+    assert "learn" in stages, "learn filter must be a chain stage"
+    assert stages.index("learn") == stages.index("recommend") + 1
+    assert stages.index("learn") == stages.index("long_word") - 1
 
 
 def test_rime_lua_registers_learn_module():
