@@ -6,6 +6,7 @@
   python train_rank_lm.py scratch corpus.txt out/         從零訓練細的字元 Transformer
   python train_rank_lm.py finetune corpus.txt out/ --base Qwen/Qwen2.5-0.5B   (Apache-2.0)
   python train_rank_lm.py score out/ llm-in.jsonl scores.jsonl   (scratch 的模型)
+  python train_rank_lm.py export out/ phah_taibun.rank   (int8, 予 librime-phah-rank; 愛 rank_model_file.py 佇仝目錄)
 
 finetune 的輸出用 score_llm.py --model out/ 打分。兩種攏照驗證句 (2%) 的 loss 揀最好的一版。
 """
@@ -194,6 +195,14 @@ def score(args) -> None:
             out.write(json.dumps({"id": row["id"], "scores": scores}, ensure_ascii=False) + "\n")
 
 
+def export(args) -> None:
+    from rank_model_file import write_model
+
+    saved = torch.load(args.model / "model.pt", weights_only=True, map_location="cpu")
+    state = {name: tensor.float().tolist() for name, tensor in saved["state"].items() if name != "head.weight"}
+    write_model(args.output, saved["config"], saved["vocab"], state)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(required=True)
@@ -222,6 +231,10 @@ def main() -> None:
     p.add_argument("input", type=Path)
     p.add_argument("output", type=Path)
     p.set_defaults(run=score)
+    p = sub.add_parser("export")
+    p.add_argument("model", type=Path)
+    p.add_argument("output", type=Path)
+    p.set_defaults(run=export)
     args = parser.parse_args()
     torch.manual_seed(SEED)
     random.seed(SEED)

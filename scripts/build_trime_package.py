@@ -573,6 +573,7 @@ def build_apk_assets(
     for name in APK_ASSET_EXCLUDED:
         (tree / name).unlink(missing_ok=True)
     _bake_trime_themes(tree)
+    _add_sentence_reranker(tree)
     changed = _traditionalize_schema_labels(tree)
     if changed:
         notice = [
@@ -586,6 +587,34 @@ def build_apk_assets(
         with (tree / THIRD_PARTY_NOTICE).open("a", encoding="utf-8") as f:
             f.write("\n".join(notice) + "\n")
     return tree
+
+
+# APK 內建重排外掛 (packaging/librime-phah-rank, librime 1.17): 模型佮方案設定干焦入 APK,
+# 官方 Trime 的 zip 包無外掛, 毋通掛。
+RANK_MODEL = REPO_ROOT / "packaging" / "android" / "phah_taibun.rank"
+RANK_SCHEMAS = ["phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml"]
+# (原文, 換做): 逐个方案拄好出現一擺, 無就擋
+RANK_EDITS = [
+    ("  filters:\n", "  filters:\n    - phah_rank_filter\n"),
+    ("  max_homophones:", "  max_sentences: 32\n  sentence_cutoff_threshold: 1000.0\n  max_homophones:"),
+]
+RANK_BLOCK = "\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 0.4\n  top: 8\n"
+
+
+def _add_sentence_reranker(tree: Path) -> None:
+    for name in RANK_SCHEMAS:
+        text = (tree / name).read_text(encoding="utf-8")
+        for old, new in RANK_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit(f"錯誤, {name} 揣無獨一个 {old!r}, 重排設定掛袂起來")
+            text = text.replace(old, new)
+        (tree / name).write_text(text + RANK_BLOCK, encoding="utf-8")
+    shutil.copyfile(RANK_MODEL, tree / RANK_MODEL.name)
+    with (tree / THIRD_PARTY_NOTICE).open("a", encoding="utf-8") as f:
+        f.write(
+            f"\nAPK 版整句重排: {', '.join(RANK_SCHEMAS)} 加 phah_rank 設定;\n"
+            f"{RANK_MODEL.name} 是照 phah_taibun.gram 仝一批語料訓練的字元模型 (出處相仝)。\n"
+        )
 
 
 def build_zip(tree: Path, output: Path) -> Path:

@@ -113,6 +113,15 @@ def main() -> int:
     # BENCH_FULL_ROMAN=1: 全羅模式 (full_romanization reset: 1) 量 wordlist 那條路
     if os.environ.get("BENCH_FULL_ROMAN"):
         base = base.replace("  - name: full_romanization\n", "  - name: full_romanization\n    reset: 1\n", 1)
+    # BENCH_RANK=模型檔: 掛重排 filter (RIME_PHAH_RANK_PLUGIN 指外掛) 量每鍵加偌濟
+    rank = os.environ.get("BENCH_RANK", "")
+    if rank:
+        shutil.copy2(rank, user / "phah_taibun.rank")
+        base = base.replace("  filters:\n", "  filters:\n    - phah_rank_filter\n", 1)
+        base = base.replace(
+            "  max_homophones:", "  max_sentences: 32\n  sentence_cutoff_threshold: 1000.0\n  max_homophones:", 1
+        )
+        (user / "phah_taibun.schema.yaml").write_text(base, encoding="utf-8")
     variants = dict(LUA_KINDS)
     drops: dict[str, str] = {}
     if args.per_filter:

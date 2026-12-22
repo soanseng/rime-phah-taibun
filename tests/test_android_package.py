@@ -426,6 +426,21 @@ def _display_strings(node: object, path: str = "") -> list[tuple[str, str]]:
     return out
 
 
+@pytest.mark.skipif(not LIUR_DIR.is_dir() or not RIME_DATA.is_dir(), reason="需要 liur checkout 佮系統 rime-data")
+def test_apk_schemas_wire_the_reranker_with_its_model(tmp_path: Path) -> None:
+    """重排外掛靠 schema 內底的 filter、max_sentences 佮模型檔; 欠一項就恬恬仔退做無重排。"""
+    sys.path.insert(0, str(SCRIPTS))
+    import build_trime_package as btp
+
+    dest = btp.build_apk_assets(tmp_path / "shared", liur_dir=LIUR_DIR, rime_data_dir=RIME_DATA)
+    for name in btp.RANK_SCHEMAS:
+        config = yaml.safe_load((dest / name).read_text(encoding="utf-8"))
+        assert config["engine"]["filters"][0] == "phah_rank_filter", name  # 改字的 filter 頭前
+        assert config["translator"]["max_sentences"] > 1, name
+        assert config["phah_rank"]["top"] >= 2, name
+    assert (dest / "phah_taibun.rank").read_bytes() == btp.RANK_MODEL.read_bytes()
+
+
 @pytest.mark.skipif(not RIME_DATA.exists(), reason="需要系統 rime-data (terra_pinyin/bopomofo 反查依賴)")
 @pytest.mark.skipif(not LIUR_DIR.exists(), reason="需要本地 rime-liur-arch checkout")
 def test_apk_display_text_is_traditional_taiwan(tmp_path: Path) -> None:

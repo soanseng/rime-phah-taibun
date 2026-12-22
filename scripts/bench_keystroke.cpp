@@ -57,7 +57,15 @@ int main(int argc, char* argv[]) {
   }
 
   RimeApi* api = rime_get_api();
-  const char* modules[] = {"default", "lua", octagram ? "octagram" : nullptr, nullptr};
+  const char* rank_path = getenv("RIME_PHAH_RANK_PLUGIN");  // 重排外掛 (量延遲)
+  if (rank_path && !dlopen(rank_path, RTLD_NOW | RTLD_GLOBAL)) {
+    std::cerr << "cannot load librime-phah-rank: " << dlerror() << '\n';
+    return 2;
+  }
+  std::vector<const char*> modules{"default", "lua"};
+  if (octagram) modules.push_back("octagram");
+  if (rank_path) modules.push_back("phah_rank");
+  modules.push_back(nullptr);
   RIME_STRUCT(RimeTraits, traits);
   const std::string build_dir = std::string(argv[3]) + "/build";
   traits.shared_data_dir = argv[2];
@@ -68,7 +76,7 @@ int main(int argc, char* argv[]) {
   traits.distribution_code_name = "phah_taibun_bench";
   traits.distribution_version = "1";
   traits.app_name = "phah_taibun.bench";
-  traits.modules = modules;
+  traits.modules = modules.data();
   traits.log_dir = "";
   traits.min_log_level = 3;
   api->setup(&traits);

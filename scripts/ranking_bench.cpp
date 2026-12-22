@@ -24,8 +24,14 @@ int main(int argc, char* argv[]) {
     std::cerr << "cannot load plugins: " << dlerror() << '\n';
     return 2;
   }
+  // 重排外掛 (packaging/librime-phah-rank): 量伊的時才載入
+  const char* rank_path = getenv("RIME_PHAH_RANK_PLUGIN");
+  if (rank_path && !dlopen(rank_path, RTLD_NOW | RTLD_GLOBAL)) {
+    std::cerr << "cannot load librime-phah-rank: " << dlerror() << '\n';
+    return 2;
+  }
   RimeApi* api = rime_get_api();
-  const char* modules[] = {"default", "lua", "octagram", nullptr};
+  const char* modules[] = {"default", "lua", "octagram", rank_path ? "phah_rank" : nullptr, nullptr};
   const std::string build_dir = std::string(argv[3]) + "/build";
   RIME_STRUCT(RimeTraits, traits);
   traits.shared_data_dir = argv[2];
