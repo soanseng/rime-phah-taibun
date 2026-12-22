@@ -225,7 +225,7 @@ def build_candidate(
     for weight, run in corpus_runs_by_source(data, respell):
         counts.add(run, weight)
         if with_sentences:
-            sentences.extend([run] * weight)
+            sentences.extend([[(str(word), word.reading) for word in run]] * weight)
     return counts, portable_keys(collocation_values(counts, min_count=min_count)), sentences
 
 

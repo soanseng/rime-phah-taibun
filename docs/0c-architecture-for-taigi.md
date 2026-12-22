@@ -401,7 +401,8 @@ Demonstrations 頁也寫了台語 LLM 的早期版本：「用 IMA 語料跟教�
 | 1 `contextual_suggestions` | **不通過** | 短詞變好，整句不顯著，2 個 real-engine 測試退步 |
 | 1 `enable_correction` | **不通過** | 正確輸入變差 1 pp |
 | 1 追加：語料機率候選模型 | 指標通過，**5 個測試退步**，需維護者決定 | 整句首選 36.1% → 54.6% |
-| 2 三元語言模型重排 | 勉強通過 | 約 +1 pp，沒有實用價值 |
+| 2 字元三元模型重排 | 通過（剛好在線上） | 整句首選 +3.6 pp（test +4.1） |
+| 2 詞三元模型重排 | 通過 | 整句首選 +2.5 pp（test +2.1） |
 | 2 Taigi-Llama-2-7B 重排 | 通過 | 整句首選再 +17～19 pp（離線參考，不能出貨） |
 
 第 3 階段（librime 外掛）與第 4 階段（自建解碼器）依目標排除，沒做。
@@ -489,17 +490,20 @@ uv run python scripts/ranking_bench.py compare --input data/naer/apply-template.
 
 | 模型 | w | dev 修正／覆寫 | dev 淨增益 | test 修正／覆寫 | test 淨增益 |
 |---|---|---|---|---|---|
-| 詞三元 | 0.4 | 16／5 | +0.97 [+0.17, +1.79]（54.2→55.2%） | 12／1 | +1.88 [+0.82, +3.10] |
+| 字元三元 | 0.4 | 61／20 | +3.61 [+2.04, +5.25]（54.2→57.8%） | 39／15 | +4.11 [+1.55, +6.62]（50.9→55.0%） |
+| 詞三元 | 0.2 | 38／10 | +2.47 [+1.38, +3.62]（54.2→56.7%） | 19／7 | +2.06 [+0.37, +3.71] |
 | Taigi-Llama-2-7B | 0.8 | 213／19 | +17.09 [+14.73, +19.57]（54.2→71.3%） | 121／11 | +18.84 [+15.23, +22.57]（50.9→69.7%） |
 
-- 通過條件：淨增益下界 > 0，且錯誤覆寫 ≤ 修正的 1/3。三元模型 w=0.4 剛好在線上（5/16）。
+- 通過條件（dev）：淨增益下界 > 0，且錯誤覆寫 ≤ 修正的 1/3。字元模型 w=0.4 剛好在線上（20/61）；w=0.8 淨增益差不多但覆寫比例超過。test 上字元模型的比例是 15/39，超過 1/3：這個邊際判定不穩。
+- **更正（2026-12-22 同日）：** 初版本表的詞三元數字（dev +0.97、test +1.88）無效。`build_candidate` 回傳的訓練句是 `Word` 字串，查表全部落空，模型退化成舊字典權重。初版也沒做指定的字元模型。修正後重跑；詞三元因此在 test 上算了第二次。
 - **前文消融（dev，w=0.8）：** 拿掉前一句，LLM 淨增益 +17.09 → +14.89 pp。**大部分收益來自句內的語言知識，前一句只佔約 2 pp。** 這和 0C 的華語消融（前文是主要來源）不同；原因之一可能是這裡的整句本身就長。
 - oracle（正解在候選內）dev 82.6%，LLM 71.3%。剩下的 11 pp 要更好的模型，另外 17 pp 要更好的候選。
 - LLM 是 7B、CC BY-NC-SA，只能當量測工具：不能出貨、不能蒸餾。國教院的句是否在它的訓練語料裡，沒有查。
 - `scripts/rerank_sim.py` 不加 `--nbest` 時用自己的解碼器模擬引擎，和真引擎差約 9 pp，只當粗估，上表不用它。
 
 ```bash
-uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --export llm-in.jsonl --weights 0.4
+uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --model char --export llm-in.jsonl --weights 0.4
+uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --model tri --weights 0.2
 python scripts/score_llm.py --model Bohanlu/Taigi-Llama-2-7B llm-in.jsonl llm-scores.jsonl   # GPU 機器
 uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --model scores:llm-scores.jsonl --weights 0.8
 ```
@@ -507,7 +511,7 @@ uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --m
 ### 10.4 下一步（需維護者決定）
 
 1. **要不要上候選模型。** 收益最大、不需要新執行期元件。工作是處理 §10.2 的 5 個退步、量 `min-count 2` 版的延遲與手機大小、接進 `build_all.py`。
-2. **要不要做小型神經重排（第 3 階段）。** LLM 參考點說明「句內語言知識」值得約 +17 pp 的上限參考；三元模型拿不到。可出貨的小模型只能用可再散佈語料自己訓練，語料量是瓶頸（§4.1），且桌面 librime 1.13 沒有 N-best、沒有外掛。
+2. **要不要做小型神經重排（第 3 階段）。** LLM 參考點說明「句內語言知識」值得約 +17 pp 的上限參考；三元模型只拿到 +2～4 pp。可出貨的小模型只能用可再散佈語料自己訓練，語料量是瓶頸（§4.1），且桌面 librime 1.13 沒有 N-best、沒有外掛。
 
 ## 附錄 A：傾印 filter（僅供驗證）
 

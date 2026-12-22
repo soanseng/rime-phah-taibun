@@ -9,11 +9,12 @@
   rerank   引擎分數 ＋ w × 模型 log P 揀頭名; 修正／錯誤覆寫是對 engine 講的
 
 模型:
+  char    字元三元語言模型 (§6 第 2 階段指定的「細个字元語言模型」), 平滑佮語料佮 tri 仝款
   tri     詞級三元語言模型 (詞的文字＋讀音), 絕對折扣內插。訓練語料佮候選字典仝一批
           (build_language_weights; 國教院 held-out 無入去)
   scores  別台機器產生的逐候選分數 (JSONL: {"id": …, "scores": {"候選文字": log P}})
 
-  uv run python scripts/rerank_sim.py --data-dir data --model tri
+  uv run python scripts/rerank_sim.py --data-dir data --model char
   uv run python scripts/rerank_sim.py --data-dir data --model scores:llm.jsonl
 """
 
@@ -220,6 +221,26 @@ class Trigram:
         return total
 
 
+def chars(path: Path_) -> list[Pair]:
+    """詞序列 → 逐字 token (字元模型無分詞界、讀音)。"""
+    return [(ch, "") for text, _ in path for ch in text]
+
+
+def fit_model(args):
+    """(整句 → log P, (漢字, 讀音) → 詞序列): 照 args.model 訓練字元抑是詞三元模型。"""
+    _, _, sentences = build_candidate(args.data_dir, args.dict, args.min_count, with_sentences=True)
+    floor = {(t, r): w for t, r, w in read_dict(args.dict)}
+    if args.model == "tri":
+        words = Trigram(sentences, floor)
+        return lambda path: words.log_p(list(path)), lambda text, code: segment(text, code, words.uni, words.total)
+    char_floor: Counter[Pair] = Counter()
+    for (text, _), weight in floor.items():
+        for ch in text:
+            char_floor[(ch, "")] += weight
+    model = Trigram([chars(words) for words in sentences], char_floor)
+    return lambda path: model.log_p(chars(path)), lambda text, code: ((text, code),)
+
+
 def _load_pickle(path: Path):
     with path.open("rb") as fh:
         return pickle.load(fh)  # 家己產生的暫存檔
@@ -353,12 +374,11 @@ def run_real(args, items: list[Item]) -> int:
             for i in items:
                 texts = [c[0] for c in nbest.get(i.item_id, []) if c[2] == "sentence" and aligned(c[0], c[3])]
                 fh.write(json.dumps({"id": i.item_id, "context": i.context, "cands": texts}, ensure_ascii=False) + "\n")
-    if args.model == "tri":
-        _, _, sentences = build_candidate(args.data_dir, args.dict, args.min_count, with_sentences=True)
-        model = Trigram(sentences, {(t, r): w for t, r, w in read_dict(args.dict)})
+    if args.model in ("char", "tri"):
+        log_p, split = fit_model(args)
         scores = {
             key: {
-                c[0]: model.log_p(list(segment(c[0], c[3], model.uni, model.total)))
+                c[0]: log_p(split(c[0], c[3]))
                 for c in cands
                 if aligned(c[0], c[3])  # 對袂齊的 (含羅馬字詞) 詞數傷少, 分數袂比得
             }
@@ -389,7 +409,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--dict", type=Path, default=ROOT / "schema" / "phah_taibun.dict.yaml")
     parser.add_argument("--min-count", type=int, default=2)
-    parser.add_argument("--model", default="tri", help="tri | scores:FILE.jsonl")
+    parser.add_argument("--model", default="tri", help="char | tri | scores:FILE.jsonl | none")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--weights", default=",".join(map(str, Weights)), help="試的融合係數 (逗號分隔)")
     parser.add_argument("--nbest", type=Path, help="ranking_bench --dump 的真引擎候選 (有就毋免模擬)")
@@ -419,14 +439,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"split={args.split} min_count={args.min_count} n={len(items)} model={args.model}")
     print(f"oracle@{NBEST} {100 * oracle / len(items):.1f}%")
     report(items, base_hit, base, "engine")
-    if args.model == "tri":
-        _, _, sentences = build_candidate(args.data_dir, args.dict, args.min_count, with_sentences=True)
-        old = {(t, r): w for t, r, w in read_dict(args.dict)}
-        model = Trigram(sentences, old)
-        scores = {
-            i.item_id: {"".join(p[0] for p in path): model.log_p(list(path)) for _, path in paths[i.item_id]}
-            for i in items
-        }
+    if args.model in ("char", "tri"):
+        log_p, _ = fit_model(args)
+        scores = {i.item_id: {"".join(p[0] for p in path): log_p(path) for _, path in paths[i.item_id]} for i in items}
     else:
         scores = {}
         for line in Path(args.model.split(":", 1)[1]).read_text(encoding="utf-8").splitlines():

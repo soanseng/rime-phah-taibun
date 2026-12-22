@@ -225,3 +225,24 @@ def test_rerank_only_moves_among_scored_sentences():
     assert rerank_real([("食pn̄g", -1.0, "sentence", "tsiah8 png7"), *sent], scores, 1.0) == "食pn̄g"
     assert rerank_real([], scores, 1.0) == ""
     assert aligned("食飯", "tsiah8 png7") and not aligned("食pn̄g", "tsiah8 png7")
+
+
+def test_char_model_scores_characters_regardless_of_word_boundaries():
+    """字元模型: 詞界佮讀音攏無影響, 語料較捷看著的字序分數較懸。"""
+    from scripts.rerank_sim import Trigram, chars
+
+    assert chars((("食飯", "tsiah8 png7"), ("矣", "ah4"))) == chars((("食", "x"), ("飯矣", "y")))
+    sentences = [chars((("食飯", ""),))] * 3 + [chars((("食糞", ""),))]
+    model = Trigram(sentences, {("食", ""): 1, ("飯", ""): 1, ("糞", ""): 1})
+    assert model.log_p(chars((("食飯", ""),))) > model.log_p(chars((("食糞", ""),)))
+
+
+def test_build_candidate_sentences_are_word_reading_pairs(monkeypatch, tmp_path):
+    """語言模型用 (詞, 讀音) 查表: 若回傳 Word 字串, 查表全部落空, 模型靜靜退化做辭典權重。"""
+    base = type("Base", (), {"dict_pairs": set(), "ortho": {}, "char_map": {}})()
+    monkeypatch.setattr(LW.Respeller, "from_files", classmethod(lambda cls, *args: base))
+    monkeypatch.setattr(LW, "moe_variants", lambda path: {})
+    monkeypatch.setattr(LW, "naer_pairs", lambda data: [])
+    monkeypatch.setattr(LW, "corpus_runs_by_source", lambda data, respell: [(2, [_word("食"), _word("飯")])])
+    _, _, sentences = LW.build_candidate(tmp_path, tmp_path / "d.yaml", with_sentences=True)
+    assert sentences == [[("食", "x1"), ("飯", "x1")]] * 2
