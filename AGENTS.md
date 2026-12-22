@@ -104,7 +104,7 @@ rime-phah-taibun/
 │   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply
 │   ├── build_homograph_hints.py   # 同字異音提示 homograph_hints.txt（文白＋例詞，例詞照語料用法排）
 │   ├── build_language_weights.py  # ★ 出貨排序模型（build_all 尾步 Step 11c）：字典權重改做語料詞機率（語料無的詞照「長詞不敗」抬到拆法之上；非推薦寫法、輕聲壓佇下跤）、phah_taibun.gram＝ln P(後詞|前文)/P(後詞)；原權重留 data/phah_taibun.curated.dict.yaml（網頁選詞、thak 延伸詞用）；轉兩擺會擋
-│   ├── ranking_bench.py           # 排序評測（修正／錯誤覆寫、困難同音短詞分層；國教院 held-out dev／test；基線 tests/fixtures/ranking_baseline.json）
+│   ├── train_rank_lm.py           # 可出貨的重排語言模型（GPU 機器；字元 Transformer 抑是微調 Apache-2.0 小模型）；分數格式佮 score_llm.py 仝款，予 rerank_sim --model scores: 量
 │   ├── build_grammar.py           # 語料讀取（corpus_runs）、詞界統計 word_boundaries.tsv（build_all Step 11a2）、.gram 寫入器（dartsclone 寫 Rime::Grammar/1.0，佮官方 build_grammar 位元組相仝）
 │   ├── build_predict.py           # ★ 預測下一个詞 phah_taibun_predict.db：用組句搭配表仝一批語料（build_grammar.corpus_runs），統計「詞→後一个詞」＋句首 `$`，剪枝（≥2 擺、每詞前 8）後交予 librime-predict 的 build_predict 寫 .db（無外掛工具袂使產生；build_all Step 11a3 揣無就略過）。Debian 無出 librime-plugin-predict，本機愛家己編（boost／darts／marisa／glog／X11 標頭）；tests/test_real_rime_predict.py 用 RIME_PREDICT_PLUGIN／RIME_PREDICT_TOOL 指，無就 skip
 │   ├── build_phrases.py           # bigram 詞組
