@@ -96,6 +96,9 @@ rime-phah-taibun/
 │   ├── extract_kok4hau7_freq.py   # 康軒教科書詞頻
 │   ├── extract_900leku_freq.py    # 900 例句詞頻
 │   ├── extract_naer_freq.py       # 國教院 TAT_MOE 整理文字檔：漢字句×臺羅句對齊 → 臺羅詞頻、單音節相連詞組、詞身份次數（ID 雜湊 1/10 held-out 毋入統計）
+│   ├── ranking_bench.py       # 候選排序評測 (真 librime)：clause／困難同音短詞／短詞三層，修正・錯誤覆寫、文件群組 bootstrap、前 N 名涵蓋率；report／compare (--patch --context --typos --schema-dir)；基線 tests/fixtures/ranking_baseline.json
+│   ├── build_language_weights.py # 候選模型 (猶未出貨)：字典權重＝語料 P(詞)、搭配值＝log-lift；評測結果佇 docs/0c-architecture-for-taigi.md §10
+│   ├── rerank_sim.py          # 離線 N-best 重排模擬；score_llm.py 佇 GPU 機器算 LLM 分數 (干焦量，NC 模型毋出貨)
 │   ├── naer_typing_bench.py       # 國教院 held-out 打字基準（TL／POJ 免調連打：第一候選漢字、全羅讀音、全羅斷詞 F1）；--gold-out 匯出轉換頁 segment-eval 金標
 │   ├── build_naer_review.py       # 國教院詞條審核表 candidates（字典欠的讀音／新詞）＋ entries（apply 列 → build_all Step 3d）
 │   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply

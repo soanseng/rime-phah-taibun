@@ -389,6 +389,126 @@ Demonstrations 頁也寫了台語 LLM 的早期版本：「用 IMA 語料跟教�
 3. 量 Trime（手機）上的堆大小與延遲；本次全部是桌機。
 4. 縮小 `long_word` 的 50 筆緩衝：會改第一頁候選（見先前 §9.1 舊版：LKK 羅馬字單音節候選的排位），需要維護者決定。
 
+## 10. 第 0～2 階段實測（2026-12-22）
+
+本節數字取代 §5、§6 的推測。句資料是國教院 held-out（沒進詞頻與搭配表）；信賴區間是「連號 50 個 ID 為一群」的 bootstrap 95%。「修正／錯誤覆寫」＝改動後變對／變錯的題數。
+
+### 10.0 結論
+
+| 階段 | 判定 | 一句話 |
+|---|---|---|
+| 0 評測 | 完成 | `scripts/ranking_bench.py`；兩次輸出逐位元組相同 |
+| 1 `contextual_suggestions` | **不通過** | 短詞變好，整句不顯著，2 個 real-engine 測試退步 |
+| 1 `enable_correction` | **不通過** | 正確輸入變差 1 pp |
+| 1 追加：語料機率候選模型 | 指標通過，**5 個測試退步**，需維護者決定 | 整句首選 36.1% → 54.6% |
+| 2 三元語言模型重排 | 勉強通過 | 約 +1 pp，沒有實用價值 |
+| 2 Taigi-Llama-2-7B 重排 | 通過 | 整句首選再 +17～19 pp（離線參考，不能出貨） |
+
+第 3 階段（librime 外掛）與第 4 階段（自建解碼器）依目標排除，沒做。
+
+### 10.1 第 0 階段：評測
+
+```bash
+uv run python scripts/ranking_bench.py report --input data/naer/apply-template.xlsx
+uv run python scripts/ranking_bench.py compare --input … --patch '{…}' [--context] [--typos] [--schema-dir DIR]
+```
+
+- 三層：`clause`（整句免調一次打完）、`short`（困難同音短詞）、`word`（其他 2–4 音節詞）。
+- dev／test 切分寫在 `tests/fixtures/ranking_baseline.json`：test 是 `naer_typing_bench` 的最後測試集 600 列；dev 是其餘 held-out。和訓練句全文相同的句剔除。
+- 順手修掉一個 bug：filter 合併成 `phah_taibun_chain` 後，`learning_off_patch` 沒有關掉學習，NAER 棘輪一直開著學習在跑。已修，棘輪重跑通過（基線數字不變）。
+
+### 10.2 第 1 階段
+
+涵蓋率（正解在前 N 名，dev）：
+
+| 層 | n | 出貨（librime 1.13）top1 | 出貨＋1.17 `max_sentences` top4／8／16 | 候選模型 1.17 top1／4／16 |
+|---|---|---|---|---|
+| clause | 1135 | 36.1% | 48.3／53.7／58.8% | 54.2／67.1／78.3% |
+| short | 199 | 60.8% | 86.4／91.5／94.5% | 73.4／92.0／94.5% |
+| word | 2752 | 85.2% | 92.9／94.2／94.4% | 91.2／94.6／95.8% |
+
+- librime 1.13（Debian）沒有 `max_sentences`：整句只有 1 個候選。重排要 1.17（自建於 `~/.cache/phah-taibun/librime-new`）。
+- 整句正解在前 8 名的比例，出貨模型只有 53.7%，低於 §6 猜的 85% 門檻。所以先改候選來源（下面的候選模型），再做重排。
+
+設定實驗（dev，對出貨排序的淨增益，pp）：
+
+| 設定 | clause | short | word |
+|---|---|---|---|
+| `contextual_suggestions`（兩爿都有前文） | −0.44 [−1.23, +0.36] | +7.04 [+2.54, +11.82] | +1.49 [+0.72, +2.21] |
+| `enable_correction`，正確輸入 | −1.06 [−1.70, −0.46] | 0 | −0.36 [−0.60, −0.15] |
+| `enable_correction`，每題注入一個鄰鍵錯字 | +0.62 [+0.18, +1.14] | +1.00 [0.00, +2.55] | +1.67 [+1.22, +2.16] |
+
+- `contextual_suggestions` 單獨開：`test_lo_reading_keeps_hanzi_selectable`、`test_bare_syllable_poisoning_repaired` 失敗。
+- `enable_correction`：有錯字時頭名仍只有 1～2%，好處太小，代價是正確輸入變差。不開。
+
+#### 候選模型（`scripts/build_language_weights.py`）
+
+診斷：出貨的字典權重很平（中位數約 7,000），搭配值是 ln(次數)，功能詞等於算兩次，單字接單字（我欲、佇咧）因 `weak_collocation_penalty` 幾乎沒算。只調 `grammar/*` 參數最多 +0.79 pp。
+
+改法（librime、octagram 一行不改）：
+
+1. 字典權重改成語料詞機率 P(詞)。
+2. 搭配表值改成 `ln P(後詞開頭|前文) / P(後詞開頭)`，只收正值。
+3. 每詞固定懲罰 −6.3（`collocation`／`non_collocation`／`weak_collocation_penalty` 三者同值），`max_homophones: 30`。
+4. 語料用字先換成字典推薦用字；字對字的換法要有用例證據（新字在國教院訓練句出現次數 ≥ 舊字 10 倍），修掉「佮→甲」「母→拇」之類的誤換。
+5. 照教育部用字寫的語料（國教院訓練部分、教典例句、課本、900 例句、讀文章）加重 12 倍。
+
+結果（`--min-count 2`，搭配表 9.2 MB，出貨 12.7 MB；加 `contextual_suggestions`）：
+
+| 層 | dev 淨增益 | test 淨增益（只跑一次） |
+|---|---|---|
+| clause | +18.50 [+15.70, +21.42]（36.1→54.6%） | +14.90 [+11.30, +18.79]（34.9→49.8%） |
+| short | +12.56 [+6.06, +18.75] | +4.35 [**−2.88**, +11.86] |
+| word | +6.00 [+4.88, +7.14] | +5.12 [+3.68, +6.62] |
+
+退步（出貨前要逐個處理，所以**沒有改 `schema/`**）：完整版搭配表加 `contextual_suggestions` 時 `tests/test_real_rime.py` 有 5 個失敗：
+
+- `test_homograph_candidate_names_its_other_reading`
+- `test_bare_syllable_poisoning_repaired`（`ah` 首頁看不到 `鴨`）
+- `test_mixed_hanlo_word_gets_full_width_period`（`á無` → `仔無`）
+- `test_emoji_candidates_follow_the_first_word_candidates`（第 3 候選換字）
+- `test_grammar_function_word_first_candidate[grammar_word_bo_beh_ka]`（`無欲共` → `無欲給`）
+
+限制：
+
+- 上面的失敗清單是用完整版（`min-count 1`）量的；`min-count 2` 版沒跑測試。
+- 每鍵延遲 3.54 → 4.08 ms（完整版量測；`min-count 2` 版未量）。
+- Trime、網頁試拍、Windows、macOS 都沒測。
+
+重現：
+
+```bash
+uv run python scripts/build_language_weights.py --data-dir data --output-dir /tmp/cand --min-count 2
+uv run python scripts/ranking_bench.py compare --input data/naer/apply-template.xlsx \
+  --schema-dir /tmp/cand --context --patch '{"translator/contextual_suggestions":true}'
+```
+
+### 10.3 第 2 階段：重排
+
+輸入是真引擎（librime 1.17＋候選模型）的前 32 名整句；只重排逐字對得上音節的全漢字候選。`w` 只在 dev 選。
+
+| 模型 | w | dev 修正／覆寫 | dev 淨增益 | test 修正／覆寫 | test 淨增益 |
+|---|---|---|---|---|---|
+| 詞三元 | 0.4 | 16／5 | +0.97 [+0.17, +1.79]（54.2→55.2%） | 12／1 | +1.88 [+0.82, +3.10] |
+| Taigi-Llama-2-7B | 0.8 | 213／19 | +17.09 [+14.73, +19.57]（54.2→71.3%） | 121／11 | +18.84 [+15.23, +22.57]（50.9→69.7%） |
+
+- 通過條件：淨增益下界 > 0，且錯誤覆寫 ≤ 修正的 1/3。三元模型 w=0.4 剛好在線上（5/16）。
+- **前文消融（dev，w=0.8）：** 拿掉前一句，LLM 淨增益 +17.09 → +14.89 pp。**大部分收益來自句內的語言知識，前一句只佔約 2 pp。** 這和 0C 的華語消融（前文是主要來源）不同；原因之一可能是這裡的整句本身就長。
+- oracle（正解在候選內）dev 82.6%，LLM 71.3%。剩下的 11 pp 要更好的模型，另外 17 pp 要更好的候選。
+- LLM 是 7B、CC BY-NC-SA，只能當量測工具：不能出貨、不能蒸餾。國教院的句是否在它的訓練語料裡，沒有查。
+- `scripts/rerank_sim.py` 不加 `--nbest` 時用自己的解碼器模擬引擎，和真引擎差約 9 pp，只當粗估，上表不用它。
+
+```bash
+uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --export llm-in.jsonl --weights 0.4
+python scripts/score_llm.py --model Bohanlu/Taigi-Llama-2-7B llm-in.jsonl llm-scores.jsonl   # GPU 機器
+uv run python scripts/rerank_sim.py --data-dir data --nbest real-nbest.jsonl --model scores:llm-scores.jsonl --weights 0.8
+```
+
+### 10.4 下一步（需維護者決定）
+
+1. **要不要上候選模型。** 收益最大、不需要新執行期元件。工作是處理 §10.2 的 5 個退步、量 `min-count 2` 版的延遲與手機大小、接進 `build_all.py`。
+2. **要不要做小型神經重排（第 3 階段）。** LLM 參考點說明「句內語言知識」值得約 +17 pp 的上限參考；三元模型拿不到。可出貨的小模型只能用可再散佈語料自己訓練，語料量是瓶頸（§4.1），且桌面 librime 1.13 沒有 N-best、沒有外掛。
+
 ## 附錄 A：傾印 filter（僅供驗證）
 
 ```lua

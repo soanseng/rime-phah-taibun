@@ -211,3 +211,17 @@ def test_candidate_patch_uses_the_scoring_constants():
         "weak_collocation_penalty": LW.PENALTY,
     }
     assert patch["translator/max_homophones"] == LW.MAX_HOMOPHONES
+
+
+def test_rerank_only_moves_among_scored_sentences():
+    """整詞頭名、無分數的漢羅頭名照舊; 整句內底才照「引擎分數 + 係數 x 模型」換。"""
+    from scripts.rerank_sim import aligned, rerank_real
+
+    sent = [("食飯", -5.0, "sentence", "tsiah8 png7"), ("食糞", -6.0, "sentence", "tsiah8 png7")]
+    scores = {"食飯": -9.0, "食糞": -1.0}
+    assert rerank_real(sent, scores, 0.0) == "食飯"
+    assert rerank_real(sent, scores, 1.0) == "食糞"
+    assert rerank_real([("食堂", -9.0, "phrase", ""), *sent], scores, 1.0) == "食堂"
+    assert rerank_real([("食pn̄g", -1.0, "sentence", "tsiah8 png7"), *sent], scores, 1.0) == "食pn̄g"
+    assert rerank_real([], scores, 1.0) == ""
+    assert aligned("食飯", "tsiah8 png7") and not aligned("食pn̄g", "tsiah8 png7")

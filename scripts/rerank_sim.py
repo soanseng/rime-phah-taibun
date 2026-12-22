@@ -118,10 +118,10 @@ class Engine:
                 for weight, pair in entries:
                     cache = {}
                     for before, path in current:
-                        context = "".join(p[0] for p in path[-1:])[-3:]
+                        context = "".join(p[0] for p in path[-3:])[-3:]  # octagram 看前文尾 3 字
                         if context not in cache:
                             cache[context] = weight + self.score(context, pair[0])
-                        lines = states[j].setdefault(pair[0][-3:], [])
+                        lines = states[j].setdefault((context + pair[0])[-3:], [])
                         lines.append((before + cache[context], (*path, pair)))
                         if len(lines) > 2 * NBEST:
                             lines.sort(key=lambda x: -x[0])
@@ -143,14 +143,25 @@ def build_engine(data: Path, dict_path: Path, min_count: int) -> tuple[Engine, C
     gram = {key: math.log(value) for key, value in kept.items()}
     entries = read_dict(dict_path)
     index: dict[tuple[str, ...], list[tuple[float, Pair]]] = defaultdict(list)
-    for (text, reading, _), weight in zip(entries, language_weights(entries, counts.words), strict=True):
+    weights = language_weights(entries, counts.words)
+    # librime 逐个詞扣 ln(字典總權重); 無扣就會偏愛切較碎的句
+    total = math.log(sum(weights))
+    for (text, reading, _), weight in zip(entries, weights, strict=True):
         if len(reading.split()) > MAX_SPAN:
             continue
         for key in typed_keys(reading):
-            index[key].append((math.log(weight), (text, reading)))
+            index[key].append((math.log(weight) - total, (text, reading)))
     for key in index:
         index[key].sort(key=lambda e: -e[0])
-        index[key] = index[key][:MAX_HOMOPHONES]
+        # max_homophones 是逐个「有調讀音」算的, 毋是逐个免調鍵
+        taken: Counter[str] = Counter()
+        kept_entries = []
+        for entry in index[key]:
+            reading = entry[1][1]
+            if taken[reading] < MAX_HOMOPHONES:
+                taken[reading] += 1
+                kept_entries.append(entry)
+        index[key] = kept_entries
     return Engine(index, gram), counts.words
 
 
@@ -199,7 +210,7 @@ class Trigram:
     def log_p(self, words: list[Pair]) -> float:
         line = [self.BOS, self.BOS, *words, self.EOS]
         total = 0.0
-        for a, b, c in zip(line, line[1:], line[2:], strict=True):
+        for a, b, c in zip(line[:-2], line[1:-1], line[2:], strict=True):
             p = self.p2(b, c)
             count = self.bi.get((a, b), 0)
             if count:
@@ -284,6 +295,95 @@ def export(items: list[Item], paths: dict[str, list[tuple[float, Path_]]], out: 
             )
 
 
+def aligned(text: str, code: str) -> bool:
+    """逐字對逐音節 (全漢字的候選)。"""
+    return len(text) == len(code.split()) and not any(ch.isascii() for ch in text)
+
+
+def segment(text: str, code: str, unigram: Counter[Pair], total: int) -> Path_:
+    """整句的漢字佮讀音 → 詞序列 (unigram Viterbi); 字數佮音節數對袂齊就當做一个詞。"""
+    syllables = code.split()
+    n = len(syllables)
+    if len(text) != n:
+        return ((text, code),)
+    best: list[tuple[float, Path_]] = [(0.0, ())] + [(-math.inf, ())] * n
+    for i in range(n):
+        for j in range(i + 1, min(n, i + MAX_SPAN) + 1):
+            pair = (text[i:j], " ".join(syllables[i:j]))
+            count = unigram.get(pair, 0)
+            if not count and j > i + 1:
+                continue
+            score = best[i][0] + math.log((count or 0.5) / total)
+            if score > best[j][0]:
+                best[j] = (score, (*best[i][1], pair))
+    return best[n][1]
+
+
+def load_nbest(path: Path, items: list[Item]) -> dict[str, list[tuple[str, float | None, str, str]]]:
+    """ranking_bench report --dump 的真引擎候選: id → [(text, weight, type, code)], 照引擎次序。"""
+    wanted = {i.item_id for i in items}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        if row["id"] in wanted:
+            out[row["id"]] = [(t, w, kind, code) for t, kind, w, code in row["cands"]]
+    return out
+
+
+def rerank_real(cands, scores: dict[str, float], weight: float) -> str:
+    """頭名若是整句才重排, 佇整句候選內底揀 引擎分數 + weight × 模型; 整詞候選照舊。"""
+    if not cands:
+        return ""
+    if cands[0][2] != "sentence":
+        return cands[0][0]
+    if cands[0][0] not in scores:  # 頭名本身無分數 (漢羅混寫) → 毋振動
+        return cands[0][0]
+    pool = [c for c in cands if c[2] == "sentence" and c[1] is not None and c[0] in scores]
+    return max(pool, key=lambda c: c[1] + weight * scores[c[0]])[0] if pool else cands[0][0]
+
+
+def run_real(args, items: list[Item]) -> int:
+    nbest = load_nbest(args.nbest, items)
+    base = {i.item_id: bool(nbest.get(i.item_id)) and same_hanlo(nbest[i.item_id][0][0], i.row) for i in items}
+    oracle = sum(any(same_hanlo(c[0], i.row) for c in nbest.get(i.item_id, [])) for i in items)
+    print(f"split={args.split} n={len(items)} model={args.model} nbest={args.nbest.name}")
+    print(f"engine top1 {100 * sum(base.values()) / len(items):.1f}%  oracle {100 * oracle / len(items):.1f}%")
+    if args.export:
+        with args.export.open("w", encoding="utf-8") as fh:
+            for i in items:
+                texts = [c[0] for c in nbest.get(i.item_id, []) if c[2] == "sentence" and aligned(c[0], c[3])]
+                fh.write(json.dumps({"id": i.item_id, "context": i.context, "cands": texts}, ensure_ascii=False) + "\n")
+    if args.model == "tri":
+        _, _, sentences = build_candidate(args.data_dir, args.dict, args.min_count, with_sentences=True)
+        model = Trigram(sentences, {(t, r): w for t, r, w in read_dict(args.dict)})
+        scores = {
+            key: {
+                c[0]: model.log_p(list(segment(c[0], c[3], model.uni, model.total)))
+                for c in cands
+                if aligned(c[0], c[3])  # 對袂齊的 (含羅馬字詞) 詞數傷少, 分數袂比得
+            }
+            for key, cands in nbest.items()
+        }
+    elif args.model == "none":
+        return 0
+    else:
+        scores = {}
+        for line in Path(args.model.split(":", 1)[1]).read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            scores[row["id"]] = row["scores"]
+    for weight in (float(x) for x in args.weights.split(",")):
+        after = {
+            i.item_id: same_hanlo(rerank_real(nbest.get(i.item_id), scores.get(i.item_id, {}), weight), i.row)
+            for i in items
+        }
+        gain = net_gain(items, base, after, "clause")
+        print(
+            f"rerank w={weight:g}\t頭名 {100 * sum(after.values()) / len(items):.1f}%\t修正 {gain['fixes']}\t"
+            f"錯誤覆寫 {gain['breaks']}\t淨增益 {gain['net_pp']:+.2f} pp [{gain['low']:+.2f}, {gain['high']:+.2f}]"
+        )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
@@ -292,7 +392,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", default="tri", help="tri | scores:FILE.jsonl")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--weights", default=",".join(map(str, Weights)), help="試的融合係數 (逗號分隔)")
-    parser.add_argument("--cache-dir", type=Path, required=True, help="前 32 名的暫存 (data/ 下; 句毋使入 repo)")
+    parser.add_argument("--nbest", type=Path, help="ranking_bench --dump 的真引擎候選 (有就毋免模擬)")
+    parser.add_argument("--cache-dir", type=Path, help="前 32 名的暫存 (data/ 下; 句毋使入 repo)")
     parser.add_argument("--export", type=Path, help="前 32 名寫 JSONL")
     args = parser.parse_args(argv)
 
@@ -301,6 +402,10 @@ def main(argv: list[str] | None = None) -> int:
         for i in make_items(list(read_xlsx_rows(args.data_dir / "naer" / "apply-template.xlsx")), args.split)
         if i.layer == "clause"
     ]
+    if args.nbest:
+        return run_real(args, items)
+    if not args.cache_dir:
+        parser.error("模擬引擎需要 --cache-dir")
     engine, _ = build_engine(args.data_dir, args.dict, args.min_count)
     paths = decode_all(engine, items, args.cache_dir / f"nbest-mc{args.min_count}-{args.split}.pkl")
     if args.export:
