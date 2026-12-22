@@ -20,8 +20,8 @@ Data (docs/try/<PACK_DIR>/, listed in docs/try/manifest.json):
   layers only), corpus-attested pairs first (iCorpus identity + 楊允言 reading
   counts from data/, selection signal only), then by main weight; plus the
   main dictionary's single characters (weight >= SINGLE_MIN) so any sentence
-  can still be composed syllable by syllable. Weights are copied unchanged, so
-  the 長詞不敗 invariant of the main dictionary holds for the subset.
+  can still be composed syllable by syllable. Selection uses the curated
+  weights (curated_dict_path); the pack carries the shipped ranking weights.
 
 Usage:
     uv run python scripts/build_web_playground.py \
@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 from collections.abc import Iterable
@@ -42,11 +43,13 @@ from pathlib import Path
 import yaml
 
 try:
-    from scripts.build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
+    from scripts.build_grammar import gram_image
+    from scripts.build_language_weights import build_candidate, curated_dict_path, usage_respeller
     from scripts.build_wordlist import generate_wordlist
     from scripts.curated_words import read_joined_words
 except ModuleNotFoundError:
-    from build_grammar import Respeller, corpus_runs, gram_image, grammar_keys, portable_keys
+    from build_grammar import gram_image
+    from build_language_weights import build_candidate, curated_dict_path, usage_respeller
     from build_wordlist import generate_wordlist
     from curated_words import read_joined_words
 
@@ -86,10 +89,11 @@ ENGINE_VERSION_RE = re.compile(r'\+"\?v=[0-9a-f]{16}"')
 WORKER_IMPORT = 'importScripts((i||"")+n)'
 WORKER_LOCATE = "return(i||o)+c}"
 WORKER_URL_RE = re.compile(r"(new Worker\('\./worker\.js)(?:\?v=[0-9a-f]{16})?(')")
-# 網頁版搭配表較細 (使用者 2026-12-16 決定): 出現 ≥2 擺才收、同音詞比 3 个、句尾證據較重。
-# 桌面版 13 MB / 國教院開發集 36%; 網頁版約 3.7 MB / 約 29% (150 句)。
-WEB_GRAMMAR_MIN_COUNT = 2
-WEB_GRAMMAR_PATCH = {"translator/max_homophones": 3, "grammar/rear_penalty": -8}
+# 網頁版搭配表較細 (使用者 2026-12-16 決定): 照網頁字典的詞統計、同音詞比 3 个。
+# 次數是加重後的 (教育部用字來源 12 倍): 13 ≈ 彼款來源看過 2 擺以上。
+# 國教院開發集整句首選: 13 → 45.8% (1.9 MB)、6 → 46.3% (5.1 MB)。
+WEB_GRAMMAR_MIN_COUNT = 13
+WEB_GRAMMAR_PATCH = {"translator/max_homophones": 3}
 MY_RIME_CDN = re.compile(r"https://cdn\.jsdelivr\.net/npm/@libreservice/my-rime@[^/]+/dist/")
 
 
@@ -309,14 +313,19 @@ def build(
             shutil.copyfile(src, data / "lua" / src.name)
     (data / "default.yaml").write_text(web_default_yaml(extract_builtin_default(out)), encoding="utf-8")
 
-    header, main_entries = read_dict(REPO_ROOT / "schema" / "phah_taibun.dict.yaml")
+    dict_path = REPO_ROOT / "schema" / "phah_taibun.dict.yaml"
+    header, final_weights = read_dict(dict_path)
+    # 選詞照原本權重 (curated_dict_path), 寫入去的是出貨的語料機率權重
+    _, curated = read_dict(curated_dict_path(dict_path, grammar_data))
     public = public_pairs(json.loads(public_dict.read_text(encoding="utf-8")))
     attested = corpus_counts(public, *corpus_freq)
+    orthography = read_orthography_pairs(orthography_pairs)
+    selected = select_web_entries(curated, public, attested, orthography=orthography)
+    entries = sorted(((t, r, final_weights[(t, r)]) for t, r, _ in selected), key=lambda e: (-e[2], e[0], e[1]))
     with (data / "phah_taibun.dict.yaml").open("w", encoding="utf-8") as f:
-        f.write("# 網頁精簡字典 (scripts/build_web_playground.py 產生): 讀台文公開詞庫 x 主字典權重 + 主字典單字\n")
+        f.write("# 網頁精簡字典 (scripts/build_web_playground.py 產生): 讀台文公開詞庫 x 主字典 + 主字典單字\n")
         f.write(header)
-        orthography = read_orthography_pairs(orthography_pairs)
-        for text, reading, weight in select_web_entries(main_entries, public, attested, orthography=orthography):
+        for text, reading, weight in entries:
             f.write(f"{text}\t{reading}\t{weight}\n")
     # 全羅整句分詞 (phah_taibun_data.wordlist_codes): 對網頁字典產生, 詞界與候選一致
     # 詞 vs 片語 (我欲、真好) 看語料的詞界統計: build_all 產生的 data/word_boundaries.tsv, 無就攏當詞
@@ -329,10 +338,9 @@ def build(
         read_joined_words(joined) if joined.exists() else None,
     )
     # 搭配表照網頁字典的詞統計: 網頁字典無的詞, 搭配嘛無路用
-    respell = Respeller.from_files(data / "phah_taibun.dict.yaml", orthography_pairs)
-    keys = grammar_keys(corpus_runs(REPO_ROOT, grammar_data, respell, {}))
-    kept = portable_keys({key: n for key, n in keys.items() if n >= WEB_GRAMMAR_MIN_COUNT})
-    (data / "phah_taibun.gram").write_bytes(gram_image(kept))
+    respell = usage_respeller(grammar_data, data / "phah_taibun.dict.yaml")
+    _, values, _ = build_candidate(grammar_data, respell, WEB_GRAMMAR_MIN_COUNT)
+    (data / "phah_taibun.gram").write_bytes(gram_image({key: math.exp(value) for key, value in values.items()}))
 
     files = sorted(str(p.relative_to(data)) for p in data.rglob("*") if p.is_file())
     # version = 全部資料內容雜湊: 前端比對 IndexedDB 快取, 字典/Lua 一改就重新部署

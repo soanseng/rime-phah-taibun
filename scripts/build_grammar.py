@@ -1,4 +1,4 @@
-"""Octagram 搭配表 (Rime grammar, phah_taibun.gram) from aligned Taiwanese corpora.
+"""Aligned Taiwanese corpus reading, the octagram .gram writer, word-boundary counts.
 
 librime-octagram scores sentence composition with collocations: when the
 engine joins `word` after some text, it looks up "last 1-3 chars of the text
@@ -10,9 +10,14 @@ word-segmented romanization:
   2. align words by syllable count (romanized words in 漢羅 text break the run);
   3. respell each word to the dictionary's own text for that reading — the
      grammar sees dictionary texts, so 個/个-style variants must match;
-  4. count keys across every word boundary (plus `word$` sentence ends);
-  5. write the .gram file (Rime::Grammar/1.0 + darts-clone double array),
-     byte-identical to lotem/librime-octagram tools/build_grammar.
+  4. count keys across every word boundary (plus `word$` sentence ends).
+
+The shipped schema/phah_taibun.gram is written by build_language_weights.py
+(log-probability lift) and the web playground's smaller one by
+build_web_playground.py; both use this module's corpus runs and gram_image
+(Rime::Grammar/1.0 + darts-clone double array, byte-identical to
+lotem/librime-octagram tools/build_grammar). Run as a script it writes the
+word-boundary counts build_wordlist.py reads.
 
 NAER held-out sentences (typing benchmark) never enter the counts. NC
 sources (台日大辭典, 甘字典) are not read: the .gram ships everywhere.
@@ -473,33 +478,22 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--data-dir", type=Path, default=root / "data")
     parser.add_argument("--dict", type=Path, default=root / "schema" / "phah_taibun.dict.yaml")
     parser.add_argument("--orthography", type=Path, default=root / "data" / "orthography_pairs.tsv")
-    parser.add_argument("--output", type=Path, default=root / "schema" / "phah_taibun.gram")
-    # 1 keeps every key: with collocation_penalty -4 a single sighting still
-    # beats non_collocation_penalty -12. 國教院開發集 600 句 TL 第一候選漢字:
-    # min 1 = 36.5% (13 MiB), min 2 = 34.0% (3.7 MiB), min 3 ≈ 2 points lower again.
-    parser.add_argument("--min-count", type=int, default=1, help="drop keys seen fewer times (smaller file)")
     parser.add_argument(
         "--boundaries-out",
         type=Path,
-        help="also write word<TAB>joined<TAB>split counts (build_wordlist reads them to tell words from phrases)",
+        required=True,
+        help="word<TAB>joined<TAB>split counts (build_wordlist reads them to tell words from phrases)",
     )
     args = parser.parse_args(argv)
 
     respell = Respeller.from_files(args.dict, args.orthography)
     stats: dict[str, tuple[int, int]] = {}
-    boundaries = None
-    if args.boundaries_out:
-        boundaries = BoundaryCounts({text for text, _ in respell.dict_pairs if len(text) >= 2})
-    runs = corpus_runs(root, args.data_dir, respell, stats, boundaries)
-    keys = grammar_keys(runs)
-    if boundaries:
-        boundaries.write(args.boundaries_out)
-    kept = portable_keys({key: count for key, count in keys.items() if count >= args.min_count})
+    boundaries = BoundaryCounts({text for text, _ in respell.dict_pairs if len(text) >= 2})
+    for _ in corpus_runs(root, args.data_dir, respell, stats, boundaries):
+        pass
+    boundaries.write(args.boundaries_out)
     for name, (used, total) in stats.items():
         print(f"  {name}: {used}/{total}", file=sys.stderr)
-    args.output.write_bytes(gram_image(kept))
-    size = args.output.stat().st_size
-    print(f"{args.output}: {len(kept)} keys (of {len(keys)}), {size / 1024:.0f} KiB", file=sys.stderr)
 
 
 if __name__ == "__main__":

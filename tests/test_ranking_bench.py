@@ -3,8 +3,10 @@
 
 import math
 from collections import Counter
+from pathlib import Path
 
 import pytest
+import yaml
 
 import scripts.build_language_weights as LW
 import scripts.ranking_bench as RB
@@ -27,6 +29,8 @@ LEAK = ("TA23_100039", "我食飯。", "guá tsia̍h-pn̄g.")  # 佮訓練句全
 HOLD1 = ("TA23_100022", "我食粥。", "guá tsia̍h tsing.")
 HOLD2 = ("TA23_100034", "鴨仔食粥", "ah-á tsia̍h tsing")
 UNALIGNED = ("TA23_100048", "123", "it-ji-sann")
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _item(item_id: str, layer: str, group: int, hanzi: str) -> RB.Item:
@@ -201,16 +205,18 @@ def test_respeller_only_remaps_a_character_the_standard_spelling_actually_wins()
     assert whole is not None and [(str(w), w.reading) for w in whole] == [("佮意", "kah4 i3")]
 
 
-def test_candidate_patch_uses_the_scoring_constants():
-    """patch.json 佮模擬 (rerank_sim) 攏讀仝一組常數, 改了愛兩爿仝步。"""
-    patch = LW.SCHEMA_PATCH
-    grammar = {k.removeprefix("grammar/"): v for k, v in patch.items() if k.startswith("grammar/")}
+@pytest.mark.parametrize("schema", ["phah_taibun", "phah_taibun_telex"])
+def test_shipped_schema_uses_the_scoring_constants(schema):
+    """字典權重佮搭配表是照這幾个常數做的 (rerank_sim 嘛讀仝一組), schema 改了愛兩爿仝步。"""
+    config = yaml.safe_load((ROOT / "schema" / f"{schema}.schema.yaml").read_text(encoding="utf-8"))
+    grammar = {k: v for k, v in config["grammar"].items() if k.endswith("_penalty")}
     assert grammar == {
         "collocation_penalty": LW.PENALTY,
         "non_collocation_penalty": LW.PENALTY,
         "weak_collocation_penalty": LW.PENALTY,
     }
-    assert patch["translator/max_homophones"] == LW.MAX_HOMOPHONES
+    assert config["translator"]["max_homophones"] == LW.MAX_HOMOPHONES
+    assert config["translator"]["contextual_suggestions"] is True
 
 
 def test_rerank_only_moves_among_scored_sentences():
@@ -244,5 +250,50 @@ def test_build_candidate_sentences_are_word_reading_pairs(monkeypatch, tmp_path)
     monkeypatch.setattr(LW, "moe_variants", lambda path: {})
     monkeypatch.setattr(LW, "naer_pairs", lambda data: [])
     monkeypatch.setattr(LW, "corpus_runs_by_source", lambda data, respell: [(2, [_word("食"), _word("飯")])])
-    _, _, sentences = LW.build_candidate(tmp_path, tmp_path / "d.yaml", with_sentences=True)
+    _, _, sentences = LW.build_candidate(
+        tmp_path, LW.usage_respeller(tmp_path, tmp_path / "d.yaml"), with_sentences=True
+    )
     assert sentences == [[("食", "x1"), ("飯", "x1")]] * 2
+
+
+def test_unseen_dictionary_word_beats_gluing_its_frequent_parts():
+    """語料無看過的詞 (á無) 袂使輸予常用單字硬鬥 (仔+無): 長詞不敗。"""
+    entries = [("仔", "a2", 2866), ("無", "bo5", 3842), ("á無", "a2 bo5", 15256)]
+    counts = Counter({("仔", "a2"): 20000, ("無", "bo5"): 75000})
+    a, bo, word = language_weights(entries, counts)
+    assert math.log(word / 1e8) > math.log(a / 1e8) + math.log(bo / 1e8) + LW.PENALTY
+
+
+def test_unseen_variant_spelling_stays_below_the_recommended_words():
+    """詞典的非推薦寫法整詞 (無欲給) 袂使贏推薦寫法的兩詞 (無欲+共)。"""
+    entries = [("無欲", "bo5 beh4", 8146), ("共", "ka7", 3025), ("無欲給", "bo5 beh4 ka7", 29)]
+    counts = Counter({("無欲", "bo5 beh4"): 146, ("共", "ka7"): 26000})
+
+    class Respell:
+        def pieces(self, han, tl):
+            return ["無欲", "共"] if han == "無欲給" else None
+
+    want, ka, variant = language_weights(entries, counts, Respell())
+    assert math.log(variant / 1e8) < math.log(want / 1e8) + math.log(ka / 1e8) + LW.PENALTY
+
+
+def test_converting_an_already_converted_dictionary_is_refused(tmp_path):
+    source = tmp_path / "d.yaml"
+    source.write_text("---\nname: d\n...\n好\tho2\t5\n", encoding="utf-8")
+    LW.rewrite_dict(source, source, Counter({("好", "ho2"): 3}))
+    with pytest.raises(SystemExit, match="語料機率"):
+        LW.rewrite_dict(source, source, Counter({("好", "ho2"): 3}))
+
+
+def test_curated_weights_come_from_the_saved_copy_once_the_dictionary_is_converted(tmp_path):
+    """網頁選詞佮讀台文延伸詞照原本權重; 副本佮字典對袂起來愛擋, 毋通恬恬用舊的。"""
+    source = tmp_path / "d.yaml"
+    source.write_text("---\nname: d\n...\n好\tho2\t5000\n", encoding="utf-8")
+    assert LW.curated_dict_path(source, tmp_path) == source
+    copy = tmp_path / LW.CURATED_NAME
+    copy.write_bytes(source.read_bytes())
+    LW.rewrite_dict(source, source, Counter({("好", "ho2"): 3}))
+    assert LW.curated_dict_path(source, tmp_path) == copy
+    copy.write_text("---\nname: d\n...\n恁\tlin2\t1\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="build_all"):
+        LW.curated_dict_path(source, tmp_path)

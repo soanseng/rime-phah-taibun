@@ -226,7 +226,7 @@ def _harness():
 def prepare(runtime, patch: dict, work: Path, schema_dir: Path | None = None) -> tuple[Path, dict[str, str]]:
     """部署一份出貨方案 (學習關掉) 加 patch, 尾溜掛 bench_dump filter。
 
-    schema_dir 內底的檔 (候選字典、搭配表) 代替出貨的; 伊的 patch.json 嘛會用。
+    schema_dir 內底的檔 (候選字典、搭配表) 代替出貨的。
     """
     harness = _harness()
     user = work / "user"
@@ -234,12 +234,9 @@ def prepare(runtime, patch: dict, work: Path, schema_dir: Path | None = None) ->
     for source in (ROOT / "schema").iterdir():
         if source.is_file():
             shutil.copy2(source, user / source.name)
-    overlay: dict = {}
     if schema_dir:
         for source in schema_dir.glob("phah_taibun*"):
             shutil.copy2(source, user / source.name)
-        if (schema_dir / "patch.json").exists():
-            overlay = json.loads((schema_dir / "patch.json").read_text(encoding="utf-8"))
     shutil.copytree(ROOT / "lua", user / "lua")
     shutil.copy2(ROOT / "scripts" / "ranking_bench_dump.lua", user / "lua" / "bench_dump.lua")
     shutil.copy2(ROOT / "rime.lua", user / "rime.lua")
@@ -249,7 +246,7 @@ def prepare(runtime, patch: dict, work: Path, schema_dir: Path | None = None) ->
             shutil.copy2(runtime.shared_data_dir / name, user / name)
     custom = learning_off_patch((ROOT / "schema" / "phah_taibun.schema.yaml").read_text(encoding="utf-8"))
     custom["patch"]["engine/filters"].append("lua_filter@*bench_dump")
-    custom["patch"].update({**overlay, **patch})
+    custom["patch"].update(patch)
     (user / "phah_taibun.custom.yaml").write_text(json.dumps(custom, ensure_ascii=False), encoding="utf-8")
 
     env = os.environ.copy()

@@ -103,7 +103,9 @@ rime-phah-taibun/
 │   ├── build_naer_review.py       # 國教院詞條審核表 candidates（字典欠的讀音／新詞）＋ entries（apply 列 → build_all Step 3d）
 │   ├── naer_lexicon_review.tsv    # ★ 國教院詞條審核表：決定 apply|deny|pending；「AI 建議」只是參考，人審了後才改 apply
 │   ├── build_homograph_hints.py   # 同字異音提示 homograph_hints.txt（文白＋例詞，例詞照語料用法排）
-│   ├── build_grammar.py           # ★ 組句搭配表 phah_taibun.gram：漢字＋羅馬字對齊語料（iCorpus、國教院訓練部分、教典例句、課本、900 例句、NMTL、楊允言、pojbh、讀文章）照字典寫法統計詞交界 ≤4 字的搭配；dartsclone 寫 Rime::Grammar/1.0（佮官方 build_grammar 位元組相仝）；build_all Step 11a2
+│   ├── build_language_weights.py  # ★ 出貨排序模型（build_all 尾步 Step 11c）：字典權重改做語料詞機率（語料無的詞照「長詞不敗」抬到拆法之上；非推薦寫法、輕聲壓佇下跤）、phah_taibun.gram＝ln P(後詞|前文)/P(後詞)；原權重留 data/phah_taibun.curated.dict.yaml（網頁選詞、thak 延伸詞用）；轉兩擺會擋
+│   ├── ranking_bench.py           # 排序評測（修正／錯誤覆寫、困難同音短詞分層；國教院 held-out dev／test；基線 tests/fixtures/ranking_baseline.json）
+│   ├── build_grammar.py           # 語料讀取（corpus_runs）、詞界統計 word_boundaries.tsv（build_all Step 11a2）、.gram 寫入器（dartsclone 寫 Rime::Grammar/1.0，佮官方 build_grammar 位元組相仝）
 │   ├── build_predict.py           # ★ 預測下一个詞 phah_taibun_predict.db：用組句搭配表仝一批語料（build_grammar.corpus_runs），統計「詞→後一个詞」＋句首 `$`，剪枝（≥2 擺、每詞前 8）後交予 librime-predict 的 build_predict 寫 .db（無外掛工具袂使產生；build_all Step 11a3 揣無就略過）。Debian 無出 librime-plugin-predict，本機愛家己編（boost／darts／marisa／glog／X11 標頭）；tests/test_real_rime_predict.py 用 RIME_PREDICT_PLUGIN／RIME_PREDICT_TOOL 指，無就 skip
 │   ├── build_phrases.py           # bigram 詞組
 │   ├── build_lighttone_entries.py # 輕聲詞條
@@ -128,7 +130,7 @@ rime-phah-taibun/
 │   ├── build_agent_card.py        # agent 一頁說明圖 packaging/agent/card.html → docs/agent-card.png
 │   ├── download_resources.sh      # 18+ 外部資源下載
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
-│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、≥2 擺、max_homophones 3、rear_penalty -8；使用者 2026-12-16 決定）
+│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、加重次數 ≥13、max_homophones 3；選詞照 data/ 的原權重副本）
 │   ├── build_extension.py        # ★ 瀏覽器擴充功能打包：讀 docs/try/ 產出 → dist/extension/{chrome,firefox}/＋商店 zip（Chrome MV3 offscreen／Firefox MV2 background page）
 │   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public（public 輸出自動接 build-lexfix＋build-runi；讀 data/orthography_pairs.tsv 標推薦寫法 p；≥2 字詞補教典主詞目讀音附佇後壁，漢→羅預設讀音毋變）、regress-r2h.mjs 回歸
 │   ├── build_guide_animations.py  # ★ 使用手冊操作動畫 docs/assets/img/guide/*.svg（單檔 SVG＋CSS 動畫；場景資料＝真 librime 逐鍵實測結果，改 schema／字典後要重測；--check 測仝步）
@@ -240,7 +242,7 @@ KipInput 注意：2.8% 含 `/` 多音變體、0.8% 含 `(替)` 替代音、1.1% 
 4. **詞頻以整數權重存字典第三欄**，越大越優先。
 5. **教育部 CC BY-ND 資料可進主字典與反查字典**，保留來源標示。
 6. **詞身份 = (漢字文本, 正規化 TL 讀音) 成對**。只有漢字或只有讀音都不構成身份——`重/tîng` 與 `重/tāng` 是兩個詞，任何去重、推薦、學習計數不得合併。（PLAN §9-D）
-7. **長詞不敗**：字典內 n 音節整詞權重必須 ≥ K×其逐音節拆分和（K>1），保證連續輸入不被碎切。（PLAN §9-A）
+7. **長詞不敗**：整詞袂使輸予拆做幾若个詞硬鬥。出貨字典是機率權重（build_language_weights.py）：語料無看過的詞典詞抬到上好拆法之上（`composition_floor`），每詞固定懲罰；轉換前的原權重猶照 `enforce_long_word_invariant`（PLAN §9-A）。
 8. **使用者字典只學你選過的詞**（enable_encoder 關閉），不從輸入歷史造新詞。
 
 ## 開發環境
@@ -341,7 +343,7 @@ uv run --with playwright pytest -m e2e        # 真 Chromium 打字 e2e（無 pl
 - `hanlo_rules.yaml` 等規則檔由 Lua 初始化時載入記憶體。
 - 台語一字多音（文白讀）：白讀優先，文讀次要候選。
 - librime 的 `script_translator` 對「查無整詞、≥2 音節」一律自動組句（與 `enable_sentence` 旗標無關；1.6.0–1.13.1 原始碼驗證，見 tests/test_schema_config.py）；逐音節選字行為由 `tests/test_real_rime.py` 以真引擎釘住。
-- 組句搭配表（`grammar:` + `translator/max_homophones: 7`）需要 librime-octagram 外掛：Linux 套件 `librime-plugin-octagram`、Trime 內建；無外掛照常會使，干焦組句無看前後文。真引擎測試（rime_smoke）載入外掛，揣無外掛就 skip。`max_homophones` 預設 1 會予搭配表無同音詞通比，袂使拿掉。
+- 組句搭配表（`grammar:` 三个 penalty 仝值 -6.3 + `translator/max_homophones: 30` + `contextual_suggestions`；常數愛佮 build_language_weights.py 仝步，test_ranking_bench 釘）需要 librime-octagram 外掛：Linux 套件 `librime-plugin-octagram`、Trime 內建；無外掛照常會使，干焦組句無看前後文。真引擎測試（rime_smoke）載入外掛，揣無外掛就 skip。`max_homophones` 預設 1 會予搭配表無同音詞通比，袂使拿掉。
 - 預測下一个詞（`phah_taibun_predict.db`＋`predictor`／`predict_translator`／`prediction` 開關）需要 librime-predict 外掛：Trime、官方 Windows／macOS 發行版含（Windows、macOS 猶未實機驗證）；Debian 無套件，`install_linux.sh` 會問愛毋愛家己編（每步明確檢查失敗就袂 `sudo install`；darts.h 愛用 librime 附的 darts-clone 版，Debian `darts` 套件是原版 Darts，編出來 .db 查詢全落空）；無外掛照常會使，干焦無預測。`prediction` 是 `reset: 1`，毋佇 `save_options`（兩个並用 reset 會蓋掉存的選擇）：每擺啟用方案預設開，關閉干焦該 session 有效。Return 干焦收預測選單，毋送出頭一个預測。預測選單毋可予長詞優先 filter 重排。國教院出處聲明愛隨 .db 一起出貨（授權使用者 2026-12-18 確認）。本機真引擎測試：`RIME_PREDICT_PLUGIN`／`RIME_PREDICT_TOOL` 指家己編的外掛佮 build_predict，無設就 skip。介紹文章佇 `docs/articles/predict*.md`。
 - 輸出模式（TL/POJ、漢羅/全羅、自動/手動漢羅）自 0.4.0 起跨 session 記憶（`default.custom.yaml` 的 `switcher/save_options`，只有 F4 選單會寫入）。`emoji_conversion` 與 `prediction` 是 `reset: 1`、不在 `save_options`：每次啟用方案都回到開，關掉只對該 session 有效（兩個並用會讓 reset 蓋掉存的選擇）。組字中 `Ctrl+Shift+P`／`L`／`M` 只 `set_option`、不寫 `user.yaml`，不跨 session。文件、README、`vvh` 說明一律照這個寫。
 - schema 清理（2026-12）：`phah_taibun_synonym` 濾鏡與 `melt_eng:` 區塊已從兩個方案移除（`melt_eng` 本來就無 translator／字典）；`lua/phah_taibun_synonym.lua` 檔案保留。

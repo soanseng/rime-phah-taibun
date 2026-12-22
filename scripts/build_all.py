@@ -758,15 +758,14 @@ def main(argv: list[str] | None = None) -> None:
         if hint_identity:
             hints_cmd.extend(["--identity-freq", *map(str, hint_identity)])
         steps_ok &= run_step("Build homograph hints (homograph_hints.txt)", hints_cmd)
-    # Step 11a2: Octagram collocations (組句看前後文) from aligned corpora,
-    # spelled the way the final dictionary spells each reading. The same corpus
-    # pass counts, per dictionary text, how often the corpora write it as one
-    # hyphenated word vs across a word boundary (word_boundaries.tsv).
+    # Step 11a2: word boundaries. The corpus pass counts, per dictionary text, how
+    # often the corpora write it as one hyphenated word vs across a word
+    # boundary (word_boundaries.tsv).
     word_boundaries = data / "word_boundaries.tsv"
     boundaries_fresh = False
     if dict_rebuilt and dict_yaml.exists():
         boundaries_fresh = run_step(
-            "Build octagram grammar (phah_taibun.gram) + word-boundary counts",
+            "Count corpus word boundaries",
             [
                 python,
                 "scripts/build_grammar.py",
@@ -776,8 +775,6 @@ def main(argv: list[str] | None = None) -> None:
                 str(dict_yaml),
                 "--orthography",
                 str(data / "orthography_pairs.tsv"),
-                "--output",
-                str(out / "phah_taibun.gram"),
                 "--boundaries-out",
                 str(word_boundaries),
             ],
@@ -850,6 +847,25 @@ def main(argv: list[str] | None = None) -> None:
             from build_frequency import write_word_keys
         snapshot = write_word_keys(dict_yaml, Path("dist"))
         print(f"  Word-key snapshot: {snapshot}")
+    # Step 11c: ranking model — dictionary weights become corpus word
+    # probabilities and phah_taibun.gram their collocation lift. Last on
+    # purpose: homograph hints, the wordlist and the long-word / light-tone
+    # passes above read the curated weights this step replaces.
+    if dict_rebuilt and dict_yaml.exists():
+        steps_ok &= run_step(
+            "Build language-model weights + octagram grammar (phah_taibun.gram)",
+            [
+                python,
+                "scripts/build_language_weights.py",
+                "--data-dir",
+                str(data),
+                "--dict",
+                str(dict_yaml),
+                "--output-dir",
+                str(out),
+            ],
+        )
+        steps_ok &= run_step("Validate ranked dictionary", [python, "scripts/validate_dict.py", str(dict_yaml)])
     # Summary
     print(f"\n{'=' * 60}")
     if steps_ok and dict_rebuilt:

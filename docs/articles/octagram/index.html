@@ -131,6 +131,9 @@
           <p class="lead">連拍一句台語，輸入法按怎知影是「暗時」m̄是「暗示」？介紹 Rime ê librime-octagram 外掛、寫台文按怎用國教院語料做搭配表，kah有無搭配表實際差偌濟。</p>
         </header>
         <div class="prose container art-narrow">
+<blockquote>
+<p><strong>更新（2026-12-22）</strong>：寫台文改用新的排序模型。字典權重是語料詞ê機率，搭配表記「接做伙比各自出現加偌捷」，逐詞扣固定分數；第一候選整句全對（開發集）ùi 36% 起到 55%。本文ê「ln(次數)」、<code>max_homophones: 7</code>、檔案大細kah網頁版數字是舊版ê。新做法看<a href="/guide.html#/research">研究筆記</a>。</p>
+</blockquote>
 <h2>連拍一句，輸入法ài家己揀字</h2>
 <p>寫台文ē-tàng免拍聲調、一句連suà拍。拍 <code>kin-a-jit-am-si</code>，引擎ài家己kā音節切做詞，koh ài對逐个詞ê同音字內底揀一个。</p>
 <p>問題tī <code>am-si</code>。免拍調ê時，tsit兩个音節有「暗示 àm-sī」kah「暗時 àm-sî」。以早引擎kan-na看字典ê權重：暗示是 18,495，暗時是 11,144，所以暗示永遠贏。頭前寫「今仔日」iah是「伊kā我」，結果lóng仝款，出來ê是「今仔日暗示」。</p>

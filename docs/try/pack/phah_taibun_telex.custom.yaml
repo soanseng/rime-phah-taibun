@@ -12,4 +12,3 @@ patch:
   - lua_filter@*phah_taibun_origin
   - uniquifier
   translator/max_homophones: 3
-  grammar/rear_penalty: -8

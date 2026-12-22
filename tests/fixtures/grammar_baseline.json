@@ -32,16 +32,16 @@
     "top3": true
   },
   "grammar_deixis_3": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_directional_0": {
     "rank": 0,
     "top3": false
   },
   "grammar_directional_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_directional_2": {
     "rank": 1,
@@ -64,16 +64,16 @@
     "top3": false
   },
   "grammar_e-bue_3": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_geng-teng-su_0": {
     "rank": 1,
     "top3": true
   },
   "grammar_geng-teng-su_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_geng-teng-su_2": {
     "rank": 1,
@@ -100,20 +100,20 @@
     "top3": true
   },
   "grammar_guan-lan-in_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_hoo-khi_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_hoo-khi_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_hoo-khi_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_hoo_0": {
     "rank": 1,
@@ -128,8 +128,8 @@
     "top3": true
   },
   "grammar_ka-imperative_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_ka-imperative_1": {
     "rank": 1,
@@ -156,8 +156,8 @@
     "top3": true
   },
   "grammar_kah_1": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_khah-compare_0": {
     "rank": 1,
@@ -176,8 +176,8 @@
     "top3": true
   },
   "grammar_leh-ah-bat_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_leh-ah-bat_1": {
     "rank": 1,
@@ -220,16 +220,16 @@
     "top3": true
   },
   "grammar_na-to-lu-lu_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_na-to-lu-lu_3": {
     "rank": 1,
     "top3": true
   },
   "grammar_numerals_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_numerals_1": {
     "rank": 1,
@@ -248,8 +248,8 @@
     "top3": true
   },
   "grammar_proverbs_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_proverbs_3": {
     "rank": 1,
@@ -280,8 +280,8 @@
     "top3": true
   },
   "grammar_topic-first_0": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_topic-first_1": {
     "rank": 1,
@@ -296,8 +296,8 @@
     "top3": true
   },
   "grammar_trial_2": {
-    "rank": 0,
-    "top3": false
+    "rank": 1,
+    "top3": true
   },
   "grammar_u-bo_0": {
     "rank": 1,

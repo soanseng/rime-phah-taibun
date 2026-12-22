@@ -175,7 +175,10 @@ def build(mode: str, rime: Path, out_dir: Path) -> None:
         "Maryknoll、Embree、甘字典〕＋待確認來源；rime LICENSE 完整揭露）。"
         "使用者 2026-09-29 裁定照 rime repo 2026-09-24 慣例入公開包")
     rime_tbl: dict[str, dict[str, int]] = {}
-    for line in open(rime / "schema" / "phah_taibun.dict.yaml", encoding="utf-8"):
+    # 門檻佮讀音順序照原本權重, 毋是出貨的語料機率權重
+    from scripts.build_language_weights import curated_dict_path
+
+    for line in open(curated_dict_path(rime / "schema" / "phah_taibun.dict.yaml", rime / "data"), encoding="utf-8"):
         if line.startswith("#"):
             continue
         p = line.rstrip("\n").split("\t")

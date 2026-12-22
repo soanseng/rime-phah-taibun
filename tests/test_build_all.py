@@ -229,7 +229,18 @@ class TestCorpusOrdering:
         cmd = runner.commands[grammar_i]
         assert cmd[cmd.index("--dict") + 1] == str(out / "phah_taibun.dict.yaml")
         assert cmd[cmd.index("--orthography") + 1] == str(data / "orthography_pairs.tsv")
-        assert cmd[cmd.index("--output") + 1] == str(out / "phah_taibun.gram")
+
+    def test_ranking_model_replaces_weights_after_every_step_that_reads_them(self, run_build, tmp_path):
+        """語料機率權重是尾步: 同字異音提示、詞表愛看原本的權重; 轉兩擺會走精。"""
+        data = make_data_dir(tmp_path)
+        out = tmp_path / "schema"
+        runner = run_build(data, out)
+        model_i = runner.index_of("build_language_weights.py")
+        for script in ("build_homograph_hints.py", "build_wordlist.py"):
+            assert runner.index_of(script) < model_i
+        model = runner.commands[model_i]
+        assert model[model.index("--dict") + 1] == str(out / "phah_taibun.dict.yaml")
+        assert model[model.index("--output-dir") + 1] == str(out)
 
     def test_wordlist_marks_phrases_from_the_grammar_pass_boundary_counts(self, run_build, tmp_path):
         """詞界統計佮搭配表仝一擺語料掃描出來; 字詞表愛等伊, 才分會出詞佮片語 (我欲)。"""

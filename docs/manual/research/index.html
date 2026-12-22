@@ -159,62 +159,53 @@
 <p>（漢字, 讀音）次數無直接加權。一个讀音只要有身份資料，語料無出現的同音字就無語料加權；這份語料 14.9 萬詞較細，實測「圳」輸「俊」、整句命中率 0.7 → 0.6，所以干焦用佇提示。</p>
 <p>引用：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications。原始檔照申請條款無公開，專案干焦出貨統計結果。</p>
 <h2 id="組句搭配表（octagram）">組句搭配表（octagram）</h2>
-<p>連打的時，引擎共字典的詞接做一句。干焦看詞頻的時，免調拍 <code>am-si</code>，權重較懸的「暗示」永遠贏「暗時」，頭前寫啥物攏無差。寫台文用 Rime 官方的 <a href="https://github.com/lotem/librime-octagram">librime-octagram</a> 外掛，加一張「搭配表」：組句接一个詞的時，查「前文尾 1–3 字＋這个詞」佇語料捌出現幾擺，捌出現就加分。</p>
+<p>連打的時，引擎共字典的詞接做一句。干焦看詞頻的時，免調拍 <code>am-si</code>，權重較懸的「暗示」永遠贏「暗時」，頭前寫啥物攏無差。寫台文用 Rime 官方的 <a href="https://github.com/lotem/librime-octagram">librime-octagram</a> 外掛，加一張「搭配表」：組句接一个詞的時，查「前文尾 1–3 字＋這个詞」，語料內底定定按呢接就加分。</p>
 <p class="fig"><a href="/octagram.svg"><img loading="lazy" decoding="async" src="/octagram.svg" alt="組句搭配表按怎揀著「暗時」" /></a></p>
 <p>有伊佮無伊的差別、國教院語料扮演的角色，見文章<a href="/articles/octagram/">組句搭配表 octagram</a>。</p>
-<p>搭配表 <code>phah_taibun.gram</code> 由 <code>scripts/build_grammar.py</code> 產生：</p>
+<p>字典的權重佮搭配表 <code>phah_taibun.gram</code> 由 <code>scripts/build_language_weights.py</code> 照仝一批語料產生：</p>
 <ul>
-<li><strong>語料</strong>：有漢字閣有分詞羅馬字的，攏用——iCorpus 新聞、國教院整理文字檔（打字基準用的句無入）、教育部台語辭典例句、國校仔課本、900 例句、NMTL 台語文學、楊允言 2009 語料、白話字文獻館、《讀文章蓋趣味》。照音節數共漢字佮羅馬字對齊，提著詞的界線。台日大辭典、甘字典是非商用授權，無用。</li>
+<li><strong>語料</strong>：有漢字閣有分詞羅馬字的，攏用——iCorpus 新聞、國教院整理文字檔（打字基準用的句無入）、教育部台語辭典例句、國校仔課本、900 例句、NMTL 台語文學、楊允言 2009 語料、白話字文獻館、《讀文章蓋趣味》。照教育部用字寫的來源加重 12 倍。台日大辭典、甘字典是非商用授權，無用。</li>
 <li><strong>寫法照字典</strong>：搭配表比的是字面，所以語料的「個」愛先換做字典的「个」，若無查袂著。</li>
-<li><strong>干焦算字典拍會出來的詞</strong>：引擎問搭配表的時，用的攏是字典的詞。語料的詞字典無，就拆做字典有的單字；拆袂開（對齊錯誤，親像「張」配 tiong1）就斷開，無算。</li>
-<li><strong>統計</strong>：每一个詞交界，記「前文尾 1–3 字＋後一个詞的頭」（上長 4 字）出現幾擺，310 萬組，檔案 12 MB。</li>
-<li><strong>同音詞攏愛比</strong>：Rime 預設仝一个拼音干焦提權重上懸的詞來組句，搭配表就無機會揀別个；方案設 <code>max_homophones: 7</code>。</li>
-<li><strong>擴充字無收</strong>：librime-octagram 2026-07 以前的版本，ASCII 佮 U+4000–U+9FFF 以外的字編碼有錯，Debian／Ubuntu、小狼毫、鼠鬚管猶咧用。有 𪜶、ê 這款字的搭配，換一个版本就查袂著抑是撞著別个，所以攏無收。</li>
+<li><strong>字典權重是詞的機率</strong>：語料愈捷用的詞，權重愈懸。語料無看過的詞典詞猶原贏「拆做單字硬鬥」（長詞不敗）。</li>
+<li><strong>搭配表值</strong>：<code>ln P(後詞開頭 | 前文) / P(後詞開頭)</code>，干焦收正的，出現 2 擺以上，檔案 9 MB。</li>
+<li><strong>逐詞固定懲罰</strong>：-6.3。方案設 <code>max_homophones: 30</code>（同音詞攏愛比）佮 <code>contextual_suggestions</code>（組句看頂一句上屏的字）。</li>
+<li><strong>擴充字無收</strong>：librime-octagram 2026-07 以前的版本，ASCII 佮 U+4000–U+9FFF 以外的字編碼有錯，Debian／Ubuntu、小狼毫、鼠鬚管猶咧用。有 𪜶、ê 這款字的搭配，換一个版本就查袂著抑是撞著别个，所以攏無收。</li>
 </ul>
-<p>國教院 held-out 句（免調連打、第一候選整句全對）。參數（<code>collocation_penalty</code>、<code>max_homophones</code>、上少出現次數）佇開發集調；測試集從來無看過、無調參，干焦量一擺：</p>
+<p>國教院 held-out 句（免調連打、第一候選整句全對），librime 1.13：</p>
 <div class="tbl-wrap"><table>
 <thead>
 <tr>
 <th>指標</th>
-<th>開發集：無搭配表</th>
-<th>開發集：有搭配表</th>
-<th>測試集：無搭配表</th>
-<th>測試集：有搭配表</th>
+<th>舊版</th>
+<th>新版</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>TL 第一候選漢字</td>
-<td>22.0%</td>
-<td>36.5%</td>
-<td>19.2%</td>
-<td>31.8%</td>
+<td>整句（開發集 1,135 句）</td>
+<td>36.1%</td>
+<td>55.2%</td>
 </tr>
 <tr>
-<td>POJ 第一候選漢字</td>
-<td>20.0%</td>
-<td>36.2%</td>
-<td>17.8%</td>
-<td>31.2%</td>
+<td>整句（測試集 584 句）</td>
+<td>34.9%</td>
+<td>50.7%</td>
 </tr>
 <tr>
-<td>TL 全羅讀音</td>
-<td>28.5%</td>
-<td>42.5%</td>
-<td>24.5%</td>
-<td>37.0%</td>
+<td>2–4 音節詞（開發集）</td>
+<td>85.2%</td>
+<td>90.8%</td>
 </tr>
 <tr>
-<td>POJ 全羅讀音</td>
-<td>25.5%</td>
-<td>42.2%</td>
+<td>無裝 octagram 的整句（開發集）</td>
 <td>22.7%</td>
-<td>36.2%</td>
+<td>38.2%</td>
 </tr>
 </tbody>
 </table></div>
-<p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、出現 2 擺以上才收（約 3.6 MB）、同音詞比 3 个、句尾證據較重（<code>rear_penalty: -8</code>）。這个設定佇開發集 150 句試算約 29%（桌面版仝款 150 句約 36%），換著較細的下載量。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
-<p>會變的地方（使用者 2026-12-16 接受）：組句照搭配表揀，偌濟拍法的第一候選會變。例：<code>to-an-ne</code> 變做「都按呢」（毋是「就按呢」）；<code>tse1-si7-siann2-mih8</code> 組句出「這是甚物」——搭配表照字面算，甚物 sím-mih 的次數嘛算入去。</p>
+<p>參數攏佇開發集調；測試集干焦量一擺。重現：<code>scripts/ranking_bench.py report</code>。</p>
+<p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%）。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
+<p>會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：<code>tang</code> 的首頁先出 同、當、動，銅 排佇第二頁；<code>ah</code> 先出 啊、矣，鴨 排佇第二頁。</p>
 <p>搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu <code>librime-plugin-octagram</code>、Fedora <code>librime-octagram</code>、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。</p>
 <h2 id="預測下一个詞（predict）">預測下一个詞（predict）</h2>
 <p>選好一个詞送出了後，候選區列出後一个詞。用 Rime 官方ê <a href="https://github.com/rime/librime-predict">librime-predict</a> 外掛，加一張「詞 → 後一个詞」ê表（<code>phah_taibun_predict.db</code>）。</p>

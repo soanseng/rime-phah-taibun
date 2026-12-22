@@ -1,5 +1,5 @@
 # ruff: noqa: RUF001, RUF002
-"""語料機率版的字典權重＋搭配表 (候選檔; 猶未是出貨預設)。
+"""語料機率版的字典權重＋搭配表 (出貨的字典權重佮搭配表)。
 
 出貨的字典權重壓甲真平 (中位數 7,000、上大 71,170), 搭配表的值是 ln(次數): 定定出現的
 功能詞予算兩擺, 單字接單字 (我欲、佇咧) 根本無算 (weak_collocation_penalty)。這支改做
@@ -14,15 +14,15 @@
 RESPELL_RATIO 倍才會使用。教育部 700 字的異用字嘛照仝款檢查了後加入去。換袂了的
 (佮／甲、矣／啊 仝音無仝詞), 靠照教育部用字寫的語料加重 STANDARD_WEIGHT 倍來分。
 
-  uv run python scripts/build_language_weights.py --data-dir data --output-dir data/ranking/candidate
-  uv run python scripts/ranking_bench.py compare --schema-dir data/ranking/candidate …
+build_all.py 的尾步 (就地改 schema/)。欲比較參數, 對猶未轉過的字典寫去別位:
+  uv run python scripts/build_language_weights.py --dict 舊字典 --data-dir data --output-dir /tmp/cand
+  uv run python scripts/ranking_bench.py compare --schema-dir /tmp/cand …
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 import math
 import re
 import sys
@@ -57,6 +57,9 @@ STANDARD_SOURCES = ("naer", "kautian", "textbook", "900leku")  # 照教育部用
 STANDARD_WEIGHT = 12
 WEIGHT_SCALE = 1e9  # P(詞) → 整數權重
 PENALTY = -6.3  # 每詞固定懲罰
+ENTRY_OFFSET = math.log(1e8)  # librime: 詞條分數 = ln(字典權重) - ln(1e8)
+ATTESTED_MIN = 5  # 語料出現遮濟擺的仝音詞, 無看過的詞袂使贏
+CURATED_NAME = "phah_taibun.curated.dict.yaml"  # data/ 內底: 轉換前的字典
 MAX_HOMOPHONES = 30
 _CJK = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]")
 
@@ -80,12 +83,7 @@ CORPUS_VARIANTS = {
     ("二", "nng7"): "兩",
 }
 
-SCHEMA_PATCH = {
-    "grammar/collocation_penalty": PENALTY,
-    "grammar/non_collocation_penalty": PENALTY,
-    "grammar/weak_collocation_penalty": PENALTY,
-    "translator/max_homophones": MAX_HOMOPHONES,
-}
+MARKER = "# weights: corpus probability (scripts/build_language_weights.py)"
 
 Pair = tuple[str, str]  # (字, 讀音)
 
@@ -209,17 +207,20 @@ def corpus_runs_by_source(data: Path, respell: Respeller) -> Iterator[tuple[int,
         yield STANDARD_WEIGHT, list(run)
 
 
-def build_candidate(
-    data: Path, dict_path: Path, min_count: int = 1, with_sentences: bool = False
-) -> tuple[RunCounts, dict[str, float], list[list[Pair]]]:
-    """(語料統計, 搭配表值, 逐來源加重的詞 run): 候選字典佮搭配表攏對這个來。"""
+def usage_respeller(data: Path, dict_path: Path) -> UsageRespeller:
     base = Respeller.from_files(dict_path, data / "orthography_pairs.tsv")
-    respell = UsageRespeller(
+    return UsageRespeller(
         base.dict_pairs,
         base.ortho,
         {**moe_variants(data / "700iongji.csv"), **CORPUS_VARIANTS},
         char_usage(naer_pairs(data)),
     )
+
+
+def build_candidate(
+    data: Path, respell: Respeller, min_count: int = 1, with_sentences: bool = False
+) -> tuple[RunCounts, dict[str, float], list[list[Pair]]]:
+    """(語料統計, 搭配表值, 逐來源加重的詞 run): 字典權重佮搭配表攏對这个來。"""
     counts = RunCounts()
     sentences: list[list[Pair]] = []
     for weight, run in corpus_runs_by_source(data, respell):
@@ -242,38 +243,128 @@ def read_dict(path: Path) -> list[tuple[str, str, int]]:
     return entries
 
 
-def language_weights(entries: list[tuple[str, str, int]], counts: Counter[Pair]) -> list[int]:
+def curated_entries(path: Path) -> list[tuple[str, str, int]]:
+    """讀猶未轉過的字典: 轉換對舊權重出發, 做兩擺結果會走精。"""
+    if MARKER in path.read_text(encoding="utf-8").splitlines():
+        raise SystemExit(f"錯誤, {path} 的權重已經是語料機率; 愛用 build_all.py 重做字典")
+    return read_dict(path)
+
+
+def curated_dict_path(dict_path: Path, data: Path) -> Path:
+    """原本權重的字典 (網頁字典選詞、讀台文延伸詞照它)。
+
+    dict_path 猶未轉就是伊家己; 轉過就用轉換時留佇 data/ 的副本。
+    """
+    if MARKER not in dict_path.read_text(encoding="utf-8").splitlines():
+        return dict_path
+    copy = data / CURATED_NAME
+    keys = {entry[:2] for entry in read_dict(dict_path)}
+    if not copy.exists() or {entry[:2] for entry in read_dict(copy)} != keys:
+        raise SystemExit(f"錯誤, {copy} 無抑是佮 {dict_path} 對袂起來; 先跑 scripts/build_all.py")
+    return copy
+
+
+def composition_floor(syllables: list[str], best: dict[str, float]) -> float | None:
+    """這串音拆做兩詞以上, 上好彼種愛偌大的權重才佮伊平 (整詞只罰一擺); 拆袂開是 None。"""
+    scores = [0.0] + [-math.inf] * len(syllables)
+    for end in range(1, len(syllables) + 1):
+        for start in range(end):
+            if end - start == len(syllables):
+                continue
+            weight = best.get(" ".join(syllables[start:end]))
+            if weight:
+                scores[end] = max(scores[end], scores[start] + math.log(weight) - ENTRY_OFFSET + PENALTY)
+    if scores[-1] == -math.inf:
+        return None
+    return math.exp(scores[-1] - PENALTY + ENTRY_OFFSET)
+
+
+def language_weights(
+    entries: list[tuple[str, str, int]], counts: Counter[Pair], respell: Respeller | None = None
+) -> list[int]:
     """逐个詞條的新權重 (佮 entries 仝順序)。
+
+    語料無看過的漢字詞: 長詞不敗, 權重愛贏「拆做幾若个詞」(語料捌接的有搭配表加值,
+    猶是會贏); 毋是推薦寫法的 (respell 會改字, 親像 無欲給) 佮輕聲詞條倒反壓佇拆法下跤。
 
     羅馬字詞條 (tsi̍t-ê) 語料算袂著: 綴仝讀音、舊權重拄好佇伊頂懸的漢字詞條, 比例照舊,
     予漢字佮羅馬字佇選單內底猶是相黏。
     """
     total = sum(counts.values())
     old_total = sum(weight for _, _, weight in entries)
+    old_max = max(weight for _, _, weight in entries)
     floor = UNIGRAM_DISCOUNT * len(counts) / total
 
-    def probability(text: str, reading: str, weight: int) -> float:
-        return max(counts[(text, reading)] - UNIGRAM_DISCOUNT, 0) / total + floor * weight / old_total
+    def scaled(text: str, reading: str, weight: int) -> float:
+        probability = max(counts[(text, reading)] - UNIGRAM_DISCOUNT, 0) / total + floor * weight / old_total
+        return probability * WEIGHT_SCALE
+
+    values = [scaled(*entry) for entry in entries]
+    best: dict[str, float] = {}  # 讀音 → 上大的詞條權重
+    attested: dict[str, float] = {}
+    for (text, reading, _), value in zip(entries, values, strict=True):
+        best[reading] = max(value, best.get(reading, 0))
+        if counts[(text, reading)] >= ATTESTED_MIN:
+            attested[reading] = max(value, attested.get(reading, 0))
+
+    for i, (text, reading, weight) in enumerate(entries):
+        syllables = reading.split()
+        if counts[(text, reading)] or len(syllables) < 2 or not _CJK.search(text):
+            continue
+        composed = composition_floor(syllables, best)
+        if composed is None:
+            continue
+        found = respell.pieces(text, "-".join(syllables)) if respell else None
+        if "--" in text or (found is not None and "".join(found) != text):
+            values[i] = min(values[i], composed / 2)
+        else:
+            boosted = composed * (1 + weight / old_max)
+            values[i] = max(values[i], min(boosted, attested.get(reading, math.inf)))
 
     han: dict[str, list[tuple[int, float]]] = {}
-    for text, reading, weight in entries:
+    for (text, reading, weight), value in zip(entries, values, strict=True):
         if _CJK.search(text):
-            han.setdefault(reading, []).append((weight, probability(text, reading, weight)))
-    out = []
-    for text, reading, weight in entries:
-        value = probability(text, reading, weight)
+            han.setdefault(reading, []).append((weight, value))
+    for i, (text, reading, weight) in enumerate(entries):
         if not _CJK.search(text):
             above = [pair for pair in han.get(reading, ()) if pair[0] >= weight]
             if above:
                 old, new = min(above)
-                value = new * weight / old
-        out.append(max(1, round(value * WEIGHT_SCALE)))
+                values[i] = new * weight / old
+    out = whole_weights(entries, values)
+    # 輕聲詞條 (X--Y) 排佇本詞 (XY) 下跤 (build_frequency.enforce_lighttone_cap 仝款)
+    plain = {(text, reading): value for (text, reading, _), value in zip(entries, out, strict=True) if "--" not in text}
+    for i, (text, reading, _) in enumerate(entries):
+        parent = plain.get((text.replace("--", ""), reading)) if "--" in text else None
+        if parent is not None:
+            out[i] = max(1, min(out[i], parent - 1))
     return out
 
 
-def rewrite_dict(source: Path, target: Path, counts: Counter[Pair]) -> None:
+def whole_weights(entries: list[tuple[str, str, int]], values: list[float]) -> list[int]:
+    """取整數。語料無看過的詞權重干焦 1-40, 直接四捨五入會平手, 原本的順序就無去;
+    仝一个讀音內底, 大小 (仝值看舊權重) 照舊愛分會出。
+    """
+    out = [0] * len(values)
+    last: dict[str, tuple[tuple[float, int], int]] = {}
+    for i in sorted(range(len(values)), key=lambda i: (values[i], entries[i][2])):
+        reading = entries[i][1]
+        key = (values[i], entries[i][2])
+        whole = max(1, round(values[i]))
+        if reading in last:
+            previous_key, previous = last[reading]
+            whole = previous if key == previous_key else max(whole, previous + 1)
+        out[i] = whole
+        last[reading] = (key, whole)
+    return out
+
+
+def rewrite_dict(source: Path, target: Path, counts: Counter[Pair], respell: Respeller | None = None) -> None:
     """字典換做語料機率的權重 (檔頭佮註解照舊)。"""
     lines = source.read_text(encoding="utf-8").splitlines()
+    if MARKER in lines:
+        raise SystemExit(f"錯誤, {source} 的權重已經是語料機率; 愛用 build_all.py 重做字典")
+    lines.insert(lines.index("..."), MARKER)  # 檔頭愛對 --- 起
     start = lines.index("...") + 1
     slots, entries = [], []
     for i in range(start, len(lines)):
@@ -281,7 +372,7 @@ def rewrite_dict(source: Path, target: Path, counts: Counter[Pair]) -> None:
         if len(parts) >= 3 and not lines[i].startswith("#"):
             slots.append(i)
             entries.append((parts[0], " ".join(parts[1].split()), int(parts[2])))
-    weights = language_weights(entries, counts)
+    weights = language_weights(entries, counts, respell)
     for i, weight in zip(slots, weights, strict=True):
         parts = lines[i].split("\t")
         parts[2] = str(weight)
@@ -290,20 +381,25 @@ def rewrite_dict(source: Path, target: Path, counts: Counter[Pair]) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    """build_all.py 的尾步: 就地改字典權重、寫搭配表。"""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--dict", type=Path, default=ROOT / "schema" / "phah_taibun.dict.yaml")
-    parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--min-count", type=int, default=1, help="搭配出現較少擺的無愛 (檔案較細)")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "schema")
+    # 2: 搭配表 9 MB; 1 加的鍵大半干焦看過一擺
+    parser.add_argument("--min-count", type=int, default=2, help="搭配出現較少擺的無愛 (檔案較細)")
     args = parser.parse_args(argv)
 
-    counts, kept, _ = build_candidate(args.data_dir, args.dict, args.min_count)
+    respell = usage_respeller(args.data_dir, args.dict)
+    counts, kept, _ = build_candidate(args.data_dir, respell, args.min_count)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    rewrite_dict(args.dict, args.output_dir / args.dict.name, counts.words)
+    target = args.output_dir / args.dict.name
+    if target.resolve() == args.dict.resolve():  # 就地轉換: 原本權重留一份
+        (args.data_dir / CURATED_NAME).write_bytes(args.dict.read_bytes())
+    rewrite_dict(args.dict, target, counts.words, respell)
     # gram_image 存 ln(值)
     (args.output_dir / "phah_taibun.gram").write_bytes(gram_image({k: math.exp(v) for k, v in kept.items()}))
-    (args.output_dir / "patch.json").write_text(json.dumps(SCHEMA_PATCH, indent=1) + "\n", encoding="utf-8")
     print(f"{sum(counts.words.values())} 詞 (加重後), {len(kept)} 搭配鍵 -> {args.output_dir}", file=sys.stderr)
 
 

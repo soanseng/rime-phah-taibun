@@ -328,7 +328,7 @@ int main(int argc, char* argv[]) {
   api->clear_composition(session);
 
   // 同字異音提示: single hanzi name their other readings (作 tsoh → 另 tsok).
-  for (const char* probe : {"tsoh", "tang"}) {
+  for (const char* probe : {"tsoh", "tang", "tang5"}) {
     api->simulate_key_sequence(session, probe);
     print_state(api, session, (std::string("homograph_") + probe).c_str());
     api->clear_composition(session);

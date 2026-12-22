@@ -40,7 +40,9 @@ from scripts.build_language_weights import (  # noqa: E402
     PENALTY,
     UNIGRAM_DISCOUNT,
     build_candidate,
+    curated_entries,
     language_weights,
+    usage_respeller,
 )
 from scripts.extract_naer_freq import read_xlsx_rows  # noqa: E402
 from scripts.ranking_bench import Item, make_items, net_gain, same_hanlo  # noqa: E402
@@ -140,11 +142,12 @@ class Engine:
 
 
 def build_engine(data: Path, dict_path: Path, min_count: int) -> tuple[Engine, Counter[Pair]]:
-    counts, kept, _ = build_candidate(data, dict_path, min_count)
+    respell = usage_respeller(data, dict_path)
+    counts, kept, _ = build_candidate(data, respell, min_count)
     gram = {key: math.log(value) for key, value in kept.items()}
-    entries = read_dict(dict_path)
+    entries = curated_entries(dict_path)
     index: dict[tuple[str, ...], list[tuple[float, Pair]]] = defaultdict(list)
-    weights = language_weights(entries, counts.words)
+    weights = language_weights(entries, counts.words, respell)
     # librime 逐个詞扣 ln(字典總權重); 無扣就會偏愛切較碎的句
     total = math.log(sum(weights))
     for (text, reading, _), weight in zip(entries, weights, strict=True):
@@ -228,7 +231,8 @@ def chars(path: Path_) -> list[Pair]:
 
 def fit_model(args):
     """(整句 → log P, (漢字, 讀音) → 詞序列): 照 args.model 訓練字元抑是詞三元模型。"""
-    _, _, sentences = build_candidate(args.data_dir, args.dict, args.min_count, with_sentences=True)
+    respell = usage_respeller(args.data_dir, args.dict)
+    _, _, sentences = build_candidate(args.data_dir, respell, args.min_count, with_sentences=True)
     floor = {(t, r): w for t, r, w in read_dict(args.dict)}
     if args.model == "tri":
         words = Trigram(sentences, floor)

@@ -412,7 +412,7 @@ def test_homograph_candidate_names_its_other_reading(real_rime_states):
     assert "另 tsok" in comment_of("homograph_tsoh", "作")
     assert "另 tiōng" in comment_of("homograph_tang", "重")
     # 單一讀音的字無加註解
-    assert "另" not in comment_of("homograph_tang", "銅")
+    assert "另" not in comment_of("homograph_tang5", "銅")
 
 
 def test_backtick_opens_symbol_menu(real_rime_states):
@@ -1413,12 +1413,13 @@ def test_bare_syllable_poisoning_repaired(real_rime_states):
     """碼內裸音節(無調號)會建立 exact 邊遮蔽 abbrev 邊: 免調輸入整個死掉.
 
     輕聲生成器曾輸出 `khi3 ah` 這類缺調碼; validate_dict 現以 fatal gate
-    擋下. 引擎層契約: 免調單音節選單復活——ah 直接選到鴨; tsi 選單要有
-    tsi 家族候選(之 tsi1 權重低於同音詞, 只釘選單存活不釘排名).
+    擋下. 引擎層契約: 免調單音節選單復活——ah 選著有調 ah4 的字 (啊、矣);
+    tsi 選單要有 tsi 家族候選(之 tsi1 權重低於同音詞, 只釘選單存活不釘排名).
+    名次照語料詞頻, 毋釘佗一字 (鴨 排佇第二頁).
     """
     ah_state = real_rime_states["single_ah"]
     ah_texts = [c["text"] for c in ah_state["candidates"]]
-    assert "鴨" in ah_texts[:10], ah_texts
+    assert {"啊", "矣"} <= set(ah_texts), ah_texts
     tsi_state = real_rime_states["single_tsi"]
     assert tsi_state["count"] >= 5, tsi_state
 
@@ -1702,7 +1703,8 @@ def test_enter_commits_typed_romanization_in_han_lo_mode(real_rime_states):
 
 def test_emoji_candidates_follow_the_first_word_candidates(real_rime_states):
     texts = _texts(real_rime_states["ux_li2ho2"])
-    assert texts[:3] == ["你好", "你", "子"], texts
+    assert texts[:2] == ["你好", "你"], texts
+    assert all(ord(text[0]) < 0x1F000 for text in texts[:3]), texts
     assert any(text and ord(text[0]) >= 0x1F000 for text in texts[3:]), texts
 
 
