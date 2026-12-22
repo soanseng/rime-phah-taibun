@@ -1,6 +1,8 @@
 # ruff: noqa: RUF001, RUF002
 """國教院打字基準的拍字鍵佮評分: 真引擎回歸 (test_real_rime_naer) 的基礎愛先正確。"""
 
+from pathlib import Path
+
 from scripts.extract_naer_freq import extract, is_holdout
 from scripts.naer_typing_bench import (
     BenchRow,
@@ -73,6 +75,16 @@ def test_benchmark_schema_patch_turns_learning_off():
     assert learning_off_patch(schema) == {
         "patch": {"translator/enable_user_dict": False, "engine/filters": ["lua_filter@*a", "uniquifier"]}
     }
+
+
+def test_shipped_schema_patch_removes_learning_hidden_in_the_chain():
+    """learn 佇 phah_taibun_chain 內底: 干焦拍掉獨立的 learn filter 等於無關學習。"""
+    schema = (Path(__file__).parent.parent / "schema" / "phah_taibun.schema.yaml").read_text(encoding="utf-8")
+    filters = learning_off_patch(schema)["patch"]["engine/filters"]
+    assert "lua_filter@*phah_taibun_chain" not in filters
+    assert "lua_filter@*phah_taibun_learn" not in filters
+    assert filters.index("lua_filter@*phah_taibun_lighttone") < filters.index("lua_filter@*phah_taibun_long_word")
+    assert filters[-1] == "uniquifier"
 
 
 def test_score_reads_first_candidate_of_each_spelling():

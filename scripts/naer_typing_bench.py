@@ -256,15 +256,29 @@ def rates(results: dict[str, dict]) -> dict[str, float]:
     return out
 
 
+CHAIN_FILTER = "lua_filter@*phah_taibun_chain"
+
+
+def chain_stages() -> list[str]:
+    source = (Path(__file__).resolve().parent.parent / "lua" / "phah_taibun_chain.lua").read_text(encoding="utf-8")
+    block = re.search(r"local STAGES = \{(.*?)\}", source, re.S)
+    assert block, "phah_taibun_chain.lua: STAGES not found"
+    return re.findall(r'"(\w+)"', block.group(1))
+
+
 def learning_off_patch(schema_yaml: str) -> dict:
     """phah_taibun.custom.yaml patch: no user dictionary, no learn filter.
 
     Every row commits (全羅); with learning on, later rows would rank by
     earlier rows' picks and the score would depend on row order.
+    phah_taibun_chain runs the learn stage inside itself, so it is expanded
+    back into its separate stages (same output, tests/test_lua_chain.py).
     """
     import yaml
 
-    filters = yaml.safe_load(schema_yaml)["engine"]["filters"]
+    filters: list[str] = []
+    for entry in yaml.safe_load(schema_yaml)["engine"]["filters"]:
+        filters += [f"lua_filter@*{s}" for s in chain_stages()] if entry == CHAIN_FILTER else [entry]
     return {
         "patch": {
             "translator/enable_user_dict": False,
