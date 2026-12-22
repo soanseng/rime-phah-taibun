@@ -140,6 +140,8 @@ class RankedTranslation : public rime::Translation {
         for (size_t i = 0; i < pool.size(); ++i) pool[i].score += settings_.weight * scores[i];
         std::stable_sort(pool.begin(), pool.end(), [](const Entry& a, const Entry& b) { return a.score > b.score; });
         run = std::move(pool);
+      } else {
+        LOG_FIRST_N(WARNING, 1) << "phah_rank: over " << settings_.budget_ms << " ms budget, keeping engine order";
       }
     }
     for (size_t i = 0; i < run.size() && static_cast<int>(i) < settings_.keep; ++i) ranked_.push_back(run[i].cand);

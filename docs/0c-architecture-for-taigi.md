@@ -565,9 +565,16 @@ CPU 延遲（spark 的 Cortex-X925，PyTorch int8，沒做前綴共用；每次�
 
 模型檔在 spark `~/taigi-rank/`（char-s、char-m、qwen）。
 
-### 10.6 下一步（需維護者決定）
+### 10.6 重排接進輸入法（2026-12-22～23）
 
-1. **重排要不要做進 Trime APK**（§10.5）。會加模型檔（字元 12.5M int8 約 13 MB〔推論〕）和一個 C++ 外掛。
+- 外掛 `packaging/librime-phah-rank`（`phah_rank_filter`）：int8 字元 Transformer 4.4M、純 C++ 前向、KV 快取沿用前綴；和 PyTorch fp32 對 dev 候選比對，log P 平均差 0.08、98.7% 首選相同。`max_sentences: 32` 讓引擎多出整句，外掛重排前 8 名、只留 1 句；模型缺檔或超過 100 ms 照引擎順序。
+- 真引擎（librime 1.17）：整句首選 dev 54.5 → 58.7%、test 50.9 → 57.9%；2–4 音節詞不退步。桌面單核每鍵平均 3.4 → 14.8 ms（p95 36 ms）。ARM Cortex-A725 上每次重排（前 8 名）約 36 ms。
+- Android：`build_trime_package.py --apk-assets` 把模型和設定寫進方案；`rime-trime-taigi` 分支 `feat/sentence-rank` 掛外掛。API 28 模擬器打 `tsit-pun-kho-pun-u-tsap-ji-kho` 得「這本課本有十二課」（引擎原本是「一本…」）。模擬器比實機慢很多，100 ms 時限內算不完，驗證時把 `budget_ms` 設 0。
+- 未驗證：實機延遲（時限是否夠用）、arm64 以外的 ABI 行為。
+
+### 10.7 下一步（需維護者決定）
+
+1. **實機試用 Trime `feat/sentence-rank`**，看 100 ms 時限在你的手機上是否夠（超時 logcat 會出現一次 `phah_rank: over ... budget`）。APK 增加模型 4.6 MB 和外掛。
 
 ## 附錄 A：傾印 filter（僅供驗證）
 
