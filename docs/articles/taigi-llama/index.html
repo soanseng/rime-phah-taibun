@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>請 Taigi-Llama 做老師：大模型按怎幫細模型揀字｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="Taigi-Llama-2 是啥物模型、寫台文 1.2.1 按怎用伊訓練 4.6 MB ê 細模型、成績進步偌濟，kah 你拍字 ê 時感覺會著啥。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/taigi-llama/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="請 Taigi-Llama 做老師：大模型按怎幫細模型揀字｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="Taigi-Llama-2 是啥物模型、寫台文 1.2.1 按怎用伊訓練 4.6 MB ê 細模型、成績進步偌濟，kah 你拍字 ê 時感覺會著啥。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/taigi-llama/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="請 Taigi-Llama 做老師：大模型按怎幫細模型揀字｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="Taigi-Llama-2 是啥物模型、寫台文 1.2.1 按怎用伊訓練 4.6 MB ê 細模型、成績進步偌濟，kah 你拍字 ê 時感覺會著啥。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/taigi-llama/",
+  "url": "https://taigi.anatomind.com/articles/taigi-llama/",
+  "headline": "請 Taigi-Llama 做老師：大模型按怎幫細模型揀字",
+  "description": "Taigi-Llama-2 是啥物模型、寫台文 1.2.1 按怎用伊訓練 4.6 MB ê 細模型、成績進步偌濟，kah 你拍字 ê 時感覺會著啥。",
+  "datePublished": "2026-12-23",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法",
+    "AI"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "請 Taigi-Llama 做老師：大模型按怎幫細模型揀字",
+        "item": "https://taigi.anatomind.com/articles/taigi-llama/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>請 Taigi-Llama 做老師：大模型按怎幫細模型揀字</h1>
+          <p class="art-meta"><time datetime="2026-12-23">2026-12-23</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=AI">AI</a></p>
+          <p class="lead">Taigi-Llama-2 是啥物模型、寫台文 1.2.1 按怎用伊訓練 4.6 MB ê 細模型、成績進步偌濟，kah 你拍字 ê 時感覺會著啥。</p>
+        </header>
+        <div class="prose container art-narrow">
+<p>寫台文 1.2.1 換一个新 ê 揀字模型。大細iáu是 4.6 MB，m̄-koh伊有一个老師：Taigi-Llama-2-7B。</p>
+<h2>Taigi-Llama-2 是啥</h2>
+<p><a href="https://huggingface.co/Bohanlu/Taigi-Llama-2-7B">Taigi-Llama-2</a> 是一組ē曉台語 ê 大型語言模型。作者是 Lu Bo-Han、Lin Yi-Hsuan、En-Shiun Annie Lee、Richard Tzong-Han Tsai，研究單位有中央大學、多倫多大學、Ontario Tech 大學 kah 中央研究院。論文是 2024 年 ê <a href="https://arxiv.org/abs/2403.12024">Enhancing Taiwanese Hokkien Dual Translation</a>。</p>
+<p>伊m̄是對頭訓練，是三層疊起來 ê：</p>
+<ol>
+<li><strong>LLaMA 2</strong>：Meta ê 大模型，主要讀英文。</li>
+<li><strong>TAIDE-7B</strong>：tī LLaMA 2 頂面ke讀繁體中文。</li>
+<li><strong>Taigi-Llama-2</strong>：koh ke讀台語。</li>
+</ol>
+<p>台語語料有漢字、漢羅 kah 白話字三款寫法。來源有朗讀比賽稿、歌詞、網路文章、教會文獻、維基百科、課本、電視字幕。臺羅 ê 資料先tńg做白話字。</p>
+<p>作者主要 teh 做翻譯。論文內底，漢字台語 kah 華語互翻 ê 平均分數（GPT-4 評分，滿分 100），m̄-bat讀台語 ê TAIDE 是 65.7，三款台語lóng讀 ê 是 73.9。</p>
+<h2>伊揀字偌厲害</h2>
+<p>阮提仝一份考題：引擎出 32 个候選句，hōo逐个模型照家己 ê 感覺重排，m̄免另外訓練。下面是開發集第一名命中率ke偌濟。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>有讀台語無</th>
+<th>進步（百分點）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-0.5B</td>
+<td>無特別讀</td>
+<td>+1.7</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B</td>
+<td>無特別讀</td>
+<td>+2.2</td>
+</tr>
+<tr>
+<td>Breeze-7B（聯發科，繁體中文）</td>
+<td>無特別讀</td>
+<td>+5.7</td>
+</tr>
+<tr>
+<td>gemma-4-E4B</td>
+<td>無特別讀</td>
+<td>+6.6</td>
+</tr>
+<tr>
+<td><strong>Taigi-Llama-2-7B</strong></td>
+<td><strong>有</strong></td>
+<td><strong>+17.5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>參數 70 億 ê Taigi-Llama 贏過 80 億 ê gemma 真濟。<strong>kah大細比--起來，有讀過台語khah要緊。</strong></p>
+<h2>是按怎無直接用伊</h2>
+<ul>
+<li><strong>siunn大</strong>。70 億參數，壓到 4-bit mā ài 4 GB 左右。拍一字就ài算一擺，一般電腦kah手機擔bē起。</li>
+<li><strong>授權</strong>。Taigi-Llama 是 CC BY-NC-SA 4.0，bē-sái 做生理用途。</li>
+</ul>
+<p>所以阮用「蒸餾」：大模型做老師，細模型學--伊。老師kan-na tī訓練 ê 時出現，你 ê 電腦內底無伊。</p>
+<h2>按怎教</h2>
+<p>細模型kah進前仝款：440 萬參數，看頭前 ê 字，猜後一个字。</p>
+<p>阮試兩步：</p>
+<ol>
+<li><strong>老師寫課本</strong>。叫 Taigi-Llama suà落去寫，收著 150 萬字台語短句。原本 ê 語料是 318 萬字，等於ke五成。細模型用兩份做伙對頭訓練。</li>
+<li><strong>老師改考卷</strong>。提 4.8 萬句拍入引擎，細模型練習揀候選。標準答案kah老師 ê 分數各占一半。</li>
+</ol>
+<p>第二步若kan-na做tī舊語料頂面，kan-na ke 1 个百分點左右。原因是引擎 ê 詞頻本成就是算這寡句出來 ê，tī遮引擎比老師koh khah準。老師寫 ê 新句tsiah是主要 ê 幫贊。</p>
+<p>下面是開發集 ê 重排進步（百分點，模擬）：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>進步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>進前 ê 模型</td>
+<td>+5.2</td>
+</tr>
+<tr>
+<td>ke老師寫 ê 150 萬字</td>
+<td>+5.8</td>
+</tr>
+<tr>
+<td>koh ke揀候選練習</td>
+<td><strong>+7.0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>老師本身是 +17.5，細模型kan-na學著一部分。阮mā試過 1,250 萬參數 ê 中模型，tī測試集無khah好，所以iáu是用細 ê。</p>
+<h2>真引擎 ê 成績</h2>
+<p>考題是國教院語料內底、訓練 ê 時無看過 ê 句。免拍聲調、整句連拍，第一个候選規句漢字lóng著tsiah算。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>開發集 1,135 句</th>
+<th>測試集 584 句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2.0</td>
+<td>58.7%</td>
+<td>57.9%</td>
+</tr>
+<tr>
+<td>舊模型，kan-na調加權</td>
+<td>59.6%</td>
+<td>58.2%</td>
+</tr>
+<tr>
+<td><strong>1.2.1（新模型）</strong></td>
+<td><strong>61.1%</strong></td>
+<td><strong>59.2%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>中間彼行是公平比較用 ê：新版有kā模型分數看khah重（0.4 改做 1.0），這个改動本身就有小進步。測試集kan-na 584 句，1.3 百分點大約是 8 句，有可能是雜訊。</p>
+<h2>你拍字ē感覺著啥</h2>
+<p>阮家己寫 30 句日常 ê 話，新舊模型lóng拍一擺。<strong>26 句出 ê 字完全仝款。</strong> 無仝 ê 4 句：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>拍</th>
+<th>1.2.0</th>
+<th>1.2.1</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsit-ma-si-kui-tiam</code></td>
+<td>這嘛是幾點</td>
+<td>這馬是幾點</td>
+<td>改著</td>
+</tr>
+<tr>
+<td><code>tsit-tiau-loo-tsin-kheh</code></td>
+<td>一條路真客</td>
+<td>這條路真客</td>
+<td>「這」改著，「客」猶毋著</td>
+</tr>
+<tr>
+<td><code>i-sing-khu-be-song-khi-ho-i-sing-khuann</code></td>
+<td>伊身軀袂爽起好醫生看</td>
+<td>伊身軀袂爽去好醫生看</td>
+<td>「去」改著，「好」應該是「予」</td>
+</tr>
+<tr>
+<td><code>lua-lang-e-sim-si-bo-lang-tsai</code></td>
+<td>熱人的心死無人知</td>
+<td>熱人的心是無人知</td>
+<td>兩个攏毋是阮欲愛 ê</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以mài期待有大改變。短句、常用句本成就揀ē著，新模型 ê 差別tī少數有同音字 ê 長句。</p>
+<p>模型檔 kan-na ke 17 KB，做法、層數lóng仝款，所以拍字 ê 速度應該無差；這擺阮無koh量。</p>
+<h2>佗位用ē著</h2>
+<ul>
+<li><strong>Windows</strong>：<code>PhahTaiBunSetup-Transformer.exe</code>。</li>
+<li><strong>Linux</strong>：<code>./install.sh</code>，librime 1.17 以上ē問你beh裝無。</li>
+<li><strong>Android</strong>：寫台文 Trime iáu teh 實機測試。</li>
+<li><strong>macOS、網頁版</strong>：iáu 無。</li>
+</ul>
+<p>新模型檔因為用過 Taigi-Llama ê 輸出，授權是 CC BY-NC-SA 4.0，bē-sái 做生理用途。</p>
+<p>參考：<a href="https://huggingface.co/Bohanlu/Taigi-Llama-2-7B">Taigi-Llama-2-7B</a>、<a href="https://github.com/lbh0830/TW-Hokkien-LLM">TW-Hokkien-LLM</a>、<a href="/articles/transformer-rerank/">4.6 MB ê Transformer</a>、<a href="/articles/ranking-2026-12/">揀字變準總整理</a>。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../ranking-2026-12/">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 61%</a><span class="art-more-date">2026-12-23</span></li><li><a href="../probability-weights/">字典權重重做：上大ê進步m̄是 AI，是算數</a><span class="art-more-date">2026-12-23</span></li><li><a href="../transformer-rerank/">4.6 MB ê Transformer：tī手機頂kā規句重排</a><span class="art-more-date">2026-12-23</span></li><li><a href="../with-without-transformer/">有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種</a><span class="art-more-date">2026-12-23</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
+  </body>
+</html>
