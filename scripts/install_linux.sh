@@ -967,7 +967,7 @@ installer_enable_rank_schema() {
     local file="$1"
     sed -i -e 's/^  filters:$/  filters:\n    - phah_rank_filter/' \
         -e 's/^  max_homophones:/  max_sentences: 32\n  sentence_cutoff_threshold: 1000.0\n  max_homophones:/' "$file"
-    printf '\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 0.4\n  top: 8\n' >> "$file"
+    printf '\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 1.0\n  top: 8\n' >> "$file"
 }
 
 installer_ensure_rank() {

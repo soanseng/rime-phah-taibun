@@ -3,7 +3,7 @@
 //
 // schema:
 //   engine/filters: [phah_rank_filter, ...]   # 愛排佇改字的 filter 頭前
-//   phah_rank: {model: phah_taibun.rank, weight: 0.4, top: 8, keep: 1, budget_ms: 100}
+//   phah_rank: {model: phah_taibun.rank, weight: 1.0, top: 8, keep: 1, budget_ms: 100}
 // 需要 translator/max_sentences > 1 (librime >= 1.17)。模型讀袂起就原樣放行。
 
 #include <algorithm>
@@ -35,7 +35,7 @@ using rime::Phrase;
 
 struct Settings {
   std::shared_ptr<Model> model;
-  float weight = 0.4f;
+  float weight = 1.0f;
   int top = 8;
   int keep = 1;  // 選單內底的整句數
   int budget_ms = 100;  // 超過就維持引擎次序 (0 = 無限)

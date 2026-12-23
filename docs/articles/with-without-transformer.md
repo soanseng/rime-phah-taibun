@@ -9,7 +9,7 @@ order: 60
 ## 先講結論
 
 - 寫台文ê**基本版無 Transformer**，Windows、macOS、Linux、Android lóng仝款，規句全對 55%。
-- **Transformer 版**是ke一个 4.6 MB ê模型，規句全對 59%。
+- **Transformer 版**是ke一个 4.6 MB ê模型，規句全對 61%（1.2.1）。
 - 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android ê下一版內附，實機試過tsiah發。macOS kah網頁版iáu無。
 
 基本版就有大部分ê進步：36% 到 55% lóng是伊ê功勞，Transformer koh ke 3.5 个百分點（測試集 7 个）。所以裝基本版mā m̄免煩惱。

@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.2.0",
+            "softwareVersion": "1.2.1",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -615,7 +615,7 @@
                 例：<code>li-tsiah-pa-bue</code> 本底出「你食飽賣」，這馬出「你食飽未」。
               </p>
               <p>
-                Transformer 版（Windows、Linux）閣加一个 4.6 MB 的細模型，看前後字共頭前 8 句重排，起到 59%。攏佇你的機器頂算，免連網。
+                Transformer 版（Windows、Linux）閣加一个 4.6 MB 的細模型，看前後字共頭前 8 句重排，起到 61%（1.2.1 的模型）。攏佇你的機器頂算，免連網。
               </p>
               <p class="rank-links">
                 <a class="text-link" href="articles/ranking-2026-12/">看研究總整理</a>
@@ -628,13 +628,13 @@
                 <p class="rank-group-label">開發集 1,135 句</p>
                 <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 36.1%; --c: #929d97"></span></span><span class="rank-value">36.1%</span></div>
                 <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 55.2%; --c: #5fa892"></span></span><span class="rank-value">55.2%</span></div>
-                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 58.7%; --c: var(--color-green)"></span></span><span class="rank-value">58.7%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 61.1%; --c: var(--color-green)"></span></span><span class="rank-value">61.1%</span></div>
               </div>
               <div class="rank-group">
                 <p class="rank-group-label">測試集 584 句</p>
                 <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 34.9%; --c: #929d97"></span></span><span class="rank-value">34.9%</span></div>
                 <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 50.7%; --c: #5fa892"></span></span><span class="rank-value">50.7%</span></div>
-                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 57.9%; --c: var(--color-green)"></span></span><span class="rank-value">57.9%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 59.2%; --c: var(--color-green)"></span></span><span class="rank-value">59.2%</span></div>
               </div>
               <p class="rank-note">Transformer 用 librime 1.17 考，其他兩款用 1.13。</p>
             </figure>
@@ -937,7 +937,7 @@
           </div>
           <!-- articles-home:begin -->
           <ol class="home-articles">
-            <li><a href="articles/ranking-2026-12/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 59%</span><span class="home-article-summary">阮參考靈犀注音 0C ê做法，kā寫台文ê揀字重做一遍。Tsit篇是總整理：改啥物、差偌濟、佗一項成功、佗一項失敗，kah你ê電腦、手機按怎用ē著。</span></a></li>
+            <li><a href="articles/ranking-2026-12/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 61%</span><span class="home-article-summary">阮參考靈犀注音 0C ê做法，kā寫台文ê揀字重做一遍。Tsit篇是總整理：改啥物、差偌濟、佗一項成功、佗一項失敗，kah你ê電腦、手機按怎用ē著。</span></a></li>
             <li><a href="articles/probability-weights/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">字典權重重做：上大ê進步m̄是 AI，是算數</span><span class="home-article-summary">寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。</span></a></li>
             <li><a href="articles/transformer-rerank/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">4.6 MB ê Transformer：tī手機頂kā規句重排</span><span class="home-article-summary">統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。</span></a></li>
           </ol>

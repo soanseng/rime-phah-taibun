@@ -598,7 +598,7 @@ RANK_EDITS = [
     ("  filters:\n", "  filters:\n    - phah_rank_filter\n"),
     ("  max_homophones:", "  max_sentences: 32\n  sentence_cutoff_threshold: 1000.0\n  max_homophones:"),
 ]
-RANK_BLOCK = "\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 0.4\n  top: 8\n"
+RANK_BLOCK = "\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 1.0\n  top: 8\n"
 
 
 def _add_sentence_reranker(tree: Path) -> None:
@@ -613,7 +613,10 @@ def _add_sentence_reranker(tree: Path) -> None:
     with (tree / THIRD_PARTY_NOTICE).open("a", encoding="utf-8") as f:
         f.write(
             f"\nAPK 版整句重排: {', '.join(RANK_SCHEMAS)} 加 phah_rank 設定;\n"
-            f"{RANK_MODEL.name} 是照 phah_taibun.gram 仝一批語料訓練的字元模型 (出處相仝)。\n"
+            f"{RANK_MODEL.name} 是字元模型: phah_taibun.gram 仝一批語料 (出處相仝)\n"
+            "加 Taigi-Llama-2-7B 的生成句佮分數訓練。\n"
+            "Taigi-Llama-2-7B (Bohanlu; 建佇 LLaMA 2): https://huggingface.co/Bohanlu/Taigi-Llama-2-7B\n"
+            f"{RANK_MODEL.name} 授權 CC BY-NC-SA 4.0 (非商用)。\n"
         )
 
 

@@ -228,12 +228,18 @@
 <td>50.9%</td>
 </tr>
 <tr>
-<td>1.17：新排序＋Transformer</td>
+<td>1.17：新排序＋Transformer（1.2.0）</td>
 <td>58.7%</td>
 <td>57.9%</td>
 </tr>
+<tr>
+<td>1.17：新排序＋Transformer（1.2.1）</td>
+<td>61.1%</td>
+<td>59.2%</td>
+</tr>
 </tbody>
 </table></div>
+<p>1.2.1 換模型（大小猶是 4.6 MB）：予 <a href="https://huggingface.co/Bohanlu/Taigi-Llama-2-7B">Taigi-Llama-2-7B</a> 續寫 150 萬字台語，佮原語料做伙重訓練，閣用引擎的候選照正解佮伊的分數學排序；重排的加權對 0.4 改做 1.0。干焦調加權，是 59.6%／58.2%。測試集干焦 584 句，1.2.1 佮 1.2.0 的差距有可能是雜訊。這个模型檔授權是 CC BY-NC-SA 4.0（非商用）。</p>
 <p>重排愛 librime 1.17 以上的 <code>max_sentences</code>；無模型抑是超過 100 ms，就照引擎順序。試驗過程、失敗的項目、各平台的情形，看文章<a href="/articles/ranking-2026-12/">揀字變準</a>。</p>
 <p>搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu <code>librime-plugin-octagram</code>、Fedora <code>librime-octagram</code>、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。</p>
 <h2 id="預測下一个詞（predict）">預測下一个詞（predict）</h2>

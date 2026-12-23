@@ -95,3 +95,9 @@ ARM 中等核心頂面，重排一擺差不多 36 ms。**超過 100 ms 就放棄
 - **macOS kah網頁版iáu無**。各平台按怎裝，看[有 Transformer kah無 Transformer](/articles/with-without-transformer/)。
 
 參考：[靈犀注音 0C 選字技術](https://0c.biggo.com/technology/)、[重排外掛原始碼](https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/librime-phah-rank)、[總整理](/articles/ranking-2026-12/)。
+
+## 1.2.1：換一个蒸餾過ê模型
+
+模型ê大細無變，猶原是 4.6 MB。阮叫 [Taigi-Llama-2-7B](https://huggingface.co/Bohanlu/Taigi-Llama-2-7B) 紲落去寫 150 萬字台語，kah原本ê語料做伙重訓練；koh用引擎ê候選，照正確答案kah伊ê分數學排序。開發集規句全對對 58.7% 到 61.1%，測試集對 57.9% 到 59.2%。測試集kan-na 584 句，tsit个差有可能是雜訊。
+
+Tsit个模型檔ê授權是 CC BY-NC-SA 4.0，bē-sái做生理用途。

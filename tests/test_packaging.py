@@ -46,7 +46,7 @@ def test_windows_installer_tracks_latest_release_and_skips_existing_liur_files()
 
     assert "releases/latest" in installer
     assert "tag_name" in installer
-    assert '$RELEASE_VERSION = "1.2.0"' in installer
+    assert '$RELEASE_VERSION = "1.2.1"' in installer
     assert "安裝版本\uff1av$RELEASE_VERSION" in installer
     assert "$liurSizes" in installer
     assert ".Length -eq $liurSizes[$file]" in installer
@@ -366,7 +366,7 @@ def test_installers_ship_and_register_the_fluency_variant():
 
 
 def test_release_version_is_consistent_across_runtime_and_packaging_metadata():
-    version = "1.2.0"
+    version = "1.2.1"
 
     assert f'version = "{version}"' in read("pyproject.toml")
     assert f'version: "{version}"' in read_prefix("schema/phah_taibun.schema.yaml")

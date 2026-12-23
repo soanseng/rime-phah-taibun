@@ -21,7 +21,7 @@ MODEL = ROOT / "packaging" / "android" / "phah_taibun.rank"
 KEYS = "tsit-pun-kho-pun-u-tsap-ji-kho"
 WANT = "這本課本有十二課"
 SENTENCES = {"translator/max_sentences": 32, "translator/sentence_cutoff_threshold": 1000.0}
-RANKED = {**SENTENCES, "engine/filters/@before 0": "phah_rank_filter", "phah_rank/weight": 0.4}
+RANKED = {**SENTENCES, "engine/filters/@before 0": "phah_rank_filter", "phah_rank/weight": 1.0}
 
 
 @pytest.fixture(scope="module", autouse=True)

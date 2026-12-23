@@ -43,6 +43,7 @@ extension/、agent/、packaging/、install*.sh、install_windows.ps1、docs/ 內
 | 詞頻統計：iCorpus 臺華平行語料 | Taiwanese-Corpus/icorpus_ka1_han3-ji7（原檔不進 repo，只出貨併入字典權重的統計值） | CC BY 4.0（須標示出處） |
 | 詞頻統計：楊允言 (2009) 詞頻 | Taiwanese-Corpus/Ungian_2009_KIPsupin（原檔不進 repo，只出貨併入字典權重的統計值；含網頁試拍字典選詞） | 專案維護者確認可用（2026-10-07），須標示出處 |
 | （併入主字典權重）國教院整理文字檔例句詞身份頻率（`scripts/extract_naer_freq.py`；僅出貨統計次數與衍生的 `homograph_hints.txt` 不含原句） | 教育部閩南語語音語料庫建置計畫成果（計畫主持人：廖元甫教授），國家教育研究院「國教院整理文字檔」。引用：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications | 依申請條款標示出處；原始檔不隨專案散布 |
+| packaging/android/phah_taibun.rank（整句重排字元模型；Android、Windows Transformer 版、Linux 安裝出貨） | 組句搭配表仝一批語料（含國教院整理文字檔例句，出處見上）；Taigi-Llama-2-7B（[Bohanlu/Taigi-Llama-2-7B](https://huggingface.co/Bohanlu/Taigi-Llama-2-7B)，CC BY-NC-SA 4.0，建佇 LLaMA 2）的生成句佮候選分數（1.2.1 起） | CC BY-NC-SA 4.0（**非商用**） |
 | phah_taibun.gram（組句搭配表，`scripts/build_grammar.py`；只含漢字搭配的統計次數，不含原句） | iCorpus（CC BY 4.0）；國教院整理文字檔訓練部分（依申請條款標示出處，引用同上）；教育部台語辭典例句（CC BY-ND 3.0 TW）；國校仔課本（康軒、真平、巧兒、安可、翰林）；900 例句（MIT）；NMTL 台語文學、楊允言 2009 語料、白話字文獻館 pojbh（專案維護者確認可用，2026-12-16）；教育部《讀文章蓋趣味》 | 混合；不含 NC 來源（台日大辭典、甘字典不入） |
 | phah_taibun_predict.db（預測下一个詞，`scripts/build_predict.py`；只含「詞→後一个詞」的統計次數，不含原句） | 仝 phah_taibun.gram 的來源（含國教院整理文字檔訓練部分，依申請條款標示出處，引用同上） | 混合；不含 NC 來源 |
 | （網頁試拍、瀏覽器擴充功能內附）librime-octagram，編入 docs/try/rime.wasm（`packaging/web-engine/`） | [lotem/librime-octagram](https://github.com/lotem/librime-octagram) 57d18b9 | BSD-3-Clause |
