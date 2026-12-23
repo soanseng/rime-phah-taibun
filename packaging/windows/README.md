@@ -9,11 +9,18 @@
 
    ```powershell
    # 版本要跟 pyproject.toml 一致（release.yml 會用 tag 去對）；沒設就用 .iss 內的預設值
-   $env:PHAH_TAIBUN_VERSION = "1.0.4"
+   $env:PHAH_TAIBUN_VERSION = "1.2.0"
    iscc packaging/windows/phah-taibun.iss
    ```
 
 3. 產物會在 `packaging/windows/Output/PhahTaiBunSetup.exe`。
+
+## 兩个安裝包
+
+`.github/workflows/windows.yml`（release.yml 呼叫）建兩个，並佇 runner 頂裝起來用裝好的 `rime.dll` 真拍字驗：
+
+- `PhahTaiBunSetup.exe`：基本版。
+- `PhahTaiBunSetup-Transformer.exe`（`iscc /DTRANSFORMER`）：另外內附 librime 1.18.0＋lua、octagram、predict、重排外掛合做一个的 `rime.dll`，`engine.ps1` 以系統管理員換入小狼毫 0.18（原檔備份，解除安裝換轉）。
 
 ## 使用者體驗
 

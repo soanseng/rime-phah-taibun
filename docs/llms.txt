@@ -5,7 +5,7 @@
 ## 重點事實
 
 - 名稱：寫台文 Siá Tâi-bûn（RIME 台語輸入法方案）
-- 版本：1.0.4
+- 版本：1.2.0
 - 授權：開源，程式碼佮詞庫授權見 LICENSE（per-source 標示）
 - 平台：Windows（小狼毫 Weasel）、macOS（鼠鬚管 Squirrel）、Linux（fcitx5-rime／ibus-rime）、Android（客製 APK「寫台文 Trime」最省事，GitHub Releases：https://github.com/soanseng/rime-trime-taigi/releases/latest；亦有 Trime 一鍵包可用佇官方同文 Trime、fcitx5-android）
 - 詞庫：217,458 詞條；4 本開源辭典（ChhoeTaigi）＋ 7 個語料庫詞頻（iCorpus、NMTL、楊允言 2009、國教院 TAT_MOE 等）＋教育部輸入法詞庫增補、學科術語、臺灣地名
@@ -14,6 +14,7 @@
 ## 核心功能
 
 - POJ／TL 模糊混打：`chiah` 佮 `tsiah` 攏揣會著「食」，免揀拼音系統
+- 整句揀字（1.2.0 起）：第一候選規句全對，國教院 held-out 開發集 36.1% → 55.2%；Transformer 版（4.6 MB 重排模型）58.7%：Windows `PhahTaiBunSetup-Transformer.exe`、Linux `./install.sh`（librime ≥1.17 會問）、手機「寫台文 Trime」1.2.0 內附；macOS 無。詳細：https://taigi.anatomind.com/articles/ranking-2026-12/
 - 聲調可省略：先拍音節，需要時補數字調（`ho2`）；另有平行 Telex 調鍵方案（`ziahv`），桌面版閣有「寫台文・連打」（揀字干焦確認入組字，規句連拍好才按 Space／Enter 一擺送出）
 - 漢羅輸出（LKK 用字規範優先）：LKK 寫羅馬字的詞（`beh`、`m̄`、`ê`）規句連拍嘛出羅馬字（我beh去tshit-thô），單獨拍的時羅馬字候選（★）排頭一个；全羅 TL、全羅 POJ；手動漢羅（`↑↓` 反白、`\` 標記詞）
 - 整句輸入：拍完整句羅馬字一次送出，中途直接按候選頭前的字母（`q w d f z x v y`）揀字，免 Tab
@@ -33,7 +34,7 @@
 ## 安裝
 
 - Android（最省事）：裝客製 APK「寫台文 Trime」→ https://github.com/soanseng/rime-trime-taigi/releases/latest ；寫台文＋注音＋嘸蝦米已預裝，免重新部署。官方 Trime／fcitx5-android：裝同文 Trime → Releases 載 `PhahTaiBun-Trime.zip` 解壓入 `Android/data/com.osfans.trime/files/rime` → 重新部署
-- Windows：Releases 載 `PhahTaiBunSetup.exe`（電腦上無小狼毫 Weasel 時，安裝包會自動安裝小狼毫 0.17.4，需跳一次系統管理員權限 UAC 確認），或先裝小狼毫再用 PowerShell `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 | iex`
+- Windows：Releases 載 `PhahTaiBunSetup.exe`（電腦上無小狼毫 Weasel 時，安裝包會自動安裝小狼毫 0.18.0，需跳一次系統管理員權限 UAC 確認），或先裝小狼毫再用 PowerShell `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 | iex`
 - macOS：裝鼠鬚管 → `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh | bash`
 - Linux：`git clone https://github.com/soanseng/rime-phah-taibun.git && cd rime-phah-taibun && ./install.sh`
 - 免安裝試拍：https://taigi.anatomind.com/try/ （瀏覽器內真 Rime 引擎 WebAssembly；精簡字典約 4.5 萬詞，含寫台文佮 Telex 方案）

@@ -54,7 +54,7 @@ $INTERACTIVE = ($ProjectRoot -eq "")
 
 # 發行資產版本（後備值）：命令列安裝會先查 GitHub 最新 release，
 # 查詢失敗或被網路擋下時才使用此固定版本。
-$RELEASE_VERSION = "1.0.4"
+$RELEASE_VERSION = "1.2.0"
 $GITHUB_REPO = "soanseng/rime-phah-taibun"
 # 命令列安裝逐檔從固定 release tag 下載（raw.githubusercontent.com），不下載整份
 # 來源封存檔：release 資產經 objects.githubusercontent.com 轉址，部分網路對它
@@ -716,6 +716,44 @@ if ($HAS_RIME_LUA) {
 Write-Host ""
 
 # ============================================================
+# 毋用 Get-FileHash：對 PowerShell 7 開出的 5.1 會繼承伊的 PSModulePath，彼个指令會揣無
+function Get-Sha256([string]$Path) {
+    $stream = [System.IO.File]::OpenRead($Path)
+    try { return [BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash($stream)).Replace("-", "") }
+    finally { $stream.Dispose() }
+}
+
+# Step 1.5: Transformer 版（PhahTaiBunSetup-Transformer.exe 才有 engine 資料夾）：
+# 模型佮加了重排設定的方案。換 rime.dll 是 Inno 以系統管理員做的（packaging/windows/engine.ps1）。
+# 按呢安裝包內底干焦一份基本款方案，重排設定愛佮 Trime 仝款（scripts/build_trime_package.py RANK_EDITS）。
+$engineDir = Join-Path $ProjectRoot "engine"
+if ($USE_LOCAL_PAYLOAD -and (Test-Path (Join-Path $engineDir "phah_taibun.rank"))) {
+    $ranked = 0
+    Get-ChildItem (Join-Path $engineDir "schema") -Filter "phah_taibun*.schema.yaml" -File | ForEach-Object {
+        if ($INSTALL_PHAH) {
+            Copy-Item $_.FullName (Join-Path $RIME_DIR $_.Name) -Force
+            $ranked++
+        }
+    }
+    if ($INSTALL_PHAH) {
+        Copy-Item (Join-Path $engineDir "phah_taibun.rank") (Join-Path $RIME_DIR "phah_taibun.rank") -Force
+    }
+    $weaselInstall = Get-ChildItem -Path @($WEASEL_DIR, $WEASEL_DIR_ALT) -Directory -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $marker = if ($weaselInstall) { Join-Path $weaselInstall.FullName "rime.dll.phah" } else { "" }
+    if ($INSTALL_PHAH -and $marker -and (Test-Path $marker) -and
+        ((Get-Content $marker -Raw).Trim() -eq (Get-Sha256 (Join-Path $engineDir "rime.dll")))) {
+        Write-Host "已安裝 Transformer 版（整句重排）" -ForegroundColor Green
+    } elseif ($INSTALL_PHAH) {
+        # 引擎無換成功（ARM64、Win32、小狼毫換過版本…）：重排設定拿掉，做基本版
+        foreach ($name in @("phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml")) {
+            Copy-Item (Join-Path $ProjectRoot "schema\$name") (Join-Path $RIME_DIR $name) -Force
+        }
+        Remove-Item (Join-Path $RIME_DIR "phah_taibun.rank") -ErrorAction SilentlyContinue
+        Write-Host "這台電腦不支援 Transformer 版，改裝基本版（揀字照新的排序）" -ForegroundColor Yellow
+    }
+}
+
 # Step 2: 註冊方案到 default.custom.yaml
 # ============================================================
 Write-Host ""
@@ -1221,7 +1259,12 @@ if (-not $deployer -or -not (Test-Path $deployer)) {
         Exit-Installer 1
     }
 } else {
-    $deployProcess = Start-Process -FilePath $deployer -ArgumentList "/deploy" -Wait -PassThru
+    # 毋通用 Start-Process：伊行 ShellExecute，命令列尾溜會加一个空格，小狼毫比對 "/deploy"
+    # 比袂著，就開「選擇方案」的視窗佇遐等人按。干焦等 Deployer 本身（毋等伊的子程序）。
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo $deployer, "/deploy"
+    $startInfo.UseShellExecute = $false
+    $deployProcess = [System.Diagnostics.Process]::Start($startInfo)
+    $deployProcess.WaitForExit()
     $deployExit = $deployProcess.ExitCode
     if ($null -ne $deployExit -and $deployExit -ne 0) {
         Write-Host "部署失敗：WeaselDeployer.exe 結束碼為 $deployExit。" -ForegroundColor Red

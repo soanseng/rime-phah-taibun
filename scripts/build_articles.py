@@ -235,7 +235,7 @@ def footer(prefix: str, scripts: list[str]) -> str:
 """
 
 
-SITE_JS = "assets/js/landing.js?v=3"
+SITE_JS = "assets/js/landing.js?v=4"
 CSS = [
     "assets/css/base.css?v=3",
     "assets/css/layout.css?v=4",

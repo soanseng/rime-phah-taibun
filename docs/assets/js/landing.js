@@ -150,7 +150,7 @@ document.documentElement.classList.add('js');
       })
     );
 
-    const barRows = document.querySelectorAll('.wl-row');
+    const barRows = document.querySelectorAll('.wl-row, .rank-row');
     if ('IntersectionObserver' in window && barRows.length) {
       const io = new IntersectionObserver(
         (entries) => {

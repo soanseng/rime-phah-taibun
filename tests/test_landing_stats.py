@@ -10,6 +10,7 @@ figures; detailed research text lives in docs/research.md instead.
 # ruff: noqa: RUF001 - 文件原文用全形標點, 比對字串照原文
 from __future__ import annotations
 
+import json
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -150,3 +151,17 @@ def test_landing_dense_research_blocks_moved_off():
     html = INDEX.read_text(encoding="utf-8")
     for gone in ("resource-ledger", "craft-grid", "pipeline-card", "research-note"):
         assert gone not in html, f"{gone} should live in docs/research.md, not the landing page"
+
+
+def test_ranking_accuracy_matches_the_checked_in_baseline():
+    """重量排序基線了後, 首頁、使用說明、文章的「新排序」數字若無綴咧改, 就是舊成績."""
+    baseline = json.loads((ROOT / "tests" / "fixtures" / "ranking_baseline.json").read_text(encoding="utf-8"))
+    clause = f"{100 * baseline['coverage']['clause']['1']:.1f}%"
+    word = f"{100 * baseline['coverage']['word']['1']:.1f}%"
+    html = INDEX.read_text(encoding="utf-8")
+    chart = html[html.index('class="rank-chart"') :]
+    assert re.search(rf"新排序</span>.*?--w: {re.escape(clause)};.*?rank-value\">{re.escape(clause)}<", chart)
+    for name in ("user-guide.md", "research.md", "articles/ranking-2026-12.md", "articles/probability-weights.md"):
+        text = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        assert clause in text, name
+        assert word in text, name

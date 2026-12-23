@@ -31,7 +31,8 @@ Windows 從 [Releases](https://github.com/soanseng/rime-phah-taibun/releases) �
 
 | 系統 | 方式 | 說明 |
 |------|------|------|
-| Windows | `PhahTaiBunSetup.exe` | 雙擊安裝。尚未安裝小狼毫時，安裝包會自動安裝小狼毫 0.17.4（跳一次系統管理員權限確認）。失敗時看 `%LOCALAPPDATA%\Phah Tai-bun\install.log`。 |
+| Windows（Transformer 版） | `PhahTaiBunSetup-Transformer.exe` | 整句選字較準，見[有 Transformer 和沒有 Transformer](#有-transformer-和沒有-transformer)。 |
+| Windows | `PhahTaiBunSetup.exe` | 雙擊安裝。尚未安裝小狼毫時，安裝包會自動安裝小狼毫 0.18.0（跳一次系統管理員權限確認）。失敗時看 `%LOCALAPPDATA%\Phah Tai-bun\install.log`。 |
 | macOS（best-effort，維護者未實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 先裝鼠鬚管。也可 `git clone` 後 `./install.sh`，或把 `schema/`、`lua/`、`rime.lua` 複製到 `~/Library/Rime/` 後重新部署。 |
 
 Windows 安裝包仍使用 Rime 作為輸入法核心，不用手動複製檔案。安裝器會保留既有 Rime 輸入法、自訂詞庫和 `rime.lua`。安裝位置固定在 `%LOCALAPPDATA%\Phah Tai-bun`（個人資料夾，不能改），並有解除安裝程式；解除安裝只移除寫台文檔案，自訂詞庫與 `default.custom.yaml` 保留。安裝包的固定下載網址是 `https://github.com/soanseng/rime-phah-taibun/releases/latest/download/PhahTaiBunSetup.exe`。
@@ -722,6 +723,47 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 
 
 0.7.0 起，字典權重本身再加一層保證：字典內多音節整詞的權重恆高於「拆成單字組合」的權重，所以連續輸入時整詞不會被高頻單字蓋掉；本節的長詞提升是候選選單上的再強化，兩層相加。
+
+### 2026-12 的排序調整
+
+> 1.2.0 起。[網頁試拍](https://taigi.anatomind.com/try/)已經換成新排序，可以先試。
+
+我們參考靈犀注音 0C 的分層做法，重做了整句選字。你的打法不用改，調整的是候選順序：
+
+1. **字典權重換成「詞出現的機率」**。舊權重太平均，常用詞和罕用詞分不開。
+2. **搭配表換成「接在一起比平常多幾倍」**。「暗時」常接在「日」後面，所以加分；「的」跟什麼都接，就不加分。
+3. **組句會看你上一句送出的字**。
+4. **手機版多一個小 Transformer**（4.6 MB）。統計引擎先排出前 8 句，模型看整句重排。例如 `tsit-nia-sann-tsin-sui` 從「一領衫真媠」改成「這領衫真媠」。
+
+下表是第一候選整句全對的比率。考題是國教院語料裡沒拿來訓練的句子，免聲調、整句連打：
+
+| 考題 | 1.0.4 | 新排序 | 新排序＋Transformer |
+|---|---|---|---|
+| 整句，開發集 1,135 句 | 36.1% | 55.2% | 58.7% |
+| 整句，測試集 584 句 | 34.9% | 50.7% | 57.9% |
+| 整句，沒裝 octagram 外掛 | 22.7% | 38.2% | — |
+| 2–4 音節的詞，開發集 | 85.2% | 90.8% | 沒有退步 |
+
+有些字會換位置：打 `tang`，「銅」排到第二頁；打 `ah`，「鴨」排到第二頁。
+
+### 有 Transformer 和沒有 Transformer
+
+| 平台 | 基本版（新排序） | Transformer 版 |
+|---|---|---|
+| Windows | `PhahTaiBunSetup.exe` | `PhahTaiBunSetup-Transformer.exe` |
+| Linux | `./install.sh` | 同一支 `./install.sh`，librime 1.17 以上時會問要不要裝 |
+| 手機「寫台文 Trime」 | — | 1.2.0 起內附 |
+| macOS | 安裝指令 | 還沒有 |
+| 網頁試拍、瀏覽器擴充功能 | 有（精簡字典） | 沒有 |
+
+- **Windows Transformer 版**：只支援 x64。小狼毫比 0.18 舊時會先升到內附的 0.18.0，再把它的 `rime.dll` 換成有重排的版本（原檔留備份，解除安裝時換回）。安裝時要按一次系統管理員權限確認。引擎是我們用公開原始碼編的，沒有官方簽章。小狼毫自己更新之後請重跑一次安裝檔。
+- **Linux**：安裝腳本會在你的電腦上編一個小外掛（在 Debian 13 backports 和 Arch 上實測過）。不想被問可以先設 `PHAH_TRANSFORMER=yes` 或 `no`。系統升級 librime 後要重跑安裝。
+- **macOS 為什麼沒有**：鼠鬚管 1.1.2 用的是 librime 1.16，重排需要 1.17 以上。
+- **速度**：電腦每鍵平均約 3.8 ms（1.0.4 約 3.5 ms）。加 Transformer 後，桌機實測平均約 15 ms。手機實機還沒量。
+- **退路**：沒有模型檔、重排超過 100 ms，或引擎換了版本，就照統計引擎的順序出。
+- **隱私**：模型在你的裝置上算，不連網。
+
+研究過程、圖表和沒採用的試驗：[揀字變準](/articles/ranking-2026-12/ ':ignore :target=_self')、[字典權重重做](/articles/probability-weights/ ':ignore :target=_self')、[4.6 MB 的 Transformer](/articles/transformer-rerank/ ':ignore :target=_self')、[有 Transformer 和無 Transformer](/articles/with-without-transformer/ ':ignore :target=_self')。
 
 ---
 

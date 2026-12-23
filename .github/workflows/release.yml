@@ -187,42 +187,10 @@ jobs:
             dist/extension/phah-taibun-firefox.zip.sha256
           if-no-files-found: error
 
+  # 基本版佮 Transformer 版兩个安裝包（建 rime.dll、裝起來真拍字驗）
   package-windows:
     needs: verify
-    runs-on: windows-latest
-    env:
-      # Bundled unmodified Weasel (GPL-3.0); bump both together with the
-      # WeaselVersion define in packaging/windows/phah-taibun.iss.
-      WEASEL_VERSION: "0.17.4"
-      WEASEL_SHA256: "CF509534A8F5F8AF9C98ED7CBB8F135439F145A8CBE7E50EDE42BB5B5AB45C29"
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Inno Setup
-        run: choco install innosetup -y
-
-      - name: Download pinned Weasel installer
-        shell: pwsh
-        run: |
-          $vendor = "packaging/windows/vendor"
-          New-Item -ItemType Directory -Force -Path $vendor | Out-Null
-          $exe = Join-Path $vendor "weasel-$env:WEASEL_VERSION.0-installer.exe"
-          Invoke-WebRequest -Uri "https://github.com/rime/weasel/releases/download/$env:WEASEL_VERSION/weasel-$env:WEASEL_VERSION.0-installer.exe" -OutFile $exe
-          $hash = (Get-FileHash -Algorithm SHA256 -Path $exe).Hash
-          if ($hash -ne $env:WEASEL_SHA256) { throw "Weasel installer SHA256 mismatch: $hash" }
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/rime/weasel/$env:WEASEL_VERSION/LICENSE.txt" -OutFile (Join-Path $vendor "weasel-LICENSE.txt")
-
-      - name: Build Windows installer
-        shell: pwsh
-        run: |
-          $env:PHAH_TAIBUN_VERSION = "${env:GITHUB_REF_NAME}".TrimStart("v")
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows/phah-taibun.iss
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: PhahTaiBun-Windows-setup
-          path: packaging/windows/Output/PhahTaiBunSetup.exe
-          if-no-files-found: error
+    uses: ./.github/workflows/windows.yml
 
   # release 先建成草稿（/releases/latest 看不到，一行安裝不會抓到半成品），
   # 資產與 SHA256SUMS 都上傳完、下載驗證通過，才由 publish job 公開。
@@ -245,6 +213,7 @@ jobs:
           set -euo pipefail
           mkdir -p release-assets/flat
           cp release-assets/PhahTaiBun-Windows-setup/PhahTaiBunSetup.exe release-assets/flat/
+          cp release-assets/PhahTaiBun-Windows-transformer/PhahTaiBunSetup-Transformer.exe release-assets/flat/
           cp release-assets/PhahTaiBun-source/PhahTaiBun-source.zip release-assets/flat/
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip release-assets/flat/
           cp release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime-liur.zip release-assets/flat/
@@ -252,7 +221,7 @@ jobs:
           cp release-assets/phah-taibun-extension/phah-taibun-chrome.zip release-assets/flat/
           cp release-assets/phah-taibun-extension/phah-taibun-firefox.zip release-assets/flat/
           cd release-assets/flat
-          sha256sum PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
+          sha256sum PhahTaiBunSetup.exe PhahTaiBunSetup-Transformer.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
             phah-taibun-chrome.zip phah-taibun-firefox.zip > SHA256SUMS
 
       - name: Create draft GitHub Release
@@ -265,6 +234,7 @@ jobs:
           generate_release_notes: true
           files: |
             release-assets/PhahTaiBun-Windows-setup/PhahTaiBunSetup.exe
+            release-assets/PhahTaiBun-Windows-transformer/PhahTaiBunSetup-Transformer.exe
             release-assets/PhahTaiBun-source/PhahTaiBun-source.zip
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip
             release-assets/PhahTaiBun-Trime/PhahTaiBun-Trime.zip.sha256
@@ -295,7 +265,7 @@ jobs:
             while read -r id name; do
               gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" > "$name"
             done
-          for f in PhahTaiBunSetup.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
+          for f in PhahTaiBunSetup.exe PhahTaiBunSetup-Transformer.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
             phah-taibun-chrome.zip phah-taibun-firefox.zip SHA256SUMS; do
             test -s "$f"
           done

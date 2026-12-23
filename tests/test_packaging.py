@@ -46,7 +46,7 @@ def test_windows_installer_tracks_latest_release_and_skips_existing_liur_files()
 
     assert "releases/latest" in installer
     assert "tag_name" in installer
-    assert '$RELEASE_VERSION = "1.0.4"' in installer
+    assert '$RELEASE_VERSION = "1.2.0"' in installer
     assert "安裝版本\uff1av$RELEASE_VERSION" in installer
     assert "$liurSizes" in installer
     assert ".Length -eq $liurSizes[$file]" in installer
@@ -106,7 +106,7 @@ def test_windows_setup_installs_pinned_verified_weasel_when_missing():
     """New users get Weasel in the same setup run; the bundled binary is the
     exact SHA-256-verified upstream release, with its GPL notice shipped."""
     iss = read("packaging/windows/phah-taibun.iss")
-    workflow = read(".github/workflows/release.yml")
+    workflow = read(".github/workflows/windows.yml")
 
     iss_version = re.search(r'#define WeaselVersion "([\d.]+)"', iss).group(1)
     ci_version = re.search(r'WEASEL_VERSION: "([\d.]+)"', workflow).group(1)
@@ -257,7 +257,8 @@ def test_installers_fail_loudly_when_rime_deployment_fails():
     assert "if ! open -a Squirrel" in macos
     assert "部署失敗" in macos
     assert "WeaselDeployer.exe" in windows
-    assert "Start-Process" in windows
+    # ShellExecute 會佇命令列尾溜加空格, 小狼毫 ê "/deploy" 比對就落空 (開方案視窗卡 tiâu)
+    assert "UseShellExecute = $false" in windows and '-ArgumentList "/deploy"' not in windows
     assert "ExitCode" in windows
     assert "部署失敗" in windows
 
@@ -365,7 +366,7 @@ def test_installers_ship_and_register_the_fluency_variant():
 
 
 def test_release_version_is_consistent_across_runtime_and_packaging_metadata():
-    version = "1.0.4"
+    version = "1.2.0"
 
     assert f'version = "{version}"' in read("pyproject.toml")
     assert f'version: "{version}"' in read_prefix("schema/phah_taibun.schema.yaml")
@@ -914,11 +915,12 @@ def test_release_workflow_attaches_packaged_installers():
     workflow = read(".github/workflows/release.yml")
 
     assert "package-macos" not in workflow
-    assert "package-windows" in workflow
+    assert "package-windows" in workflow and "uses: ./.github/workflows/windows.yml" in workflow
     assert "packaging/macos/build-pkg.sh" not in workflow
-    assert "Inno Setup 6\\ISCC.exe" in workflow
     assert "PhahTaiBun.pkg" not in workflow
-    assert "PhahTaiBunSetup.exe" in workflow
+    assert "PhahTaiBunSetup.exe" in workflow and "PhahTaiBunSetup-Transformer.exe" in workflow
+    windows = read(".github/workflows/windows.yml")
+    assert "Inno Setup 6\\ISCC.exe" in windows and "/DTRANSFORMER" in windows
 
 
 def test_macos_public_install_is_cli_not_pkg():
@@ -1361,3 +1363,172 @@ def test_emoji_gate_workflow_runs_on_push_and_pr_with_the_engine():
     for package in ("librime-dev", "librime-bin", "librime-plugin-lua", "librime-plugin-octagram", "g++"):
         assert package in commands, package
     assert "scripts/build_taigi_emoji.py --check" in commands
+
+
+def _run_rank_check(
+    tmp_path,
+    *,
+    version: str,
+    answer_env: str = "",
+    stdin: str = "",
+    built_for: str | None = None,
+    failing: tuple[str, ...] = (),
+    interactive: bool = True,
+):
+    """installer_ensure_rank with stubbed tools; version is the soname of the fake librime.so.1."""
+    lib = tmp_path / "lib"
+    (lib / "rime-plugins").mkdir(parents=True, exist_ok=True)
+    real = lib / f"librime.so.{version}"
+    real.write_text("")
+    link = lib / "librime.so.1"
+    if link.is_symlink():
+        link.unlink()
+    link.symlink_to(real)
+    if built_for:
+        (lib / "rime-plugins" / "librime-phah-rank.so").write_text(f"phah_rank for librime {built_for}")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    log = tmp_path / "calls.log"
+    log.unlink(missing_ok=True)  # 仝一个 tmp_path 走第二擺: 干焦記這擺
+    # 逐個 stub 攏愛有真的效果: curl 吐 tar 串流 (內底有 src/rime/common.h)、g++ 共 -o 个檔做出來佮記版本、
+    # sudo install 共伊複製到位; 按呢「編了後 grep 會著版本」才是佇試驗腳本, 毋是試驗 stub。
+    fake_src = tmp_path / "fake-src"
+    (fake_src / "src/rime").mkdir(parents=True, exist_ok=True)
+    (fake_src / "src/rime/common.h").write_text("")
+    stubs = {
+        "sudo": 'shift; [ "$1" = install ] && { shift 5; cp "$1" "$2"; }',
+        "curl": f'exec tar czf - -C "{fake_src}" .',
+        "g++": (
+            'while [ $# -gt 1 ]; do case "$1" in -o) out="$2";; '
+            '-DPHAH_RANK_LIBRIME=*) ver="${1#*=}";; esac; shift; done; '
+            'echo "phah_rank for librime $ver" > "$out"'
+        ),
+    }
+    for name in ("sudo", "curl", "g++"):
+        stub = bin_dir / name
+        fail = "exit 1\n" if name in failing else ""
+        stub.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n{fail}{stubs[name]}\nexit 0\n')
+        stub.chmod(0o755)
+    for tool in (
+        "bash",
+        "readlink",
+        "sort",
+        "head",
+        "sed",
+        "printf",
+        "cp",
+        "grep",
+        "tar",
+        "gzip",
+        "mktemp",
+        "rm",
+        "mkdir",
+        "dirname",
+        "basename",
+        "echo",
+    ):
+        if not (bin_dir / tool).exists():
+            (bin_dir / tool).symlink_to(shutil.which(tool))
+    project = tmp_path / "project"
+    (project / "packaging" / "android").mkdir(parents=True, exist_ok=True)
+    (project / "packaging" / "android" / "phah_taibun.rank").write_text("model")
+    (project / "packaging" / "librime-phah-rank" / "src").mkdir(parents=True, exist_ok=True)
+    rime_dir = tmp_path / "rime"
+    rime_dir.mkdir(exist_ok=True)
+    for name in ("phah_taibun", "phah_taibun_telex"):
+        shutil.copy(f"schema/{name}.schema.yaml", rime_dir / f"{name}.schema.yaml")
+    script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
+    start = script.index("RANK_LIBRIME_GLOBS=")  # 重排段落 (頭前hit行註解有全形括號)
+    block = script[start : script.index("# <<< plugin-installers")]
+    harness = (
+        "set -e\n"
+        'YELLOW=""; GREEN=""; NC=""\n'
+        f'PROJ_DIR="{project}"\nRIME_DIR="{rime_dir}"\nRANK_LIBRIME_GLOBS="{lib}/librime.so.1"\n'
+        f"INSTALLER_IS_INTERACTIVE={'true' if interactive else 'false'}\n"
+        "installer_plugin_build_supported() { return 1; }\n"  # 這馬是 rank 自己裝編譯工具
+        f"{block}\ninstaller_ensure_rank\necho RANK=$RANK_JUST_INSTALLED\n"
+    )
+    run = subprocess.run(
+        [str(bin_dir / "bash"), "-c", harness],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        env={**os.environ, "PATH": str(bin_dir), "PHAH_TRANSFORMER": answer_env},
+    )
+    assert run.returncode == 0, run.stderr
+    out = run.stdout
+    calls = log.read_text().splitlines() if log.exists() else []
+    return out, calls, rime_dir
+
+
+def _ranked(rime_dir: Path) -> list[str]:
+    return [
+        p.name for p in sorted(rime_dir.glob("*.schema.yaml")) if "phah_rank_filter" in p.read_text(encoding="utf-8")
+    ]
+
+
+def test_linux_installer_rank_needs_librime_117(tmp_path):
+    """librime 1.16 以下無 max_sentences: 掛了重排設定嘛干焦出一句, 所以裝基本款, 免問、免編。"""
+    for version in ("1.13.1", "1.16.0"):
+        out, calls, rime_dir = _run_rank_check(tmp_path / version, version=version)
+        assert not calls and _ranked(rime_dir) == [], (version, calls)
+        assert not (rime_dir / "phah_taibun.rank").exists()
+        assert "基本版" in out and "RANK=false" in out, out
+
+
+def test_linux_installer_rank_builds_only_with_consent_and_patches_both_schemas(tmp_path):
+    """預設愛問; 講 n 就基本款; 講要才編外掛、裝模型、kā 两个方案攏掛重排。"""
+    out, calls, rime_dir = _run_rank_check(tmp_path / "no", version="1.18.0", stdin="n\n")
+    assert not calls and _ranked(rime_dir) == [] and "RANK=false" in out, (calls, out)
+    out, calls, rime_dir = _run_rank_check(tmp_path / "noninteractive", version="1.18.0", interactive=False)
+    assert not calls and _ranked(rime_dir) == [], calls  # 無終端機: 袂使家己 sudo
+    out, calls, rime_dir = _run_rank_check(tmp_path / "yes", version="1.18.0", stdin="\n")
+    compile_call = next(c for c in calls if c.startswith("g++"))
+    assert "-DPHAH_RANK_LIBRIME=1.18.0" in compile_call and "librime-1.18.0/src" in compile_call, compile_call
+    assert calls[-1].startswith("sudo install -D -m 0644") and calls[-1].endswith("/rime-plugins/librime-phah-rank.so")
+    assert _ranked(rime_dir) == ["phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml"]
+    assert (rime_dir / "phah_taibun.rank").read_text() == "model" and "RANK=true" in out, out
+    # PHAH_TRANSFORMER=yes 免問 (CI、腳本)
+    out, calls, _ = _run_rank_check(tmp_path / "env", version="1.18.0", answer_env="yes")
+    assert any(c.startswith("g++") for c in calls), calls
+
+
+def test_linux_installer_rank_build_failure_keeps_the_basic_edition(tmp_path):
+    out, calls, rime_dir = _run_rank_check(tmp_path, version="1.19.0", answer_env="yes", failing=("g++",))
+    assert not any(c.startswith("sudo install") for c in calls), calls
+    assert _ranked(rime_dir) == [] and not (rime_dir / "phah_taibun.rank").exists()
+    assert "裝無成功" in out and "RANK=false" in out, out
+
+
+def test_linux_installer_rank_rebuilds_after_a_librime_upgrade(tmp_path):
+    """外掛是對舊版 librime 編--ê: 系統升級了後 ABI 可能無仝, 愛重編, 袂使干干仔啟用。"""
+    out, calls, _ = _run_rank_check(tmp_path, version="1.19.0", built_for="1.18.0", answer_env="yes")
+    assert any(c.startswith("g++") and "1.19.0" in c for c in calls), calls
+    assert "RANK=true" in out, out
+    # 已經是對這个版本編--ê: 直接入, 免閣編
+    out, calls, _ = _run_rank_check(tmp_path, version="1.19.0", built_for="1.19.0", answer_env="yes")
+    assert not any(c.startswith(("g++", "sudo")) for c in calls) and "RANK=false" in out, calls
+
+
+def test_rank_schema_edits_are_identical_on_linux_apk_and_windows(tmp_path):
+    """三台攏用仝一份重排設定: Linux 安裝腳本 ê sed 佇 build_trime_package.py 寫出--ê 逐位元組仝款."""
+    from scripts import build_trime_package as B
+
+    want = tmp_path / "want"
+    B.write_rank_schema(want)
+    got = tmp_path / "got"
+    got.mkdir()
+    for name in B.RANK_SCHEMAS:
+        shutil.copy(f"schema/{name}", got / name)
+    script = Path("scripts/install_linux.sh").read_text(encoding="utf-8")
+    fn = script[
+        script.index("installer_enable_rank_schema() {") : script.index(
+            "\n}\n", script.index("installer_enable_rank_schema() {")
+        )
+        + 3
+    ]
+    subprocess.run(
+        ["bash", "-c", fn + f'\nfor f in "{got}"/*.schema.yaml; do installer_enable_rank_schema "$f"; done'], check=True
+    )
+    for name in B.RANK_SCHEMAS:
+        assert (got / name).read_bytes() == (want / name).read_bytes(), name

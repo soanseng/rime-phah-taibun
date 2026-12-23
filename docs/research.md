@@ -73,6 +73,18 @@
 
 會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：`tang` 的首頁先出 同、當、動，銅 排佇第二頁；`ah` 先出 啊、矣，鴨 排佇第二頁。
 
+### 整句重排（Transformer，2026-12）
+
+參考[靈犀注音 0C](https://0c.biggo.com/technology/) 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux、Android）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 `packaging/librime-phah-rank`。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：
+
+| librime | 開發集 1,135 句 | 測試集 584 句 |
+|---|---|---|
+| 1.13：新排序（桌面） | 55.2% | 50.7% |
+| 1.17：新排序，無重排 | 54.5% | 50.9% |
+| 1.17：新排序＋Transformer | 58.7% | 57.9% |
+
+重排愛 librime 1.17 以上的 `max_sentences`；無模型抑是超過 100 ms，就照引擎順序。試驗過程、失敗的項目、各平台的情形，看文章[揀字變準](/articles/ranking-2026-12/ ':ignore :target=_self')。
+
 搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu `librime-plugin-octagram`、Fedora `librime-octagram`、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。
 
 ## 預測下一个詞（predict）

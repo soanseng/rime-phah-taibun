@@ -617,6 +617,18 @@ def _add_sentence_reranker(tree: Path) -> None:
         )
 
 
+def write_rank_schema(out: Path) -> None:
+    """Windows Transformer 版用了重排設定的方案 (佮 APK 仝款); 逐个方案干焦改 phah_taibun / _telex."""
+    out.mkdir(parents=True, exist_ok=True)
+    for name in RANK_SCHEMAS:
+        text = (REPO_ROOT / "schema" / name).read_text(encoding="utf-8")
+        for old, new in RANK_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit(f"錯誤, {name} 揣無獨一个 {old!r}, 重排設定掛袂起來")
+            text = text.replace(old, new)
+        (out / name).write_text(text + RANK_BLOCK, encoding="utf-8")
+
+
 def build_zip(tree: Path, output: Path) -> Path:
     """把 overlay 目錄壓成決定性 zip: 路徑排序, 固定時間戳與權限位."""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -661,7 +673,14 @@ def main(argv: list[str] | None = None) -> int:
         metavar="DIR",
         help="產出 Trime 客製 APK 的 assets/shared 內容樹 (台語+注音+嘸蝦米全包; 需 --with-liur)",
     )
+    parser.add_argument(
+        "--rank-schema", type=Path, default=None, metavar="DIR", help="干焦寫出加了重排設定的方案到 DIR"
+    )
     args = parser.parse_args(argv)
+
+    if args.rank_schema is not None:
+        write_rank_schema(args.rank_schema)
+        return 0
 
     liur_dir = args.liur_dir if args.with_liur else None
     output = _resolve_output(

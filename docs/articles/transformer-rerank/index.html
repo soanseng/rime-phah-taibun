@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.6 MB ê Transformer：tī手機頂kā規句重排｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/transformer-rerank/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="4.6 MB ê Transformer：tī手機頂kā規句重排｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/transformer-rerank/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="4.6 MB ê Transformer：tī手機頂kā規句重排｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/transformer-rerank/",
+  "url": "https://taigi.anatomind.com/articles/transformer-rerank/",
+  "headline": "4.6 MB ê Transformer：tī手機頂kā規句重排",
+  "description": "統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。",
+  "datePublished": "2026-12-23",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法",
+    "AI"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "4.6 MB ê Transformer：tī手機頂kā規句重排",
+        "item": "https://taigi.anatomind.com/articles/transformer-rerank/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>4.6 MB ê Transformer：tī手機頂kā規句重排</h1>
+          <p class="art-meta"><time datetime="2026-12-23">2026-12-23</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=AI">AI</a></p>
+          <p class="lead">統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>伊做啥物</h2>
+<p class="fig"><a href="/articles/img/rerank-flow.svg"><img loading="lazy" decoding="async" src="/articles/img/rerank-flow.svg" alt="統計引擎先揀，Transformer tsiah重排" /></a></p>
+<p>拍 <code>tsit-nia-sann-tsin-sui</code>，「一領衫」kah「這領衫」lóng講ē通。統計引擎比分數，揀「一領衫真媠」。模型看規句，知影「真媠」頭前khah tiānn是「這領衫」，就kā伊徙去第一个。</p>
+<p>模型<strong>kan-na揀，bē生字</strong>。伊無法度寫出引擎無列ê句，所以bē無中生有。</p>
+<h2>改對ê、改m̄-tio̍h ê</h2>
+<p>用教典ê 463 句例句（6 到 14 字），仝一个引擎比有模型、無模型：無模型 413 句對，有模型 425 句對。<strong>改對 14 句，改m̄-tio̍h 2 句</strong>。</p>
+<p>改對ê大部分是兩種：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>拍</th>
+<th>無模型</th>
+<th>有模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsit-te-poo-theh-khi-un-tsui</code></td>
+<td>一塊布提去搵水</td>
+<td>這塊布提去搵水</td>
+</tr>
+<tr>
+<td><code>tsit-king-lau-a-tshu-iau-bue-uan-kang</code></td>
+<td>一間樓仔厝猶未完工</td>
+<td>這間樓仔厝猶未完工</td>
+</tr>
+<tr>
+<td><code>in-tau-ti-to-tsit-tah</code></td>
+<td>因兜佇佗一搭</td>
+<td>𪜶兜佇佗一搭</td>
+</tr>
+<tr>
+<td><code>tse-si-in-a-kong-e-tshiu-pit</code></td>
+<td>這是因阿公的手筆</td>
+<td>這是𪜶阿公的手筆</td>
+</tr>
+<tr>
+<td><code>i-tsi-put-ko-si-tsit-e-puann-thang-sai-nia-nia</code></td>
+<td>意志不過是一个半桶屎爾爾</td>
+<td>伊只不過是一个半桶屎爾爾</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>tsit</code>：一 iah是 這</strong>。</li>
+<li><strong><code>in</code>：因 iah是 𪜶</strong>。𪜶 是擴充字，搭配表無收，統計引擎本來就鬥跤手bē著。</li>
+</ul>
+<p>改m̄-tio̍h ê兩句，mā列出來：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>拍</th>
+<th>無模型（對）</th>
+<th>有模型（m̄-tio̍h）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mih-kiann-mai-si-ke-i</code></td>
+<td>物件莫四界遺</td>
+<td>物件莫四界伊</td>
+</tr>
+<tr>
+<td><code>i-kong-ue-lau-hong-lau-hong</code></td>
+<td>伊講話落風落風</td>
+<td>伊講話漏風落風</td>
+</tr>
+</tbody>
+</table></div>
+<p>教典例句ê一部分模型訓練ê時看過，所以tsit組kan-na是舉例。正式ê考題（模型無看過）是：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>考題（librime 1.17）</th>
+<th>無模型</th>
+<th>有模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開發集 1,135 句</td>
+<td>54.5%</td>
+<td>58.7%</td>
+</tr>
+<tr>
+<td>測試集 584 句</td>
+<td>50.9%</td>
+<td>57.9%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>為siánn-mih無用大模型</h2>
+<p>阮試幾若个大細ê，用仝一份開發集比：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>參數</th>
+<th>進步（百分點）</th>
+<th>揀 8 句ê時間</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>細粒</td>
+<td>440 萬</td>
+<td>+4.2</td>
+<td>23 ms</td>
+<td><strong>用這个</strong></td>
+</tr>
+<tr>
+<td>中粒</td>
+<td>1,250 萬</td>
+<td>+4.4</td>
+<td>40 ms</td>
+<td>差無偌濟，suah慢真濟</td>
+</tr>
+<tr>
+<td>Qwen2.5-0.5B 調整過</td>
+<td>4.9 億</td>
+<td>+10.5</td>
+<td>約 300 ms</td>
+<td>siunn慢，koh差不多 500 MB</td>
+</tr>
+<tr>
+<td>Taigi-Llama-2-7B</td>
+<td>70 億</td>
+<td>+17.1</td>
+<td>無量</td>
+<td>授權是非商用，kan-na量看māi</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>前兩个ê進步是引擎內底實測，後兩个是另外算ê，做法無完全仝款。Taigi-Llama 是看頭前 32 句，別个是 8 句。</li>
+<li>時間是 ARM Cortex-X925 用 PyTorch 量ê：前兩个用一个執行緒，Qwen 用四个。</li>
+</ul>
+<p>拍字ê時，一鍵慢 300 ms 就感覺ē出來「黏黏」。所以大模型雖然khah gâu，bē用--得。</p>
+<p>Qwen ê授權（Apache-2.0）准人用伊來教細模型。後一步就是tsit條路：hōo大模型做老師，細模型學伊按怎揀。</p>
+<h2>按怎訓練</h2>
+<ul>
+<li><strong>語料</strong>：47.8 萬句，318 萬字。kan-na用授權准出貨ê來源，考題無囥入去。</li>
+<li><strong>所在</strong>：一台 DGX Spark ê GPU，對空白開始訓練，無用別人ê權重。</li>
+<li><strong>型</strong>：看頭前ê字，猜後一个字。一句ê分數，就是逐字猜tio̍h ê機率乘起來。</li>
+<li><strong>合分數</strong>：引擎分數＋0.4 × 模型分數。0.4 是tī開發集揀ê。</li>
+</ul>
+<p>0C ê語料有十二億外字，阮kan-na 318 萬。所以阮ê模型無可能家己拍天下，一定ài倚統計引擎。</p>
+<h2>一鍵 ke 偌濟時間</h2>
+<p>拍字ê速度是先決條件。Ke 模型進前，阮先kā本底ê Lua 減輕：一鍵 7.0 ms 減到 3.8 ms，第一頁候選一字lóng無變。原因真簡單：Lua 內底囥siunn濟表，每一鍵lóng ài行過一遍；換做一條長字串，就免行。</p>
+<p>有tsit个空間，tsiah囥ē落模型：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>一鍵平均（桌機，單核）</th>
+<th>時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無模型</td>
+<td>3.4 ms</td>
+</tr>
+<tr>
+<td>有模型</td>
+<td>14.8 ms</td>
+</tr>
+<tr>
+<td>有模型，上慢ê 5%</td>
+<td>36 ms 以上</td>
+</tr>
+</tbody>
+</table></div>
+<p>ARM 中等核心頂面，重排一擺差不多 36 ms。<strong>超過 100 ms 就放棄</strong>，照引擎ê順序出，bē hōo你等。</p>
+<p>模型是用 C++ 家己寫ê，bē ke 裝別ê程式庫，mā bē連網。你拍ê字lóng留tī手機仔內底。</p>
+<h2>Iáu未做ê</h2>
+<ul>
+<li><strong>實機速度iáu未量</strong>。阮用 Android 模擬器確認ē-tàng拍、揀tio̍h「這本課本有十二課」。模擬器比手機慢真濟，所以驗證ê時有kā 100 ms ê限制關掉。</li>
+<li><strong>口語iáu未考</strong>。考題lóng是書面文章。</li>
+<li><strong>macOS kah網頁版iáu無</strong>。各平台按怎裝，看<a href="/articles/with-without-transformer/">有 Transformer kah無 Transformer</a>。</li>
+</ul>
+<p>參考：<a href="https://0c.biggo.com/technology/">靈犀注音 0C 選字技術</a>、<a href="https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/librime-phah-rank">重排外掛原始碼</a>、<a href="/articles/ranking-2026-12/">總整理</a>。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../ranking-2026-12/">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 59%</a><span class="art-more-date">2026-12-23</span></li><li><a href="../probability-weights/">字典權重重做：上大ê進步m̄是 AI，是算數</a><span class="art-more-date">2026-12-23</span></li><li><a href="../with-without-transformer/">有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種</a><span class="art-more-date">2026-12-23</span></li><li><a href="../lkk-hanlo-first/">LKK 漢羅第一：規句連拍mā照 LKK 寫</a><span class="art-more-date">2026-12-19</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
+  </body>
+</html>

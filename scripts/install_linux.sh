@@ -906,11 +906,109 @@ installer_ensure_predict() {
     installer_ensure_plugin librime-predict "無「預測下一个詞」" "$PREDICT_SOURCE_URL" "$PREDICT_PLUGIN_GLOBS" "${cmd[@]}"
     PREDICT_JUST_INSTALLED=$PLUGIN_JUST_INSTALLED
 }
+# ---- 整句重排（Transformer，4.6 MB 模型）----
+# 愛 librime ≥ 1.17（translator/max_sentences）。引擎傷舊、使用者講無愛、編無成功：裝基本版，照常會使。
+# PHAH_TRANSFORMER=yes／no 免問（非互動時預設 no）。
+RANK_LIBRIME_GLOBS="${RANK_LIBRIME_GLOBS:-/usr/lib/librime.so.1 /usr/lib/*/librime.so.1 /usr/lib64/librime.so.1 /usr/local/lib/librime.so.1}"
+RANK_LIBRIME_URL="${RANK_LIBRIME_URL:-https://github.com/rime/librime/archive/refs/tags}"
+
+# 印「<librime 路徑> <版本>」（libxxx.so.1 → librime.so.1.18.0）
+installer_find_librime() {
+    local lib real
+    for lib in $RANK_LIBRIME_GLOBS; do
+        [ -e "$lib" ] || continue
+        real="$(basename "$(readlink -f "$lib")")"
+        echo "$lib ${real#librime.so.}"
+        return 0
+    done
+    return 1
+}
+
+# installer_build_rank <librime 路徑> <版本>：用仝版的 librime 標頭編 librime-phah-rank.so。
+# 發行版的開發套件無一定有內部標頭（Arch 就無），所以攏對 GitHub 提仝版的原始碼。
+installer_build_rank() {
+    local lib="$1" version="$2" src="$PROJ_DIR/packaging/librime-phah-rank/src" work
+    local -a deps=()
+    if command -v apt-get >/dev/null 2>&1; then
+        deps=(sudo apt-get install -y g++ curl libboost-dev)
+    elif command -v pacman >/dev/null 2>&1; then
+        deps=(sudo pacman -S --needed --noconfirm gcc curl boost)
+    elif command -v dnf >/dev/null 2>&1; then
+        deps=(sudo dnf install -y gcc-c++ curl boost-devel)
+    elif command -v zypper >/dev/null 2>&1; then
+        deps=(sudo zypper --non-interactive install gcc-c++ curl boost-devel)
+    fi
+    if [ "${#deps[@]}" -gt 0 ]; then "${deps[@]}" || return 1; fi
+    work="$(mktemp -d)" || return 1
+    if ! curl -fsSL "$RANK_LIBRIME_URL/$version.tar.gz" | tar xz -C "$work"; then
+        echo -e "  ${YELLOW}[提示]${NC} 下載 librime $version 的標頭無成功"
+        rm -rf "$work"
+        return 1
+    fi
+    mkdir -p "$work/include/rime"
+    echo '#pragma once' > "$work/include/rime/build_config.h"
+    # -z defs：欠符號佇遮就失敗，莫等輸入法載入的時陣才知
+    if ! g++ -shared -fPIC -std=c++17 -O3 -ffast-math "-DPHAH_RANK_LIBRIME=$version" \
+        -I "$work/include" -I "$work/librime-$version/src" -I "$work/librime-$version/include" \
+        "$src/phah_rank_module.cc" "$src/rank_model.cc" -Wl,-z,defs "$lib" -o "$work/librime-phah-rank.so"; then
+        echo -e "  ${YELLOW}[提示]${NC} 編譯 librime-phah-rank 無成功"
+        rm -rf "$work"
+        return 1
+    fi
+    if ! sudo install -D -m 0644 "$work/librime-phah-rank.so" "$(dirname "$lib")/rime-plugins/librime-phah-rank.so"; then
+        rm -rf "$work"
+        return 1
+    fi
+    rm -rf "$work"
+}
+
+# 共重排設定掛入方案（佮 scripts/build_trime_package.py 的 RANK_EDITS、RANK_BLOCK 仝款，測試有比）
+installer_enable_rank_schema() {
+    local file="$1"
+    sed -i -e 's/^  filters:$/  filters:\n    - phah_rank_filter/' \
+        -e 's/^  max_homophones:/  max_sentences: 32\n  sentence_cutoff_threshold: 1000.0\n  max_homophones:/' "$file"
+    printf '\n# 整句重排 (librime-phah-rank): 前 8 句照字元模型揀, 選單留一句\nphah_rank:\n  weight: 0.4\n  top: 8\n' >> "$file"
+}
+
+installer_ensure_rank() {
+    RANK_JUST_INSTALLED=false
+    local model="$PROJ_DIR/packaging/android/phah_taibun.rank" lib version plugin answer="${PHAH_TRANSFORMER:-}" schema
+    [ -f "$model" ] || return 0
+    [ "$answer" = no ] && return 0
+    if ! read -r lib version < <(installer_find_librime); then return 0; fi
+    if [ "$(printf '%s\n' 1.17.0 "$version" | sort -V | head -1)" != 1.17.0 ]; then
+        echo -e "  ${GREEN}[ok]${NC} 裝基本版（無 Transformer）：你的 librime 是 $version，Transformer 愛 1.17 以上"
+        return 0
+    fi
+    plugin="$(dirname "$lib")/rime-plugins/librime-phah-rank.so"
+    # 已經有、閣是對這个 librime 編的：直接用；librime 升級過就愛重編
+    if ! grep -qsF "phah_rank for librime $version" "$plugin"; then
+        if [ -z "$answer" ]; then
+            [ "$INSTALLER_IS_INTERACTIVE" = true ] || return 0
+            echo "  你的 librime $version 有夠新，會當裝 Transformer 版：整句揀字較準，加 4.6 MB。"
+            echo "  愛佇這台編一个細外掛（約半分鐘），需要 sudo 密碼。揀 n 就裝基本版。"
+            printf '  欲裝 Transformer 版無？(Y/n)：'
+            read -r answer || true
+            case "$answer" in [nN]*) return 0 ;; esac
+        fi
+        if ! installer_build_rank "$lib" "$version"; then
+            echo -e "  ${YELLOW}[提示]${NC} Transformer 外掛裝無成功，改裝基本版，照常會使"
+            return 0
+        fi
+        RANK_JUST_INSTALLED=true
+    fi
+    cp -f "$model" "$RIME_DIR/phah_taibun.rank"
+    for schema in phah_taibun phah_taibun_telex; do
+        installer_enable_rank_schema "$RIME_DIR/$schema.schema.yaml"
+    done
+    echo -e "  ${GREEN}[ok]${NC} Transformer 版（整句重排）；系統升級 librime 了後，請重跑安裝程式"
+}
 # <<< plugin-installers
 OCTAGRAM_JUST_INSTALLED=false
 installer_ensure_octagram
 PREDICT_JUST_INSTALLED=false
 installer_ensure_predict
+installer_ensure_rank
 
 
 # OpenCC 資料（Emoji，rime-emoji LGPL-3.0）到 opencc/ 子目錄
@@ -1220,6 +1318,9 @@ elif [ "$RIME_FRAMEWORK" = "ibus" ]; then
 fi
 if [ "$PREDICT_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
     echo -e "${YELLOW}librime-predict 是新裝的：請重開 fcitx5（fcitx5 -r -d）抑是重新登入，預測下一个詞才會生效${NC}"
+fi
+if [ "$RANK_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
+    echo -e "${YELLOW}Transformer 外掛是新裝的：請重開 fcitx5（fcitx5 -r -d）抑是重新登入才會生效${NC}"
 fi
 if [ "$OCTAGRAM_JUST_INSTALLED" = true ] && [ "$RIME_FRAMEWORK" = "fcitx5" ]; then
     # 外掛佇輸入法程序開始的時載入；fcitx5-remote -r 干焦重讀設定

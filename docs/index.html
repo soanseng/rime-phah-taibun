@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/base.css?v=3" />
     <link rel="stylesheet" href="assets/css/layout.css?v=4" />
     <link rel="stylesheet" href="assets/css/components.css?v=2" />
-    <link rel="stylesheet" href="assets/css/landing.css?v=6" />
+    <link rel="stylesheet" href="assets/css/landing.css?v=8" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.0.4",
+            "softwareVersion": "1.2.0",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -605,6 +605,53 @@
               </p>
             </div>
           </div>
+          <div class="rank-block" id="ranking">
+            <div class="rank-copy">
+              <h3>規句連拍，揀字較準</h3>
+              <p>
+                免拍聲調、一句連紲拍，第一候選規句攏著的比率，對 36% 起到 55%。阮共字典權重換做「詞出現的機率」，搭配表換做「接做伙比平常時加偌捷」。
+              </p>
+              <p>
+                例：<code>li-tsiah-pa-bue</code> 本底出「你食飽賣」，這馬出「你食飽未」。
+              </p>
+              <p>
+                Transformer 版（Windows、Linux、Android）閣加一个 4.6 MB 的細模型，看前後字共頭前 8 句重排，起到 59%。攏佇你的機器頂算，免連網。
+              </p>
+              <p class="rank-links">
+                <a class="text-link" href="articles/ranking-2026-12/">看研究總整理</a>
+                <a class="text-link" href="try/">網頁試拍新排序</a>
+              </p>
+            </div>
+            <figure class="rank-chart">
+              <figcaption>第一候選規句攏著的比率（國教院語料，無入訓練的句）</figcaption>
+              <div class="rank-group">
+                <p class="rank-group-label">開發集 1,135 句</p>
+                <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 36.1%; --c: #929d97"></span></span><span class="rank-value">36.1%</span></div>
+                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 55.2%; --c: #5fa892"></span></span><span class="rank-value">55.2%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 58.7%; --c: var(--color-green)"></span></span><span class="rank-value">58.7%</span></div>
+              </div>
+              <div class="rank-group">
+                <p class="rank-group-label">測試集 584 句</p>
+                <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 34.9%; --c: #929d97"></span></span><span class="rank-value">34.9%</span></div>
+                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 50.7%; --c: #5fa892"></span></span><span class="rank-value">50.7%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 57.9%; --c: var(--color-green)"></span></span><span class="rank-value">57.9%</span></div>
+              </div>
+              <p class="rank-note">Transformer 用 librime 1.17 考，其他兩款用 1.13。</p>
+            </figure>
+            <div class="rank-table-wrap" tabindex="0" role="region" aria-label="各平台有 Transformer 無">
+              <table class="rank-table">
+                <caption>你用的彼款，有 Transformer 無？</caption>
+                <thead><tr><th scope="col">平台</th><th scope="col">基本版</th><th scope="col">Transformer 版</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Windows</th><td>PhahTaiBunSetup.exe</td><td><a href="https://github.com/soanseng/rime-phah-taibun/releases/latest/download/PhahTaiBunSetup-Transformer.exe">PhahTaiBunSetup-Transformer.exe</a>（x64）</td></tr>
+                  <tr><th scope="row">Linux</th><td>./install.sh</td><td>仝一支，librime 1.17 以上會問你</td></tr>
+                  <tr><th scope="row">手機「寫台文 Trime」</th><td>—</td><td>1.2.0 起內附</td></tr>
+                  <tr><th scope="row">macOS、網頁試拍</th><td>有新排序</td><td>猶無</td></tr>
+                </tbody>
+              </table>
+              <p><a class="text-link" href="articles/with-without-transformer/">檔案大細佮各平台的情形</a></p>
+            </div>
+          </div>
         </div>
       </section>
       <section class="section split-section" id="typing-schemes">
@@ -817,10 +864,25 @@
               最近三版；更早的看
               <a href="https://github.com/soanseng/rime-phah-taibun/releases"
                 >GitHub Releases</a
-              >。
+              >。1.2.0 換新的揀字排序，<a href="#ranking">差偌濟看遮</a>。
             </p>
           </div>
           <div class="updates-list" aria-label="最近 3 个變更">
+            <article>
+              <time datetime="2026-12-23">2026-12-23</time>
+              <h3>1.2.0：揀字較準，Windows、Linux、Android 加 Transformer 版</h3>
+              <ul>
+                <li>
+                  免拍聲調連拍，第一候選規句攏著的比率對 36% 起到 55%；Transformer 版 59%。
+                </li>
+                <li>
+                  Windows 加 <code>PhahTaiBunSetup-Transformer.exe</code>；Linux <code>./install.sh</code> 佇 librime 1.17 以上會問欲裝無；修安裝程式部署時跳出「選擇方案」視窗卡牢的問題。
+                </li>
+                <li>
+                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.2.0">v1.2.0</a>：內附寫台文 1.2.0 佮整句重排；修 emoji、嘸蝦米轉換檔無包入 APK。
+                </li>
+              </ul>
+            </article>
             <article>
               <time datetime="2026-12-19">2026-12-19</time>
               <h3>1.0.4：全羅整句只佇詞內連字號</h3>
@@ -859,20 +921,6 @@
                 </li>
               </ul>
             </article>
-            <article>
-              <time datetime="2026-12-19">2026-12-19</time>
-              <h3>1.0.2：LKK 漢羅第一，整句嘛照 LKK 寫</h3>
-              <ul>
-                <li>
-                  自動漢羅連拍規句嘛照 LKK 用字寫羅馬字：<code>gua beh khi tshit tho</code> →「我beh去tshit-thô」，
-                  <code>sin e tsheh</code> →「新ê冊」。教典詞（毋免、會曉）毋拆；想欲全漢字就切手動漢羅。
-                </li>
-                <li>
-                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.1">v1.0.1</a>：
-                  內附寫台文 1.0.2。
-                </li>
-              </ul>
-            </article>
           </div>
         </div>
       </section>
@@ -889,11 +937,11 @@
           </div>
           <!-- articles-home:begin -->
           <ol class="home-articles">
-            <li><a href="articles/lkk-hanlo-first/"><time datetime="2026-12-19">2026-12-19</time><span class="home-article-title">LKK 漢羅第一：規句連拍mā照 LKK 寫</span><span class="home-article-summary">寫台文 1.0.2 起，自動漢羅連拍規句mā照李江却台語文教基金會（LKK）ê用字寫羅馬字：「我beh去tshit-thô」、「新ê冊」。講按怎改、siánn-mih無變，kah為啥物m̄改字典、改輸出。</span></a></li>
-            <li><a href="articles/release-1-0/"><time datetime="2026-12-19">2026-12-19</time><span class="home-article-title">寫台文 1.0 正式版：會曉講，就會曉拍</span><span class="home-article-summary">寫台文出 1.0 正式版矣。Tsit篇講 1.0 ê重點：揀字較準、全羅袂吞字、揀過ê詞會記、Telex 補齊韻母、安裝較穩，koh有各平台ē-tàng按怎開始用。</span></a></li>
-            <li><a href="articles/upgrade-1-0/"><time datetime="2026-12-19">2026-12-19</time><span class="home-article-title">升級到 1.0：各平台按怎裝，啥物會保留</span><span class="home-article-summary">對舊版升級到寫台文 1.0，Windows、macOS、Linux、Android 各有一款裝法。Tsit篇整理安裝步驟、升級了後啥物會保留、啥物設定每擺會重設，koh有 Windows 跳安全警告ê時按怎處理。</span></a></li>
+            <li><a href="articles/ranking-2026-12/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 59%</span><span class="home-article-summary">阮參考靈犀注音 0C ê做法，kā寫台文ê揀字重做一遍。Tsit篇是總整理：改啥物、差偌濟、佗一項成功、佗一項失敗，kah你ê電腦、手機按怎用ē著。</span></a></li>
+            <li><a href="articles/probability-weights/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">字典權重重做：上大ê進步m̄是 AI，是算數</span><span class="home-article-summary">寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。</span></a></li>
+            <li><a href="articles/transformer-rerank/"><time datetime="2026-12-23">2026-12-23</time><span class="home-article-title">4.6 MB ê Transformer：tī手機頂kā規句重排</span><span class="home-article-summary">統計引擎揀頭前 8 句，一个 440 萬參數ê細模型照前後字重排。Tsit篇講按怎訓練、為siánn-mih無用大模型、一鍵 ke 偌濟時間，kah伊改對啥物、改m̄-tio̍h啥物。</span></a></li>
           </ol>
-          <p class="home-articles-more"><a class="text-link" href="articles/">看所有文章（33 篇）</a></p>
+          <p class="home-articles-more"><a class="text-link" href="articles/">看所有文章（37 篇）</a></p>
           <!-- articles-home:end -->
         </div>
       </section>
@@ -968,7 +1016,7 @@
               <ol>
                 <li>
                   一般使用者：從 Releases 下載
-                  <code>PhahTaiBunSetup.exe</code> 雙擊安裝。電腦還沒有小狼毫
+                  <code>PhahTaiBunSetup.exe</code>（或整句較準的 <code>PhahTaiBunSetup-Transformer.exe</code>）雙擊安裝。電腦還沒有小狼毫
                   Weasel 時，安裝包會自動一起安裝（會跳一次系統管理員權限確認，按「是」）。
                 </li>
                 <li>
@@ -1285,6 +1333,6 @@ cd rime-phah-taibun
         </nav>
       </div>
     </footer>
-    <script src="assets/js/landing.js?v=3" defer></script>
+    <script src="assets/js/landing.js?v=4" defer></script>
   </body>
 </html>

@@ -6,6 +6,7 @@ librime 每个 lua_filter 之間的候選過一擺 C++↔Lua 邊界；合佇 Lua
 stage 先取一部份才續取仝一个迭代器（toneless、long_word 的做法）。
 """
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -121,3 +122,38 @@ def test_chain_composes_stages_in_order_and_stays_lazy():
     # 只要第 1 个：toneless 頭 2 个取了（a、drop），其他猶未拉
     assert lines[3] == "<a>"
     assert lines[4] == "2"
+
+
+ONE_SENTENCE = r"""
+local names = {"lighttone","toneless","roman_mode","filter","lookup","recommend","learn","long_word","homograph"}
+for _, n in ipairs(names) do
+  package.preload["phah_taibun_" .. n] = function()
+    return { func = function(input) for c in input:iter() do coroutine.yield(c) end end }
+  end
+end
+function yield(c) return coroutine.yield(c) end
+local chain = dofile("lua/phah_taibun_chain.lua")
+local function run(max_sentences)
+  local config = { get_int = function(_, key) assert(key == "translator/max_sentences"); return max_sentences end }
+  local env = { engine = { schema = { config = config } }, name_space = "*phah_taibun_chain" }
+  chain.init(env)
+  local source = { {text="甲", type="sentence"}, {text="乙", type="sentence"}, {text="丙", type="phrase"},
+                   {text="丁", type="sentence"} }
+  local i = 0
+  local input = { iter = function() return function() i = i + 1; return source[i] end end }
+  local got = {}
+  local co = coroutine.wrap(function() chain.func(input, env) end)
+  for c in co do got[#got + 1] = c.text end
+  print(table.concat(got))
+end
+run(32)
+run(nil)
+"""
+
+
+def test_only_one_sentence_survives_when_the_rank_plugin_is_missing():
+    """重排版方案設 max_sentences 32: 外掛失效 (小狼毫、librime 換版) 時, 選單袂使塞幾十个整句。
+    基本款方案 (無設) 照原樣放行。"""
+    lua = next(x for x in ("lua5.4", "lua", "lua5.3") if shutil.which(x))
+    out = subprocess.run([lua, "-e", ONE_SENTENCE], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert out.split() == ["甲丙", "甲乙丙丁"]

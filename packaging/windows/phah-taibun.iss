@@ -2,12 +2,19 @@
 #define MyAppPublisher "寫台文開發團隊"
 #define MyAppVersion GetEnv("PHAH_TAIBUN_VERSION")
 #if MyAppVersion == ""
-#define MyAppVersion "1.0.4"
+#define MyAppVersion "1.2.0"
+#endif
+; TRANSFORMER 版（CI: iscc /DTRANSFORMER）：多一个 rime.dll（librime 1.18＋整句重排外掛）、
+; 4.6 MB 模型佮加了設定的方案；會使換入 x64 小狼毫的 rime.dll。
+#ifdef TRANSFORMER
+#define MyAppEdition "-Transformer"
+#else
+#define MyAppEdition ""
 #endif
 ; Bundled unmodified Weasel (GPL-3.0). CI downloads and SHA-256-verifies it
 ; into packaging/windows/vendor (release.yml WEASEL_VERSION must match).
-#define WeaselVersion "0.17.4"
-#define WeaselInstaller "weasel-0.17.4.0-installer.exe"
+#define WeaselVersion "0.18.0"
+#define WeaselInstaller "weasel-0.18.0.0-installer.exe"
 
 [Setup]
 AppId={{7D1D0D7A-CA7A-4D42-8A7D-2F3E4F6A5E91}
@@ -19,7 +26,7 @@ DefaultDirName={localappdata}\Phah Tai-bun
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 SetupIconFile=icons\icon.ico
-OutputBaseFilename=PhahTaiBunSetup
+OutputBaseFilename=PhahTaiBunSetup{#MyAppEdition}
 OutputDir=packaging/windows/Output
 SourceDir=..\..
 Compression=lzma
@@ -39,6 +46,10 @@ Source: "schema\*"; DestDir: "{app}\schema"; Flags: ignoreversion recursesubdirs
 Source: "lua\*"; DestDir: "{app}\lua"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "icons\*"; DestDir: "{app}\icons"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "opencc\*"; DestDir: "{app}\opencc"; Flags: ignoreversion recursesubdirs createallsubdirs
+#ifdef TRANSFORMER
+Source: "packaging\windows\engine\*"; DestDir: "{app}\engine"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "packaging\windows\engine.ps1"; DestDir: "{app}\engine"; Flags: ignoreversion
+#endif
 Source: "packaging\windows\vendor\{#WeaselInstaller}"; Flags: dontcopy
 Source: "LICENSE"; DestDir: "{app}\licenses"; DestName: "LICENSE-PhahTaiBun.txt"; Flags: ignoreversion
 Source: "packaging\windows\vendor\weasel-LICENSE.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
@@ -61,6 +72,9 @@ Type: files; Name: "{userappdata}\Rime\lua\phah_taibun_*.lua"
 Type: files; Name: "{userappdata}\Rime\opencc\phah_emoji.json"
 Type: files; Name: "{userappdata}\Rime\opencc\emoji_taigi.txt"
 Type: filesandordirs; Name: "{userappdata}\Rime\build\phah_taibun*"
+#ifdef TRANSFORMER
+Type: files; Name: "{userappdata}\Rime\phah_taibun.rank"
+#endif
 Type: filesandordirs; Name: "{app}"
 
 [Code]
@@ -72,6 +86,56 @@ begin
     Result := RegKeyExists(HKLM64, 'SOFTWARE\Rime\Weasel');
 end;
 
+function EngineDir(): String;
+begin
+  Result := ExpandConstant('{app}\engine');
+end;
+
+{ 改 Program Files 內底的 rime.dll 愛系統管理員：runas 干焦升這个子程序 }
+function RunEngine(Params: String): Boolean;
+var
+  ResultCode: Integer;
+begin
+  Result := ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + EngineDir() + '\engine.ps1" ' + Params +
+    ' -EngineDir "' + EngineDir() + '"', EngineDir(), SW_HIDE, ewWaitUntilTerminated, ResultCode);
+end;
+
+function WeaselRoot(): String;
+begin
+  Result := '';
+  if not RegQueryStringValue(HKLM32, 'SOFTWARE\Rime\Weasel', 'WeaselRoot', Result) and IsWin64 then
+    RegQueryStringValue(HKLM64, 'SOFTWARE\Rime\Weasel', 'WeaselRoot', Result);
+end;
+
+procedure InstallEngine();
+var
+  ResultCode: Integer;
+begin
+  if FileExists(EngineDir() + '\rime.dll') then
+  begin
+    { 舊版小狼毫：用內附的 {#WeaselVersion} 升級（使用者資料夾保留） }
+    if Pos('weasel-0.18', WeaselRoot()) = 0 then
+    begin
+      ExtractTemporaryFile('{#WeaselInstaller}');
+      if not ShellExec('runas', ExpandConstant('{tmp}\{#WeaselInstaller}'), '/S /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+        RaiseException('升級小狼毫愛系統管理員權限。請重新執行安裝程式，並在權限確認視窗按「是」。');
+    end;
+    if not RunEngine('-Mode Install') then
+      RaiseException('引擎安裝需要系統管理員權限。請重新執行安裝程式，並在權限確認視窗按「是」。');
+    { install_windows.ps1 看小狼毫目錄內底的記錄檔，判斷有換成功無 }
+  end;
+end;
+
+{ 換引擎的時 WeaselServer 有停掉：用使用者身分閣開起來 }
+procedure StartWeaselServer();
+var
+  ResultCode: Integer;
+begin
+  if FileExists(EngineDir() + '\rime.dll') and (WeaselRoot() <> '') then
+    Exec(WeaselRoot() + '\WeaselServer.exe', '', '', SW_HIDE, ewNoWait, ResultCode);
+end;
+
 function InitializeSetup(): Boolean;
 var
   WeaselNote: String;
@@ -81,9 +145,9 @@ begin
   else
     WeaselNote := '這台電腦還沒有小狼毫 Weasel（Rime 輸入法核心），安裝程式會一併安裝小狼毫 {#WeaselVersion}。' + #13#10 +
       '安裝小狼毫需要系統管理員權限，接下來會跳出 Windows 的權限確認視窗，請按「是」。';
-  MsgBox(WeaselNote + #13#10 + #13#10 +
+  SuppressibleMsgBox(WeaselNote + #13#10 + #13#10 +
     '需要一併安裝嘸蝦米，或選擇保留哪些既有輸入法（含注音），請改用命令列：' + #13#10 +
-    'irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 | iex', mbInformation, MB_OK);
+    'irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 | iex', mbInformation, MB_OK, IDOK);
   Result := True;
 end;
 
@@ -142,6 +206,11 @@ end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
+  { 檔案刪掉進前，先換轉小狼毫原本的 rime.dll（engine.ps1 看記錄的 SHA-256，小狼毫換過版就無動） }
+  if (CurUninstallStep = usUninstall) and FileExists(EngineDir() + '\engine.ps1') then
+  begin
+    if RunEngine('-Mode Restore') then StartWeaselServer();
+  end;
   if (CurUninstallStep = usPostUninstall) and (not UninstallSilent()) then
     MsgBox('已移除寫台文的方案檔與 Lua 腳本。' + #13#10 +
       '若要把寫台文從方案清單拿掉，請編輯 %APPDATA%\Rime\default.custom.yaml，' + #13#10 +
@@ -154,6 +223,8 @@ begin
   if CurStep = ssPostInstall then
   begin
     InstallWeaselIfMissing();
+    InstallEngine();
     RunPhahTaiBunInstaller();
+    StartWeaselServer();
   end;
 end;

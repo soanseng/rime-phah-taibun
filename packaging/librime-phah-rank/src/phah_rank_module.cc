@@ -10,8 +10,9 @@
 #include <deque>
 #include <map>
 
-#include <rime/candidate.h>
+#include <rime_api.h>  // RIME_DLL: 1.18 的標頭愛先有伊
 #include <rime/common.h>
+#include <rime/candidate.h>
 #include <rime/component.h>
 #include <rime/config.h>
 #include <rime/context.h>
@@ -22,7 +23,6 @@
 #include <rime/service.h>
 #include <rime/translation.h>
 #include <rime/gear/translator_commons.h>
-#include <rime_api.h>
 
 #include "rank_model.h"
 
@@ -141,7 +141,9 @@ class RankedTranslation : public rime::Translation {
         std::stable_sort(pool.begin(), pool.end(), [](const Entry& a, const Entry& b) { return a.score > b.score; });
         run = std::move(pool);
       } else {
-        LOG_FIRST_N(WARNING, 1) << "phah_rank: over " << settings_.budget_ms << " ms budget, keeping engine order";
+        static bool logged = false;
+        if (!logged) LOG(WARNING) << "phah_rank: over " << settings_.budget_ms << " ms budget, keeping engine order";
+        logged = true;
       }
     }
     for (size_t i = 0; i < run.size() && static_cast<int>(i) < settings_.keep; ++i) ranked_.push_back(run[i].cand);
@@ -186,7 +188,23 @@ class PhahRankFilter : public rime::Filter {
 
 }  // namespace phah_rank
 
+// 安裝腳本另外編的 .so 用 librime 內部的 C++ 類別: 系統升級 librime 了後 ABI 可能無仝,
+// 版本對袂著就莫登記 (引擎照原次序, 袂崩)。合入 librime 做伙編的 (APK、rime.dll) 免檢查。
+#ifdef PHAH_RANK_LIBRIME
+#define PHAH_RANK_STR(x) #x
+#define PHAH_RANK_XSTR(x) PHAH_RANK_STR(x)
+extern "C" __attribute__((used, visibility("default"))) const char phah_rank_built_for[] =
+    "phah_rank for librime " PHAH_RANK_XSTR(PHAH_RANK_LIBRIME);
+#endif
+
 static void rime_phah_rank_initialize() {
+#ifdef PHAH_RANK_LIBRIME
+  const std::string built = PHAH_RANK_XSTR(PHAH_RANK_LIBRIME), running = rime_get_api()->get_version();
+  if (built != running) {
+    LOG(ERROR) << "phah_rank: built for librime " << built << " but running " << running << ", not enabled";
+    return;
+  }
+#endif
   rime::Registry::instance().Register("phah_rank_filter", new rime::Component<phah_rank::PhahRankFilter>);
 }
 

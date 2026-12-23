@@ -49,6 +49,8 @@ end
 
 function M.init(env)
   env.stages = {}
+  local config = env.engine.schema and env.engine.schema.config
+  env.one_sentence = config ~= nil and (config:get_int("translator/max_sentences") or 1) > 1
   local prefix = (env.name_space or ""):gsub("phah_taibun_chain$", "")
   for i, name in ipairs(STAGES) do
     local mod = require(name)
@@ -58,8 +60,25 @@ function M.init(env)
   end
 end
 
+-- translator/max_sentences > 1（整句重排版）：選單內底干焦留一个整句。重排外掛有載的時
+-- 伊家己就賰一句；外掛失效（小狼毫／librime 換版本）時，無這層會予幾十个整句塞滿。
+local function one_sentence(input)
+  return iterable(coroutine.wrap(function()
+    local seen = false
+    for cand in input:iter() do
+      if cand.type ~= "sentence" then
+        coroutine.yield(cand)
+      elseif not seen then
+        seen = true
+        coroutine.yield(cand)
+      end
+    end
+  end))
+end
+
 function M.func(input, env)
   local current = input
+  if env.one_sentence then current = one_sentence(current) end
   for _, stage in ipairs(env.stages) do
     current = iterable(stream(stage.func, current, stage.env))
   end

@@ -287,6 +287,144 @@ html.js .wl-row.inview .wl-fill {
   margin-bottom: 0;
 }
 
+
+/* 揀字（#ranking）：數字由 tests/test_landing_stats.py 釘牢 */
+
+.rank-block {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.rank-copy h3 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+}
+
+.rank-copy p {
+  color: #343840;
+  margin-bottom: 0.8rem;
+}
+
+.rank-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+
+.rank-chart {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: white;
+  margin: 0;
+  padding: 1.3rem 1.4rem 1rem;
+}
+
+.rank-chart figcaption {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.9rem;
+}
+
+.rank-group + .rank-group {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.rank-group-label {
+  color: var(--color-green-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
+.rank-row {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr 4.2rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.rank-label {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.rank-track {
+  border-radius: 999px;
+  background: #ebefec;
+  height: 10px;
+  overflow: hidden;
+}
+
+.rank-fill {
+  display: block;
+  border-radius: inherit;
+  background: var(--c);
+  height: 100%;
+  width: var(--w);
+  transform-origin: left center;
+}
+
+html.js .rank-fill {
+  transform: scaleX(0);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html.js .rank-row.inview .rank-fill {
+  transform: scaleX(1);
+}
+
+.rank-value {
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.rank-note {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  margin: 0.9rem 0 0;
+}
+
+.rank-table-wrap {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.rank-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.9rem;
+}
+
+.rank-table caption {
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding-bottom: 0.6rem;
+  text-align: left;
+}
+
+.rank-table th,
+.rank-table td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.65rem 0.9rem 0.65rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rank-table thead th {
+  color: var(--color-green-dark);
+  font-size: 0.92rem;
+}
+
 /* Typing schemes + Telex */
 
 .split-section,
@@ -789,7 +927,8 @@ html.js .wl-row.inview .wl-fill {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .wl-fill {
+  html.js .wl-fill,
+  html.js .rank-fill {
     transition: none;
   }
 
@@ -811,7 +950,8 @@ html.js .wl-row.inview .wl-fill {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .stats-lower {
+  .stats-lower,
+  .rank-block {
     grid-template-columns: 1fr;
   }
 
@@ -873,6 +1013,10 @@ html.js .wl-row.inview .wl-fill {
   .wl-row {
     grid-template-columns: 3.6rem 1fr 4.2rem;
   }
+
+  .rank-row {
+    grid-template-columns: 5.6rem 1fr 3.8rem;
+  }
 }
 
 /* 一分鐘上手動畫卡（SVG 內 CSS 動畫，prefers-reduced-motion 顯示靜態完整畫面） */
@@ -892,4 +1036,15 @@ html.js .wl-row.inview .wl-fill {
   max-width: 960px;
   height: auto;
   margin-inline: auto;
+}
+
+/* grid 項目預設 min-width:auto：長的檔名、指令會共手機版面撐闊 */
+.updates-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.updates-list article,
+.rank-table th,
+.rank-table td {
+  overflow-wrap: anywhere;
 }

@@ -10,7 +10,11 @@ if(BUILD_SHARED_LIBS)
     POSITION_INDEPENDENT_CODE ON)
 endif()
 # 矩陣運算靠編譯器向量化; 無 -ffast-math float 加總袂向量化
-target_compile_options(rime-phah-rank-objs PRIVATE -O3 -ffast-math)
+if(MSVC)
+  target_compile_options(rime-phah-rank-objs PRIVATE /O2 /fp:fast /utf-8)
+else()
+  target_compile_options(rime-phah-rank-objs PRIVATE -O3 -ffast-math)
+endif()
 
 set(plugin_name rime-phah-rank PARENT_SCOPE)
 set(plugin_objs $<TARGET_OBJECTS:rime-phah-rank-objs> PARENT_SCOPE)

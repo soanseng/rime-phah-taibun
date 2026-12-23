@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/with-without-transformer/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/with-without-transformer/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/with-without-transformer/",
+  "url": "https://taigi.anatomind.com/articles/with-without-transformer/",
+  "headline": "有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種",
+  "description": "靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。",
+  "datePublished": "2026-12-23",
+  "inLanguage": "nan",
+  "keywords": [
+    "輸入法",
+    "技術分享"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種",
+        "item": "https://taigi.anatomind.com/articles/with-without-transformer/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種</h1>
+          <p class="art-meta"><time datetime="2026-12-23">2026-12-23</time><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=技術分享">技術分享</a></p>
+          <p class="lead">靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>先講結論</h2>
+<ul>
+<li>寫台文ê<strong>基本版無 Transformer</strong>，Windows、macOS、Linux、Android lóng仝款，規句全對 55%。</li>
+<li><strong>Transformer 版</strong>是ke一个 4.6 MB ê模型，規句全對 59%。</li>
+<li>1.2 版起，<strong>Windows、Linux、Android lóng有 Transformer 版</strong>。macOS kah網頁版iáu無。</li>
+</ul>
+<p>基本版就有大部分ê進步：36% 到 55% lóng是伊ê功勞，Transformer koh ke 3.5 个百分點（測試集 7 个）。所以裝基本版mā m̄免煩惱。</p>
+<h2>你beh裝佗一个</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>你用ê</th>
+<th>基本版</th>
+<th>Transformer 版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>PhahTaiBunSetup.exe</code>（26 MB）</td>
+<td><code>PhahTaiBunSetup-Transformer.exe</code>（32 MB）</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>./install.sh</code></td>
+<td>仝一支 <code>./install.sh</code>，librime 1.17 以上ē問你beh裝無</td>
+</tr>
+<tr>
+<td>Android「寫台文 Trime」</td>
+<td>無分</td>
+<td>1.2.0 起內附</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>安裝指令</td>
+<td>iáu無</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Windows</h3>
+<p>兩个安裝檔lóng tī <a href="https://github.com/soanseng/rime-phah-taibun/releases/latest">GitHub 下載頁</a>。Transformer 版做三項代誌：</p>
+<ol>
+<li>小狼毫若舊過 0.18，先升做內附ê 0.18.0。</li>
+<li>kā小狼毫ê <code>rime.dll</code> 換做有重排ê版本。原本ê彼份留備份。</li>
+<li>裝模型kah方案。</li>
+</ol>
+<p>解除安裝ê時，ē kā原本ê <code>rime.dll</code> 換轉去。小狼毫家己更新了後，新ê <code>rime.dll</code> 無重排，重走一擺安裝檔就好；iáu未重裝進前，寫台文ē照基本版ê方式出字。</p>
+<p>限制：干焦 x64 ê電腦。裝ê時ē跳系統管理員權限ê確認。引擎是阮家己用公開ê原始碼編ê，無官方簽章。</p>
+<h3>Linux</h3>
+<p>librime 1.17 以上，安裝腳本ē問「欲裝 Transformer 版無」。揀要，ē tī你ê電腦編一个細外掛；揀m̄愛，iah是引擎siunn舊，就裝基本版。阮tī Debian 13（backports，librime 1.18）kah Arch（1.19）ê容器內底，裝起來實際拍過。</p>
+<p>系統升級 librime 了後，外掛ài重編：重走一擺 <code>./install.sh</code>。</p>
+<h3>macOS</h3>
+<p>鼠鬚管 1.1.2 用ê是 librime 1.16，重排ài 1.17 以上。等鼠鬚管換新引擎。</p>
+<h2>檔案大細</h2>
+<p class="fig"><a href="/articles/img/model-size.svg"><img loading="lazy" decoding="async" src="/articles/img/model-size.svg" alt="模型檔案大細" /></a></p>
+<p>0C 0.9.4 ê電腦安裝檔有 236 到 245 MiB，模型已經包tī內底，下載頁無分兩種。分開ê是 GitHub：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>0C 0.9.4 tī GitHub</th>
+<th>大細</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始碼kah統計字典（無模型）</td>
+<td>39 MiB</td>
+</tr>
+<tr>
+<td>模型包（選字、補標點）</td>
+<td>228 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>裝好了後，0C ê設定內底ē-tàng切做「基本排序」，就無用 Transformer。根據伊家己ê測試，無 Transformer 是 76.9%，有是 86.0%。（考題無仝，<strong>bē使提來kah寫台文ê 55% 比</strong>。）</p>
+<p>寫台文ê情形：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>寫台文</th>
+<th>大細</th>
+<th>佗位有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主字典</td>
+<td>5.5 MB</td>
+<td>逐个版本</td>
+</tr>
+<tr>
+<td>搭配表</td>
+<td>9.2 MB（舊版 12.7 MB）</td>
+<td>逐个版本</td>
+</tr>
+<tr>
+<td>Transformer 模型</td>
+<td>4.6 MB</td>
+<td>Transformer 版</td>
+</tr>
+</tbody>
+</table></div>
+<p>阮ê模型kan-na 440 萬參數，0C ê選字模型是 3,261 萬，koh有另外一个補標點ê模型。阮ê細，m̄是因為khah gâu，是台語語料少，大模型mā訓練bē起來。</p>
+<h2>網頁版leh</h2>
+<p><a href="/try/">網頁試拍</a>已經換新排序，無 Transformer。網頁koh愛顧下載量，所以字典kah搭配表lóng是細本ê：規句全對 30.6% 起到 45.8%，搭配表顛倒縮細，3.6 MB 變 1.9 MB。</p>
+<p>若用著感覺拍字ē黏，iah是揀m̄-tio̍h字，歡迎去 <a href="https://github.com/soanseng/rime-phah-taibun/issues">GitHub</a> 講。</p>
+<p>技術細節看<a href="/articles/transformer-rerank/">4.6 MB ê Transformer</a>；總整理看<a href="/articles/ranking-2026-12/">揀字變準</a>。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../ranking-2026-12/">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 59%</a><span class="art-more-date">2026-12-23</span></li><li><a href="../probability-weights/">字典權重重做：上大ê進步m̄是 AI，是算數</a><span class="art-more-date">2026-12-23</span></li><li><a href="../transformer-rerank/">4.6 MB ê Transformer：tī手機頂kā規句重排</a><span class="art-more-date">2026-12-23</span></li><li><a href="../lkk-hanlo-first/">LKK 漢羅第一：規句連拍mā照 LKK 寫</a><span class="art-more-date">2026-12-19</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
+  </body>
+</html>

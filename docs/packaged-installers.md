@@ -16,7 +16,7 @@
 
 Windows 的 PowerShell 指令安裝是互動式的：可選裝寫台文、嘸蝦米（`rime-liur`）或兩者；改寫 `default.custom.yaml` 前會先做時間戳備份，並詢問要保留哪些既有輸入法（可保留注音 `bopomofo`）。`PhahTaiBunSetup.exe` 走非互動模式，只安裝寫台文。
 
-`PhahTaiBunSetup.exe` 內附小狼毫 Weasel 0.17.4（未修改，GPL-3.0，原始碼 <https://github.com/rime/weasel/tree/0.17.4>）：電腦上還沒有小狼毫時，安裝包會跳一次系統管理員權限確認，自動安裝繁體版小狼毫，再裝寫台文。PowerShell 單行指令則仍需先自行安裝小狼毫。安裝失敗時，詳細記錄在 `%LOCALAPPDATA%\Phah Tai-bun\install.log`。macOS 請先裝[鼠鬚管 Squirrel](https://github.com/rime/squirrel/releases)。
+兩個 Windows 安裝檔：`PhahTaiBunSetup.exe`（基本版）和 `PhahTaiBunSetup-Transformer.exe`（多整句重排，見[使用說明](user-guide.md#有-transformer-和沒有-transformer)）。兩個都內附小狼毫 Weasel 0.18.0（未修改，GPL-3.0，原始碼 <https://github.com/rime/weasel/tree/0.18.0>）：電腦上還沒有小狼毫時，安裝包會跳一次系統管理員權限確認，自動安裝繁體版小狼毫，再裝寫台文。PowerShell 單行指令則仍需先自行安裝小狼毫。安裝失敗時，詳細記錄在 `%LOCALAPPDATA%\Phah Tai-bun\install.log`。macOS 請先裝[鼠鬚管 Squirrel](https://github.com/rime/squirrel/releases)。
 
 Windows 安裝包用**固定的個人資料夾** `%LOCALAPPDATA%\Phah Tai-bun`（不能改位置、不需要系統管理員權限，只有順便安裝小狼毫時才跳一次確認），並有解除安裝程式（「設定 → 應用程式」或開始功能表）：解除安裝只移除安裝進 `%APPDATA%\Rime` 的寫台文檔案，你的自訂詞庫（`phah_taibun.custom.dict.yaml`、`phah_taibun.phrase.dict.yaml`）與 `default.custom.yaml` 都保留。Windows 安裝器會保留既有 Rime 輸入法、自訂詞庫和設定檔。
 
@@ -40,11 +40,11 @@ Android 用一鍵包，**兩種自己選**：`PhahTaiBun-Trime.zip`（寫台文�
 Windows 安裝器使用 Inno Setup：
 
 ```powershell
-$env:PHAH_TAIBUN_VERSION = "1.0.4"
+$env:PHAH_TAIBUN_VERSION = "1.2.0"
 iscc packaging/windows/phah-taibun.iss
 ```
 
-產物：`packaging/windows/Output/PhahTaiBunSetup.exe`。本機建置前，先把 `weasel-0.17.4.0-installer.exe`（核對 SHA-256 `cf509534…5c29`）與 `weasel-LICENSE.txt` 放進 `packaging/windows/vendor/`（git 忽略）；CI（`release.yml` 的 `package-windows`）會自動下載並驗證。升級小狼毫時，`release.yml` 的 `WEASEL_VERSION`／`WEASEL_SHA256` 與 `.iss` 的 `WeaselVersion`／`WeaselInstaller` 要一起改，`tests/test_packaging.py` 會檢查兩邊一致。
+產物：`packaging/windows/Output/PhahTaiBunSetup.exe`。本機建置前，先把 `weasel-0.18.0.0-installer.exe`（核對 SHA-256 `cf509534…5c29`）與 `weasel-LICENSE.txt` 放進 `packaging/windows/vendor/`（git 忽略）；CI（`release.yml` 的 `package-windows`）會自動下載並驗證。升級小狼毫時，`release.yml` 的 `WEASEL_VERSION`／`WEASEL_SHA256` 與 `.iss` 的 `WeaselVersion`／`WeaselInstaller` 要一起改，`tests/test_packaging.py` 會檢查兩邊一致。
 
 正式發佈前若要降低安全性警告，Windows 需要 code signing。macOS `.pkg` 不再隨 release 發佈。
 

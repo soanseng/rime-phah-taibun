@@ -206,6 +206,35 @@
 <p>參數攏佇開發集調；測試集干焦量一擺。重現：<code>scripts/ranking_bench.py report</code>。</p>
 <p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%）。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
 <p>會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：<code>tang</code> 的首頁先出 同、當、動，銅 排佇第二頁；<code>ah</code> 先出 啊、矣，鴨 排佇第二頁。</p>
+<h3 id="整句重排（transformer，2026-12）">整句重排（Transformer，2026-12）</h3>
+<p>參考<a href="https://0c.biggo.com/technology/">靈犀注音 0C</a> 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux、Android）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 <code>packaging/librime-phah-rank</code>。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>librime</th>
+<th>開發集 1,135 句</th>
+<th>測試集 584 句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.13：新排序（桌面）</td>
+<td>55.2%</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>1.17：新排序，無重排</td>
+<td>54.5%</td>
+<td>50.9%</td>
+</tr>
+<tr>
+<td>1.17：新排序＋Transformer</td>
+<td>58.7%</td>
+<td>57.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>重排愛 librime 1.17 以上的 <code>max_sentences</code>；無模型抑是超過 100 ms，就照引擎順序。試驗過程、失敗的項目、各平台的情形，看文章<a href="/articles/ranking-2026-12/">揀字變準</a>。</p>
 <p>搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu <code>librime-plugin-octagram</code>、Fedora <code>librime-octagram</code>、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。</p>
 <h2 id="預測下一个詞（predict）">預測下一个詞（predict）</h2>
 <p>選好一个詞送出了後，候選區列出後一个詞。用 Rime 官方ê <a href="https://github.com/rime/librime-predict">librime-predict</a> 外掛，加一張「詞 → 後一个詞」ê表（<code>phah_taibun_predict.db</code>）。</p>
@@ -294,6 +323,6 @@
     </footer>
 
     <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-    <script defer src="../../assets/js/landing.js?v=3"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
   </body>
 </html>

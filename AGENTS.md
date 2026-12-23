@@ -162,7 +162,7 @@ rime-phah-taibun/
 │   ├── thak/                      # 工具共用 JS/CSS/data-public（2026-10 由 soanseng/thak-tai-bun subtree 併入；舊 /thak/ 由 _redirects 301 去 /convert/）
 │   └── _redirects                 # Cloudflare 靜態資產轉址
 ├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9＋librime-octagram＋librime-predict 的 Dockerfile＋patch；官方 npm 版兩个外掛攏無，My RIME 的 api.cpp 無預編輯字串就袂回報候選，愛 patch 才有預測選單）
-│                                   # librime-phah-rank/：整句重排外掛（phah_rank_filter；librime ≥1.17），模型 android/phah_taibun.rank 只入 Trime APK；tests/test_real_rime_rank.py 用 RIME_PHAH_RANK_PLUGIN
+│                                   # librime-phah-rank/：整句重排外掛（phah_rank_filter；librime ≥1.17），模型 android/phah_taibun.rank 入 Trime APK、Windows Transformer 版（packaging/windows/engine.ps1 換小狼毫 0.18 的 rime.dll；.github/workflows/windows.yml 建兩个安裝包並真裝真拍）、Linux install.sh（librime ≥1.17 編外掛，PHAH_TRANSFORMER=yes/no）；重排版方案設 max_sentences，phah_taibun_chain 佇外掛失效時干焦留一个整句；tests/test_real_rime_rank.py 用 RIME_PHAH_RANK_PLUGIN
 ├── extension/                     # 瀏覽器擴充功能原始碼（build_extension.py 打包）：content script 浮動候選框、engine-host（worker RPC）、controller、popup
 ├── agent/taigi-check/             # AI agent 台文檢查：SKILL.md＋scripts/taigi.mjs（CLI／程式庫：check、fix、roman、han、quiz、bundle；--style hanji|hanlo|tl|poj）＋scripts/mcp.mjs（stdio MCP，無相依）
 │                                   #   直接 import docs/check/check-core.js、docs/thak/js/dict.js；資料來源順序：包內 site/（離線包，release.yml 打 taigi-check.zip）→ repo docs/ → taigi.anatomind.com 靜態檔鏡像（ETag，一工一擺；毋用 Worker，維持 Cloudflare 免費方案）

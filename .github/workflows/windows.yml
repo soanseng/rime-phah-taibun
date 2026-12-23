@@ -1,0 +1,232 @@
+name: Windows installers
+
+# 兩个 Windows 安裝包：
+#   PhahTaiBunSetup.exe              基本版（小狼毫原本的引擎）
+#   PhahTaiBunSetup-Transformer.exe  另外換入有整句重排的 rime.dll，佮 4.6 MB 模型
+# 兩个攏佇 runner 頂裝起來、用裝好的 rime.dll 真拍字驗。release.yml 呼叫；嘛會使手動觸發。
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIBRIME_COMMIT: 1c0a468e7fff2b2763400abe1e892ed66d08b00e  # 1.18.0（小狼毫 0.18.0 內附的版本）
+  LUA_COMMIT: 6da5d6cedb853380ed1b5b9b6979cb1a9c028353
+  OCTAGRAM_COMMIT: 57d18b9f58e5284bd891d559f6bdd16cf60341e9
+  PREDICT_COMMIT: 920bd41ebf6f9bf6855d14fbe80212e54e749791
+  # 內附未修改的小狼毫（GPL-3.0）；佮 phah-taibun.iss 的 WeaselVersion 仝步
+  WEASEL_VERSION: "0.18.0"
+  WEASEL_SHA256: "F2EEBDC008DF4516A3392FB581885974A1AF4A66AEF8609BBDC9F7910B9943A8"
+
+jobs:
+  engine:
+    runs-on: windows-latest
+    env:
+      BOOST_ROOT: ${{ github.workspace }}\engine\deps\boost
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache the built engine
+        id: engine-cache
+        uses: actions/cache@v4
+        with:
+          path: engine-out
+          key: windows-engine-${{ env.LIBRIME_COMMIT }}-${{ env.LUA_COMMIT }}-${{ env.OCTAGRAM_COMMIT }}-${{ env.PREDICT_COMMIT }}-${{ hashFiles('packaging/librime-phah-rank/**') }}
+
+      - name: Configure MSVC toolchain
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: x64
+
+      - name: Configure Ninja
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        run: pip install ninja
+
+      # 原始碼攏釘 commit；建法照 librime 的 .github/workflows/windows-build.yml（MSVC、x64）。
+      # 小狼毫家己的 rime.dll 無載入外部外掛，所以外掛愛合做一个 DLL。
+      - name: Fetch librime and plugins (pinned)
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          git clone https://github.com/rime/librime.git engine
+          git -C engine checkout $env:LIBRIME_COMMIT
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          git -C engine submodule update --init --recursive
+          git clone https://github.com/hchunhui/librime-lua.git engine/plugins/lua
+          git -C engine/plugins/lua checkout $env:LUA_COMMIT
+          git clone https://github.com/lotem/librime-octagram.git engine/plugins/octagram
+          git -C engine/plugins/octagram checkout $env:OCTAGRAM_COMMIT
+          git clone https://github.com/rime/librime-predict.git engine/plugins/predict
+          git -C engine/plugins/predict checkout $env:PREDICT_COMMIT
+          Copy-Item -Recurse packaging/librime-phah-rank engine/plugins/phah-rank
+          Remove-Item -Recurse engine/plugins/phah-rank/tools
+          git clone https://github.com/hchunhui/librime-lua.git -b thirdparty --depth=1 engine/plugins/lua/thirdparty
+
+      - name: Create env.bat
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          @"
+          set RIME_ROOT=%CD%
+          set CC=cl
+          set CXX=cl
+          set CMAKE_GENERATOR=Ninja
+          "@ | Set-Content -Path .\engine\env.bat
+
+      - name: Build
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        working-directory: engine
+        run: |
+          .\install-boost.bat
+          .\build.bat deps
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\build.bat librime
+          exit $LASTEXITCODE
+
+      - name: Check the DLL and build the typing checker
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $dll = "engine\dist\lib\rime.dll"
+          $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $dll))
+          $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+          if ([BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw "rime.dll is not x64" }
+          $text = [System.Text.Encoding]::ASCII.GetString($bytes)
+          foreach ($needle in "phah_rank_filter", "octagram", "predict", "lua") {
+            if (-not $text.Contains($needle)) { throw "rime.dll lacks $needle" }
+          }
+          New-Item -ItemType Directory -Force engine-out | Out-Null
+          Copy-Item $dll engine-out\
+          cl /nologo /O2 /utf-8 /EHsc /I engine\dist\include packaging\librime-phah-rank\tools\typing_check.cc /Fe:engine-out\typing_check.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-engine
+          path: engine-out/
+          if-no-files-found: error
+
+  installers:
+    needs: engine
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-engine
+          path: packaging/windows/engine
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Download pinned Weasel installer
+        shell: pwsh
+        run: |
+          $vendor = "packaging/windows/vendor"
+          New-Item -ItemType Directory -Force -Path $vendor | Out-Null
+          $exe = Join-Path $vendor "weasel-$env:WEASEL_VERSION.0-installer.exe"
+          Invoke-WebRequest -Uri "https://github.com/rime/weasel/releases/download/$env:WEASEL_VERSION/weasel-$env:WEASEL_VERSION.0-installer.exe" -OutFile $exe
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $exe).Hash
+          if ($hash -ne $env:WEASEL_SHA256) { throw "Weasel installer SHA256 mismatch: $hash" }
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/rime/weasel/$env:WEASEL_VERSION/LICENSE.txt" -OutFile (Join-Path $vendor "weasel-LICENSE.txt")
+
+      - name: Build both installers
+        shell: pwsh
+        run: |
+          choco install innosetup -y
+          uv sync --locked
+          uv run python scripts/build_trime_package.py --rank-schema packaging/windows/engine/schema
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item packaging/android/phah_taibun.rank packaging/windows/engine/
+          Move-Item packaging/windows/engine/typing_check.exe $env:RUNNER_TEMP
+          if ($env:GITHUB_REF_TYPE -eq "tag") { $env:PHAH_TAIBUN_VERSION = "$env:GITHUB_REF_NAME".TrimStart("v") }
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc packaging/windows/phah-taibun.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $iscc /DTRANSFORMER packaging/windows/phah-taibun.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # 先裝舊版小狼毫 0.17.4（librime 1.13），Transformer 版愛家己升級伊
+      - name: Install both editions and type with the installed engine
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          # Start-Process -Wait 連子程序嘛等：小狼毫裝好 WeaselServer 一直佇咧，所以干焦等安裝程式本身
+          function Run-Setup($exe, $argv) {
+            Write-Host "run: $exe $argv"
+            $p = Start-Process $exe -ArgumentList $argv -PassThru
+            if (-not $p.WaitForExit(420000)) {
+              Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match "Phah|Weasel|powershell|PhahTaiBun" } |
+                ForEach-Object { Write-Host "proc $($_.ProcessId) <- $($_.ParentProcessId): $($_.CommandLine)" }
+              Get-Process Weasel* -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "DIAG $($_.ProcessName) cpu=$($_.CPU)s title=[$($_.MainWindowTitle)] mem=$($_.WorkingSet64)" }
+              Get-ChildItem "$env:TEMP\rime.weasel*", "$env:TEMP\rime.*.log*" -Recurse -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 4 |
+                ForEach-Object { Write-Host "DIAG --- $($_.FullName)"; Get-Content $_.FullName | Select-Object -Last 25 | ForEach-Object { Write-Host "DIAG $_" } }
+              Get-ChildItem "$env:APPDATA\Rime\build" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "DIAG build $($_.Name) $($_.Length) $($_.LastWriteTime)" }
+              $log = "$env:LOCALAPPDATA\Phah Tai-bun\install.log"
+              if (Test-Path $log) { Write-Host "--- install.log"; Get-Content $log | Select-Object -Last 60 } else { Write-Host "no install.log" }
+              throw "timeout: $exe"
+            }
+            Write-Host "exit: $($p.ExitCode)"
+          }
+          $old = "$env:RUNNER_TEMP\weasel-old.exe"
+          Invoke-WebRequest -Uri "https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe" -OutFile $old
+          if ((Get-FileHash $old).Hash -ne "CF509534A8F5F8AF9C98ED7CBB8F135439F145A8CBE7E50EDE42BB5B5AB45C29") { throw "old weasel hash" }
+          Run-Setup $old "/S"
+          $check = "$env:RUNNER_TEMP\typing_check.exe"
+          $rime = "$env:APPDATA\Rime"
+          function Type-With($root, [string[]]$keys) {
+            $env:RIME_DLL = "$root\rime.dll"
+            $out = "$env:RUNNER_TEMP\typed.txt"
+            & $check "$root\data" $rime @keys | Set-Content -Encoding utf8 $out
+            if ($LASTEXITCODE -ne 0) { throw "typing_check exit $LASTEXITCODE" }
+            Get-Content -Encoding utf8 $out | ForEach-Object { Write-Host $_ }
+            return (Get-Content -Encoding utf8 -Raw $out)
+          }
+          function Weasel-Root { (Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Rime\Weasel").WeaselRoot }
+          [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+          $inno = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          $setup = "packaging/windows/Output"
+
+          Run-Setup "$setup\PhahTaiBunSetup.exe" $inno
+          $basic = Type-With (Weasel-Root) @("tsit-nia-sann-tsin-sui", "li-tsiah-pa-bue")
+          if (-not $basic.Contains("你食飽未")) { throw "basic edition: new ranking missing" }
+
+          Run-Setup "$setup\PhahTaiBunSetup-Transformer.exe" $inno
+          Get-Content "$env:LOCALAPPDATA\Phah Tai-bun\engine\engine.log" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "ENGINE $_" }
+          Get-ChildItem "${env:ProgramFiles(x86)}\Rime\weasel-*", "$env:ProgramFiles\Rime\weasel-*" -Directory -ErrorAction SilentlyContinue |
+            ForEach-Object { Write-Host "ENGINE dir $($_.FullName) $($_.LastWriteTime) rime.dll=$(Test-Path "$($_.FullName)\rime.dll")" }
+          $root = Weasel-Root
+          Write-Host "weasel: $root"
+          if ($root -notmatch "weasel-0\.18") { throw "Transformer edition did not upgrade Weasel" }
+          if (-not (Test-Path "$root\rime.dll.phah")) { Get-Content "$env:LOCALAPPDATA\Phah Tai-bun\install.log"; throw "engine not swapped" }
+          if (-not (Select-String -Path "$rime\phah_taibun.schema.yaml" -Pattern "phah_rank_filter" -SimpleMatch -Quiet)) { throw "rank schema not installed" }
+          $ranked = Type-With $root @("tsit-nia-sann-tsin-sui", "tsit-pun-kho-pun-u-tsap-ji-kho", "in-tau-ti-to-tsit-tah")
+          foreach ($want in "這領衫真媠", "這本課本有十二課", "𪜶兜佇佗一搭") {
+            if (-not $ranked.Contains($want)) { throw "ranked edition missing $want" }
+          }
+
+          # 解除安裝：換轉小狼毫原本的 rime.dll
+          $backup = (Get-FileHash "$root\rime.dll.phah-backup").Hash
+          Run-Setup "$env:LOCALAPPDATA\Phah Tai-bun\unins000.exe" $inno
+          Start-Sleep -Seconds 10
+          if ((Get-FileHash "$root\rime.dll").Hash -ne $backup) { throw "uninstall did not restore rime.dll" }
+          if (Test-Path "$root\rime.dll.phah") { throw "marker left behind" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhahTaiBun-Windows-setup
+          path: packaging/windows/Output/PhahTaiBunSetup.exe
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhahTaiBun-Windows-transformer
+          path: packaging/windows/Output/PhahTaiBunSetup-Transformer.exe
+          if-no-files-found: error

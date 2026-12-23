@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字典權重重做：上大ê進步m̄是 AI，是算數｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/probability-weights/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="字典權重重做：上大ê進步m̄是 AI，是算數｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/probability-weights/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="字典權重重做：上大ê進步m̄是 AI，是算數｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/probability-weights/",
+  "url": "https://taigi.anatomind.com/articles/probability-weights/",
+  "headline": "字典權重重做：上大ê進步m̄是 AI，是算數",
+  "description": "寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。",
+  "datePublished": "2026-12-23",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法",
+    "語料資料"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "字典權重重做：上大ê進步m̄是 AI，是算數",
+        "item": "https://taigi.anatomind.com/articles/probability-weights/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>字典權重重做：上大ê進步m̄是 AI，是算數</h1>
+          <p class="art-meta"><time datetime="2026-12-23">2026-12-23</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=語料資料">語料資料</a></p>
+          <p class="lead">寫台文規句揀字 ke 19 个百分點，無用著 Transformer，是kā字典權重換做「詞出現ê機率」，搭配表換做「接做伙比各自出現ke偌捷」。Tsit篇講舊算法錯tī佗、按怎改、改ê時踏著啥物陷阱。</p>
+        </header>
+        <div class="prose container art-narrow">
+<h2>舊ê算法錯tī佗</h2>
+<p>寫台文組一句話，分數有兩份：</p>
+<ul>
+<li><strong>字典權重</strong>：tsit个詞本身偌捷用。</li>
+<li><strong>搭配表</strong>：tsit个詞接tī頭前hit幾字後壁，偌自然。</li>
+</ul>
+<p>兩份ài用<strong>仝一枝尺</strong>，加起來tsiah有意義。舊版無：</p>
+<ul>
+<li>字典權重真平，中位數差不多 7,000。定定用ê詞kah罕得用ê詞，差別siunn細。</li>
+<li>搭配表記ê是「出現幾擺」ê對數。「的」「是」tsit款字，kah啥物lóng定定做伙出現，所以逐擺lóng提著加分。</li>
+</ul>
+<p>結果是功能詞算兩擺，真正ē當分別ê線索suah顯bē--出來。</p>
+<p>阮先試kan-na調參數，上好mā kan-na ke 0.8 个百分點。所以問題m̄是參數，是數字本身。</p>
+<h2>新ê算法</h2>
+<ol>
+<li><strong>字典權重＝詞ê機率</strong>。一个詞tī語料內底佔幾分之幾，就是伊ê權重。</li>
+<li><strong>搭配表＝比本底 ke 偌捷</strong>。「日」後壁接「暗時」，比「暗時」平常時出現 ke 幾倍？Ke 足濟tsiah加分。「的」kah啥物lóng做伙，倍數無懸，就無加分。</li>
+<li><strong>逐个詞扣仝款ê分數</strong>。詞愈濟扣愈濟，引擎就bē愛kā長詞拆做一堆單字。</li>
+<li><strong>照教育部用字寫ê語料加重 12 倍</strong>。國教院、教典例句、課本、900 例句、《讀文章蓋趣味》ê寫法kah字典一致，比別ê來源khah ē信--得。</li>
+<li><strong>寫法先換做仝款</strong>。舊寫法換新寫法，ài有實際用例做證據，bē胡亂換。</li>
+</ol>
+<p>搭配表ē-tàng記ê項目變少，檔案顛倒縮細：12.7 MB → 9.2 MB。引擎程式一行都無改。</p>
+<h2>差偌濟</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>考題（第一候選全對）</th>
+<th>舊</th>
+<th>新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>規句，開發集</td>
+<td>36.1%</td>
+<td>55.2%</td>
+</tr>
+<tr>
+<td>規句，測試集</td>
+<td>34.9%</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>2–4 音節ê詞，開發集</td>
+<td>85.2%</td>
+<td>90.8%</td>
+</tr>
+<tr>
+<td>規句，無裝搭配表外掛</td>
+<td>22.7%</td>
+<td>38.2%</td>
+</tr>
+<tr>
+<td>網頁試拍，規句</td>
+<td>30.6%</td>
+<td>45.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>無裝外掛ê Linux mā有進步，因為字典權重本身就khah準。</p>
+<p>速度差不多：每一鍵平均 3.5 ms 變 3.8 ms（桌機）。</p>
+<h2>踏著ê陷阱</h2>
+<p>分數懸，無代表會使出貨。阮有 130 外个真引擎測試，換新權重ê時有 5 个失敗：3 个是名次照詞頻換位（看下一節），2 个是真ê錯。修ê時koh揣著第三个。真ê錯是tsit三項：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>症狀</th>
+<th>原因</th>
+<th>按怎改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>á無</code> 變 <code>仔無</code></td>
+<td>語料m̄-bat看過ê詞，權重kan-na賰幾十，輸hōo單字硬鬥</td>
+<td>規个詞ê權重一定ài贏拆開ê</td>
+</tr>
+<tr>
+<td><code>無欲共</code> 變 <code>無欲給</code></td>
+<td>舊寫法ê詞占頭名</td>
+<td>舊寫法排tī推薦寫法後壁</td>
+</tr>
+<tr>
+<td><code>猶未</code> 贏過 <code>矣未</code></td>
+<td>權重取整數了後變平手</td>
+<td>仝音ê詞保持本底ê順序</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一項上重要。語料無出現，m̄是tsit个詞無存在，kan-na是阮ê語料iáu無夠。字典有收ê詞，ài hōo人拍ē出來。</p>
+<h2>有啥物ē變</h2>
+<p>第一候選照語料ê詞頻揀，所以有ê字ē換位：</p>
+<ul>
+<li>拍 <code>tang</code>，頭前先出 同、當、動，「銅」排tī第二頁。</li>
+<li>拍 <code>ah</code>，先出 啊、矣，「鴨」排tī第二頁。</li>
+</ul>
+<p>教典ê例句內底，mā有舊版對、新版m̄-tio̍h ê。阮考 463 句（6 到 14 字），舊版對 260 句，新版對 420 句，其中有 3 句是本來對、tsit-má錯：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>拍</th>
+<th>應該是</th>
+<th>新版出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsit-tiau-loo-siang-ping-long-u-tsing-tshiu-a</code></td>
+<td>這條路雙爿攏有種樹仔</td>
+<td>一條路雙爿攏有種樹仔</td>
+</tr>
+<tr>
+<td><code>tsai-li-e-khuann-huat-si-an-tsuann</code></td>
+<td>在你的看法是按怎</td>
+<td>知你的看法是按怎</td>
+</tr>
+<tr>
+<td><code>i-tshui-pinn-u-tsit-liap-ai-tsiah-ki</code></td>
+<td>伊喙邊有一粒愛食痣</td>
+<td>伊喙邊有一粒愛食枝</td>
+</tr>
+</tbody>
+</table></div>
+<p>（教典例句有入語料，tsit組數字比正式考題懸真濟，kan-na用來比前後。）</p>
+<p>「一」kah「這」免拍調lóng是 <code>tsit</code>，統計引擎看bē出beh揀佗一个。Tse就是<a href="/articles/transformer-rerank/">Transformer</a>出手ê所在。</p>
+<h2>你家己試</h2>
+<p>原始碼lóng公開，一句指令重做字典權重kah搭配表：</p>
+<pre><code class="language-bash">uv run python scripts/build_language_weights.py --data-dir data --output-dir /tmp/cand --min-count 2
+</code></pre>
+<p>總整理看<a href="/articles/ranking-2026-12/">揀字變準</a>；搭配表是啥物，看<a href="/articles/octagram/">組句搭配表 octagram</a>。</p>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../ranking-2026-12/">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 59%</a><span class="art-more-date">2026-12-23</span></li><li><a href="../transformer-rerank/">4.6 MB ê Transformer：tī手機頂kā規句重排</a><span class="art-more-date">2026-12-23</span></li><li><a href="../with-without-transformer/">有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種</a><span class="art-more-date">2026-12-23</span></li><li><a href="../lkk-hanlo-first/">LKK 漢羅第一：規句連拍mā照 LKK 寫</a><span class="art-more-date">2026-12-19</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
+  </body>
+</html>

@@ -556,12 +556,12 @@ CPU 延遲（spark 的 Cortex-X925，PyTorch int8，沒做前綴共用；每次�
 結論：
 
 - **可以做。** 可出貨模型在現行排序上再加 5～13 pp。Qwen 的收益不能直接用（太慢、約 500 MB），但它是 Apache-2.0，可以當老師蒸餾小模型，授權乾淨。
-- **限制在執行期。** 重排需要多個整句候選（`max_sentences`，librime ≥1.17.0）。Debian 1.13.1、Weasel 0.18.0（1.13.1）、Squirrel 1.1.2（1.16.0）都沒有；只有本專案自編的 Trime APK（1.17）現在能做。
+- **限制在執行期。** 重排需要多個整句候選（`max_sentences`，librime ≥1.17.0）。Debian 13（1.13.1）、Weasel 0.18.0（1.13.1）、Squirrel 1.1.2（1.16.0）都沒有。2026-12-23 查：Arch 1.19、Debian 13 backports 1.18、Ubuntu 26.10 1.17 已經有，但外掛只在自編的 1.17 上試過，沒有安裝腳本；目前只有 Trime APK（1.17）接好。
 - **做法（建議順序）：**
   1. 蒸餾／改進小模型：用微調 Qwen 給訓練句的 N-best 打分，讓字元模型學排序（0C 的排序微調），目標是前 8 名 dev ≥ +8 pp。
   2. Trime：librime C++ filter 外掛，載入 int8 權重（自寫前向，不加 ONNX Runtime 依賴〔推論：4～6 層 decoder 可行〕），只重排前 8 名，超過 100 ms 就丟棄（0C 同作法）。
   3. 網頁版：引擎升到 1.17 後同一個外掛編成 wasm。
-  4. 桌面：等發行版帶 1.17。
+  4. 桌面：Arch、Debian backports 可以先試；Windows、macOS 等 Weasel、Squirrel 帶 1.17。
 
 模型檔在 spark `~/taigi-rank/`（char-s、char-m、qwen）。
 
@@ -575,6 +575,13 @@ CPU 延遲（spark 的 Cortex-X925，PyTorch int8，沒做前綴共用；每次�
 ### 10.7 下一步（需維護者決定）
 
 1. **實機試用 Trime `feat/sentence-rank`**，看 100 ms 時限在你的手機上是否夠（超時 logcat 會出現一次 `phah_rank: over ... budget`）。APK 增加模型 4.6 MB 和外掛。
+
+### 10.8 1.2.0：Windows、Linux 的 Transformer 版（2026-12-23）
+
+- Windows：`windows.yml` 用 MSVC 建 librime 1.18.0＋lua、octagram、predict、phah_rank 合一的 `rime.dll`（4.16 MB）。runner 實測：基本版裝起來 → Transformer 版把小狼毫 0.17.4 升到 0.18.0、換引擎，「一本課本」變「這本課本」、「因兜」變「𪜶兜」→ 解除安裝換回原檔。安裝檔 26.4／31.9 MB。
+- 過程修掉的既有 bug：`Start-Process` 使 `/deploy` 尾端多空格，小狼毫開「選擇方案」視窗卡住。
+- Linux：`install.sh` 在 librime ≥1.17 時編外掛；Debian 13 backports（1.18）、Arch（1.19）容器實測。
+- macOS：Squirrel 1.1.2 是 librime 1.16，不支援。
 
 ## 附錄 A：傾印 filter（僅供驗證）
 

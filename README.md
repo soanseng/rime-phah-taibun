@@ -48,7 +48,7 @@
 
 | 系統 | 安裝 | 愛先有 |
 |------|------|--------|
-| Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（電腦無小狼毫的話會順紲裝小狼毫 0.17.4，跳一擺系統管理員權限確認）；抑是先裝小狼毫，閣行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
+| Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（電腦無小狼毫的話會順紲裝小狼毫 0.18.0，跳一擺系統管理員權限確認）；抑是先裝小狼毫，閣行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
 | macOS（best-effort，維護者無實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 鼠鬚管 Squirrel |
 | Linux | `git clone https://github.com/soanseng/rime-phah-taibun.git && cd rime-phah-taibun && ./install.sh` | fcitx5-rime 抑 ibus-rime |
 | Android | 最省事：裝客製 APK「寫台文 Trime」（[rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)，寫台文＋注音＋嘸蝦米已預裝，免重新部署）；抑是留佇官方同文 Trime／fcitx5-android，對 Releases 下載一鍵包 `PhahTaiBun-Trime.zip`（寫台文＋注音）抑 `PhahTaiBun-Trime-liur.zip`（閣加嘸蝦米），解壓縮到 Rime 使用者資料夾，重新部署，見[Android 部署](docs/android.md) | APK 免；一鍵包愛同文 Trime，抑小企鵝 fcitx5-android＋RIME 外掛 |
@@ -286,7 +286,7 @@ tests/         pytest 測試（tests/js/ 是網頁練習的 node 測試）
 
 | 系統 | 安裝 | 需要先有 |
 |------|------|----------|
-| Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（沒有小狼毫會自動一起安裝 0.17.4，跳出一次系統管理員權限確認）；或先裝小狼毫，再執行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
+| Windows | 下載 `PhahTaiBunSetup.exe` 雙擊安裝（沒有小狼毫會自動一起安裝 0.18.0，跳出一次系統管理員權限確認）；或先裝小狼毫，再執行 `irm https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/install_windows.ps1 \| iex` | — |
 | macOS（best-effort，維護者未實機測試） | `curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/install_macos.sh \| bash` | 鼠鬚管 Squirrel |
 | Linux | `git clone https://github.com/soanseng/rime-phah-taibun.git && cd rime-phah-taibun && ./install.sh` | fcitx5-rime 或 ibus-rime |
 | Android | 最省事：安裝客製 APK「寫台文 Trime」（[rime-trime-taigi Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)，寫台文＋注音＋嘸蝦米已預裝，不必重新部署）；或留在官方同文 Trime／fcitx5-android，從 Releases 下載一鍵包 `PhahTaiBun-Trime.zip`（寫台文＋注音）或 `PhahTaiBun-Trime-liur.zip`（再加嘸蝦米），解壓到 Rime 使用者資料夾後重新部署，見[Android 部署](docs/android.md) | APK 不用；一鍵包需要同文 Trime，或小企鵝 fcitx5-android＋RIME 外掛 |
