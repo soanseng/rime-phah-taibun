@@ -2,7 +2,7 @@
 title: 有 Transformer kah無 Transformer：差tī佗、檔案偌大、你用佗一種
 date: 2026-12-23
 tags: [輸入法, 技術分享]
-summary: 靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細、準度kah速度，講為siánn-mih手機先有、電腦iáu無，kah進階使用者ē-tàng按怎試。
+summary: 靈犀注音 0C ê模型包 239 MB，寫台文ê重排模型 4.6 MB。Tsit篇比較兩種版本ê檔案大細，講 1.2 版 Windows、Linux 按怎裝、Android ê狀況，kah macOS 為siánn-mih iáu無。
 order: 60
 ---
 
