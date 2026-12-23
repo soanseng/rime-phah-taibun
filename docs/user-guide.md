@@ -752,7 +752,7 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 |---|---|---|
 | Windows | `PhahTaiBunSetup.exe` | `PhahTaiBunSetup-Transformer.exe` |
 | Linux | `./install.sh` | 同一支 `./install.sh`，librime 1.17 以上時會問要不要裝 |
-| 手機「寫台文 Trime」 | — | 1.2.0 起內附 |
+| 手機「寫台文 Trime」 | — | 下一版內附（實機測試中） |
 | macOS | 安裝指令 | 還沒有 |
 | 網頁試拍、瀏覽器擴充功能 | 有（精簡字典） | 沒有 |
 

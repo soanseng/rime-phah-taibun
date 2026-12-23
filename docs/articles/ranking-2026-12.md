@@ -67,7 +67,7 @@ Transformer ê起點是 54.5% m̄是 55.2%，因為伊ài用khah新ê引擎（li
 |---|---|---|
 | [網頁試拍](/try/) | 有（細本字典） | 無 |
 | Windows、Linux 1.2.0 起 | 有 | 有，另外揀 Transformer 版 |
-| Android「寫台文 Trime」1.2.0 起 | 有 | 有，內附 |
+| Android「寫台文 Trime」下一版 | 有 | 有，內附（實機試中） |
 | macOS 1.2.0 起 | 有 | iáu無（鼠鬚管ê引擎siunn舊） |
 
 按怎揀，看[有 Transformer kah無 Transformer](/articles/with-without-transformer/)。

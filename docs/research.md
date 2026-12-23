@@ -75,7 +75,7 @@
 
 ### 整句重排（Transformer，2026-12）
 
-參考[靈犀注音 0C](https://0c.biggo.com/technology/) 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux、Android）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 `packaging/librime-phah-rank`。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：
+參考[靈犀注音 0C](https://0c.biggo.com/technology/) 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux；手機「寫台文 Trime」下一版）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 `packaging/librime-phah-rank`。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：
 
 | librime | 開發集 1,135 句 | 測試集 584 句 |
 |---|---|---|
