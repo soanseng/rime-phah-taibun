@@ -11,20 +11,38 @@ import argparse
 import json
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
 BLOCK = 2000  # 逐擺讀偌濟列做伙排長度
+GEMMA3_KEYS = {
+    r"^language_model\.model": "model.language_model",
+    r"^language_model\.lm_head": "lm_head",
+    r"^vision_tower": "model.vision_tower",
+    r"^multi_modal_projector": "model.multi_modal_projector",
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--adapter", help="LoRA adapter (--model 是底模), 需要 peft")
     parser.add_argument("--batch", type=int, default=256)
     parser.add_argument("input")
     parser.add_argument("output")
     args = parser.parse_args()
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to("cuda").eval()
+    # device_map 予 4-bit 的底模直接囥入 GPU (4-bit 模型袂使閣 .to())
+    # 多模態架構 (gemma-3) 愛用 ImageTextToText, 權重名佮 adapter 才對會著
+    multimodal = hasattr(AutoConfig.from_pretrained(args.model), "vision_config")
+    loader = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
+    # 舊版 transformers 存的 gemma-3 (親像預先量化的底模) 權重名較舊
+    mapping = {"key_mapping": GEMMA3_KEYS} if multimodal else {}
+    model = loader.from_pretrained(args.model, dtype=torch.bfloat16, device_map="cuda", **mapping)
+    if args.adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, args.adapter)
+    model.eval()
     pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
     # 有的分詞器 (Qwen) 無 BOS: 用 EOS 當起頭 (佮 train_rank_lm finetune 仝款)
     bos = tokenizer.bos_token_id if tokenizer.bos_token_id is not None else tokenizer.eos_token_id
