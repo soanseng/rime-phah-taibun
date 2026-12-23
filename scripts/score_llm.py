@@ -13,42 +13,57 @@ import json
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+BLOCK = 2000  # 逐擺讀偌濟列做伙排長度
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument("--batch", type=int, default=256)
     parser.add_argument("input")
     parser.add_argument("output")
     args = parser.parse_args()
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to("cuda").eval()
     pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    # 有的分詞器 (Qwen) 無 BOS: 用 EOS 當起頭 (佮 train_rank_lm finetune 仝款)
+    bos = tokenizer.bos_token_id if tokenizer.bos_token_id is not None else tokenizer.eos_token_id
 
-    with open(args.input, encoding="utf-8") as src, open(args.output, "w", encoding="utf-8") as out:
-        for line in src:
-            row = json.loads(line)
-            prefix = [tokenizer.bos_token_id, *tokenizer.encode(row["context"], add_special_tokens=False)]
-            # 逐个候選: 前文接候選, 干焦加總候選部份的 log P
-            sequences = [prefix + tokenizer.encode(text, add_special_tokens=False) for text in row["cands"]]
-            scores = {}
-            for start in range(0, len(sequences), args.batch):
-                chunk = sequences[start : start + args.batch]
-                width = max(map(len, chunk))
-                ids = torch.full((len(chunk), width), pad, dtype=torch.long)
-                mask = torch.zeros((len(chunk), width), dtype=torch.long)
-                for i, seq in enumerate(chunk):
-                    ids[i, : len(seq)] = torch.tensor(seq)
-                    mask[i, : len(seq)] = 1
-                with torch.no_grad():
-                    logits = model(input_ids=ids.cuda(), attention_mask=mask.cuda()).logits
-                logp = torch.log_softmax(logits[:, :-1].float(), dim=-1)
-                token = logp.gather(2, ids[:, 1:].cuda().unsqueeze(2)).squeeze(2).cpu()
-                for i, seq in enumerate(chunk):
-                    text = row["cands"][start + i]
-                    scores[text] = float(token[i, len(prefix) - 1 : len(seq) - 1].sum())
-            out.write(json.dumps({"id": row["id"], "scores": scores}, ensure_ascii=False) + "\n")
+    def score(sequences: list[list[int]], skip: list[int]) -> list[float]:
+        """逐條的 log P 總和, 頭前 skip 个 token (前文) 毋算。"""
+        width = max(map(len, sequences))
+        ids = torch.full((len(sequences), width), pad, dtype=torch.long)
+        mask = torch.zeros((len(sequences), width), dtype=torch.long)
+        for i, seq in enumerate(sequences):
+            ids[i, : len(seq)] = torch.tensor(seq)
+            mask[i, : len(seq)] = 1
+        with torch.no_grad():
+            logits = model(input_ids=ids.cuda(), attention_mask=mask.cuda()).logits
+        logp = torch.log_softmax(logits[:, :-1].float(), dim=-1)
+        token = logp.gather(2, ids[:, 1:].cuda().unsqueeze(2)).squeeze(2).cpu()
+        return [float(token[i, skip[i] - 1 : len(seq) - 1].sum()) for i, seq in enumerate(sequences)]
+
+    with open(args.input, encoding="utf-8") as src:
+        rows = [json.loads(line) for line in src]
+    with open(args.output, "w", encoding="utf-8") as out:
+        for first in range(0, len(rows), BLOCK):
+            block = rows[first : first + BLOCK]
+            flat = []  # (列, 候選, token, 前文長度)
+            for r, row in enumerate(block):
+                prefix = [bos, *tokenizer.encode(row["context"], add_special_tokens=False)]
+                for text in row["cands"]:
+                    flat.append((r, text, prefix + tokenizer.encode(text, add_special_tokens=False), len(prefix)))
+            flat.sort(key=lambda x: len(x[2]))  # 長度相倚的做一批, 減少 padding
+            results: list[dict[str, float]] = [{} for _ in block]
+            for start in range(0, len(flat), args.batch):
+                chunk = flat[start : start + args.batch]
+                values = score([c[2] for c in chunk], [c[3] for c in chunk])
+                for (r, text, _, _), value in zip(chunk, values, strict=True):
+                    results[r][text] = value
+            for row, scores in zip(block, results, strict=True):
+                out.write(json.dumps({"id": row["id"], "scores": scores}, ensure_ascii=False) + "\n")
             out.flush()
+            print(f"{first + len(block)}/{len(rows)}", flush=True)
 
 
 if __name__ == "__main__":

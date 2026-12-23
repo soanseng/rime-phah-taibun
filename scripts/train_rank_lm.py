@@ -174,6 +174,104 @@ def finetune(args) -> None:
     )
 
 
+def read_items(args) -> list[tuple[list[str], list[float]]]:
+    """(候選, 目標分配)。目標 = alpha × 正解 + (1 - alpha) × softmax(老師分數 / temperature)。"""
+    teacher = {}
+    if args.teacher:
+        with open(args.teacher, encoding="utf-8") as fh:
+            teacher = {row["id"]: row["scores"] for row in map(json.loads, fh)}
+    alpha = args.alpha if args.teacher else 1.0
+    items = []
+    with open(args.items, encoding="utf-8") as fh:
+        for row in map(json.loads, fh):
+            cands = row["cands"]
+            gold = [float(text == row["gold"]) for text in cands]
+            if (alpha == 1.0 and not any(gold)) or (args.teacher and row["id"] not in teacher):
+                continue  # 無正解通學 (抑是老師猶未打分)
+            share = alpha if any(gold) else 0.0
+            target = [share * g for g in gold]
+            if share < 1.0:
+                soft = torch.softmax(torch.tensor([teacher[row["id"]][c] for c in cands]) / args.temperature, 0)
+                target = [t + (1 - share) * s for t, s in zip(target, soft.tolist(), strict=True)]
+            items.append((cands, target))
+    random.Random(SEED).shuffle(items)
+    return items
+
+
+def rank(args) -> None:
+    saved = torch.load(args.init / "model.pt", weights_only=True)
+    config, vocab = saved["config"], saved["vocab"]
+    model = CharGPT(**config).cuda()
+    model.load_state_dict(saved["state"])
+    pad, context = config["vocab"] - 1, config["context"]
+    train_lines, valid_lines = read_corpus(args.corpus)
+
+    def encode(line: str) -> list[int]:
+        return [BOS] + [vocab.get(ch, UNK) for ch in line[: context - 1]]
+
+    items = read_items(args)
+    held = max(1, len(items) // 50)
+    valid_items, train_items = items[:held], items[held:]
+    lm_train, lm_valid = [encode(x) for x in train_lines], [encode(x) for x in valid_lines]
+    print(f"items {len(train_items)} train / {held} valid", flush=True)
+
+    def rank_loss(batch) -> torch.Tensor:
+        """候選 log P 的 softmax 對目標分配的 cross-entropy (逐項平均)。"""
+        sequences = [encode(text) for cands, _ in batch for text in cands]
+        width = max(map(len, sequences))
+        ids = torch.full((len(sequences), width), pad, dtype=torch.long)
+        for i, seq in enumerate(sequences):
+            ids[i, : len(seq)] = torch.tensor(seq)
+        ids = ids.cuda()
+        logp = torch.log_softmax(model(ids)[:, :-1].float(), dim=-1)
+        token = logp.gather(2, ids[:, 1:].unsqueeze(2)).squeeze(2)
+        total = (token * (ids[:, 1:] != pad)).sum(1)
+        counts = [len(cands) for cands, _ in batch]
+        scores = nn.utils.rnn.pad_sequence(total.split(counts), batch_first=True, padding_value=-1e30)
+        target = nn.utils.rnn.pad_sequence([torch.tensor(t) for _, t in batch], batch_first=True).cuda()
+        return -(target * torch.log_softmax(scores, 1)).sum(1).mean()
+
+    steps = args.epochs * math.ceil(len(train_items) / args.batch)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.1)
+    warm = max(1, steps // 20)
+    schedule = torch.optim.lr_scheduler.LambdaLR(
+        optimizer, lambda s: s / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / (steps - warm)))
+    )
+    lm_order = random.Random(SEED)
+    args.out.mkdir(parents=True, exist_ok=True)
+    best = math.inf
+    for epoch in range(args.epochs):
+        model.train()
+        random.shuffle(train_items)
+        for start in range(0, len(train_items), args.batch):
+            lm = lm_order.sample(lm_train, args.lm_batch)
+            width = max(map(len, lm))
+            ids = torch.tensor([seq + [pad] * (width - len(seq)) for seq in lm]).cuda()
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                loss, count = loss_of(model(ids), ids, pad)
+                loss = loss / count + args.weight * rank_loss(train_items[start : start + args.batch])
+            optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            schedule.step()
+        model.eval()
+        total, chars, ranked = 0.0, 0, 0.0
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            for ids in batches(lm_valid, 256, pad):
+                ids = ids.cuda()
+                loss, count = loss_of(model(ids), ids, pad)
+                total, chars = total + float(loss), chars + count
+            for start in range(0, held, args.batch):
+                chunk = valid_items[start : start + args.batch]
+                ranked += float(rank_loss(chunk)) * len(chunk)
+        value = total / chars + args.weight * ranked / held
+        print(f"epoch {epoch + 1}: lm {total / chars:.4f} rank {ranked / held:.4f}", flush=True)
+        if value < best:
+            best = value
+            torch.save({"config": config, "vocab": vocab, "state": model.state_dict()}, args.out / "model.pt")
+
+
 def score(args) -> None:
     saved = torch.load(args.model / "model.pt", weights_only=True)
     model = CharGPT(**saved["config"]).cuda().eval()
@@ -226,6 +324,20 @@ def main() -> None:
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--lr", type=float, default=3e-5)
     p.set_defaults(run=finetune)
+    p = sub.add_parser("rank")
+    p.add_argument("corpus", type=Path)
+    p.add_argument("items", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--init", type=Path, required=True, help="scratch 的輸出目錄")
+    p.add_argument("--teacher", type=Path)
+    p.add_argument("--alpha", type=float, default=0.5, help="有 --teacher 時正解佔偌濟")
+    p.add_argument("--temperature", type=float, default=1.0)
+    p.add_argument("--weight", type=float, default=1.0, help="排序 loss 的加權")
+    p.add_argument("--epochs", type=int, default=4)
+    p.add_argument("--batch", type=int, default=64, help="逐步偌濟項 (一項上濟 32 候選)")
+    p.add_argument("--lm-batch", type=int, default=256)
+    p.add_argument("--lr", type=float, default=2e-4)
+    p.set_defaults(run=rank)
     p = sub.add_parser("score")
     p.add_argument("model", type=Path)
     p.add_argument("input", type=Path)
