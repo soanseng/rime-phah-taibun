@@ -25,7 +25,7 @@
 
 ### 下載安裝（手動）
 
-1. 下載 APK：大多數手機直接下載 [v1.2.4 `arm64-v8a` 版](https://github.com/soanseng/rime-trime-taigi/releases/download/v1.2.4/com.soanseng.phahtaibun-v1.2.4-0-g19956cfe-arm64-v8a-release.apk)；電腦模擬器用 `x86_64`，其他架構與日後新版在 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)。
+1. 下載 APK：大多數手機直接下載 [最新的 `arm64-v8a` 版](https://github.com/soanseng/rime-trime-taigi/releases/latest/download/phahtaibun-arm64-v8a.apk)；電腦模擬器用 `x86_64`，其他架構與日後新版在 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)。
 2. 點開 APK → 系統要求允許「安裝未知應用程式」→ 允許後安裝。
 3. 系統設定 → 語言與輸入法 → 啟用 **寫台文 Trime**，並把預設輸入法切成它。
 4. 直接打 `gua beh khi tshit tho` →「我beh去tshit-thô」。方案已預選；模式切換用長按中文鍵的寫台文面板。
