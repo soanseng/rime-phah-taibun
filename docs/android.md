@@ -21,11 +21,11 @@
 
 只發佈在 **GitHub Releases**——沒有官方 APK：F-Droid、Google Play 都沒有上架，只有這個客製版。
 
-> 1.2.2 版起內附整句重排（Transformer，4.8 MB），不必另外下載。說明見[使用說明](user-guide.md#有-transformer-和沒有-transformer)和文章[有 Transformer 和無 Transformer](/articles/with-without-transformer/ ':ignore :target=_self')。
+> 1.2.2 版起內附整句重排（Transformer；1.2.4 是 3.0 MB），不必另外下載。說明見[使用說明](user-guide.md#有-transformer-和沒有-transformer)和文章[有 Transformer 和無 Transformer](/articles/with-without-transformer/ ':ignore :target=_self')。
 
 ### 下載安裝（手動）
 
-1. 下載 APK：大多數手機直接下載 [v1.0.2 `arm64-v8a` 版](https://github.com/soanseng/rime-trime-taigi/releases/download/v1.0.2/com.soanseng.phahtaibun-v1.0.2-0-g8c31d4fd-arm64-v8a-release.apk)；電腦模擬器用 `x86_64`，其他架構與日後新版在 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)。
+1. 下載 APK：大多數手機直接下載 [v1.2.4 `arm64-v8a` 版](https://github.com/soanseng/rime-trime-taigi/releases/download/v1.2.4/com.soanseng.phahtaibun-v1.2.4-0-g19956cfe-arm64-v8a-release.apk)；電腦模擬器用 `x86_64`，其他架構與日後新版在 [Releases](https://github.com/soanseng/rime-trime-taigi/releases/latest)。
 2. 點開 APK → 系統要求允許「安裝未知應用程式」→ 允許後安裝。
 3. 系統設定 → 語言與輸入法 → 啟用 **寫台文 Trime**，並把預設輸入法切成它。
 4. 直接打 `gua beh khi tshit tho` →「我beh去tshit-thô」。方案已預選；模式切換用長按中文鍵的寫台文面板。

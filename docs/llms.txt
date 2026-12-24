@@ -14,7 +14,7 @@
 ## 核心功能
 
 - POJ／TL 模糊混打：`chiah` 佮 `tsiah` 攏揣會著「食」，免揀拼音系統
-- 整句揀字（1.2.0 起）：第一候選規句全對，國教院 held-out 開發集 36.1% → 56.6%；Transformer 版（3.0 MB 重排模型；手機 APK 1.2.2 用 4.8 MB）63.8%（1.2.3；模型檔 CC BY-NC-SA 4.0）：Windows `PhahTaiBunSetup-Transformer.exe`、Linux `./install.sh`（librime ≥1.17 會問）、手機「寫台文 Trime」1.2.2 起內附；網頁試拍內附 1.7 MB 細模型（精簡字典，開發集 59.3%），瀏覽器擴充功能下一版；macOS 是實驗版（要鼠鬚管開發版，librime 1.19.0；`scripts/macos_transformer.sh`；無實機試過）。詳細：https://taigi.anatomind.com/articles/ranking-2026-12/
+- 整句揀字（1.2.0 起）：第一候選規句全對，國教院 held-out 開發集 36.1% → 56.6%；Transformer 版（3.0 MB 重排模型）63.8%（1.2.3；模型檔 CC BY-NC-SA 4.0）：Windows `PhahTaiBunSetup-Transformer.exe`、Linux `./install.sh`（librime ≥1.17 會問）、手機「寫台文 Trime」1.2.2 起內附；網頁試拍內附 1.7 MB 細模型（精簡字典，開發集 59.3%），瀏覽器擴充功能下一版；macOS 是實驗版（要鼠鬚管開發版，librime 1.19.0；`scripts/macos_transformer.sh`；無實機試過）。詳細：https://taigi.anatomind.com/articles/ranking-2026-12/
 - 聲調可省略：先拍音節，需要時補數字調（`ho2`）；另有平行 Telex 調鍵方案（`ziahv`），桌面版閣有「寫台文・連打」（揀字干焦確認入組字，規句連拍好才按 Space／Enter 一擺送出）
 - 漢羅輸出（LKK 用字規範優先）：LKK 寫羅馬字的詞（`beh`、`m̄`、`ê`）規句連拍嘛出羅馬字（我beh去tshit-thô），單獨拍的時羅馬字候選（★）排頭一个；全羅 TL、全羅 POJ；手動漢羅（`↑↓` 反白、`\` 標記詞）
 - 整句輸入：拍完整句羅馬字一次送出，中途直接按候選頭前的字母（`q w d f z x v y`）揀字，免 Tab
