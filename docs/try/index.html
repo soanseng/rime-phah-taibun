@@ -389,8 +389,7 @@
             </section>
           </div>
           <p class="try-credits">
-            引擎：<a href="https://github.com/LibreService/my_rime/tree/c73ea17" rel="noopener">My RIME 0.10.9（c73ea17）</a>（librime 換做 1.17.0 + librime-lua 編譯做 WebAssembly，<a href="LICENSE-my-rime.txt">AGPL-3.0-or-later</a>）。為著組句搭配表佮預測下一个詞，引擎加 <a href="https://github.com/lotem/librime-octagram" rel="noopener">librime-octagram</a>（<a href="LICENSE-librime-octagram.txt">BSD-3-Clause</a>）佮 <a href="https://github.com/rime/librime-predict" rel="noopener">librime-predict</a>（<a href="LICENSE-librime-predict.txt">BSD-3-Clause</a>）重新編譯，閣 patch <code>wasm/api.cpp</code>（預測選單無預編輯字串嘛愛回報候選）；<code>worker.js</code> 只改載入路徑做同源，加內容雜湊。修改版引擎的完整原始碼佮重建做法（Dockerfile＋patch）佇 <a href="https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/web-engine" rel="noopener"><code>packaging/web-engine/</code></a>。
-            規句揀字：引擎編入本專案的重排外掛 <a href="https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/librime-phah-rank" rel="noopener">librime-phah-rank</a>（MIT）；模型檔 <code>phah_taibun.rank</code> 授權 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" rel="noopener license">CC BY-NC-SA 4.0</a>（非商用），訓練有用著 <a href="https://huggingface.co/Bohanlu/Taigi-Llama-2-7B" rel="noopener">Taigi-Llama-2-7B</a> 的輸出。
+            引擎：<a href="https://github.com/LibreService/my_rime/tree/c73ea17" rel="noopener">My RIME 0.10.9（c73ea17）</a>（librime 1.8.5 + librime-lua 編譯做 WebAssembly，<a href="LICENSE-my-rime.txt">AGPL-3.0-or-later</a>）。為著組句搭配表佮預測下一个詞，引擎加 <a href="https://github.com/lotem/librime-octagram" rel="noopener">librime-octagram</a>（<a href="LICENSE-librime-octagram.txt">BSD-3-Clause</a>）佮 <a href="https://github.com/rime/librime-predict" rel="noopener">librime-predict</a>（<a href="LICENSE-librime-predict.txt">BSD-3-Clause</a>）重新編譯，閣 patch <code>wasm/api.cpp</code>（預測選單無預編輯字串嘛愛回報候選）；<code>worker.js</code> 只改載入路徑做同源，加內容雜湊。修改版引擎的完整原始碼佮重建做法（Dockerfile＋patch）佇 <a href="https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/web-engine" rel="noopener"><code>packaging/web-engine/</code></a>。
             輸入法方案：<a href="https://github.com/soanseng/rime-phah-taibun" rel="noopener">寫台文 rime-phah-taibun</a>（MIT）。
             網頁字典取自本站<a href="../convert/">轉換工具</a>的公開版詞庫（iTaigi CC0、台華線頂對照典佮台灣植物名彙 CC BY-SA 4.0、教育部臺灣地名 CC BY 3.0 TW、教育部學科術語、900 例句、LKK 用字表〔非商用〕、寫台文主字典詞層〔混合授權，含非商用來源〕），用 iCorpus 臺華平行新聞語料（CC BY 4.0）佮楊允言 2009 詞頻排序；逐來源授權見 <a href="https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE" rel="noopener">LICENSE</a>。
             組句搭配表、預測詞庫佮同字異音提示，統計用著國家教育研究院「國教院整理文字檔」（教育部閩南語語音語料庫建置計畫成果，計畫主持人廖元甫教授；出貨的干焦統計次數，無原句）：Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。
@@ -466,7 +465,7 @@ const $ = (id) => document.getElementById(id);
 const status = $('status'), app = $('app'), out = $('out'), preedit = $('preedit'), candsEl = $('cands');
 
 // ---- worker RPC ----
-const worker = new Worker('./worker.js?v=f5f8c3af8b0cfa6b');
+const worker = new Worker('./worker.js?v=9d4bfa527c564c71');
 // worker 載入失敗（rime.js／wasm 404、新舊版本無合、abort）：無這條，請求永遠無回應、佇列停牢牢
 let bootError = null;
 worker.onerror = (e) => {

@@ -1,4 +1,4 @@
-# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細; 加整句重排
+# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細
 patch:
   engine/translators:
   - predict_translator
@@ -7,12 +7,8 @@ patch:
   - script_translator
   - lua_translator@*phah_taibun_menus
   engine/filters:
-  - phah_rank_filter
   - lua_filter@*phah_taibun_chain
   - lua_filter@*phah_taibun_emoji_slot
   - lua_filter@*phah_taibun_origin
   - uniquifier
   translator/max_homophones: 3
-  translator/max_sentences: 32
-  translator/sentence_cutoff_threshold: 1000.0
-  phah_rank/weight: 1.0
