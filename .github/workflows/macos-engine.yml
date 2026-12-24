@@ -98,6 +98,9 @@ jobs:
           set -euo pipefail
           gh release download latest -R rime/squirrel -p '*.pkg' -D squirrel
           sudo installer -pkg squirrel/*.pkg -target /
+          ls "$APP/Contents/Frameworks" "$APP/Contents/Frameworks/rime-plugins"
+          # 全新的 runner 無登出登入，家己登記，open -a Squirrel 才揣會著
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
           PHAH_TAIBUN_SCHEMAS=phah bash scripts/install_macos.sh --project-root . </dev/null
 
       - name: Type before, after install and after uninstall
