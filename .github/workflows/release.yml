@@ -192,10 +192,15 @@ jobs:
     needs: verify
     uses: ./.github/workflows/windows.yml
 
+  # macOS 整句重排外掛（實驗版；鼠鬚管開發版用），佇兩款 Mac runner 真裝真拍字驗
+  package-macos:
+    needs: verify
+    uses: ./.github/workflows/macos-engine.yml
+
   # release 先建成草稿（/releases/latest 看不到，一行安裝不會抓到半成品），
   # 資產與 SHA256SUMS 都上傳完、下載驗證通過，才由 publish job 公開。
   release:
-    needs: [package-source, package-android, package-agent, package-extension, package-windows]
+    needs: [package-source, package-android, package-agent, package-extension, package-windows, package-macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -220,9 +225,10 @@ jobs:
           cp release-assets/taigi-check/taigi-check.zip release-assets/flat/
           cp release-assets/phah-taibun-extension/phah-taibun-chrome.zip release-assets/flat/
           cp release-assets/phah-taibun-extension/phah-taibun-firefox.zip release-assets/flat/
+          cp release-assets/PhahTaiBun-macOS-plugin/librime-phah-rank-macos.dylib release-assets/flat/
           cd release-assets/flat
           sha256sum PhahTaiBunSetup.exe PhahTaiBunSetup-Transformer.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
-            phah-taibun-chrome.zip phah-taibun-firefox.zip > SHA256SUMS
+            librime-phah-rank-macos.dylib phah-taibun-chrome.zip phah-taibun-firefox.zip > SHA256SUMS
 
       - name: Create draft GitHub Release
         id: create
@@ -246,6 +252,8 @@ jobs:
             release-assets/phah-taibun-extension/phah-taibun-chrome.zip.sha256
             release-assets/phah-taibun-extension/phah-taibun-firefox.zip
             release-assets/phah-taibun-extension/phah-taibun-firefox.zip.sha256
+            release-assets/PhahTaiBun-macOS-plugin/librime-phah-rank-macos.dylib
+            release-assets/PhahTaiBun-macOS-plugin/librime-phah-rank-macos.dylib.sha256
             release-assets/flat/SHA256SUMS
 
   verify-download:
@@ -266,7 +274,7 @@ jobs:
               gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" > "$name"
             done
           for f in PhahTaiBunSetup.exe PhahTaiBunSetup-Transformer.exe PhahTaiBun-source.zip PhahTaiBun-Trime.zip PhahTaiBun-Trime-liur.zip taigi-check.zip \
-            phah-taibun-chrome.zip phah-taibun-firefox.zip SHA256SUMS; do
+            librime-phah-rank-macos.dylib phah-taibun-chrome.zip phah-taibun-firefox.zip SHA256SUMS; do
             test -s "$f"
           done
           sha256sum -c SHA256SUMS

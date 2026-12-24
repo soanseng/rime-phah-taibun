@@ -914,7 +914,6 @@ def test_packaging_docs_warn_about_rime_engine_dependency():
 def test_release_workflow_attaches_packaged_installers():
     workflow = read(".github/workflows/release.yml")
 
-    assert "package-macos" not in workflow
     assert "package-windows" in workflow and "uses: ./.github/workflows/windows.yml" in workflow
     assert "packaging/macos/build-pkg.sh" not in workflow
     assert "PhahTaiBun.pkg" not in workflow
@@ -1532,3 +1531,67 @@ def test_rank_schema_edits_are_identical_on_linux_apk_and_windows(tmp_path):
     )
     for name in B.RANK_SCHEMAS:
         assert (got / name).read_bytes() == (want / name).read_bytes(), name
+
+
+def _mac_transformer(tmp_path: Path, *args: str, librime: str = "1.19.0") -> subprocess.CompletedProcess:
+    """跑 macos_transformer.sh: 假的 Squirrel.app 佮 Rime 資料夾, killall 佮 open 換做空指令."""
+    app, rime, stubs = tmp_path / "Squirrel.app", tmp_path / "Rime", tmp_path / "bin"
+    frameworks = app / "Contents" / "Frameworks"
+    frameworks.mkdir(parents=True, exist_ok=True)
+    (frameworks / "librime.1.dylib").write_bytes(b"\xcf\xfa\x00junk\x00" + librime.encode() + b"\x00")
+    stubs.mkdir(exist_ok=True)
+    for name in ("killall", "open"):
+        (stubs / name).write_text("#!/bin/sh\n", encoding="utf-8")
+        (stubs / name).chmod(0o755)
+    if not rime.exists():
+        (rime / "lua").mkdir(parents=True)
+        (rime / "lua" / "phah_taibun_chain.lua").touch()
+        for name in ("phah_taibun.schema.yaml", "phah_taibun_telex.schema.yaml"):
+            shutil.copy(f"schema/{name}", rime / name)
+    (tmp_path / "plugin.dylib").write_text("plugin", encoding="utf-8")
+    env = {
+        **os.environ,
+        "PATH": f"{stubs}{os.pathsep}{os.environ['PATH']}",
+        "SQUIRREL_APP": str(app),
+        "RIME_DIR": str(rime),
+        "SUDO": "",
+        "PHAH_RANK_PLUGIN": str(tmp_path / "plugin.dylib"),
+        "PHAH_RANK_MODEL": "packaging/android/phah_taibun.rank",
+    }
+    return subprocess.run(["bash", "scripts/macos_transformer.sh", *args], env=env, capture_output=True, text=True)
+
+
+def test_macos_transformer_install_matches_other_platforms_and_uninstall_restores(tmp_path):
+    from scripts import build_trime_package as B
+
+    want = tmp_path / "want"
+    B.write_rank_schema(want)
+    plugin = tmp_path / "Squirrel.app/Contents/Frameworks/rime-plugins/librime-phah-rank.dylib"
+    rime = tmp_path / "Rime"
+    for _ in range(2):  # 重跑一擺 (鼠鬚管更新了後) 袂使掛兩擺
+        done = _mac_transformer(tmp_path)
+        assert done.returncode == 0, done.stderr
+        for name in B.RANK_SCHEMAS:
+            assert (rime / name).read_bytes() == (want / name).read_bytes(), name
+    assert plugin.read_text(encoding="utf-8") == "plugin" and (rime / "phah_taibun.rank").is_file()
+
+    done = _mac_transformer(tmp_path, "uninstall")
+    assert done.returncode == 0, done.stderr
+    assert not plugin.exists() and not (rime / "phah_taibun.rank").exists()
+    for name in B.RANK_SCHEMAS:
+        assert (rime / name).read_bytes() == Path(f"schema/{name}").read_bytes(), name
+
+
+def test_macos_transformer_refuses_another_librime_without_touching_anything(tmp_path):
+    done = _mac_transformer(tmp_path, librime="1.16.1")
+    assert done.returncode != 0 and "1.19.0" in done.stderr
+    assert not (tmp_path / "Squirrel.app/Contents/Frameworks/rime-plugins").exists()
+    assert not (tmp_path / "Rime" / "phah_taibun.rank").exists()
+    schema = tmp_path / "Rime" / "phah_taibun.schema.yaml"
+    assert schema.read_bytes() == Path("schema/phah_taibun.schema.yaml").read_bytes()
+
+
+def test_macos_transformer_and_its_plugin_build_target_the_same_librime():
+    workflow = yaml.safe_load(read(".github/workflows/macos-engine.yml"))
+    script = read("scripts/macos_transformer.sh")
+    assert f'LIBRIME_VERSION="{workflow["env"]["LIBRIME_VERSION"]}"' in script

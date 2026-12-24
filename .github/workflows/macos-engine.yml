@@ -1,0 +1,140 @@
+name: macOS Transformer plugin (experimental)
+
+# 整句重排外掛 librime-phah-rank-macos.dylib（arm64 + x86_64），予鼠鬚管開發版用。
+# 干焦用 librime 的標頭編外掛兩个檔案，連結官方 release 的 librime.1.dylib。
+# verify 佇兩款 Mac runner 裝鼠鬚管開發版，跑使用者的安裝腳本，用伊附的 librime 真拍字。
+# release.yml 呼叫；嘛會使手動觸發。
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # 佮 scripts/macos_transformer.sh 的 LIBRIME_VERSION 仝步
+  LIBRIME_VERSION: "1.19.0"
+  LIBRIME_SOURCE_SHA256: 33c4c23139bcd3abe67bdd1c1ca42e82762ab63e0c8a40a4b1338ed03ab1810d
+  LIBRIME_BINARY_SHA256: cf6ab85ebf5b4ac63db1ca227520e4d7c3a149601691f42d8cfa2872da956154
+
+jobs:
+  plugin:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch librime sources, binaries and Boost headers
+        run: |
+          set -euo pipefail
+          curl -fsSL -o src.tar.gz "https://github.com/rime/librime/archive/refs/tags/$LIBRIME_VERSION.tar.gz"
+          curl -fsSL -o bin.tar.bz2 "https://github.com/rime/librime/releases/download/$LIBRIME_VERSION/rime-$LIBRIME_VERSION-macOS-universal.tar.bz2"
+          printf '%s  %s\n' "$LIBRIME_SOURCE_SHA256" src.tar.gz "$LIBRIME_BINARY_SHA256" bin.tar.bz2 | shasum -a 256 -c -
+          tar xzf src.tar.gz
+          mkdir bin && tar xjf bin.tar.bz2 -C bin
+          # boost 版本佮官方編 librime 的仝款
+          (cd "librime-$LIBRIME_VERSION" && bash install-boost.sh --download)
+
+      - name: Build the universal plugin and the typing checker
+        run: |
+          set -euo pipefail
+          mkdir -p include/rime out
+          echo '#pragma once' > include/rime/build_config.h
+          src=packaging/librime-phah-rank/src
+          lib="bin/dist/lib/librime.1.dylib"
+          clang++ -dynamiclib -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 -std=c++17 -O3 -ffast-math \
+            "-DPHAH_RANK_LIBRIME=$LIBRIME_VERSION" \
+            -I include -I "librime-$LIBRIME_VERSION/src" -I "librime-$LIBRIME_VERSION/include" \
+            -I "librime-$LIBRIME_VERSION/deps/boost" \
+            "$src/phah_rank_module.cc" "$src/rank_model.cc" "$lib" \
+            -install_name @rpath/rime-plugins/librime-phah-rank.dylib \
+            -o out/librime-phah-rank-macos.dylib
+          clang++ -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 -std=c++17 -O2 -I bin/dist/include \
+            packaging/librime-phah-rank/tools/typing_check.cc "$lib" \
+            -Wl,-rpath,"/Library/Input Methods/Squirrel.app/Contents/Frameworks" -o out/typing_check
+          lipo -info out/librime-phah-rank-macos.dylib
+          (cd out && shasum -a 256 librime-phah-rank-macos.dylib > librime-phah-rank-macos.dylib.sha256)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhahTaiBun-macOS-plugin
+          path: |
+            out/librime-phah-rank-macos.dylib
+            out/librime-phah-rank-macos.dylib.sha256
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-typing-check
+          path: out/typing_check
+          if-no-files-found: error
+
+  verify:
+    needs: plugin
+    strategy:
+      fail-fast: false
+      matrix:
+        runs-on: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 30
+    env:
+      APP: /Library/Input Methods/Squirrel.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: PhahTaiBun-macOS-plugin
+          path: out
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-typing-check
+          path: out
+
+      - name: Install Squirrel nightly and 寫台文
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download latest -R rime/squirrel -p '*.pkg' -D squirrel
+          sudo installer -pkg squirrel/*.pkg -target /
+          PHAH_TAIBUN_SCHEMAS=phah bash scripts/install_macos.sh --project-root . </dev/null
+
+      - name: Type before, after install and after uninstall
+        run: |
+          set -euo pipefail
+          chmod +x out/typing_check
+          rime="$HOME/Library/Rime"
+          first() {
+            killall Squirrel 2>/dev/null || true
+            sleep 2
+            out/typing_check "$APP/Contents/SharedSupport" "$rime" "$@" > typed.txt
+            cat typed.txt >&2
+            tail -n "$#" typed.txt | cut -f2 | paste -sd' ' -
+          }
+          keys=(tsit-nia-sann-tsin-sui in-tau-ti-to-tsit-tah)
+          cp "$rime/phah_taibun.schema.yaml" schema.before
+          base="$(first "${keys[@]}")"
+          [ "${base%% *}" = "一領衫真媠" ] || { echo "baseline changed: $base"; exit 1; }
+
+          PHAH_RANK_PLUGIN="$PWD/out/librime-phah-rank-macos.dylib" \
+            PHAH_RANK_MODEL="$PWD/packaging/android/phah_taibun.rank" bash scripts/macos_transformer.sh
+
+          # 改過的 Squirrel.app 本身愛起得來，閣載入外掛（看伊家己的 log）
+          killall Squirrel 2>/dev/null || true
+          sleep 2
+          rm -rf "$TMPDIR/rime.squirrel"
+          open -a "$APP"
+          sleep 30
+          pgrep -x Squirrel || { echo "modified Squirrel does not stay running"; exit 1; }
+          grep -r "phah_rank" "$TMPDIR/rime.squirrel" | head -5
+          grep -rq "loaded plugin: phah_rank" "$TMPDIR/rime.squirrel"
+
+          ranked="$(first "${keys[@]}")"
+          [ "$ranked" = "這領衫真媠 𪜶兜佇佗一搭" ] || { echo "ranked: $ranked"; exit 1; }
+
+          bash scripts/macos_transformer.sh uninstall
+          cmp schema.before "$rime/phah_taibun.schema.yaml"
+          [ ! -e "$APP/Contents/Frameworks/rime-plugins/librime-phah-rank.dylib" ]
+          after="$(first "${keys[@]}")"
+          [ "$after" = "$base" ] || { echo "after uninstall: $after"; exit 1; }
