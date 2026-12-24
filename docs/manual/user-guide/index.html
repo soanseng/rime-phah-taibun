@@ -1162,7 +1162,7 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <li><strong>字典權重換成「詞出現的機率」</strong>。舊權重太平均，常用詞和罕用詞分不開。</li>
 <li><strong>搭配表換成「接在一起比平常多幾倍」</strong>。「暗時」常接在「日」後面，所以加分；「的」跟什麼都接，就不加分。</li>
 <li><strong>組句會看你上一句送出的字</strong>。</li>
-<li><strong>手機版多一個小 Transformer</strong>（4.8 MB）。統計引擎先排出前 8 句，模型看整句重排。例如 <code>tsit-nia-sann-tsin-sui</code> 從「一領衫真媠」改成「這領衫真媠」。</li>
+<li><strong>手機版多一個小 Transformer</strong>（電腦版 1.2.3 起 3.0 MB；手機 APK 1.2.2 是 4.8 MB）。統計引擎先排出前 8 句，模型看整句重排。例如 <code>tsit-nia-sann-tsin-sui</code> 從「一領衫真媠」改成「這領衫真媠」。</li>
 </ol>
 <p>下表是第一候選整句全對的比率。考題是國教院語料裡沒拿來訓練的句子，免聲調、整句連打：</p>
 <div class="tbl-wrap"><table>
@@ -1179,13 +1179,13 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <td>整句，開發集 1,135 句</td>
 <td>36.1%</td>
 <td>56.6%</td>
-<td>63.5%</td>
+<td>63.8%</td>
 </tr>
 <tr>
 <td>整句，測試集 584 句</td>
 <td>34.9%</td>
 <td>52.4%</td>
-<td>61.5%</td>
+<td>62.7%</td>
 </tr>
 <tr>
 <td>整句，沒裝 octagram 外掛</td>
@@ -1201,7 +1201,7 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 </tr>
 </tbody>
 </table></div>
-<p>除了「沒裝 octagram」彼列是 1.2.0 量的，攏是 1.2.2 的成績。</p>
+<p>除了「沒裝 octagram」彼列是 1.2.0 量的，攏是 1.2.2 的成績；Transformer 欄的兩個整句數字是 1.2.3。</p>
 <p>有些字會換位置：打 <code>tang</code>，「銅」排到第二頁；打 <code>ah</code>，「鴨」排到第二頁。</p>
 <h3 id="有-transformer-和沒有-transformer">有 Transformer 和沒有 Transformer</h3>
 <div class="tbl-wrap"><table>
@@ -1249,8 +1249,8 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <li><strong>Windows Transformer 版</strong>：只支援 x64。小狼毫比 0.18 舊時會先升到內附的 0.18.0，再把它的 <code>rime.dll</code> 換成有重排的版本（原檔留備份，解除安裝時換回）。安裝時要按一次系統管理員權限確認。引擎是我們用公開原始碼編的，沒有官方簽章。小狼毫自己更新之後請重跑一次安裝檔。</li>
 <li><strong>Linux</strong>：安裝腳本會在你的電腦上編一個小外掛（在 Debian 13 backports 和 Arch 上實測過）。不想被問可以先設 <code>PHAH_TRANSFORMER=yes</code> 或 <code>no</code>。系統升級 librime 後要重跑安裝。</li>
 <li><strong>macOS 為什麼沒有</strong>：鼠鬚管 1.1.2 用的是 librime 1.16，重排需要 1.17 以上。</li>
-<li><strong>網頁試拍</strong>：為了下載量，用 1.7 MB 的小模型（電腦、手機版是 4.8 MB）。整句全對，開發集從 51.2% 到 59.3%，測試集從 49.1% 到 58.4%。模型在瀏覽器裡算，需要支援 WebAssembly SIMD 的瀏覽器（Chrome 91、Firefox 89、Safari 16.4 以上）。</li>
-<li><strong>速度</strong>：電腦每鍵平均約 3.8 ms（1.0.4 約 3.5 ms）。加 Transformer 後，桌機實測平均約 15 ms。手機實機還沒量。</li>
+<li><strong>網頁試拍</strong>：為了下載量，用 1.7 MB 的小模型（電腦版是 3.0 MB，手機 APK 1.2.2 是 4.8 MB）。整句全對，開發集從 51.2% 到 59.3%，測試集從 49.1% 到 58.4%。模型在瀏覽器裡算，需要支援 WebAssembly SIMD 的瀏覽器（Chrome 91、Firefox 89、Safari 16.4 以上）。</li>
+<li><strong>速度</strong>：電腦每鍵平均約 3.8 ms（1.0.4 約 3.5 ms）。加 Transformer 後，桌機實測平均約 14 ms。手機實機還沒量。</li>
 <li><strong>退路</strong>：沒有模型檔、重排超過 100 ms，或引擎換了版本，就照統計引擎的順序出。</li>
 <li><strong>隱私</strong>：模型在你的裝置上算，不連網。</li>
 </ul>
