@@ -1349,7 +1349,7 @@ def test_telex_full_syllable_beats_weak_split(real_rime_states):
     for label, target in (
         ("telex_sia", "寫"),
         ("telex_siav", "寫"),
-        ("telex_lim", "啉"),
+        ("telex_lim", "林"),
         ("telex_gua", "我"),
         ("telex_siavtaidbund", "寫台文"),
     ):

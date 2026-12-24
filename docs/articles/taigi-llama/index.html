@@ -288,6 +288,35 @@
 </table></div>
 <p>所以mài期待有大改變。短句、常用句本成就揀ē著，新模型 ê 差別tī少數有同音字 ê 長句。</p>
 <p>模型檔 kan-na ke 17 KB，做法、層數lóng仝款，所以拍字 ê 速度應該無差；這擺阮無koh量。</p>
+<h2>1.2.2：koh ke 作家 ê 台文</h2>
+<p>IMA（台灣資訊經理人學會）公開<a href="https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged">台語作家語料</a>。1.2.2 kā 伊加入詞頻、搭配表kah重排模型ê訓練，老師仝款是 Taigi-Llama。規句全對（開發集／測試集）：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>1.2.1</th>
+<th>1.2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>librime 1.13，無重排</td>
+<td>55.2%／51.0%</td>
+<td>56.6%／52.4%</td>
+</tr>
+<tr>
+<td>librime 1.17，無重排</td>
+<td>54.9%／51.2%</td>
+<td>56.9%／52.9%</td>
+</tr>
+<tr>
+<td>librime 1.17＋重排</td>
+<td>61.9%／60.3%</td>
+<td>63.5%／61.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tsit遍無 Transformer ê平台mā有進步。模型對 4.6 MB 變 4.8 MB。</p>
 <h2>佗位用ē著</h2>
 <ul>
 <li><strong>Windows</strong>：<code>PhahTaiBunSetup-Transformer.exe</code>。</li>

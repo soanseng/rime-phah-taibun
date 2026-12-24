@@ -164,7 +164,7 @@
 <p>有伊佮無伊的差別、國教院語料扮演的角色，見文章<a href="/articles/octagram/">組句搭配表 octagram</a>。</p>
 <p>字典的權重佮搭配表 <code>phah_taibun.gram</code> 由 <code>scripts/build_language_weights.py</code> 照仝一批語料產生：</p>
 <ul>
-<li><strong>語料</strong>：有漢字閣有分詞羅馬字的，攏用——iCorpus 新聞、國教院整理文字檔（打字基準用的句無入）、教育部台語辭典例句、國校仔課本、900 例句、NMTL 台語文學、楊允言 2009 語料、白話字文獻館、《讀文章蓋趣味》。照教育部用字寫的來源加重 12 倍。台日大辭典、甘字典是非商用授權，無用。</li>
+<li><strong>語料</strong>：有漢字閣有分詞羅馬字的，攏用——iCorpus 新聞、國教院整理文字檔（打字基準用的句無入）、教育部台語辭典例句、國校仔課本、900 例句、NMTL 台語文學、楊允言 2009 語料、白話字文獻館、《讀文章蓋趣味》、IMA Taiwan Tongues 台語作家語料（1.2.2 起）。照教育部用字寫的來源加重 12 倍。台日大辭典、甘字典是非商用授權，無用。</li>
 <li><strong>寫法照字典</strong>：搭配表比的是字面，所以語料的「個」愛先換做字典的「个」，若無查袂著。</li>
 <li><strong>字典權重是詞的機率</strong>：語料愈捷用的詞，權重愈懸。語料無看過的詞典詞猶原贏「拆做單字硬鬥」（長詞不敗）。</li>
 <li><strong>搭配表值</strong>：<code>ln P(後詞開頭 | 前文) / P(後詞開頭)</code>，干焦收正的，出現 2 擺以上，檔案 9 MB。</li>
@@ -203,6 +203,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>1.2.2（加 IMA 台語作家語料）用仝方法重量：整句開發集 56.6%、測試集 52.4%、2–4 音節詞 90.7%。</p>
 <p>參數攏佇開發集調；測試集干焦量一擺。重現：<code>scripts/ranking_bench.py report</code>。</p>
 <p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%）。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
 <p>會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：<code>tang</code> 的首頁先出 同、當、動，銅 排佇第二頁；<code>ah</code> 先出 啊、矣，鴨 排佇第二頁。</p>
@@ -236,6 +237,33 @@
 <td>1.17：新排序＋Transformer（1.2.1）</td>
 <td>61.1%</td>
 <td>59.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>1.2.2 加入 IMA Taiwan Tongues 台語作家語料（詞頻、搭配表、重排模型；模型 4.8 MB）。下表兩版用仝一个指令重量，所以 1.2.1 的數字佮頂表淡薄仔無仝：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>1.2.1（開發／測試）</th>
+<th>1.2.2（開發／測試）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>librime 1.13，無重排</td>
+<td>55.2%／51.0%</td>
+<td>56.6%／52.4%</td>
+</tr>
+<tr>
+<td>librime 1.17，無重排</td>
+<td>54.9%／51.2%</td>
+<td>56.9%／52.9%</td>
+</tr>
+<tr>
+<td>librime 1.17＋Transformer</td>
+<td>61.9%／60.3%</td>
+<td>63.5%／61.5%</td>
 </tr>
 </tbody>
 </table></div>
@@ -284,6 +312,7 @@
 <ul>
 <li><a href="https://github.com/Taiwanese-Corpus/hue7jip8">Taiwanese-Corpus/hue7jip8</a>：台語、族語、客語語料清單，包含楊允言詞頻研究路徑。</li>
 <li><a href="https://github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin">Ungian_2009_KIPsupin</a>：楊允言詞頻資料，教育部臺灣閩南語字詞頻調查。</li>
+<li><a href="https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged">IMA Taiwan Tongues 台語作家語料</a> — 台灣資訊經理人學會（IMA-Taiwan），作家授權的台文（CC BY；商業使用須先取得 IMA 同意）；詞頻、搭配表、重排模型用，只出貨統計值佮模型</li>
 <li><a href="https://github.com/Taiwanese-Corpus/icorpus_ka1_han3-ji7">iCorpus 臺華平行新聞語料庫</a>：2008-2014 新聞語料，計算真實新聞用詞頻率。</li>
 <li><a href="https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt">NMTL 文學語料</a>：2,169 篇台語漢羅與全羅文學作品，作為漢羅書寫慣例參考。</li>
 <li><a href="https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2">康軒國小台語課本</a>：12 冊漢字與台羅對照，補日常教學詞彙。</li>

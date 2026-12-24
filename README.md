@@ -241,6 +241,7 @@ tests/         pytest 測試（tests/js/ 是網頁練習的 node 測試）
 - [ChhoeTaigi 找台語](https://chhoe.taigi.info/) — 4 本辭典的開放資料
 - [教育部臺灣台語常用詞辭典](https://sutian.moe.edu.tw/) — 主字典、注音反查讀音、例句
 - [楊允言教授](http://ip194097.ntcu.edu.tw/Ungian/) — 台語文學語料佮詞頻
+- [IMA Taiwan Tongues 台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged) — 台灣資訊經理人學會（IMA-Taiwan），作家授權的台文（CC BY；商業使用須先取得 IMA 同意）；詞頻、搭配表、重排模型用，只出貨統計值佮模型
 - [Taiwanese-Corpus](https://github.com/Taiwanese-Corpus) — iCorpus、康軒課本、900 例句、NMTL 文學
 - [國家教育研究院 台語語料（TAT_MOE）](https://tggl.naer.edu.tw) — 教育部閩南語語音語料庫建置計畫成果（計畫主持人：廖元甫教授）；詞頻佮同字異音提示用「國教院整理文字檔」。Liao, Y.-F. (2022). TAT_MOE Corpus [2022]. Ministry of Education. (Available online at https://tggl.naer.edu.tw. Retrieved on 2026-12-15)。論文：Taiwanese Across Taiwan Corpus And Its Applications
 - [luke871016/Taigi-Input-method-dictionary-supplement](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement) — 教育部輸入法詞庫增補

@@ -1,9 +1,13 @@
 # ruff: noqa: RUF001
-"""IMA Taiwan Tongues 台語作家語料 (漢字佮漢羅) 予字典詞頻佮搭配表加統計。猶未接入 build_all。
+"""IMA Taiwan Tongues 台語作家語料 (漢字佮漢羅) 予字典詞頻佮搭配表加統計 (build_language_weights)。
 
-資料: data/ima/data/*/*.json (HF IMA-Taiwan/ima-taiwanese-corpus-merged, 愛先申請)。
+資料: data/ima/data/*/*.json (HF IMA-Taiwan/ima-taiwanese-corpus-merged, 愛先申請; download_resources.sh)。
 授權: CC BY; 歡迎非商業 AI LLM 訓練佮學術, 商業愛通知同意, 毋准用佇 AI 文本生成。
-出貨衍生的模型抑是統計進前愛先問 IMA。
+本專案非商用; 干焦出貨統計次數佮打分模型, 毋出貨原文。
+
+  重排訓練用的短句 (毋入 repo):
+  uv run python scripts/extra_corpora.py data ima.txt
+  (用進前照 distill_nbest.py --clean-synthetic 濾掉 held-out 仝款句)
 
 干焦收有把握的詞: 羅馬字照 LKK 羅馬字表, 抑是仝讀音的漢字詞佇既有語料佔九成以上;
 漢字段照字典詞 (unigram Viterbi) 切。認袂出的所在就斷 run, 毋臆。
@@ -15,14 +19,17 @@ import csv
 import json
 import math
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from scripts.build_grammar import Respeller, poj_line_to_tl
-from scripts.build_language_weights import Word
-from scripts.convert_chhoetaigi import normalize_implicit_tone, unicode_tones_to_numeric
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent)]
+
+from scripts.build_grammar import Respeller, poj_line_to_tl  # noqa: E402
+from scripts.build_language_weights import Word  # noqa: E402
+from scripts.convert_chhoetaigi import normalize_implicit_tone, unicode_tones_to_numeric  # noqa: E402
 
 LKK_WORDS = Path(__file__).resolve().parent / "lkk_roman_words.tsv"
 DOMINANT = 0.9
@@ -131,3 +138,14 @@ def ima_sentences(data: Path) -> Iterator[str]:
 def ima_runs(data: Path, lexicon: Lexicon) -> Iterator[list[Word]]:
     for sentence in ima_sentences(data):
         yield from lexicon.runs(sentence)
+
+
+def main() -> None:
+    data, out = Path(sys.argv[1]), Path(sys.argv[2])
+    lines = [s for s in ima_sentences(data) if re.fullmatch(f"[{HAN}]{{3,24}}", s)]
+    out.write_text("".join(line + "\n" for line in lines), encoding="utf-8")
+    print(f"IMA 短句 {len(lines)}")
+
+
+if __name__ == "__main__":
+    main()

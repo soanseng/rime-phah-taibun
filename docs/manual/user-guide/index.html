@@ -1162,7 +1162,7 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <li><strong>字典權重換成「詞出現的機率」</strong>。舊權重太平均，常用詞和罕用詞分不開。</li>
 <li><strong>搭配表換成「接在一起比平常多幾倍」</strong>。「暗時」常接在「日」後面，所以加分；「的」跟什麼都接，就不加分。</li>
 <li><strong>組句會看你上一句送出的字</strong>。</li>
-<li><strong>手機版多一個小 Transformer</strong>（4.6 MB）。統計引擎先排出前 8 句，模型看整句重排。例如 <code>tsit-nia-sann-tsin-sui</code> 從「一領衫真媠」改成「這領衫真媠」。</li>
+<li><strong>手機版多一個小 Transformer</strong>（4.8 MB）。統計引擎先排出前 8 句，模型看整句重排。例如 <code>tsit-nia-sann-tsin-sui</code> 從「一領衫真媠」改成「這領衫真媠」。</li>
 </ol>
 <p>下表是第一候選整句全對的比率。考題是國教院語料裡沒拿來訓練的句子，免聲調、整句連打：</p>
 <div class="tbl-wrap"><table>
@@ -1178,14 +1178,14 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <tr>
 <td>整句，開發集 1,135 句</td>
 <td>36.1%</td>
-<td>55.2%</td>
-<td>61.1%</td>
+<td>56.6%</td>
+<td>63.5%</td>
 </tr>
 <tr>
 <td>整句，測試集 584 句</td>
 <td>34.9%</td>
-<td>50.7%</td>
-<td>59.2%</td>
+<td>52.4%</td>
+<td>61.5%</td>
 </tr>
 <tr>
 <td>整句，沒裝 octagram 外掛</td>
@@ -1196,11 +1196,12 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 <tr>
 <td>2–4 音節的詞，開發集</td>
 <td>85.2%</td>
-<td>90.8%</td>
+<td>90.7%</td>
 <td>沒有退步</td>
 </tr>
 </tbody>
 </table></div>
+<p>除了「沒裝 octagram」彼列是 1.2.0 量的，攏是 1.2.2 的成績。</p>
 <p>有些字會換位置：打 <code>tang</code>，「銅」排到第二頁；打 <code>ah</code>，「鴨」排到第二頁。</p>
 <h3 id="有-transformer-和沒有-transformer">有 Transformer 和沒有 Transformer</h3>
 <div class="tbl-wrap"><table>

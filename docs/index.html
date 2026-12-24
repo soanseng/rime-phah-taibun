@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.2.1",
+            "softwareVersion": "1.2.2",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -609,13 +609,13 @@
             <div class="rank-copy">
               <h3>規句連拍，揀字較準</h3>
               <p>
-                免拍聲調、一句連紲拍，第一候選規句攏著的比率，對 36% 起到 55%。阮共字典權重換做「詞出現的機率」，搭配表換做「接做伙比平常時加偌捷」。
+                免拍聲調、一句連紲拍，第一候選規句攏著的比率，對 36% 起到 57%。阮共字典權重換做「詞出現的機率」，搭配表換做「接做伙比平常時加偌捷」。
               </p>
               <p>
                 例：<code>li-tsiah-pa-bue</code> 本底出「你食飽賣」，這馬出「你食飽未」。
               </p>
               <p>
-                Transformer 版（Windows、Linux）閣加一个 4.6 MB 的細模型，看前後字共頭前 8 句重排，起到 61%（1.2.1 的模型）。攏佇你的機器頂算，免連網。
+                Transformer 版（Windows、Linux）閣加一个 4.8 MB 的細模型，看前後字共頭前 8 句重排，起到 63%（1.2.2）。攏佇你的機器頂算，免連網。
               </p>
               <p class="rank-links">
                 <a class="text-link" href="articles/ranking-2026-12/">看研究總整理</a>
@@ -627,16 +627,16 @@
               <div class="rank-group">
                 <p class="rank-group-label">開發集 1,135 句</p>
                 <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 36.1%; --c: #929d97"></span></span><span class="rank-value">36.1%</span></div>
-                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 55.2%; --c: #5fa892"></span></span><span class="rank-value">55.2%</span></div>
-                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 61.1%; --c: var(--color-green)"></span></span><span class="rank-value">61.1%</span></div>
+                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 56.6%; --c: #5fa892"></span></span><span class="rank-value">56.6%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 63.5%; --c: var(--color-green)"></span></span><span class="rank-value">63.5%</span></div>
               </div>
               <div class="rank-group">
                 <p class="rank-group-label">測試集 584 句</p>
                 <div class="rank-row"><span class="rank-label">1.0.4 舊排序</span><span class="rank-track"><span class="rank-fill" style="--w: 34.9%; --c: #929d97"></span></span><span class="rank-value">34.9%</span></div>
-                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 50.7%; --c: #5fa892"></span></span><span class="rank-value">50.7%</span></div>
-                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 59.2%; --c: var(--color-green)"></span></span><span class="rank-value">59.2%</span></div>
+                <div class="rank-row"><span class="rank-label">新排序</span><span class="rank-track"><span class="rank-fill" style="--w: 52.4%; --c: #5fa892"></span></span><span class="rank-value">52.4%</span></div>
+                <div class="rank-row"><span class="rank-label">＋Transformer</span><span class="rank-track"><span class="rank-fill" style="--w: 61.5%; --c: var(--color-green)"></span></span><span class="rank-value">61.5%</span></div>
               </div>
-              <p class="rank-note">Transformer 用 librime 1.17 考，其他兩款用 1.13。</p>
+              <p class="rank-note">1.2.2 的成績。Transformer 用 librime 1.17 考，其他兩款用 1.13。</p>
             </figure>
             <div class="rank-table-wrap" tabindex="0" role="region" aria-label="各平台有 Transformer 無">
               <table class="rank-table">
@@ -869,6 +869,18 @@
           </div>
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
+              <time datetime="2026-12-24">2026-12-24</time>
+              <h3>1.2.2：加台語作家語料，揀字閣較準</h3>
+              <ul>
+                <li>
+                  字典詞頻、組句搭配表佮整句重排模型加 <a href="https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged">IMA Taiwan Tongues 台語作家語料</a>；第一候選規句攏著的比率 56.6%，Transformer 版 63.5%。
+                </li>
+                <li>
+                  重排模型猶是請 Taigi-Llama 做老師。
+                </li>
+              </ul>
+            </article>
+            <article>
               <time datetime="2026-12-23">2026-12-23</time>
               <h3>1.2.0：揀字較準，Windows、Linux 加 Transformer 版</h3>
               <ul>
@@ -897,27 +909,6 @@
                 <li>
                   手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.3">v1.0.3</a>：
                   內附寫台文 1.0.4。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-19">2026-12-19</time>
-              <h3>1.0.3：修 Arch Linux 全羅、POJ、LKK 攏失效；第二候選規句漢字</h3>
-              <ul>
-                <li>
-                  修正：Arch Linux 這款用 Lua 5.5 的系統，1.0.2 的全羅、POJ、LKK 漢羅攏無效
-                  （狀態列有切，拍出來猶是漢字）。請重新安裝 1.0.3。
-                </li>
-                <li>
-                  Linux 安裝：無打包組句搭配表、預測外掛的發行版（Debian／Ubuntu、openSUSE），腳本會問你欲家己編無；
-                  Windows、macOS 會檢查小狼毫、鼠鬚管的版本，傷舊就問欲升級無。
-                </li>
-                <li>
-                  自動漢羅：第一候選照 LKK（我beh去），第二候選就是規句漢字（我欲去），欲用漢字免切手動漢羅。
-                </li>
-                <li>
-                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.2">v1.0.2</a>：
-                  內附寫台文 1.0.3。
                 </li>
               </ul>
             </article>

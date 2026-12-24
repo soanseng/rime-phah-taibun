@@ -21,7 +21,7 @@
 
 只發佈在 **GitHub Releases**——沒有官方 APK：F-Droid、Google Play 都沒有上架，只有這個客製版。
 
-> 下一版（實機測試中）會內附整句重排（Transformer，4.6 MB），不必另外下載。說明見[使用說明](user-guide.md#有-transformer-和沒有-transformer)和文章[有 Transformer 和無 Transformer](/articles/with-without-transformer/ ':ignore :target=_self')。
+> 下一版（實機測試中）會內附整句重排（Transformer，4.8 MB），不必另外下載。說明見[使用說明](user-guide.md#有-transformer-和沒有-transformer)和文章[有 Transformer 和無 Transformer](/articles/with-without-transformer/ ':ignore :target=_self')。
 
 ### 下載安裝（手動）
 

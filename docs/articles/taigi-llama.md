@@ -91,6 +91,18 @@ order: 62
 
 模型檔 kan-na ke 17 KB，做法、層數lóng仝款，所以拍字 ê 速度應該無差；這擺阮無koh量。
 
+## 1.2.2：koh ke 作家 ê 台文
+
+IMA（台灣資訊經理人學會）公開[台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged)。1.2.2 kā 伊加入詞頻、搭配表kah重排模型ê訓練，老師仝款是 Taigi-Llama。規句全對（開發集／測試集）：
+
+| 引擎 | 1.2.1 | 1.2.2 |
+|---|---|---|
+| librime 1.13，無重排 | 55.2%／51.0% | 56.6%／52.4% |
+| librime 1.17，無重排 | 54.9%／51.2% | 56.9%／52.9% |
+| librime 1.17＋重排 | 61.9%／60.3% | 63.5%／61.5% |
+
+Tsit遍無 Transformer ê平台mā有進步。模型對 4.6 MB 變 4.8 MB。
+
 ## 佗位用ē著
 
 - **Windows**：`PhahTaiBunSetup-Transformer.exe`。

@@ -906,7 +906,7 @@ installer_ensure_predict() {
     installer_ensure_plugin librime-predict "無「預測下一个詞」" "$PREDICT_SOURCE_URL" "$PREDICT_PLUGIN_GLOBS" "${cmd[@]}"
     PREDICT_JUST_INSTALLED=$PLUGIN_JUST_INSTALLED
 }
-# ---- 整句重排（Transformer，4.6 MB 模型）----
+# ---- 整句重排（Transformer，4.8 MB 模型）----
 # 愛 librime ≥ 1.17（translator/max_sentences）。引擎傷舊、使用者講無愛、編無成功：裝基本版，照常會使。
 # PHAH_TRANSFORMER=yes／no 免問（非互動時預設 no）。
 RANK_LIBRIME_GLOBS="${RANK_LIBRIME_GLOBS:-/usr/lib/librime.so.1 /usr/lib/*/librime.so.1 /usr/lib64/librime.so.1 /usr/local/lib/librime.so.1}"
@@ -985,7 +985,7 @@ installer_ensure_rank() {
     if ! grep -qsF "phah_rank for librime $version" "$plugin"; then
         if [ -z "$answer" ]; then
             [ "$INSTALLER_IS_INTERACTIVE" = true ] || return 0
-            echo "  你的 librime $version 有夠新，會當裝 Transformer 版：整句揀字較準，加 4.6 MB。"
+            echo "  你的 librime $version 有夠新，會當裝 Transformer 版：整句揀字較準，加 4.8 MB。"
             echo "  愛佇這台編一个細外掛（約半分鐘），需要 sudo 密碼。揀 n 就裝基本版。"
             printf '  欲裝 Transformer 版無？(Y/n)：'
             read -r answer || true

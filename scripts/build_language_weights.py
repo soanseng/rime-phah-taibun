@@ -227,6 +227,14 @@ def build_candidate(
         counts.add(run, weight)
         if with_sentences:
             sentences.extend([[(str(word), word.reading) for word in run]] * weight)
+    # IMA 作家語料愛照頂面來源的詞頻斷詞, 所以排尾; 毋入 sentences (重排訓練另外切)
+    if (data / "ima" / "data").is_dir():
+        from scripts.extra_corpora import Lexicon, ima_runs
+
+        for run in ima_runs(data, Lexicon(counts.words, respell)):
+            counts.add(run)
+    else:
+        print(f"警告, 無 {data / 'ima' / 'data'}: 詞頻佮搭配表欠 IMA 語料 (download_resources.sh)", file=sys.stderr)
     return counts, portable_keys(collocation_values(counts, min_count=min_count)), sentences
 
 

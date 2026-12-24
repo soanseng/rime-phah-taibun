@@ -17,9 +17,9 @@ pytestmark = pytest.mark.real_rime
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = ROOT / "packaging" / "android" / "phah_taibun.rank"
-# 教典例句: 引擎頭名是「一本課本…」, 模型照前後字改做「這本」
-KEYS = "tsit-pun-kho-pun-u-tsap-ji-kho"
-WANT = "這本課本有十二課"
+# 引擎頭名是「一領衫…」, 模型照前後字改做「這領」
+KEYS = "tsit-nia-sann-tsin-sui"
+WANT = "這領衫真媠"
 SENTENCES = {"translator/max_sentences": 32, "translator/sentence_cutoff_threshold": 1000.0}
 RANKED = {**SENTENCES, "engine/filters/@before 0": "phah_rank_filter", "phah_rank/weight": 1.0}
 

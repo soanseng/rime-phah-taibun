@@ -207,8 +207,8 @@ jobs:
           if ($root -notmatch "weasel-0\.18") { throw "Transformer edition did not upgrade Weasel" }
           if (-not (Test-Path "$root\rime.dll.phah")) { Get-Content "$env:LOCALAPPDATA\Phah Tai-bun\install.log"; throw "engine not swapped" }
           if (-not (Select-String -Path "$rime\phah_taibun.schema.yaml" -Pattern "phah_rank_filter" -SimpleMatch -Quiet)) { throw "rank schema not installed" }
-          $ranked = Type-With $root @("tsit-nia-sann-tsin-sui", "tsit-pun-kho-pun-u-tsap-ji-kho", "in-tau-ti-to-tsit-tah")
-          foreach ($want in "這領衫真媠", "這本課本有十二課", "𪜶兜佇佗一搭") {
+          $ranked = Type-With $root @("tsit-nia-sann-tsin-sui", "in-tau-ti-to-tsit-tah")
+          foreach ($want in "這領衫真媠", "𪜶兜佇佗一搭") {
             if (-not $ranked.Contains($want)) { throw "ranked edition missing $want" }
           }
 

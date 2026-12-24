@@ -311,6 +311,19 @@ done
 echo "  已解壓 ODT 清單至 moe_placenames/odt/"
 
 echo "================================================"
+echo " IMA Taiwan Tongues 台語作家語料（需授權）"
+echo "================================================"
+# 愛先佇 HF 資料集頁面同意條款, 閣 hf auth login
+IMA_REPO="IMA-Taiwan/ima-taiwanese-corpus-merged"
+IMA_REV="8bb4dad1b2a13c10600ec42bd607595faa7573a7"
+if uvx --from huggingface_hub hf download "$IMA_REPO" --repo-type dataset --revision "$IMA_REV" \
+  --local-dir "$DATA_DIR/ima" >/dev/null; then
+  echo "  [ok] $IMA_REPO @ ${IMA_REV:0:12}"
+else
+  echo "  [skip] $IMA_REPO：無權限（https://huggingface.co/datasets/$IMA_REPO 同意條款後 hf auth login）；字典詞頻會欠 IMA" >&2
+fi
+
+echo "================================================"
 echo " 待手動處理（需使用者操作）"
 echo "================================================"
 echo ""
