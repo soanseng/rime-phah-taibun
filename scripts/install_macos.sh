@@ -129,7 +129,7 @@ else
                 || { echo "錯誤：下載 $rel 失敗。" >&2; exit 1; }
             actual_size="$(wc -c < "$dest" | tr -d ' ')"
             if [ "$actual_size" != "$size" ]; then
-                echo "錯誤：$rel 大小不符（預期 $size，實得 $actual_size）。" >&2
+                echo "錯誤：$rel 大小不符（預期 ${size}，實得 ${actual_size}）。" >&2
                 exit 1
             fi
         done < "$files_tsv"
@@ -287,7 +287,7 @@ installer_ask_what_to_install() {
         liur) INSTALL_PHAH=false; INSTALL_LIUR=true ;;
         both) INSTALL_PHAH=true; INSTALL_LIUR=true ;;
         *)
-            echo "錯誤：PHAH_TAIBUN_SCHEMAS 必須是 phah、liur 或 both（目前：$schemas）" >&2
+            echo "錯誤：PHAH_TAIBUN_SCHEMAS 必須是 phah、liur 或 both（目前：${schemas}）" >&2
             exit 1
             ;;
     esac
@@ -662,7 +662,7 @@ installer_install_liur() {
     local repo="soanseng/rime-liur-arch"
     local base="https://raw.githubusercontent.com/$repo/main"
     local api="https://api.github.com/repos/$repo/git/trees/main?recursive=1"
-    echo "正在從 GitHub 取得嘸蝦米檔案清單（$repo）..."
+    echo "正在從 GitHub 取得嘸蝦米檔案清單（${repo}）..."
     local all
     all="$(curl -fsSL --connect-timeout 10 --max-time 30 "$api" 2>/dev/null | python3 -c '
 import sys, json
@@ -753,14 +753,14 @@ except Exception:
     for p in "${fonts[@]}"; do
         f="$(basename "$p")"
         if [ -f "$FONT_DIR/$f" ]; then
-            echo -e "  ${GREEN}[已安裝]${NC} $f（字體）"
+            echo -e "  ${GREEN}[已安裝]${NC} ${f}（字體）"
         else
             mkdir -p "$FONT_DIR"
             if curl -fsSL --connect-timeout 10 --max-time 300 "$base/$p" -o "$FONT_DIR/$f"; then
                 fonts_added=true
-                echo -e "  ${GREEN}[ok]${NC} $f（字體）"
+                echo -e "  ${GREEN}[ok]${NC} ${f}（字體）"
             else
-                echo -e "  ${YELLOW}[失敗]${NC} $f（字體）"
+                echo -e "  ${YELLOW}[失敗]${NC} ${f}（字體）"
             fi
         fi
     done
@@ -841,7 +841,7 @@ for file in "${SCHEMA_FILES[@]}"; do
         cp -f "$src" "$RIME_DIR/$file"
         echo -e "  ${GREEN}[ok]${NC} $file"
     else
-        echo -e "  ${RED}[miss]${NC} $file（不存在：$src）"
+        echo -e "  ${RED}[miss]${NC} ${file}（不存在：${src}）"
     fi
 done
 
@@ -861,7 +861,7 @@ for file in "${OPENCC_FILES[@]}"; do
         cp -f "$src" "$RIME_DIR/opencc/$file"
         echo -e "  ${GREEN}[ok]${NC} opencc/$file"
     else
-        echo -e "  ${RED}[miss]${NC} opencc/$file（不存在：$src）"
+        echo -e "  ${RED}[miss]${NC} opencc/${file}（不存在：${src}）"
     fi
 done
 
@@ -871,9 +871,9 @@ for file in "phah_taibun.custom.dict.yaml" "phah_taibun.phrase.dict.yaml"; do
     dest="$RIME_DIR/$file"
     if [ -f "$src" ] && [ ! -f "$dest" ]; then
         cp "$src" "$dest"
-        echo -e "  ${GREEN}[ok]${NC} $file（首次安裝）"
+        echo -e "  ${GREEN}[ok]${NC} ${file}（首次安裝）"
     elif [ -f "$src" ] && [ -f "$dest" ]; then
-        echo -e "  ${YELLOW}[保留]${NC} $file（已有使用者資料）"
+        echo -e "  ${YELLOW}[保留]${NC} ${file}（已有使用者資料）"
     fi
 done
 
@@ -1086,7 +1086,7 @@ for schema_file in "$RIME_DIR"/*.schema.yaml; do
     [ -f "$schema_file" ] || continue
     schema_name=$(basename "$schema_file" .schema.yaml)
     if [ "$schema_name" = "phah_taibun" ]; then
-        echo -e "  ${GREEN}•${NC} $schema_name（寫台文）← 新安裝"
+        echo -e "  ${GREEN}•${NC} ${schema_name}（寫台文）← 新安裝"
     else
         echo -e "  •  $schema_name"
     fi

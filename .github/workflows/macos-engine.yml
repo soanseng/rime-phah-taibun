@@ -101,7 +101,9 @@ jobs:
           ls "$APP/Contents/Frameworks" "$APP/Contents/Frameworks/rime-plugins"
           # 全新的 runner 無登出登入，家己登記，open -a Squirrel 才揣會著
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
-          PHAH_TAIBUN_SCHEMAS=phah bash scripts/install_macos.sh --project-root . </dev/null
+          PHAH_TAIBUN_SCHEMAS=phah bash scripts/install_macos.sh --project-root . </dev/null 2>&1 | tee install.log
+          # macOS 的 bash 3.2 出錯嘛可能回傳 0：愛看腳本有行到尾
+          grep -q "如遇問題" install.log
 
       - name: Type before, after install and after uninstall
         run: |
@@ -121,7 +123,8 @@ jobs:
           [ "${base%% *}" = "一領衫真媠" ] || { echo "baseline changed: $base"; exit 1; }
 
           PHAH_RANK_PLUGIN="$PWD/out/librime-phah-rank-macos.dylib" \
-            PHAH_RANK_MODEL="$PWD/packaging/android/phah_taibun.rank" bash scripts/macos_transformer.sh
+            PHAH_RANK_MODEL="$PWD/packaging/android/phah_taibun.rank" bash scripts/macos_transformer.sh | tee rank.log
+          grep -q "裝好矣" rank.log
 
           # 改過的 Squirrel.app 本身愛起得來，閣載入外掛（看伊家己的 log）
           killall Squirrel 2>/dev/null || true
@@ -136,7 +139,8 @@ jobs:
           ranked="$(first "${keys[@]}")"
           [ "$ranked" = "這領衫真媠 𪜶兜佇佗一搭" ] || { echo "ranked: $ranked"; exit 1; }
 
-          bash scripts/macos_transformer.sh uninstall
+          bash scripts/macos_transformer.sh uninstall | tee uninstall.log
+          grep -q "已經移除" uninstall.log
           cmp schema.before "$rime/phah_taibun.schema.yaml"
           [ ! -e "$APP/Contents/Frameworks/rime-plugins/librime-phah-rank.dylib" ]
           after="$(first "${keys[@]}")"

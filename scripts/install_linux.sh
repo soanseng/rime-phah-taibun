@@ -164,7 +164,7 @@ installer_ask_what_to_install() {
         liur) INSTALL_PHAH=false; INSTALL_LIUR=true ;;
         both) INSTALL_PHAH=true; INSTALL_LIUR=true ;;
         *)
-            echo "錯誤：PHAH_TAIBUN_SCHEMAS 必須是 phah、liur 或 both（目前：$schemas）" >&2
+            echo "錯誤：PHAH_TAIBUN_SCHEMAS 必須是 phah、liur 或 both（目前：${schemas}）" >&2
             exit 1
             ;;
     esac
@@ -539,7 +539,7 @@ installer_install_liur() {
     local repo="soanseng/rime-liur-arch"
     local base="https://raw.githubusercontent.com/$repo/main"
     local api="https://api.github.com/repos/$repo/git/trees/main?recursive=1"
-    echo "正在從 GitHub 取得嘸蝦米檔案清單（$repo）..."
+    echo "正在從 GitHub 取得嘸蝦米檔案清單（${repo}）..."
     local all
     all="$(curl -fsSL --connect-timeout 10 --max-time 30 "$api" 2>/dev/null | python3 -c '
 import sys, json
@@ -630,14 +630,14 @@ except Exception:
     for p in "${fonts[@]}"; do
         f="$(basename "$p")"
         if [ -f "$FONT_DIR/$f" ]; then
-            echo -e "  ${GREEN}[已安裝]${NC} $f（字體）"
+            echo -e "  ${GREEN}[已安裝]${NC} ${f}（字體）"
         else
             mkdir -p "$FONT_DIR"
             if curl -fsSL --connect-timeout 10 --max-time 300 "$base/$p" -o "$FONT_DIR/$f"; then
                 fonts_added=true
-                echo -e "  ${GREEN}[ok]${NC} $f（字體）"
+                echo -e "  ${GREEN}[ok]${NC} ${f}（字體）"
             else
-                echo -e "  ${YELLOW}[失敗]${NC} $f（字體）"
+                echo -e "  ${YELLOW}[失敗]${NC} ${f}（字體）"
             fi
         fi
     done
@@ -734,7 +734,7 @@ for file in "${SCHEMA_FILES[@]}"; do
         cp -f "$src" "$RIME_DIR/$file"
         echo -e "  ${GREEN}[ok]${NC} $file"
     else
-        echo -e "  ${RED}[miss]${NC} $file（不存在：$src）"
+        echo -e "  ${RED}[miss]${NC} ${file}（不存在：${src}）"
     fi
 done
 
@@ -800,7 +800,7 @@ installer_build_rime_plugin() {
         if ! mkdir -p "$(dirname "$work/include/$header")" ||
             ! curl -fsSL -o "$work/include/$header" "$RIME_HEADERS_URL/$header" ||
             [ ! -s "$work/include/$header" ]; then
-            echo -e "  ${YELLOW}[提示]${NC} 下載 librime 標頭 $header 無成功（$RIME_HEADERS_URL）"
+            echo -e "  ${YELLOW}[提示]${NC} 下載 librime 標頭 $header 無成功（${RIME_HEADERS_URL}）"
             rm -rf "$work"
             return 1
         fi
@@ -838,19 +838,19 @@ installer_ensure_plugin() {
         build=true
         cmd=("${PLUGIN_DEPS_CMD[@]}")
     fi
-    echo -e "  ${YELLOW}[提示]${NC} 揣無 $name 外掛：$purpose（輸入法照常會使）"
+    echo -e "  ${YELLOW}[提示]${NC} 揣無 $name 外掛：${purpose}（輸入法照常會使）"
     if [ "${#cmd[@]}" -eq 0 ]; then
         echo "         這个發行版猶無套件，安裝程式嘛袂曉替你編（Void、Gentoo、NixOS…）；"
         echo "         欲用愛照 $url 的說明，對系統的 librime 家己編譯，.so 囥入 librime 的 rime-plugins 目錄"
         return 0
     fi
     if [ "$build" = true ]; then
-        echo "         這个發行版無打包 $name，愛安裝編譯工具了後家己編（約一兩分鐘），"
+        echo "         這个發行版無打包 ${name}，愛安裝編譯工具了後家己編（約一兩分鐘），"
         echo "         會執行：${cmd[*]}，閣編譯 $url 裝入系統"
     fi
     if [ "$INSTALLER_IS_INTERACTIVE" != true ]; then
         echo "         安裝指令：${cmd[*]}"
-        [ "$build" = true ] && echo "         （了後重跑安裝程式，伊會替你編 $name）"
+        [ "$build" = true ] && echo "         （了後重跑安裝程式，伊會替你編 ${name}）"
         return 0
     fi
     printf '         欲安裝無？需要輸入 sudo 密碼 (Y/n)：'
@@ -977,7 +977,7 @@ installer_ensure_rank() {
     [ "$answer" = no ] && return 0
     if ! read -r lib version < <(installer_find_librime); then return 0; fi
     if [ "$(printf '%s\n' 1.17.0 "$version" | sort -V | head -1)" != 1.17.0 ]; then
-        echo -e "  ${GREEN}[ok]${NC} 裝基本版（無 Transformer）：你的 librime 是 $version，Transformer 愛 1.17 以上"
+        echo -e "  ${GREEN}[ok]${NC} 裝基本版（無 Transformer）：你的 librime 是 ${version}，Transformer 愛 1.17 以上"
         return 0
     fi
     plugin="$(dirname "$lib")/rime-plugins/librime-phah-rank.so"
@@ -1026,7 +1026,7 @@ for file in "${OPENCC_FILES[@]}"; do
         cp -f "$src" "$RIME_DIR/opencc/$file"
         echo -e "  ${GREEN}[ok]${NC} opencc/$file"
     else
-        echo -e "  ${RED}[miss]${NC} opencc/$file（不存在：$src）"
+        echo -e "  ${RED}[miss]${NC} opencc/${file}（不存在：${src}）"
     fi
 done
 
@@ -1036,9 +1036,9 @@ for file in "phah_taibun.custom.dict.yaml" "phah_taibun.phrase.dict.yaml"; do
     dest="$RIME_DIR/$file"
     if [ -f "$src" ] && [ ! -f "$dest" ]; then
         cp "$src" "$dest"
-        echo -e "  ${GREEN}[ok]${NC} $file（首次安裝）"
+        echo -e "  ${GREEN}[ok]${NC} ${file}（首次安裝）"
     elif [ -f "$src" ] && [ -f "$dest" ]; then
-        echo -e "  ${YELLOW}[保留]${NC} $file（已有使用者資料）"
+        echo -e "  ${YELLOW}[保留]${NC} ${file}（已有使用者資料）"
     fi
 done
 
@@ -1198,7 +1198,7 @@ if [ -d "$RIME_SHARED" ]; then
         echo -e "           Debian: sudo apt install rime-data-bopomofo rime-data-terra-pinyin"
     fi
 else
-    echo -e "  ${YELLOW}[warn]${NC} 找不到 $RIME_SHARED，可能缺少 rime-data 套件"
+    echo -e "  ${YELLOW}[warn]${NC} 找不到 ${RIME_SHARED}，可能缺少 rime-data 套件"
 fi
 
 # librime-lua 外掛：候選過濾、漢羅輸出、選字鍵全靠 Lua 模組，沒有外掛輸入法照常啟動但這些功能都不會動。
@@ -1351,7 +1351,7 @@ for schema_file in "$RIME_DIR"/*.schema.yaml; do
     [ -f "$schema_file" ] || continue
     schema_name=$(basename "$schema_file" .schema.yaml)
     if [ "$schema_name" = "phah_taibun" ]; then
-        echo -e "  ${GREEN}•${NC} $schema_name（寫台文）← 新安裝"
+        echo -e "  ${GREEN}•${NC} ${schema_name}（寫台文）← 新安裝"
     else
         echo -e "  •  $schema_name"
     fi

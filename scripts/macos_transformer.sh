@@ -72,10 +72,10 @@ restart_squirrel() {
 }
 
 require_librime() {
-    [ -f "$LIBRIME" ] || die "揣無鼠鬚管（$SQUIRREL_APP）。"
+    [ -f "$LIBRIME" ] || die "揣無鼠鬚管（${SQUIRREL_APP}）。"
     # grep -c 會讀到底，毋免驚 pipefail 佮 SIGPIPE；袂使用 strings（愛 Xcode 工具）
     [ "$(LC_ALL=C tr '\0' '\n' < "$LIBRIME" | LC_ALL=C grep -Fxc "$LIBRIME_VERSION")" != 0 ] ||
-        die "這个鼠鬚管的 librime 毋是 $LIBRIME_VERSION。
+        die "這个鼠鬚管的 librime 毋是 ${LIBRIME_VERSION}。
 請裝開發版：https://github.com/rime/squirrel/releases/tag/latest
 （開發版若已經換較新的 librime，請等寫台文更新。）"
 }
@@ -111,7 +111,7 @@ install_rank() {
     fi
     [ "$(head -c 4 "$model")" = "PHRK" ] || die "模型檔毋著。"
 
-    echo "欲共外掛囥入 $SQUIRREL_APP，需要管理員密碼。"
+    echo "欲共外掛囥入 ${SQUIRREL_APP}，需要管理員密碼。"
     if ! { $SUDO mkdir -p "$(dirname "$PLUGIN")" && $SUDO cp -f "$plugin" "$PLUGIN" && $SUDO chmod 644 "$PLUGIN"; }; then
         die "寫袂入 Squirrel.app。若看著「Operation not permitted」：
 系統設定 → 隱私權與安全性 → App 管理，允許「終端機」，才閣跑一擺。"
@@ -129,7 +129,7 @@ install_rank() {
 uninstall_rank() {
     local schema
     if [ -f "$PLUGIN" ]; then
-        $SUDO rm -f "$PLUGIN" || die "刣袂掉 $PLUGIN（系統設定 → 隱私權與安全性 → App 管理，允許「終端機」）。"
+        $SUDO rm -f "$PLUGIN" || die "刣袂掉 ${PLUGIN}（系統設定 → 隱私權與安全性 → App 管理，允許「終端機」）。"
     fi
     for schema in "${SCHEMAS[@]}"; do
         if [ -f "$RIME_DIR/$schema.schema.yaml" ]; then

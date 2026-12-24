@@ -1591,6 +1591,12 @@ def test_macos_transformer_refuses_another_librime_without_touching_anything(tmp
     assert schema.read_bytes() == Path("schema/phah_taibun.schema.yaml").read_bytes()
 
 
+def test_macos_scripts_brace_variables_followed_by_non_ascii_text():
+    """macOS 的 bash 3.2 會共緊接全形字的 $name 算做變數名: set -u 之下腳本中途斷去, 閣回傳成功."""
+    for path in ("scripts/install_macos.sh", "scripts/macos_transformer.sh"):
+        assert re.findall(r"\$[A-Za-z_]\w*(?=[^\x00-\x7f])", read(path), re.ASCII) == [], path
+
+
 def test_macos_transformer_and_its_plugin_build_target_the_same_librime():
     workflow = yaml.safe_load(read(".github/workflows/macos-engine.yml"))
     script = read("scripts/macos_transformer.sh")
