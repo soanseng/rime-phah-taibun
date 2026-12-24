@@ -165,7 +165,7 @@
 <tr>
 <td><a href="/try/">網頁試拍</a></td>
 <td>無分</td>
-<td>內附</td>
+<td>內附（1.7 MB 細模型）</td>
 </tr>
 <tr>
 <td>瀏覽器擴充功能</td>
@@ -240,12 +240,39 @@
 <td>4.6 MB</td>
 <td>Transformer 版</td>
 </tr>
+<tr>
+<td>網頁用ê細模型</td>
+<td>1.7 MB</td>
+<td>網頁試拍</td>
+</tr>
 </tbody>
 </table></div>
 <p>阮ê模型kan-na 440 萬參數，0C ê選字模型是 3,261 萬，koh有另外一个補標點ê模型。阮ê細，m̄是因為khah gâu，是台語語料少，大模型mā訓練bē起來。</p>
 <h2>網頁版leh</h2>
 <p><a href="/try/">網頁試拍</a> 1.2.2 起mā有 Transformer，tī你ê瀏覽器內底算，拍ê字bē傳出去。瀏覽器ài有支援 WebAssembly SIMD：Chrome 91、Firefox 89、Safari 16.4 以上。</p>
 <p>網頁koh愛顧下載量，所以字典kah搭配表lóng是細本ê。換新排序ê時，規句全對 30.6% 起到 45.8%（彼時iáu無 Transformer），搭配表顛倒縮細，3.6 MB 變 1.9 MB。</p>
+<p>模型mā換khah細ê：1.7 MB，是kā 4.8 MB 彼个做老師訓練出來ê。用網頁ê字典考，規句全對：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>網頁版</th>
+<th>開發集</th>
+<th>測試集</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無 Transformer</td>
+<td>51.2%</td>
+<td>49.1%</td>
+</tr>
+<tr>
+<td>1.7 MB 細模型</td>
+<td>59.3%</td>
+<td>58.4%</td>
+</tr>
+</tbody>
+</table></div>
 <p>若用著感覺拍字ē黏，iah是揀m̄-tio̍h字，歡迎去 <a href="https://github.com/soanseng/rime-phah-taibun/issues">GitHub</a> 講。</p>
 <p>技術細節看<a href="/articles/transformer-rerank/">4.6 MB ê Transformer</a>；總整理看<a href="/articles/ranking-2026-12/">揀字變準</a>。</p>
 

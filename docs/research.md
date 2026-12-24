@@ -96,6 +96,16 @@
 
 1.2.1 換模型（大小猶是 4.6 MB）：予 [Taigi-Llama-2-7B](https://huggingface.co/Bohanlu/Taigi-Llama-2-7B) 續寫 150 萬字台語，佮原語料做伙重訓練，閣用引擎的候選照正解佮伊的分數學排序；重排的加權對 0.4 改做 1.0。干焦調加權，是 59.6%／58.2%。測試集干焦 584 句，1.2.1 佮 1.2.0 的差距有可能是雜訊。這个模型檔授權是 CC BY-NC-SA 4.0（非商用）。
 
+網頁試拍（瀏覽器擴充功能下一版）為著下載量，用較細的模型：1.7 MB、維度 128、4 層，共 4.8 MB 彼个做老師訓練的。配網頁精簡字典的第一候選規句全對：
+
+| 網頁版 | 開發集 | 測試集 |
+|---|---|---|
+| 無重排 | 51.2% | 49.1% |
+| 4.8 MB 模型 | 61.8% | 58.2% |
+| 1.7 MB 模型（出貨） | 59.3% | 58.4% |
+
+佇桌機的 Chromium，每鍵來回平均 12.5 ms（無重排 11.1 ms，4.8 MB 模型 21.8 ms）。手機猶未量。
+
 重排愛 librime 1.17 以上的 `max_sentences`；無模型抑是超過 100 ms，就照引擎順序。試驗過程、失敗的項目、各平台的情形，看文章[揀字變準](/articles/ranking-2026-12/ ':ignore :target=_self')。
 
 搭配表需要 librime-octagram 外掛：小狼毫（Windows）、鼠鬚管（macOS）用的官方 librime 發行版佮 Android（Trime）攏內建；Linux 安裝腳本揣無外掛會問欲安裝無（Debian／Ubuntu `librime-plugin-octagram`、Fedora `librime-octagram`、Arch 的 librime 內建）。無外掛照常會使，干焦組句無看前後文。

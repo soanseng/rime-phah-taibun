@@ -21,7 +21,7 @@ order: 60
 | Windows | `PhahTaiBunSetup.exe`（26 MB） | `PhahTaiBunSetup-Transformer.exe`（32 MB） |
 | Linux | `./install.sh` | 仝一支 `./install.sh`，librime 1.17 以上ē問你beh裝無 |
 | Android「寫台文 Trime」 | 無分 | 1.2.2 起內附 |
-| [網頁試拍](/try/) | 無分 | 內附 |
+| [網頁試拍](/try/) | 無分 | 內附（1.7 MB 細模型） |
 | 瀏覽器擴充功能 | 無分 | 下一版內附 |
 | macOS | 安裝指令 | iáu無 |
 
@@ -67,6 +67,7 @@ librime 1.17 以上，安裝腳本ē問「欲裝 Transformer 版無」。揀要�
 | 主字典 | 5.5 MB | 逐个版本 |
 | 搭配表 | 9.2 MB（舊版 12.7 MB） | 逐个版本 |
 | Transformer 模型 | 4.6 MB | Transformer 版 |
+| 網頁用ê細模型 | 1.7 MB | 網頁試拍 |
 
 阮ê模型kan-na 440 萬參數，0C ê選字模型是 3,261 萬，koh有另外一个補標點ê模型。阮ê細，m̄是因為khah gâu，是台語語料少，大模型mā訓練bē起來。
 
@@ -75,6 +76,13 @@ librime 1.17 以上，安裝腳本ē問「欲裝 Transformer 版無」。揀要�
 [網頁試拍](/try/) 1.2.2 起mā有 Transformer，tī你ê瀏覽器內底算，拍ê字bē傳出去。瀏覽器ài有支援 WebAssembly SIMD：Chrome 91、Firefox 89、Safari 16.4 以上。
 
 網頁koh愛顧下載量，所以字典kah搭配表lóng是細本ê。換新排序ê時，規句全對 30.6% 起到 45.8%（彼時iáu無 Transformer），搭配表顛倒縮細，3.6 MB 變 1.9 MB。
+
+模型mā換khah細ê：1.7 MB，是kā 4.8 MB 彼个做老師訓練出來ê。用網頁ê字典考，規句全對：
+
+| 網頁版 | 開發集 | 測試集 |
+|---|---|---|
+| 無 Transformer | 51.2% | 49.1% |
+| 1.7 MB 細模型 | 59.3% | 58.4% |
 
 若用著感覺拍字ē黏，iah是揀m̄-tio̍h字，歡迎去 [GitHub](https://github.com/soanseng/rime-phah-taibun/issues) 講。
 
