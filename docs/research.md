@@ -71,13 +71,13 @@
 
 參數攏佇開發集調；測試集干焦量一擺。重現：`scripts/ranking_bench.py report`。
 
-網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%）。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 `packaging/web-engine/`。
+網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%；這是加整句重排進前量的）。網頁引擎是 My RIME 0.10.9，librime 換做 1.17.0，加 librime-octagram、librime-predict 佮整句重排外掛重新編譯，做法佇 `packaging/web-engine/`。
 
 會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：`tang` 的首頁先出 同、當、動，銅 排佇第二頁；`ah` 先出 啊、矣，鴨 排佇第二頁。
 
 ### 整句重排（Transformer，2026-12）
 
-參考[靈犀注音 0C](https://0c.biggo.com/technology/) 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux；手機「寫台文 Trime」1.2.2 起）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 `packaging/librime-phah-rank`。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：
+參考[靈犀注音 0C](https://0c.biggo.com/technology/) 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux；手機「寫台文 Trime」、網頁試拍佮瀏覽器擴充功能 1.2.2 起）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 `packaging/librime-phah-rank`。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：
 
 | librime | 開發集 1,135 句 | 測試集 584 句 |
 |---|---|---|
@@ -149,7 +149,7 @@
 
 - [Taiwanese-Corpus/hue7jip8](https://github.com/Taiwanese-Corpus/hue7jip8)：台語、族語、客語語料清單，包含楊允言詞頻研究路徑。
 - [Ungian_2009_KIPsupin](https://github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin)：楊允言詞頻資料，教育部臺灣閩南語字詞頻調查。
-- [IMA Taiwan Tongues 台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged) — 台灣資訊經理人學會（IMA-Taiwan），作家授權的台文（CC BY；商業使用須先取得 IMA 同意）；詞頻、搭配表、重排模型用，只出貨統計值佮模型
+- [IMA Taiwan Tongues 台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged) — 中華民國資訊經理人協會（IMA-Taiwan），作家授權的台文（CC BY-NC 4.0，非商用）；詞頻、搭配表、重排模型用，只出貨統計值佮模型
 - [iCorpus 臺華平行新聞語料庫](https://github.com/Taiwanese-Corpus/icorpus_ka1_han3-ji7)：2008-2014 新聞語料，計算真實新聞用詞頻率。
 - [NMTL 文學語料](https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt)：2,169 篇台語漢羅與全羅文學作品，作為漢羅書寫慣例參考。
 - [康軒國小台語課本](https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2)：12 冊漢字與台羅對照，補日常教學詞彙。

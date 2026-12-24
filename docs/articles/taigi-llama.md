@@ -93,7 +93,7 @@ order: 62
 
 ## 1.2.2：koh ke 作家 ê 台文
 
-IMA（台灣資訊經理人學會）公開[台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged)。1.2.2 kā 伊加入詞頻、搭配表kah重排模型ê訓練，老師仝款是 Taigi-Llama。規句全對（開發集／測試集）：
+IMA（中華民國資訊經理人協會）公開[台語作家語料](https://huggingface.co/datasets/IMA-Taiwan/ima-taiwanese-corpus-merged)。1.2.2 kā 伊加入詞頻、搭配表kah重排模型ê訓練，老師仝款是 Taigi-Llama。規句全對（開發集／測試集）：
 
 | 引擎 | 1.2.1 | 1.2.2 |
 |---|---|---|
@@ -108,7 +108,8 @@ Tsit遍無 Transformer ê平台mā有進步。模型對 4.6 MB 變 4.8 MB。
 - **Windows**：`PhahTaiBunSetup-Transformer.exe`。
 - **Linux**：`./install.sh`，librime 1.17 以上ē問你beh裝無。
 - **Android**：寫台文 Trime 1.2.2 起內附。
-- **macOS、網頁版**：iáu 無。
+- **[網頁試拍](/try/)kah瀏覽器擴充功能**：1.2.2 起內附。
+- **macOS**：iáu 無。
 
 新模型檔因為用過 Taigi-Llama ê 輸出，授權是 CC BY-NC-SA 4.0，bē-sái 做生理用途。
 

@@ -2,7 +2,7 @@
 """IMA Taiwan Tongues 台語作家語料 (漢字佮漢羅) 予字典詞頻佮搭配表加統計 (build_language_weights)。
 
 資料: data/ima/data/*/*.json (HF IMA-Taiwan/ima-taiwanese-corpus-merged, 愛先申請; download_resources.sh)。
-授權: CC BY; 歡迎非商業 AI LLM 訓練佮學術, 商業愛通知同意, 毋准用佇 AI 文本生成。
+授權: CC BY-NC 4.0 (https://tt.ima.org.tw/license.html); 非商用, 標作者佮出處。
 本專案非商用; 干焦出貨統計次數佮打分模型, 毋出貨原文。
 
   重排訓練用的短句 (毋入 repo):

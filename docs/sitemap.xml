@@ -146,9 +146,21 @@
   <!-- articles:begin -->
   <url>
     <loc>https://taigi.anatomind.com/articles/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://taigi.anatomind.com/articles/ima-corpus-ime/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://taigi.anatomind.com/articles/taiwan-tongues/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://taigi.anatomind.com/articles/ranking-2026-12/</loc>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變｜寫台文 Siá Tâi-bûn</title>
+    <meta name="description" content="寫台文 1.2.2 kā Taiwan Tongues 台語作家語料用tī詞頻、詞語搭配kah AI 揀字模型，成績進步偌濟、佗位變khah bái。" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://taigi.anatomind.com/articles/ima-corpus-ime/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="../../icon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="寫台文 Siá Tâi-bûn" />
+    <meta property="og:title" content="作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變｜寫台文 Siá Tâi-bûn" />
+    <meta property="og:description" content="寫台文 1.2.2 kā Taiwan Tongues 台語作家語料用tī詞頻、詞語搭配kah AI 揀字模型，成績進步偌濟、佗位變khah bái。" />
+    <meta property="og:url" content="https://taigi.anatomind.com/articles/ima-corpus-ime/" />
+    <meta property="og:image" content="https://taigi.anatomind.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變｜寫台文 Siá Tâi-bûn" />
+    <meta name="twitter:description" content="寫台文 1.2.2 kā Taiwan Tongues 台語作家語料用tī詞頻、詞語搭配kah AI 揀字模型，成績進步偌濟、佗位變khah bái。" />
+    <meta name="theme-color" content="#0b6f55" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://taigi.anatomind.com/articles/ima-corpus-ime/",
+  "url": "https://taigi.anatomind.com/articles/ima-corpus-ime/",
+  "headline": "作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變",
+  "description": "寫台文 1.2.2 kā Taiwan Tongues 台語作家語料用tī詞頻、詞語搭配kah AI 揀字模型，成績進步偌濟、佗位變khah bái。",
+  "datePublished": "2026-12-24",
+  "inLanguage": "nan",
+  "keywords": [
+    "技術分享",
+    "輸入法",
+    "語料資料",
+    "AI"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "寫台文 Siá Tâi-bûn",
+    "url": "https://taigi.anatomind.com/"
+  },
+  "isPartOf": {
+    "@id": "https://taigi.anatomind.com/articles/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "寫台文",
+        "item": "https://taigi.anatomind.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "文章",
+        "item": "https://taigi.anatomind.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變",
+        "item": "https://taigi.anatomind.com/articles/ima-corpus-ime/"
+      }
+    ]
+  }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=optional" />
+    </noscript>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/layout.css?v=4" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=2" />
+    <link rel="stylesheet" href="../../articles/articles.css?v=2" />
+    <script defer src="https://umami.anatomind.com/script.js" data-website-id="42feef16-dddc-4003-b155-19cba296c797"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header" data-elevate>
+      <div class="container header-grid">
+        <a class="brand" href="../../" aria-label="寫台文首頁"
+          ><img src="../../assets/img/brand-88.webp" alt="" width="44" height="44" /><span
+            ><strong>寫台文</strong><small>Siá Tâi-bûn</small></span
+          ></a
+        ><button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span
+          ><span class="sr-only">開啟選單</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <a href="../../#features">特色</a><a href="../../#typing-schemes">拼音</a
+          ><a href="../../#compare">比較</a><a href="../../#install">安裝</a
+          ><a href="../../poj.html">白話字 POJ</a
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools">工具</button
+            ><div class="nav-menu" id="nav-tools"
+              ><a href="../../try/">網頁試拍</a><a href="../../convert/">漢羅轉換・台語發音</a><a href="../../check/">寫作檢查</a><a href="../../guide.html#/agent">AI agent 台文檢查</a><a href="../../vocab/">詞彙查詢</a><a href="../../grammar/">文法筆記</a></div
+            ></div
+          ><div class="nav-group"
+            ><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-study">檢定</button
+            ><div class="nav-menu" id="nav-study"
+              ><a href="../../study/">檢定練習總覽</a><a href="../../pronounce/">拼音發音教學</a><a href="../../read/">讀文章（全文・羅馬字）</a><a href="../../try/#practice">打字練習・模擬考</a><a href="../../try/#listen">聽寫練習</a><a href="../../study/iongji/">推薦用字選擇</a><a href="../../study/hoa2tai/">華語→台語造句</a><a href="../../study/sandhi/">變調練習</a><a href="../../study/review/">弱點複習</a><a href="../../study/worksheet/">學習單列印</a></div
+            ></div
+          ><a href="../" aria-current="page">文章</a><a href="../../manual/">使用說明</a
+          ><a
+            class="nav-cta"
+            href="https://github.com/soanseng/rime-phah-taibun/releases/latest"
+            >下載</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="art">
+        <header class="art-head container art-narrow">
+          <p class="art-crumb"><a href="../">文章</a></p>
+          <h1>作家 ê 台文按怎幫你拍字：寫台文用 IMA 語料了後 ê 改變</h1>
+          <p class="art-meta"><time datetime="2026-12-24">2026-12-24</time><a class="art-tag" href="../?tag=技術分享">技術分享</a><a class="art-tag" href="../?tag=輸入法">輸入法</a><a class="art-tag" href="../?tag=語料資料">語料資料</a><a class="art-tag" href="../?tag=AI">AI</a></p>
+          <p class="lead">寫台文 1.2.2 kā Taiwan Tongues 台語作家語料用tī詞頻、詞語搭配kah AI 揀字模型，成績進步偌濟、佗位變khah bái。</p>
+        </header>
+        <div class="prose container art-narrow">
+<p>寫台文是台語輸入法。台語同音字真濟，輸入法ài臆你想beh寫佗一个。臆了準m̄準，看伊讀過偌濟台文。1.2.2 開始，伊ke讀一批<a href="/articles/taiwan-tongues/">台語作家 ê 作品</a>。</p>
+<h2>用tī三个所在</h2>
+<ol>
+<li><strong>詞頻</strong>：佗一个詞khah捷用，候選就排khah頭前。</li>
+<li><strong>詞語搭配</strong>：佗兩个詞捷做伙出現。規句連拍 ê 時，這上有路用。</li>
+<li><strong>AI 揀字模型</strong>：一个約 4.8 MB ê 小 Transformer。引擎先出幾若句，伊看規句，kā上順 ê 排第一。</li>
+</ol>
+<p>原文無囥tī輸入法內底，kan-na用統計值kah模型。模型kan-na kā候選句排順序，bē家己寫文章。</p>
+<h2>漢羅拄仔好</h2>
+<p>作家寫 ê 是漢羅混寫：漢字中央透羅馬字。羅馬字直接講出讀音，這對輸入法真好用。寫台文照 LKK 漢羅做第一優先，所以這批語料特別ha̍h。</p>
+<p>自動分詞了後，ke差不多 36 萬句、211 萬个詞。認bē出 ê 所在，程式就kā伊切斷，無臆。</p>
+<h2>改變偌濟</h2>
+<p>考題是國教院語料內底無提來訓練 ê 句，免聲調、規句連拍。下跤是第一候選規句全對 ê 比率（開發集／測試集）：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>1.2.1</th>
+<th>1.2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本版（librime 1.13）</td>
+<td>55.2%／51.0%</td>
+<td>56.6%／52.4%</td>
+</tr>
+<tr>
+<td>新引擎（librime 1.17），無 AI</td>
+<td>54.9%／51.2%</td>
+<td>56.9%／52.9%</td>
+</tr>
+<tr>
+<td>新引擎，有 AI 揀字</td>
+<td>61.9%／60.3%</td>
+<td>63.5%／61.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>有 AI kah無 AI lóng有進步，大約 1 到 2 个百分點。無蓋大，m̄-koh是穩定 ê。</p>
+<h2>mā有變khah bái ê 所在</h2>
+<ul>
+<li>2 到 4 音節 ê 短詞，第一名對 90.8% 降到 90.7%。</li>
+<li>單拍 <code>lim</code>，漢字「啉」排到khah後壁；「林」tī作品內底出現khah濟。第一个候選iáu是 <code>lim</code>。</li>
+<li>「一本課本有十二課」這句，舊版會改做「這本」，新版改bē過來。</li>
+</ul>
+<p>語料 ke 一批，排序就ē振動。阮用固定 ê 考題比較，好báilóng寫出來。</p>
+<h2>授權</h2>
+<p>IMA 語料是 CC BY-NC 4.0，bē-sái做生理用途。寫台文是非商業 ê 開源計畫，出處寫tī<a href="https://github.com/soanseng/rime-phah-taibun/blob/main/LICENSE">授權清單</a>。</p>
+<h2>試看覓</h2>
+<ul>
+<li>Windows、Linux、macOS：<a href="/#quickstart">安裝說明</a>。macOS iáu無 AI 揀字。</li>
+<li>手機：<a href="https://github.com/soanseng/rime-trime-taigi/releases/latest">寫台文 Trime</a> 1.2.2 起內附 AI 揀字。</li>
+</ul>
+
+        </div>
+      </article>
+      <aside class="art-more container art-narrow" aria-labelledby="art-more-h">
+        <h2 id="art-more-h">其他文章</h2>
+        <ul><li><a href="../taiwan-tongues/">Taiwan Tongues：作家kā作品交出來，予 AI 讀有台語</a><span class="art-more-date">2026-12-24</span></li><li><a href="../ranking-2026-12/">揀字變準：規句全對 ùi 36% 起到 55%，ke Transformer 到 61%</a><span class="art-more-date">2026-12-23</span></li><li><a href="../taigi-llama/">請 Taigi-Llama 做老師：大模型按怎幫細模型揀字</a><span class="art-more-date">2026-12-23</span></li><li><a href="../probability-weights/">字典權重重做：上大ê進步m̄是 AI，是算數</a><span class="art-more-date">2026-12-23</span></li></ul>
+        <p><a href="../">所有文章</a></p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>寫台文 Siá Tâi-bûn · RIME 台語輸入法方案</p>
+        <nav aria-label="頁尾連結">
+          <a href="../../">首頁</a>
+          <a href="../../poj.html">白話字 POJ</a>
+          <a href="../../articles/">文章</a>
+          <a href="../../manual/">使用說明</a>
+          <a href="../../manual/quickstart-card/">快速上手</a>
+          <a href="../../try/">網頁試拍</a>
+          <a href="../../convert/">轉換</a>
+          <a href="../../vocab/">詞彙</a>
+          <a href="../../grammar/">文法</a>
+          <a href="../../check/">寫作檢查</a>
+          <a href="../../study/">檢定練習</a>
+          <a href="../../sitemap.xml">Sitemap</a>
+          <a href="https://github.com/soanseng/rime-phah-taibun">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script defer src="../../assets/js/landing.js?v=4"></script>
+  </body>
+</html>

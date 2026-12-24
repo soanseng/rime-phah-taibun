@@ -10,7 +10,7 @@ order: 60
 
 - 寫台文ê**基本版無 Transformer**，Windows、macOS、Linux、Android lóng仝款，規句全對 55%。
 - **Transformer 版**是ke一个 4.8 MB ê模型，規句全對 63%（1.2.2）。
-- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android 版 1.2.2 起內附。macOS kah網頁版iáu無。
+- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android 版kah網頁試拍 1.2.2 起內附。macOS iáu無。
 
 基本版就有大部分ê進步：36% 到 55% lóng是伊ê功勞，Transformer koh ke 3.5 个百分點（測試集 7 个）。所以裝基本版mā m̄免煩惱。
 
@@ -21,6 +21,7 @@ order: 60
 | Windows | `PhahTaiBunSetup.exe`（26 MB） | `PhahTaiBunSetup-Transformer.exe`（32 MB） |
 | Linux | `./install.sh` | 仝一支 `./install.sh`，librime 1.17 以上ē問你beh裝無 |
 | Android「寫台文 Trime」 | 無分 | 1.2.2 起內附 |
+| [網頁試拍](/try/)、瀏覽器擴充功能 | 無分 | 1.2.2 起內附 |
 | macOS | 安裝指令 | iáu無 |
 
 ### Windows
@@ -70,7 +71,9 @@ librime 1.17 以上，安裝腳本ē問「欲裝 Transformer 版無」。揀要�
 
 ## 網頁版leh
 
-[網頁試拍](/try/)已經換新排序，無 Transformer。網頁koh愛顧下載量，所以字典kah搭配表lóng是細本ê：規句全對 30.6% 起到 45.8%，搭配表顛倒縮細，3.6 MB 變 1.9 MB。
+[網頁試拍](/try/) 1.2.2 起mā有 Transformer，tī你ê瀏覽器內底算，拍ê字bē傳出去。瀏覽器ài有支援 WebAssembly SIMD：Chrome 91、Firefox 89、Safari 16.4 以上。
+
+網頁koh愛顧下載量，所以字典kah搭配表lóng是細本ê。換新排序ê時，規句全對 30.6% 起到 45.8%（彼時iáu無 Transformer），搭配表顛倒縮細，3.6 MB 變 1.9 MB。
 
 若用著感覺拍字ē黏，iah是揀m̄-tio̍h字，歡迎去 [GitHub](https://github.com/soanseng/rime-phah-taibun/issues) 講。
 
