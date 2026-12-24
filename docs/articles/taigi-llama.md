@@ -107,7 +107,7 @@ Tsit遍無 Transformer ê平台mā有進步。模型對 4.6 MB 變 4.8 MB。
 
 - **Windows**：`PhahTaiBunSetup-Transformer.exe`。
 - **Linux**：`./install.sh`，librime 1.17 以上ē問你beh裝無。
-- **Android**：寫台文 Trime iáu teh 實機測試。
+- **Android**：寫台文 Trime 1.2.2 起內附。
 - **macOS、網頁版**：iáu 無。
 
 新模型檔因為用過 Taigi-Llama ê 輸出，授權是 CC BY-NC-SA 4.0，bē-sái 做生理用途。

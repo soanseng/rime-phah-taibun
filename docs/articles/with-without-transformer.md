@@ -10,7 +10,7 @@ order: 60
 
 - 寫台文ê**基本版無 Transformer**，Windows、macOS、Linux、Android lóng仝款，規句全對 55%。
 - **Transformer 版**是ke一个 4.8 MB ê模型，規句全對 63%（1.2.2）。
-- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android ê下一版內附，實機試過tsiah發。macOS kah網頁版iáu無。
+- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android 版 1.2.2 起內附。macOS kah網頁版iáu無。
 
 基本版就有大部分ê進步：36% 到 55% lóng是伊ê功勞，Transformer koh ke 3.5 个百分點（測試集 7 个）。所以裝基本版mā m̄免煩惱。
 
@@ -20,7 +20,7 @@ order: 60
 |---|---|---|
 | Windows | `PhahTaiBunSetup.exe`（26 MB） | `PhahTaiBunSetup-Transformer.exe`（32 MB） |
 | Linux | `./install.sh` | 仝一支 `./install.sh`，librime 1.17 以上ē問你beh裝無 |
-| Android「寫台文 Trime」 | 無分 | 下一版內附（實機試中） |
+| Android「寫台文 Trime」 | 無分 | 1.2.2 起內附 |
 | macOS | 安裝指令 | iáu無 |
 
 ### Windows

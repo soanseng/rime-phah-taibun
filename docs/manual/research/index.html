@@ -208,7 +208,7 @@
 <p>網頁試拍佮瀏覽器擴充功能用較細的版本：照網頁精簡字典統計、加重次數 13 以上才收（約 1.9 MB）、同音詞比 3 个。佇開發集整句約 46%（舊網頁版 31%）。網頁引擎是 My RIME 0.10.9 加 librime-octagram 重新編譯，做法佇 <code>packaging/web-engine/</code>。</p>
 <p>會變的地方：組句照語料詞頻揀，偌濟拍法的第一候選會變。例：<code>tang</code> 的首頁先出 同、當、動，銅 排佇第二頁；<code>ah</code> 先出 啊、矣，鴨 排佇第二頁。</p>
 <h3 id="整句重排（transformer，2026-12）">整句重排（Transformer，2026-12）</h3>
-<p>參考<a href="https://0c.biggo.com/technology/">靈犀注音 0C</a> 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux；手機「寫台文 Trime」下一版）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 <code>packaging/librime-phah-rank</code>。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：</p>
+<p>參考<a href="https://0c.biggo.com/technology/">靈犀注音 0C</a> 的分層做法（無用伊的程式碼），1.2.0 起的 Transformer 版（Windows、Linux；手機「寫台文 Trime」1.2.2 起）加一个 4.6 MB 的細 Transformer：440 萬參數、int8、C++ 外掛 <code>packaging/librime-phah-rank</code>。統計引擎先出頭前 8 句，模型看規句重排。第一候選規句全對：</p>
 <div class="tbl-wrap"><table>
 <thead>
 <tr>
