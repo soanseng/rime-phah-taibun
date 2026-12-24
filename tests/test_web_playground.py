@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 from scripts.build_web_playground import (
@@ -18,6 +19,7 @@ from scripts.build_web_playground import (
     WEB_DROP,
     engine_cache_version,
     public_pairs,
+    rank_model_path,
     select_web_entries,
     version_engine_worker,
     web_custom_yaml,
@@ -109,8 +111,74 @@ def test_web_patch_drops_unshipped_components_and_keeps_the_rest_in_order():
         patch = yaml.safe_load(web_custom_yaml(text))["patch"]
         for kind in ("translators", "filters"):
             expected = [c for c in engine[kind] if c not in WEB_DROP]
+            if kind == "filters":
+                expected.insert(0, "phah_rank_filter")  # 整句重排愛排佇改字的 filter 頭前
             assert patch[f"engine/{kind}"] == expected, (schema, kind)
             assert not set(patch[f"engine/{kind}"]) & WEB_DROP
+
+
+def test_shipped_bundle_reranks_sentences():
+    """filter、max_sentences、模型檔、引擎內底的外掛: 欠一項就恬恬仔退做無重排。"""
+    pack = ROOT / "docs" / "try" / PACK_DIR
+    for schema in SCHEMAS:
+        patch = yaml.safe_load((pack / f"{schema}.custom.yaml").read_text(encoding="utf-8"))["patch"]
+        assert patch["engine/filters"][0] == "phah_rank_filter"
+        assert patch["translator/max_sentences"] == 32
+        assert patch["translator/sentence_cutoff_threshold"] == 1000.0
+        assert patch["phah_rank/weight"] == 1.0
+    assert (pack / "phah_taibun.rank").read_bytes() == rank_model_path().read_bytes()
+    assert b"phah_rank_filter" in (ROOT / "docs" / "try" / "rime.wasm").read_bytes()
+
+
+@pytest.mark.e2e
+def test_chromium_first_candidate_is_the_reranked_sentence():
+    """真 Chromium: 引擎載會起來、字典部署會成, 規句頭名是模型揀的「這領衫真媠」。
+
+    預設漢羅輸出照 LKK 寫做 tsit, suí; 無重排是「一領衫真suí」 (tsi̍t)。
+    `uv run --with playwright pytest tests/test_web_playground.py -m e2e`
+    """
+    import functools
+    import http.server
+    import threading
+    import unicodedata
+
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "docs"))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            try:
+                browser = p.chromium.launch()
+            except Exception as e:
+                if "Executable doesn't exist" in str(e):
+                    pytest.skip(f"Chromium 執行檔無安裝: {e}")
+                raise
+            page = browser.new_page()
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/try/")
+            page.wait_for_selector("#app:not(.hidden)", timeout=180_000)
+            page.click("#editor")
+            page.keyboard.type("tsit-nia-sann-tsin-sui")
+            page.wait_for_function(
+                "document.getElementById('preedit').textContent.replace(/\\s/g, '') === 'tsit-nia-sann-tsin-sui'",
+                timeout=30_000,
+            )
+            first = unicodedata.normalize("NFC", page.locator("#cands .cand").first.text_content())
+            assert "tsit領衫真suí" in first and "tsit-niá-sann-tsin-suí" in first, first
+            browser.close()
+    finally:
+        server.shutdown()
+
+
+def test_rank_model_prefers_the_web_sized_file(tmp_path):
+    for sub in ("android", "web-engine"):
+        (tmp_path / sub).mkdir()
+    (tmp_path / "android" / "phah_taibun.rank").write_bytes(b"android")
+    assert rank_model_path(tmp_path).read_bytes() == b"android"
+    (tmp_path / "web-engine" / "phah_taibun_web.rank").write_bytes(b"web")
+    assert rank_model_path(tmp_path).read_bytes() == b"web"
 
 
 def test_web_patch_references_only_shipped_lua_modules():

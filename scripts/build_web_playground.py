@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build docs/try/ - 寫台文網頁試打 (browser playground) data bundle.
 
-Engine: My RIME (LibreService/my_rime, AGPL-3.0-or-later) - librime 1.8.5 +
-librime-lua compiled to WebAssembly. Its dist files are vendored once into
+Engine: My RIME (LibreService/my_rime, AGPL-3.0-or-later) - librime 1.17.0 +
+librime-lua, octagram, predict and phah_rank compiled to WebAssembly
+(packaging/web-engine). Its dist files are vendored once into
 docs/try/ (``--my-rime-dist``); worker.js is patched only to load rime.js from
 the same origin instead of jsDelivr.
 
@@ -15,6 +16,8 @@ Data (docs/try/<PACK_DIR>/, listed in docs/try/manifest.json):
 - default.yaml: the engine's built-in default.yaml with schema_list reduced to
   the two schemas (a user default.custom.yaml cannot patch it: the built-in one
   lives prebuilt in shared/build/)
+- phah_taibun.rank: sentence reranking model for the phah_rank plugin
+  (rank_model_path: the small web model when present, else the Android one)
 - phah_taibun.dict.yaml: concise web dictionary. Words = (漢字, TL) pairs of the
   讀台文 public lexicon (docs/thak/data-public/dict.json: redistributable
   layers only), corpus-attested pairs first (iCorpus identity + 楊允言 reading
@@ -94,7 +97,21 @@ WORKER_URL_RE = re.compile(r"(new Worker\('\./worker\.js)(?:\?v=[0-9a-f]{16})?('
 # 國教院開發集整句首選: 13 → 45.8% (1.9 MB)、6 → 46.3% (5.1 MB)。
 WEB_GRAMMAR_MIN_COUNT = 13
 WEB_GRAMMAR_PATCH = {"translator/max_homophones": 3}
+# 整句重排 (librime-phah-rank, 編入網頁引擎): 設定佮 APK 仝款 (build_trime_package.RANK_EDITS)
+WEB_RANK_FILTER = "phah_rank_filter"  # 愛排佇改字的 filter 頭前
+WEB_RANK_PATCH = {
+    "translator/max_sentences": 32,
+    "translator/sentence_cutoff_threshold": 1000.0,
+    "phah_rank/weight": 1.0,
+}
+RANK_MODEL_NAME = "phah_taibun.rank"
 MY_RIME_CDN = re.compile(r"https://cdn\.jsdelivr\.net/npm/@libreservice/my-rime@[^/]+/dist/")
+
+
+def rank_model_path(packaging: Path = REPO_ROOT / "packaging") -> Path:
+    """The web-sized model when present, else the Android one (same PHRK1 format, shape read from the file)."""
+    small = packaging / "web-engine" / "phah_taibun_web.rank"
+    return small if small.is_file() else packaging / "android" / RANK_MODEL_NAME
 
 
 def read_dict(path: Path) -> tuple[str, dict[tuple[str, str], int]]:
@@ -192,11 +209,16 @@ def corpus_counts(pairs: set[tuple[str, str]], identity_freq: Path, reading_freq
 
 
 def web_custom_yaml(schema_text: str) -> str:
-    """<schema>.custom.yaml: the schema's translators/filters minus WEB_DROP."""
+    """<schema>.custom.yaml: the schema's translators/filters minus WEB_DROP, plus sentence reranking."""
     engine = yaml.safe_load(schema_text)["engine"]
     patch = {f"engine/{kind}": [c for c in engine[kind] if c not in WEB_DROP] for kind in ("translators", "filters")}
+    patch["engine/filters"].insert(0, WEB_RANK_FILTER)
     patch.update(WEB_GRAMMAR_PATCH)
-    head = "# 網頁試打精簡版 (scripts/build_web_playground.py 產生): 移除注音反查、emoji、造詞元件; 搭配表較細\n"
+    patch.update(WEB_RANK_PATCH)
+    head = (
+        "# 網頁試打精簡版 (scripts/build_web_playground.py 產生): "
+        "移除注音反查、emoji、造詞元件; 搭配表較細; 加整句重排\n"
+    )
     return head + yaml.safe_dump({"patch": patch}, allow_unicode=True, sort_keys=False)
 
 
@@ -305,6 +327,7 @@ def build(
 
     for name in SCHEMA_FILES:
         shutil.copyfile(REPO_ROOT / "schema" / name, data / name)
+    shutil.copyfile(rank_model_path(), data / RANK_MODEL_NAME)
     for schema in SCHEMAS:
         text = (REPO_ROOT / "schema" / f"{schema}.schema.yaml").read_text(encoding="utf-8")
         (data / f"{schema}.custom.yaml").write_text(web_custom_yaml(text), encoding="utf-8")

@@ -21,7 +21,8 @@ order: 60
 | Windows | `PhahTaiBunSetup.exe`（26 MB） | `PhahTaiBunSetup-Transformer.exe`（32 MB） |
 | Linux | `./install.sh` | 仝一支 `./install.sh`，librime 1.17 以上ē問你beh裝無 |
 | Android「寫台文 Trime」 | 無分 | 1.2.2 起內附 |
-| [網頁試拍](/try/)、瀏覽器擴充功能 | 無分 | 1.2.2 起內附 |
+| [網頁試拍](/try/) | 無分 | 內附 |
+| 瀏覽器擴充功能 | 無分 | 下一版內附 |
 | macOS | 安裝指令 | iáu無 |
 
 ### Windows

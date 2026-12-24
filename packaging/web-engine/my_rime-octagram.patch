@@ -1,8 +1,36 @@
+diff --git a/librime_patch b/librime_patch
+index bc4ba93..4a1a2ac 100644
+--- a/librime_patch
++++ b/librime_patch
+@@ -2,15 +2,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
+ index e167e228..9df29c9d 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.12)
+- project(rime)
+- set(CMAKE_CXX_STANDARD 17)
+- 
+--set(rime_version 1.11.2)
+-+set(rime_version 1.8.5) # keep 1.8.5 so no need to rehash schemas
+- set(rime_soversion 1)
+- 
+- add_definitions(-DRIME_VERSION="${rime_version}")
+ @@ -46,6 +46,9 @@ if (ENABLE_ASAN)
+    set(CMAKE_SHARED_LINKER_FLAGS "${asan_lflags} ${CMAKE_SHARED_LINKER_FLAGS}")
+  endif()
 diff --git a/scripts/build_lib.ts b/scripts/build_lib.ts
-index 840f50b..f828308 100644
+index 840f50b..4f66e1d 100644
 --- a/scripts/build_lib.ts
 +++ b/scripts/build_lib.ts
-@@ -154,6 +154,16 @@ function buildLibrime () {
+@@ -83,7 +83,6 @@ function buildMarisaTrie () {
+   console.log('Building marisa-trie')
+   const src = 'librime/deps/marisa-trie'
+   const dst = 'build/marisa-trie'
+-  patch(src, 'marisa_patch')
+   rmSync(dst, rf)
+   ensure(spawnSync(emcmake, [
+     'cmake', src,
+@@ -154,6 +153,21 @@ function buildLibrime () {
      symlinkSync('../../librime-lua', luaPluginLink, 'dir')
    }
  
@@ -16,6 +44,35 @@ index 840f50b..f828308 100644
 +    symlinkSync('../../librime-predict', predictPluginLink, 'dir')
 +  }
 +
++  const rankPluginLink = 'librime/plugins/phah-rank'
++  if (!existsSync(rankPluginLink)) {
++    symlinkSync('../../librime-phah-rank', rankPluginLink, 'dir')
++  }
++
    const luaParent = 'librime-lua/thirdparty'
    const luaLink = `${luaParent}/lua5.4`
    mkdirSync(luaParent, { recursive: true })
+diff --git a/scripts/build_wasm.ts b/scripts/build_wasm.ts
+index 4de7a1c..bc923ce 100644
+--- a/scripts/build_wasm.ts
++++ b/scripts/build_wasm.ts
+@@ -43,6 +43,7 @@ const compileArgs = [
+       ]),
+   '-s', 'ALLOW_MEMORY_GROWTH=1',
+   '-s', 'MAXIMUM_MEMORY=4GB',
++  '-s', 'STACK_SIZE=1MB', // librime 1.17 ChecksumComputer 佇堆疊囥 64 KB 緩衝區；預設堆疊拄好 64 KB
+   '-s', `EXPORTED_FUNCTIONS=${exportedFunctions.map(name => '_' + name).join(',')}`,
+   '-s', 'EXPORTED_RUNTIME_METHODS=["ccall","FS"]',
+   '--preload-file', `${OPENCC_HOST}@${OPENCC_TARGET}`,
+diff --git a/scripts/update_submodule.ts b/scripts/update_submodule.ts
+index 61141db..04dd54f 100644
+--- a/scripts/update_submodule.ts
++++ b/scripts/update_submodule.ts
+@@ -87,6 +87,7 @@ for (const submodule of [
+   'type_index',
+   'type_traits',
+   'typeof',
++  'unordered',
+   'utility',
+   'uuid',
+   'variant',

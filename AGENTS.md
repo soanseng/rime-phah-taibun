@@ -131,7 +131,7 @@ rime-phah-taibun/
 │   ├── build_agent_card.py        # agent 一頁說明圖 packaging/agent/card.html → docs/agent-card.png
 │   ├── download_resources.sh      # 18+ 外部資源下載
 │   ├── build_trime_package.py     # ★ Trime 一鍵包：寫台文＋注音＋反查依賴（--with-liur 本機自用）；--apk-assets 烘焙主題時顯示文字轉台灣繁體（OpenCC s2twp，「台」保留）
-│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、加重次數 ≥13、max_homophones 3；選詞照 data/ 的原權重副本）
+│   ├── build_web_playground.py    # ★ 網頁試拍 docs/try/：My RIME wasm＋精簡字典（讀台文公開詞庫×主字典權重）＋寫台文/Telex＋較細的搭配表（照網頁字典、加重次數 ≥13、max_homophones 3；選詞照 data/ 的原權重副本）＋整句重排模型（有 packaging/web-engine/phah_taibun_web.rank 就用伊，無就 packaging/android/phah_taibun.rank）
 │   ├── build_extension.py        # ★ 瀏覽器擴充功能打包：讀 docs/try/ 產出 → dist/extension/{chrome,firefox}/＋商店 zip（Chrome MV3 offscreen／Firefox MV2 background page）
 │   ├── thak/                      # 網頁工具資料管線（vendored 自舊讀台文，ruff 排除）：build.py 產生 docs/thak/data-public（public 輸出自動接 build-lexfix＋build-runi；讀 data/orthography_pairs.tsv 標推薦寫法 p；≥2 字詞補教典主詞目讀音附佇後壁，漢→羅預設讀音毋變）、regress-r2h.mjs 回歸
 │   ├── build_guide_animations.py  # ★ 使用手冊操作動畫 docs/assets/img/guide/*.svg（單檔 SVG＋CSS 動畫；場景資料＝真 librime 逐鍵實測結果，改 schema／字典後要重測；--check 測仝步）
@@ -161,7 +161,7 @@ rime-phah-taibun/
 │   ├── tts/                       # 語音模型（build_tts_model.py 產生）：manifest.json＋parts/ 含雜湊切塊（Cloudflare 單檔上限 25 MiB；_headers 永久快取）
 │   ├── thak/                      # 工具共用 JS/CSS/data-public（2026-10 由 soanseng/thak-tai-bun subtree 併入；舊 /thak/ 由 _redirects 301 去 /convert/）
 │   └── _redirects                 # Cloudflare 靜態資產轉址
-├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9＋librime-octagram＋librime-predict 的 Dockerfile＋patch；官方 npm 版兩个外掛攏無，My RIME 的 api.cpp 無預編輯字串就袂回報候選，愛 patch 才有預測選單）
+├── packaging/                     # windows（Inno Setup .iss）/ macos（pkg 腳本）/ android（Trime 包說明＋trime.custom.yaml 排版 patch）/ browser-extension（STORE.md 商店上架資料）/ web-engine（網頁引擎＝My RIME 0.10.9，librime 換 1.17.0，＋librime-octagram＋librime-predict＋librime-phah-rank 的 Dockerfile＋patch；官方 npm 版三个外掛攏無；堆疊愛 1 MB，預設 64 KB 部署字典就崩；重排愛 wasm SIMD，無就超過 100 ms；My RIME 的 api.cpp 無預編輯字串就袂回報候選，愛 patch 才有預測選單）
 │                                   # librime-phah-rank/：整句重排外掛（phah_rank_filter；librime ≥1.17），模型 android/phah_taibun.rank 入 Trime APK、Windows Transformer 版（packaging/windows/engine.ps1 換小狼毫 0.18 的 rime.dll；.github/workflows/windows.yml 建兩个安裝包並真裝真拍）、Linux install.sh（librime ≥1.17 編外掛，PHAH_TRANSFORMER=yes/no）；重排版方案設 max_sentences，phah_taibun_chain 佇外掛失效時干焦留一个整句；tests/test_real_rime_rank.py 用 RIME_PHAH_RANK_PLUGIN
 ├── extension/                     # 瀏覽器擴充功能原始碼（build_extension.py 打包）：content script 浮動候選框、engine-host（worker RPC）、controller、popup
 ├── agent/taigi-check/             # AI agent 台文檢查：SKILL.md＋scripts/taigi.mjs（CLI／程式庫：check、fix、roman、han、quiz、bundle；--style hanji|hanlo|tl|poj）＋scripts/mcp.mjs（stdio MCP，無相依）
@@ -293,7 +293,7 @@ uv run python scripts/taigitv_words.py check   # 有新詞就 exit 1；再 fetch
 # === 網頁工具（改字典後照順序重跑再 commit）===
 uv run python scripts/thak/build.py --mode public --out docs/thak/data-public   # 轉換／詞彙查詢；自動接 lexfix＋runi
 uv run python scripts/build_web_playground.py   # 網頁試拍 docs/try/；需 docs/thak/data-public/dict.json、data/*_freq.tsv 與 data/orthography_pairs.tsv（推薦寫法入選，舊寫法綴入做較低候選）
-#   換引擎才加 --my-rime-dist <dist/>（引擎檔 vendor 進 docs/try/）：rime.js/wasm/data 用 packaging/web-engine/Dockerfile 編（含 octagram、predict），worker.js 用 npm @libreservice/my-rime@0.10.9 原版
+#   換引擎才加 --my-rime-dist <dist/>（引擎檔 vendor 進 docs/try/）：rime.js/wasm/data 用 packaging/web-engine/Dockerfile 編（含 octagram、predict、phah_rank），worker.js 用 npm @libreservice/my-rime@0.10.9 原版
 python3 -m http.server 8000 --directory docs    # 開 http://localhost:8000/try/ 實測
 
 # === 國教院 TAT_MOE（data/naer/apply-template.xlsx，申請取得，毋入 repo）===

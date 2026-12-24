@@ -14,6 +14,9 @@ if(MSVC)
   target_compile_options(rime-phah-rank-objs PRIVATE /O2 /fp:fast /utf-8)
 else()
   target_compile_options(rime-phah-rank-objs PRIVATE -O3 -ffast-math)
+  if(EMSCRIPTEN)  # 網頁引擎: 無 SIMD 就逐个字節算
+    target_compile_options(rime-phah-rank-objs PRIVATE -msimd128)
+  endif()
 endif()
 
 set(plugin_name rime-phah-rank PARENT_SCOPE)

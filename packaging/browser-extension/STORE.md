@@ -68,22 +68,24 @@ Toggle with Ctrl+Shift+Space (rebindable). All processing is local — no networ
 
 - 擴充功能程式碼（`extension/`）：MIT（同 repo LICENSE）
 - `rime.js`／`rime.wasm`／`rime.data`：**AGPL-3.0-or-later**，[My RIME](https://github.com/LibreService/my_rime)
-  0.10.9（c73ea17）的**修改版** build：套 `packaging/web-engine/my_rime-octagram.patch`、加入
-  librime-octagram（BSD-3-Clause）佮 librime-predict（BSD-3-Clause，Copyright (c) 2023, RIME Developers）兩个外掛、
+  0.10.9（c73ea17）的**修改版** build：套 `packaging/web-engine/my_rime-octagram.patch`、librime 換做 1.17.0、加入
+  librime-octagram（BSD-3-Clause）、librime-predict（BSD-3-Clause，Copyright (c) 2023, RIME Developers）佮本專案的
+  librime-phah-rank（MIT）三个外掛、
   改 `wasm/api.cpp`（有候選就回報，預測選單才出現）。`worker.js` 是 npm `@libreservice/my-rime@0.10.9`
   原版（AGPL-3.0-or-later，只改載入路徑做同源）。隨包附 `LICENSE-my-rime.txt`、`LICENSE-librime-octagram.txt`、
   `LICENSE-librime-predict.txt`。
   → 兩个商店攏愛佇「開源」欄位標 AGPL-3.0-or-later 並附 source 連結（下節）。
 - `pack/`（方案、字典、Lua、規則）：由本 repo 管線產生；來源授權對照表見 repo `LICENSE`
   （教典 CC BY-ND 3.0、iCorpus CC BY 4.0 等；**含 NC 來源 → 擴充功能免費、非商業**）。
+- `pack/phah_taibun.rank`（整句重排模型）：**CC BY-NC-SA 4.0（非商用）**，出處寫佇 `THIRD-PARTY-NOTICES.txt`。
 
 ## AMO 審核：原始碼說明（Original Sources）
 
 > `rime.js`、`worker.js` 是 minified／build 產物，來源：
 
-1. 引擎：https://github.com/LibreService/my_rime （AGPL-3.0-or-later，0.10.9，commit c73ea17）＋ librime-octagram（BSD-3-Clause，57d18b9）＋ librime-predict（BSD-3-Clause，920bd41）
-   - 這不是未修改的上游 build：照本 repo `packaging/web-engine/Dockerfile`（emscripten 3.1.63；套 `my_rime-octagram.patch`、加兩个外掛、sed 改 `wasm/api.cpp`）編譯，產出 `rime.js`、`rime.wasm`、`rime.data`；`worker.js` 用 npm `@libreservice/my-rime@0.10.9` 原版。
-   - 重製指令：`docker build -t phah-taibun-web-engine packaging/web-engine`，再照 Dockerfile 開頭註解 `docker cp` 取出三个檔，接 `uv run python scripts/build_web_playground.py --my-rime-dist <dist>`。
+1. 引擎：https://github.com/LibreService/my_rime （AGPL-3.0-or-later，0.10.9，commit c73ea17）＋ librime 1.17.0（BSD-3-Clause，33e7814）＋ librime-octagram（BSD-3-Clause，57d18b9）＋ librime-predict（BSD-3-Clause，920bd41）＋ 本 repo `packaging/librime-phah-rank`（MIT）
+   - 這不是未修改的上游 build：照本 repo `packaging/web-engine/Dockerfile`（emscripten 3.1.63；套 `my_rime-octagram.patch`、換 librime、加三个外掛、sed 改 `wasm/api.cpp`）編譯，產出 `rime.js`、`rime.wasm`、`rime.data`；`worker.js` 用 npm `@libreservice/my-rime@0.10.9` 原版。
+   - 重製指令：`docker build -t phah-taibun-web-engine -f packaging/web-engine/Dockerfile packaging`，再照 Dockerfile 開頭註解 `docker cp` 取出三个檔，接 `uv run python scripts/build_web_playground.py --my-rime-dist <dist>`。
 2. 方案／詞庫／Lua（`pack/`）：https://github.com/soanseng/rime-phah-taibun
    - 重製指令（貼佇 AMO「Original Sources」）：
    ```bash
