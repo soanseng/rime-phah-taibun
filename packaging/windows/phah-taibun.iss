@@ -2,7 +2,7 @@
 #define MyAppPublisher "寫台文開發團隊"
 #define MyAppVersion GetEnv("PHAH_TAIBUN_VERSION")
 #if MyAppVersion == ""
-#define MyAppVersion "1.2.3"
+#define MyAppVersion "1.2.4"
 #endif
 ; TRANSFORMER 版（CI: iscc /DTRANSFORMER）：多一个 rime.dll（librime 1.18＋整句重排外掛）、
 ; 3.0 MB 模型佮加了設定的方案；會使換入 x64 小狼毫的 rime.dll。

@@ -5,7 +5,7 @@
 ## 重點事實
 
 - 名稱：寫台文 Siá Tâi-bûn（RIME 台語輸入法方案）
-- 版本：1.2.3
+- 版本：1.2.4
 - 授權：開源，程式碼佮詞庫授權見 LICENSE（per-source 標示）
 - 平台：Windows（小狼毫 Weasel）、macOS（鼠鬚管 Squirrel）、Linux（fcitx5-rime／ibus-rime）、Android（客製 APK「寫台文 Trime」最省事，GitHub Releases：https://github.com/soanseng/rime-trime-taigi/releases/latest；亦有 Trime 一鍵包可用佇官方同文 Trime、fcitx5-android）
 - 詞庫：217,458 詞條；4 本開源辭典（ChhoeTaigi）＋ 7 個語料庫詞頻（iCorpus、NMTL、楊允言 2009、國教院 TAT_MOE、IMA Taiwan Tongues 台語作家語料等）＋教育部輸入法詞庫增補、學科術語、臺灣地名

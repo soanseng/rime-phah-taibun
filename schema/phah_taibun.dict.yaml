@@ -1,6 +1,6 @@
 ---
 name: phah_taibun
-version: "1.2.3"
+version: "1.2.4"
 sort: by_weight
 use_preset_vocabulary: false
 # weights: corpus probability (scripts/build_language_weights.py)

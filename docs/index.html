@@ -73,7 +73,7 @@
             ],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, Android",
-            "softwareVersion": "1.2.3",
+            "softwareVersion": "1.2.4",
             "softwareRequirements": "Rime（小狼毫 Weasel、鼠鬚管 Squirrel、fcitx5-rime、ibus-rime）與 Android（Trime、fcitx5-android）",
             "url": "https://taigi.anatomind.com/",
             "downloadUrl": "https://github.com/soanseng/rime-phah-taibun/releases/latest",
@@ -880,6 +880,18 @@
           <div class="updates-list" aria-label="最近 3 个變更">
             <article>
               <time datetime="2026-12-24">2026-12-24</time>
+              <h3>1.2.4：macOS Transformer 實驗版，修安裝指令</h3>
+              <ul>
+                <li>
+                  macOS 加整句重排<a href="manual/user-guide/#有-transformer-和沒有-transformer">實驗版</a>（要鼠鬚管開發版；猶無實機試過）。
+                </li>
+                <li>
+                  修 macOS 安裝指令行到一半就停、閣報成功的問題。
+                </li>
+              </ul>
+            </article>
+            <article>
+              <time datetime="2026-12-24">2026-12-24</time>
               <h3>1.2.3：AI 揀字模型較細</h3>
               <ul>
                 <li>
@@ -896,38 +908,6 @@
                 </li>
                 <li>
                   重排模型猶是請 Taigi-Llama 做老師。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-23">2026-12-23</time>
-              <h3>1.2.0：揀字較準，Windows、Linux 加 Transformer 版</h3>
-              <ul>
-                <li>
-                  免拍聲調連拍，第一候選規句攏著的比率對 36% 起到 55%；Transformer 版 59%。
-                </li>
-                <li>
-                  Windows 加 <code>PhahTaiBunSetup-Transformer.exe</code>；Linux <code>./install.sh</code> 佇 librime 1.17 以上會問欲裝無；修安裝程式部署時跳出「選擇方案」視窗卡牢的問題。
-                </li>
-                <li>
-                  手機「寫台文 Trime」1.2.2 起內附整句重排。
-                </li>
-              </ul>
-            </article>
-            <article>
-              <time datetime="2026-12-19">2026-12-19</time>
-              <h3>1.0.4：全羅整句只佇詞內連字號</h3>
-              <ul>
-                <li>
-                  修正：全羅整句逐字中央攏有 <code>-</code>。現在詞內才連字號、詞間用空白：
-                  <code>guá beh khì khuànn tiān-iánn</code>。詞界看國教院等語料的人工分詞，佮教典、學科術語、地名、台語台新詞家己寫的連字號詞。
-                </li>
-                <li>
-                  你家己拍的 <code>-</code> 一律保留；輕聲 <code>--</code> 黏著前一个詞。分音節請用 <code>'</code>（空白會送出）。
-                </li>
-                <li>
-                  手機「寫台文 Trime」<a href="https://github.com/soanseng/rime-trime-taigi/releases/tag/v1.0.3">v1.0.3</a>：
-                  內附寫台文 1.0.4。
                 </li>
               </ul>
             </article>
