@@ -48,5 +48,5 @@ IMA 語料是 CC BY-NC 4.0，bē-sái做生理用途。寫台文是非商業 ê 
 
 ## 試看覓
 
-- Windows、Linux、macOS：[安裝說明](/#quickstart)。macOS iáu無 AI 揀字。
+- Windows、Linux、macOS：[安裝說明](/#quickstart)。macOS ê AI 揀字是[實驗版](/articles/with-without-transformer/)。
 - 手機：[寫台文 Trime](https://github.com/soanseng/rime-trime-taigi/releases/latest) 1.2.2 起內附 AI 揀字。

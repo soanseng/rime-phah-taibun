@@ -109,7 +109,7 @@ Tsit遍無 Transformer ê平台mā有進步。模型對 4.6 MB 變 4.8 MB。
 - **Linux**：`./install.sh`，librime 1.17 以上ē問你beh裝無。
 - **Android**：寫台文 Trime 1.2.2 起內附。
 - **[網頁試拍](/try/)**：已經內附，用 1.7 MB ê細模型。瀏覽器擴充功能是下一版。
-- **macOS**：iáu 無。
+- **macOS**：[實驗版](/articles/with-without-transformer/)。
 
 新模型檔因為用過 Taigi-Llama ê 輸出，授權是 CC BY-NC-SA 4.0，bē-sái 做生理用途。
 

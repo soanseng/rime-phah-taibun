@@ -755,13 +755,22 @@ Step 2: 按 d 選第三個「隻」；或按 Space 確認反白的候選（通�
 | Windows | `PhahTaiBunSetup.exe` | `PhahTaiBunSetup-Transformer.exe` |
 | Linux | `./install.sh` | 同一支 `./install.sh`，librime 1.17 以上時會問要不要裝 |
 | 手機「寫台文 Trime」 | — | 1.2.2 起內附 |
-| macOS | 安裝指令 | 還沒有 |
+| macOS | 安裝指令 | 實驗版（要鼠鬚管開發版） |
 | 網頁試拍 | — | 內附（精簡字典，1.7 MB 小模型） |
 | 瀏覽器擴充功能 | — | 下一版內附（同網頁試拍） |
 
 - **Windows Transformer 版**：只支援 x64。小狼毫比 0.18 舊時會先升到內附的 0.18.0，再把它的 `rime.dll` 換成有重排的版本（原檔留備份，解除安裝時換回）。安裝時要按一次系統管理員權限確認。引擎是我們用公開原始碼編的，沒有官方簽章。小狼毫自己更新之後請重跑一次安裝檔。
 - **Linux**：安裝腳本會在你的電腦上編一個小外掛（在 Debian 13 backports 和 Arch 上實測過）。不想被問可以先設 `PHAH_TRANSFORMER=yes` 或 `no`。系統升級 librime 後要重跑安裝。
-- **macOS 為什麼沒有**：鼠鬚管 1.1.2 用的是 librime 1.16，重排需要 1.17 以上。
+- **macOS（實驗版）**：正式版鼠鬚管 1.1.2 用的是 librime 1.16，重排需要 1.17 以上，所以要裝[鼠鬚管開發版](https://github.com/rime/squirrel/releases/tag/latest)（librime 1.19.0），裝完登出再登入。先照一般方式裝好寫台文，再跑：
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/soanseng/rime-phah-taibun/main/scripts/macos_transformer.sh | bash
+  ```
+
+  移除：同一行指令改成 `| bash -s uninstall`。要知道的事：
+  - 維護者沒有 Mac。只在 GitHub 的 Mac 機器（Apple 晶片和 Intel）上用腳本裝起來、用鼠鬚管附的引擎打過字，**沒有人在實體 Mac 上用輸入法打過**。
+  - 它會在 `Squirrel.app` 裡多放一個外掛檔，需要管理員密碼。若出現「Operation not permitted」，到「系統設定 → 隱私權與安全性 → App 管理」允許終端機。
+  - 鼠鬚管更新或重裝寫台文之後要重跑一次。開發版若換了更新的 librime，腳本會拒絕安裝。
 - **網頁試拍**：為了下載量，用 1.7 MB 的小模型（電腦版是 3.0 MB，手機 APK 1.2.2 是 4.8 MB）。整句全對，開發集從 51.2% 到 59.3%，測試集從 49.1% 到 58.4%。模型在瀏覽器裡算，需要支援 WebAssembly SIMD 的瀏覽器（Chrome 91、Firefox 89、Safari 16.4 以上）。
 - **速度**：電腦每鍵平均約 3.8 ms（1.0.4 約 3.5 ms）。加 Transformer 後，桌機實測平均約 14 ms。手機實機還沒量。
 - **退路**：沒有模型檔、重排超過 100 ms，或引擎換了版本，就照統計引擎的順序出。

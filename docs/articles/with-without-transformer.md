@@ -10,7 +10,7 @@ order: 60
 
 - 寫台文ê**基本版無 Transformer**，Windows、macOS、Linux、Android lóng仝款，規句全對 55%。
 - **Transformer 版**是ke一个細模型（電腦版 1.2.3 起 3.0 MB），規句全對 63.8%。
-- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android 版kah網頁試拍 1.2.2 起內附。macOS iáu無。
+- 1.2 版起，**Windows kah Linux 有 Transformer 版**；Android 版kah網頁試拍 1.2.2 起內附。macOS 是實驗版。
 
 基本版就有大部分ê進步：36% 到 55% lóng是伊ê功勞，Transformer koh ke 3.5 个百分點（測試集 7 个）。所以裝基本版mā m̄免煩惱。
 
@@ -23,7 +23,7 @@ order: 60
 | Android「寫台文 Trime」 | 無分 | 1.2.2 起內附 |
 | [網頁試拍](/try/) | 無分 | 內附（1.7 MB 細模型） |
 | 瀏覽器擴充功能 | 無分 | 下一版內附 |
-| macOS | 安裝指令 | iáu無 |
+| macOS | 安裝指令 | 實驗版 |
 
 ### Windows
 
@@ -45,7 +45,9 @@ librime 1.17 以上，安裝腳本ē問「欲裝 Transformer 版無」。揀要�
 
 ### macOS
 
-鼠鬚管 1.1.2 用ê是 librime 1.16，重排ài 1.17 以上。等鼠鬚管換新引擎。
+正式版鼠鬚管 1.1.2 用ê是 librime 1.16，重排ài 1.17 以上。所以tse是**實驗版**，ài裝[鼠鬚管開發版](https://github.com/rime/squirrel/releases/tag/latest)（librime 1.19.0），裝了登出閣登入。指令看[使用說明](/manual/user-guide/#有-transformer-和沒有-transformer)。
+
+維護者無 Mac。阮干焦tī GitHub ê Mac 機器（Apple 晶片kah Intel）頂裝起來拍字驗過，iáu無人tī實體 Mac 用輸入法拍過。試了有問題，請[回報](https://github.com/soanseng/rime-phah-taibun/issues)。
 
 ## 檔案大細
 

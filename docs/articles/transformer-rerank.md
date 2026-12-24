@@ -92,7 +92,7 @@ ARM 中等核心頂面，重排一擺差不多 36 ms。**超過 100 ms 就放棄
 
 - **實機速度iáu未量**。阮用 Android 模擬器確認ē-tàng拍、揀tio̍h「這本課本有十二課」。模擬器比手機慢真濟，所以驗證ê時有kā 100 ms ê限制關掉。
 - **口語iáu未考**。考題lóng是書面文章。
-- **macOS iáu無**。各平台按怎裝，看[有 Transformer kah無 Transformer](/articles/with-without-transformer/)。
+- **macOS 是實驗版**。各平台按怎裝，看[有 Transformer kah無 Transformer](/articles/with-without-transformer/)。
 
 參考：[靈犀注音 0C 選字技術](https://0c.biggo.com/technology/)、[重排外掛原始碼](https://github.com/soanseng/rime-phah-taibun/tree/main/packaging/librime-phah-rank)、[總整理](/articles/ranking-2026-12/)。
 
